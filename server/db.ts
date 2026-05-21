@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, signups, InsertSignup } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -119,4 +119,51 @@ export async function getAllSignups() {
     console.error("[Database] Failed to get signups:", error);
     return [];
   }
+}
+
+// Hash password using SHA256
+function hashPassword(password: string): string {
+  const crypto = require('crypto');
+  return crypto.createHash('sha256').update(password).digest('hex');
+}
+
+export async function createEmailLogin(data: InsertEmailLogin) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create email login: database not available");
+    return undefined;
+  }
+
+  try {
+    // Hash the password before storing
+    const hashedData = {
+      ...data,
+      passwordHash: hashPassword(data.passwordHash),
+    };
+    const result = await db.insert(emailLogins).values(hashedData);
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to create email login:", error);
+    throw error;
+  }
+}
+
+export async function getEmailLoginByEmail(email: string) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get email login: database not available");
+    return undefined;
+  }
+
+  try {
+    const result = await db.select().from(emailLogins).where(eq(emailLogins.email, email)).limit(1);
+    return result.length > 0 ? result[0] : undefined;
+  } catch (error) {
+    console.error("[Database] Failed to get email login:", error);
+    return undefined;
+  }
+}
+
+export function verifyPassword(password: string, hash: string): boolean {
+  return hashPassword(password) === hash;
 }

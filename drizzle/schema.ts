@@ -36,3 +36,16 @@ export const signups = mysqlTable("signups", {
 
 export type Signup = typeof signups.$inferSelect;
 export type InsertSignup = typeof signups.$inferInsert;
+
+// Email/password login credentials
+export const emailLogins = mysqlTable("emailLogins", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  passwordHash: text("passwordHash").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EmailLogin = typeof emailLogins.$inferSelect;
+export type InsertEmailLogin = typeof emailLogins.$inferInsert;

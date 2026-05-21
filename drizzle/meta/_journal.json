@@ -15,6 +15,13 @@
       "when": 1779381406875,
       "tag": "0001_tan_komodo",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1779389234847,
+      "tag": "0002_needy_cloak",
+      "breakpoints": true
     }
   ]
 }

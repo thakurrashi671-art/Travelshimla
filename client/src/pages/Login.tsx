@@ -5,6 +5,7 @@ import { Mountain, Mail, Lock, ArrowRight } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
+import EmailLoginForm from "./EmailLoginForm";
 
 export default function Login() {
   const { user, loading, isAuthenticated } = useAuth();
@@ -105,15 +106,8 @@ export default function Login() {
                 </div>
               </div>
 
-              {/* Back to Home */}
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full border-border hover:bg-secondary/5"
-                onClick={() => setLocation("/")}
-              >
-                Back to Home
-              </Button>
+              {/* Email Login Form */}
+              <EmailLoginForm onLoginSuccess={() => setLocation("/")} />
             </div>
           </Card>
 
