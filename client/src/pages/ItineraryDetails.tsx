@@ -1,0 +1,315 @@
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { useLocation } from "wouter";
+import { MapPin, Clock, Users, Star, ChevronLeft, Wifi, Utensils, Bed, Zap } from "lucide-react";
+
+export default function ItineraryDetails() {
+  const [, setLocation] = useLocation();
+
+  const itinerary = {
+    title: "3-Day Classic Shimla",
+    duration: "3 Days / 2 Nights",
+    description: "Experience the best of Shimla with iconic landmarks, colonial heritage, and mountain views.",
+    price: "Starting from ₹8,999 per person",
+    highlights: [
+      "Visit iconic Christ Church",
+      "Trek to Jakhoo Temple at sunset",
+      "Explore The Ridge and Mall Road",
+      "Scenic views of the Himalayas",
+      "Colonial architecture tour",
+      "Local cuisine experience"
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Arrival & City Orientation",
+        description: "Arrive in Shimla and check into your hotel. Spend the afternoon exploring The Ridge, the heart of Shimla's social life.",
+        activities: [
+          "Hotel check-in",
+          "Visit The Ridge",
+          "Explore Mall Road",
+          "Dinner at local restaurant"
+        ],
+        meals: "Dinner"
+      },
+      {
+        day: "Day 2",
+        title: "Heritage & Adventure",
+        description: "Visit Christ Church, trek to Jakhoo Temple, and enjoy panoramic views of the Himalayas.",
+        activities: [
+          "Breakfast at hotel",
+          "Visit Christ Church",
+          "Trek to Jakhoo Temple",
+          "Sunset views from temple",
+          "Dinner with mountain views"
+        ],
+        meals: "Breakfast, Lunch, Dinner"
+      },
+      {
+        day: "Day 3",
+        title: "Departure",
+        description: "Enjoy a leisurely breakfast and depart from Shimla with unforgettable memories.",
+        activities: [
+          "Breakfast at hotel",
+          "Last-minute shopping",
+          "Hotel checkout",
+          "Departure"
+        ],
+        meals: "Breakfast"
+      }
+    ],
+    hotels: [
+      {
+        name: "Budget Comfort Stay",
+        stars: 3,
+        pricePerNight: 3000,
+        description: "Cozy rooms with essential amenities in a prime location",
+        amenities: ["WiFi", "Restaurant", "Room Service", "24/7 Front Desk"],
+        image: "🏨"
+      },
+      {
+        name: "Premium Mountain View",
+        stars: 4,
+        pricePerNight: 5500,
+        description: "Comfortable rooms with stunning mountain views and excellent service",
+        amenities: ["WiFi", "Multi-cuisine Restaurant", "Spa", "Room Service", "Conference Hall"],
+        image: "🏰"
+      },
+      {
+        name: "Luxury Heritage Hotel",
+        stars: 5,
+        pricePerNight: 8500,
+        description: "Luxurious colonial-style rooms with premium amenities and personalized service",
+        amenities: ["WiFi", "Fine Dining", "Spa & Wellness", "Concierge", "Room Service", "Bar & Lounge"],
+        image: "👑"
+      }
+    ],
+    includes: [
+      "2 nights accommodation",
+      "Daily breakfast",
+      "2 lunches",
+      "2 dinners",
+      "All sightseeing as per itinerary",
+      "Hotel transfers",
+      "Experienced tour guide"
+    ],
+    excludes: [
+      "Airfare/Train tickets",
+      "Personal expenses",
+      "Travel insurance",
+      "Activities not mentioned",
+      "Alcoholic beverages"
+    ]
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
+        <div className="container flex items-center justify-between py-4">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => setLocation("/")}
+              className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+            >
+              <ChevronLeft className="w-5 h-5" />
+              <span>Back</span>
+            </button>
+            <h1 className="text-xl font-bold text-foreground" style={{ fontFamily: "Georgia, serif" }}>
+              {itinerary.title}
+            </h1>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="pt-24 pb-12">
+        {/* Header Section */}
+        <section className="bg-gradient-to-b from-primary/10 to-transparent py-12">
+          <div className="container">
+            <div className="max-w-3xl">
+              <h1 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+                {itinerary.title}
+              </h1>
+              <p className="text-lg text-muted-foreground mb-6">
+                {itinerary.description}
+              </p>
+              <div className="flex flex-wrap gap-6 mb-8">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-primary" />
+                  <span className="text-foreground font-semibold">{itinerary.duration}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Users className="w-5 h-5 text-primary" />
+                  <span className="text-foreground font-semibold">{itinerary.price}</span>
+                </div>
+              </div>
+              <Button className="bg-primary hover:bg-primary/90 text-white">
+                Book Now
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Highlights */}
+        <section className="py-12 border-b border-border">
+          <div className="container">
+            <h2 className="text-3xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+              Highlights
+            </h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {itinerary.highlights.map((highlight, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <Star className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                  <span className="text-foreground">{highlight}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Day-by-Day Itinerary */}
+        <section className="py-12 border-b border-border">
+          <div className="container">
+            <h2 className="text-3xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+              Day-by-Day Itinerary
+            </h2>
+            <div className="space-y-6">
+              {itinerary.itinerary.map((day, idx) => (
+                <Card key={idx} className="p-6 border-border hover:shadow-md transition-shadow">
+                  <div className="mb-4">
+                    <h3 className="text-2xl font-bold text-primary mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                      {day.day}: {day.title}
+                    </h3>
+                    <p className="text-muted-foreground">{day.description}</p>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-3">Activities</h4>
+                      <ul className="space-y-2">
+                        {day.activities.map((activity, actIdx) => (
+                          <li key={actIdx} className="flex items-start gap-2 text-foreground">
+                            <span className="text-primary mt-1">•</span>
+                            <span>{activity}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-3">Meals Included</h4>
+                      <div className="flex items-center gap-2 text-foreground">
+                        <Utensils className="w-5 h-5 text-primary" />
+                        <span>{day.meals}</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Hotel Options */}
+        <section className="py-12 border-b border-border">
+          <div className="container">
+            <h2 className="text-3xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+              Hotel Options
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {itinerary.hotels.map((hotel, idx) => (
+                <Card key={idx} className="p-6 border-border hover:shadow-lg transition-shadow overflow-hidden">
+                  <div className="text-4xl mb-4">{hotel.image}</div>
+                  <h3 className="text-xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                    {hotel.name}
+                  </h3>
+                  <div className="flex items-center gap-1 mb-3">
+                    {[...Array(hotel.stars)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    {hotel.description}
+                  </p>
+                  <div className="mb-4 p-3 bg-primary/10 rounded-lg">
+                    <div className="text-2xl font-bold text-primary">
+                      ₹{hotel.pricePerNight.toLocaleString()}
+                    </div>
+                    <div className="text-sm text-muted-foreground">per night</div>
+                  </div>
+                  <div className="space-y-2 mb-6">
+                    <h4 className="font-semibold text-foreground text-sm">Amenities</h4>
+                    {hotel.amenities.map((amenity, amenIdx) => (
+                      <div key={amenIdx} className="flex items-center gap-2 text-sm text-foreground">
+                        <Wifi className="w-4 h-4 text-primary" />
+                        <span>{amenity}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Button className="w-full bg-primary hover:bg-primary/90">
+                    Select Hotel
+                  </Button>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* What's Included */}
+        <section className="py-12">
+          <div className="container">
+            <div className="grid md:grid-cols-2 gap-12">
+              <div>
+                <h3 className="text-2xl font-bold text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+                  What's Included
+                </h3>
+                <ul className="space-y-3">
+                  {itinerary.includes.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <Zap className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                      <span className="text-foreground">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+                  What's Not Included
+                </h3>
+                <ul className="space-y-3">
+                  {itinerary.excludes.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <span className="text-muted-foreground mt-0.5">✗</span>
+                      <span className="text-muted-foreground">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-12 bg-primary text-white mt-12">
+          <div className="container text-center">
+            <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              Ready to Book Your Shimla Adventure?
+            </h2>
+            <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+              Choose your preferred hotel and start your unforgettable journey to the Queen of the Hills.
+            </p>
+            <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
+              Book This Itinerary
+            </Button>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-foreground text-white py-8">
+        <div className="container text-center text-sm text-white/70">
+          <p>&copy; 2026 Travel Shimla. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}

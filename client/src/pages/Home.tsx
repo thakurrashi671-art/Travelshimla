@@ -394,9 +394,17 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
-                  View Details
-                </Button>
+                {idx === 0 ? (
+                  <a href="/itinerary/3-day-classic">
+                    <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                      View Details
+                    </Button>
+                  </a>
+                ) : (
+                  <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                    View Details
+                  </Button>
+                )}
               </Card>
             ))}
           </div>

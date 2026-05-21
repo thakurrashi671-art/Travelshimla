@@ -18,6 +18,7 @@
 - [ ] User dashboard to view saved preferences
 
 ## Recently Completed
+- [x] Itinerary details page with hotel information and pricing (3-star hotels from ₹3,000)
 - [x] Backend API endpoint for storing sign-up data in database
 
 ## Future Features
