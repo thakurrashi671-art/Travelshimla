@@ -403,6 +403,12 @@ export default function Home() {
                       View Details
                     </Button>
                   </a>
+                ) : idx === 1 ? (
+                  <a href="/itinerary/5-day-adventure">
+                    <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                      View Details
+                    </Button>
+                  </a>
                 ) : (
                   <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
                     View Details
