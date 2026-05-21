@@ -340,7 +340,7 @@ export default function Home() {
                   <p className="text-muted-foreground mb-4">
                     {attraction.description}
                   </p>
-                  <div className="flex gap-4 text-sm text-muted-foreground">
+                  <div className="flex gap-4 text-sm text-muted-foreground mb-4">
                     <div className="flex items-center gap-1">
                       <MapPin className="w-4 h-4 text-secondary" />
                       {attraction.altitude}
@@ -350,6 +350,9 @@ export default function Home() {
                       {attraction.visitTime}
                     </div>
                   </div>
+                  <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                    View Details
+                  </Button>
                 </div>
               </Card>
             ))}
