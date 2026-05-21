@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
 import { useState } from "react";
-import { getLoginUrl } from "@/const";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -27,6 +28,17 @@ export default function Home() {
     preferredDestination: ""
   });
 
+  const signupMutation = trpc.signup.create.useMutation({
+    onSuccess: () => {
+      toast.success("Sign-up successful! We'll contact you soon.");
+      setSignupOpen(false);
+      setFormData({ name: "", email: "", phone: "", preferredDestination: "" });
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to sign up. Please try again.");
+    },
+  });
+
   const handleSignupChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
@@ -34,10 +46,12 @@ export default function Home() {
 
   const handleSignupSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Sign-up data:", formData);
-    // TODO: Send to backend API
-    setSignupOpen(false);
-    setFormData({ name: "", email: "", phone: "", preferredDestination: "" });
+    signupMutation.mutate({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone || undefined,
+      preferredDestination: formData.preferredDestination || undefined,
+    });
   };
 
   const attractions = [
@@ -130,6 +144,61 @@ export default function Home() {
     }
   ];
 
+  const SignUpForm = () => (
+    <form onSubmit={handleSignupSubmit} className="space-y-4">
+      <div className="space-y-2">
+        <Label htmlFor="name">Full Name</Label>
+        <Input
+          id="name"
+          name="name"
+          placeholder="John Doe"
+          value={formData.name}
+          onChange={handleSignupChange}
+          required
+        />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="email">Email</Label>
+        <Input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          value={formData.email}
+          onChange={handleSignupChange}
+          required
+        />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="phone">Phone Number</Label>
+        <Input
+          id="phone"
+          name="phone"
+          placeholder="+91 98765 43210"
+          value={formData.phone}
+          onChange={handleSignupChange}
+        />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="destination">Preferred Destination</Label>
+        <Input
+          id="destination"
+          name="preferredDestination"
+          placeholder="e.g., Jakhoo Temple, The Ridge"
+          value={formData.preferredDestination}
+          onChange={handleSignupChange}
+        />
+      </div>
+      <Button 
+        type="submit" 
+        className="w-full bg-primary hover:bg-primary/90"
+        disabled={signupMutation.isPending}
+      >
+        {signupMutation.isPending ? "Signing up..." : "Complete Sign-Up"}
+      </Button>
+    </form>
+  );
+
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
@@ -161,54 +230,7 @@ export default function Home() {
                         Join our community and get personalized travel recommendations for Shimla.
                       </DialogDescription>
                     </DialogHeader>
-                    <form onSubmit={handleSignupSubmit} className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">Full Name</Label>
-                        <Input
-                          id="name"
-                          name="name"
-                          placeholder="John Doe"
-                          value={formData.name}
-                          onChange={handleSignupChange}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email">Email</Label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          placeholder="you@example.com"
-                          value={formData.email}
-                          onChange={handleSignupChange}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="phone">Phone Number</Label>
-                        <Input
-                          id="phone"
-                          name="phone"
-                          placeholder="+91 98765 43210"
-                          value={formData.phone}
-                          onChange={handleSignupChange}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="destination">Preferred Destination</Label>
-                        <Input
-                          id="destination"
-                          name="preferredDestination"
-                          placeholder="e.g., Jakhoo Temple, The Ridge"
-                          value={formData.preferredDestination}
-                          onChange={handleSignupChange}
-                        />
-                      </div>
-                      <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                        Complete Sign-Up
-                      </Button>
-                    </form>
+                    <SignUpForm />
                   </DialogContent>
                 </Dialog>
               </div>
@@ -252,54 +274,7 @@ export default function Home() {
                     Join our community and get personalized travel recommendations for Shimla.
                   </DialogDescription>
                 </DialogHeader>
-                <form onSubmit={handleSignupSubmit} className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      placeholder="John Doe"
-                      value={formData.name}
-                      onChange={handleSignupChange}
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="you@example.com"
-                      value={formData.email}
-                      onChange={handleSignupChange}
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      placeholder="+91 98765 43210"
-                      value={formData.phone}
-                      onChange={handleSignupChange}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="destination">Preferred Destination</Label>
-                    <Input
-                      id="destination"
-                      name="preferredDestination"
-                      placeholder="e.g., Jakhoo Temple, The Ridge"
-                      value={formData.preferredDestination}
-                      onChange={handleSignupChange}
-                    />
-                  </div>
-                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                    Complete Sign-Up
-                  </Button>
-                </form>
+                <SignUpForm />
               </DialogContent>
             </Dialog>
           </div>
@@ -480,54 +455,7 @@ export default function Home() {
                   Join our community and get personalized travel recommendations for Shimla.
                 </DialogDescription>
               </DialogHeader>
-              <form onSubmit={handleSignupSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    placeholder="John Doe"
-                    value={formData.name}
-                    onChange={handleSignupChange}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={formData.email}
-                    onChange={handleSignupChange}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number</Label>
-                  <Input
-                    id="phone"
-                    name="phone"
-                    placeholder="+91 98765 43210"
-                    value={formData.phone}
-                    onChange={handleSignupChange}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="destination">Preferred Destination</Label>
-                  <Input
-                    id="destination"
-                    name="preferredDestination"
-                    placeholder="e.g., Jakhoo Temple, The Ridge"
-                    value={formData.preferredDestination}
-                    onChange={handleSignupChange}
-                  />
-                </div>
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-                  Complete Sign-Up
-                </Button>
-              </form>
+              <SignUpForm />
             </DialogContent>
           </Dialog>
         </div>

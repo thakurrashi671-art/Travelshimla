@@ -14,9 +14,11 @@
 - [x] Authentication tests passing
 
 ## In Progress
-- [ ] Backend API endpoint for storing sign-up data in database
 - [ ] Email confirmation system for new sign-ups
 - [ ] User dashboard to view saved preferences
+
+## Recently Completed
+- [x] Backend API endpoint for storing sign-up data in database
 
 ## Future Features
 - [ ] Booking system for tours and accommodations
