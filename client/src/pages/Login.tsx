@@ -124,11 +124,12 @@ export default function Login() {
               Create one instantly when you sign in for the first time. It takes just a few seconds!
             </p>
             <Button
-              variant="link"
-              className="text-primary hover:text-primary/80 p-0"
-              onClick={() => setLocation("/")}
+              variant="outline"
+              size="lg"
+              className="w-full border-primary text-primary hover:bg-primary/5 font-semibold"
+              onClick={() => setLocation("/#signup")}
             >
-              Learn more about our services →
+              Sign Up Now
             </Button>
           </div>
         </div>
