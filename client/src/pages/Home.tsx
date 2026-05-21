@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -6,8 +5,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -218,7 +219,12 @@ export default function Home() {
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
+                <a href="/login">
+                  <Button variant="outline" size="sm" className="border-primary text-primary hover:bg-primary/5">
+                    Login
+                  </Button>
+                </a>
                 <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
                   <DialogTrigger asChild>
                     <Button className="bg-primary hover:bg-primary/90">Sign Up</Button>
