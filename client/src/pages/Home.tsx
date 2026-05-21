@@ -1,25 +1,358 @@
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { Card } from "@/components/ui/card";
+import { MapPin, Clock, Users, Star, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
 
 /**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
+ * Alpine Elegance Design Theme
+ * - Deep forest green (#1B4D3E) for primary actions
+ * - Warm stone (#D4A574) for secondary elements
+ * - Clean white backgrounds with generous whitespace
+ * - Georgia serif for headings, Inter sans-serif for body
+ * - Smooth, deliberate animations (300-500ms)
  */
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const attractions = [
+    {
+      name: "Christ Church",
+      description: "A stunning neo-Gothic church built in 1857, featuring beautiful stained glass windows and commanding views of the valley.",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-attractions-banner-dMwj6irVuGAoEYXgyi82Fx.webp",
+      altitude: "2159m",
+      visitTime: "1-2 hours"
+    },
+    {
+      name: "Jakhoo Temple",
+      description: "The highest point in Shimla at 2,438 meters, offering panoramic views of the Himalayas and dedicated to Lord Hanuman.",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-adventure-VvtM9Sj6PtuVT3o9Rrvs5M.webp",
+      altitude: "2438m",
+      visitTime: "2-3 hours"
+    },
+    {
+      name: "The Ridge",
+      description: "The heart of Shimla's social life, this open plaza offers stunning views and is surrounded by colonial architecture and shops.",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-nature-section-QQkrWUxKfq4PMusz7BQVSF.webp",
+      altitude: "2200m",
+      visitTime: "2-3 hours"
+    },
+    {
+      name: "Kufri",
+      description: "A scenic hill station near Shimla, famous for adventure activities, apple orchards, and panoramic mountain views.",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-QkA45HBnd4Re2WCHGRxCjT.webp",
+      altitude: "2622m",
+      visitTime: "Half day"
+    }
+  ];
+
+  const itineraries = [
+    {
+      title: "3-Day Classic Shimla",
+      duration: "3 Days",
+      description: "Experience the best of Shimla with iconic landmarks, colonial heritage, and mountain views.",
+      days: [
+        "Day 1: Arrive in Shimla, visit The Ridge and Christ Church",
+        "Day 2: Trek to Jakhoo Temple, explore Mall Road",
+        "Day 3: Day trip to Kufri, return to Shimla"
+      ]
+    },
+    {
+      title: "5-Day Adventure Explorer",
+      duration: "5 Days",
+      description: "Perfect for adventure seekers combining trekking, nature, and cultural experiences.",
+      days: [
+        "Day 1-2: Shimla city exploration and acclimatization",
+        "Day 3: Trek to Chadwick Falls",
+        "Day 4: Adventure at Kufri with activities",
+        "Day 5: Relax at local cafes and shopping"
+      ]
+    },
+    {
+      title: "7-Day Heritage & Nature",
+      duration: "7 Days",
+      description: "Deep dive into Shimla's rich history, culture, and stunning natural landscapes.",
+      days: [
+        "Day 1-2: Colonial architecture and museums",
+        "Day 3-4: Mountain trekking expeditions",
+        "Day 5: Visit nearby villages and local markets",
+        "Day 6: Nature walks and photography",
+        "Day 7: Leisure and departure"
+      ]
+    }
+  ];
+
+  const travelTips = [
+    {
+      icon: <Clock className="w-6 h-6" />,
+      title: "Best Time to Visit",
+      description: "October to December and March to May offer pleasant weather. Winter brings snow (December-February), while summers (April-June) are cool compared to plains."
+    },
+    {
+      icon: <Mountain className="w-6 h-6" />,
+      title: "Getting Around",
+      description: "Use local taxis, buses, or hire a car. The scenic Kalka-Shimla Railway is a must-do experience with stunning mountain views."
+    },
+    {
+      icon: <Camera className="w-6 h-6" />,
+      title: "Photography Spots",
+      description: "Jakhoo Temple, The Ridge at sunset, Christ Church at night, and Chadwick Falls are perfect for capturing Shimla's beauty."
+    },
+    {
+      icon: <Compass className="w-6 h-6" />,
+      title: "Local Experiences",
+      description: "Visit local markets, try traditional Himachali cuisine, explore heritage hotels, and interact with locals to experience authentic Shimla."
+    }
+  ];
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
+        <div className="container flex items-center justify-between py-4">
+          <div className="flex items-center gap-2">
+            <Mountain className="w-8 h-8 text-primary" />
+            <span className="text-xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>Travel Shimla</span>
+          </div>
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#attractions" className="text-foreground hover:text-primary transition-colors">Attractions</a>
+            <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
+            <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
+            <Button className="bg-primary hover:bg-primary/90">Plan Your Trip</Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-20 pb-12 md:pb-20 relative overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-NicZ3tb6fG7jcPYgRrChMG.png"
+            alt="Shimla landscape"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/30"></div>
+        </div>
+
+        <div className="container relative z-10 flex flex-col items-start justify-center min-h-[500px]">
+          <div className="max-w-2xl">
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              Shimla
+            </h1>
+            <p className="text-2xl text-white/90 mb-2" style={{ fontFamily: "Georgia, serif" }}>
+              Queen of the Hills
+            </p>
+            <p className="text-lg text-white/80 mb-8 max-w-xl">
+              Discover the charm of India's most enchanting hill station. Nestled in the Himalayas, Shimla offers breathtaking views, colonial heritage, and unforgettable adventures.
+            </p>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white">
+              Start Exploring <ChevronRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Facts */}
+      <section className="py-12 bg-secondary/10 border-b border-border">
+        <div className="container">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">2,159m</div>
+              <p className="text-sm text-muted-foreground">Average Altitude</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">Oct-May</div>
+              <p className="text-sm text-muted-foreground">Best Season</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">50+</div>
+              <p className="text-sm text-muted-foreground">Attractions</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">1850s</div>
+              <p className="text-sm text-muted-foreground">Colonial Era</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Attractions Section */}
+      <section id="attractions" className="py-20">
+        <div className="container">
+          <div className="mb-12">
+            <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              Must-Visit Attractions
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              Explore Shimla's most iconic landmarks and natural wonders that make it a world-class destination.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {attractions.map((attraction, idx) => (
+              <Card key={idx} className="overflow-hidden hover:shadow-lg transition-shadow duration-300 border-border">
+                <div className="relative h-64 overflow-hidden">
+                  <img
+                    src={attraction.image}
+                    alt={attraction.name}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                    {attraction.name}
+                  </h3>
+                  <p className="text-muted-foreground mb-4">
+                    {attraction.description}
+                  </p>
+                  <div className="flex gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-1">
+                      <MapPin className="w-4 h-4 text-secondary" />
+                      {attraction.altitude}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Clock className="w-4 h-4 text-secondary" />
+                      {attraction.visitTime}
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Itineraries Section */}
+      <section id="itineraries" className="py-20 bg-muted/30">
+        <div className="container">
+          <div className="mb-12">
+            <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              Suggested Itineraries
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              Choose from our curated travel plans designed for different interests and durations.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {itineraries.map((itinerary, idx) => (
+              <Card key={idx} className="p-6 border-border hover:border-primary transition-colors duration-300">
+                <div className="flex items-start justify-between mb-4">
+                  <div>
+                    <h3 className="text-xl font-bold text-foreground mb-1" style={{ fontFamily: "Georgia, serif" }}>
+                      {itinerary.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-sm text-secondary">
+                      <Clock className="w-4 h-4" />
+                      {itinerary.duration}
+                    </div>
+                  </div>
+                </div>
+                <p className="text-muted-foreground mb-4">
+                  {itinerary.description}
+                </p>
+                <div className="space-y-2 mb-6">
+                  {itinerary.days.map((day, dayIdx) => (
+                    <div key={dayIdx} className="text-sm text-foreground flex gap-2">
+                      <span className="text-secondary font-semibold">•</span>
+                      {day}
+                    </div>
+                  ))}
+                </div>
+                <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                  View Details
+                </Button>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Travel Tips Section */}
+      <section id="tips" className="py-20">
+        <div className="container">
+          <div className="mb-12">
+            <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              Travel Tips & Essentials
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              Helpful information to make your Shimla journey smooth and memorable.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {travelTips.map((tip, idx) => (
+              <Card key={idx} className="p-6 border-border hover:shadow-md transition-shadow duration-300">
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-secondary/10 text-secondary">
+                      {tip.icon}
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                      {tip.title}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {tip.description}
+                    </p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-primary text-white">
+        <div className="container text-center">
+          <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            Ready to Explore Shimla?
+          </h2>
+          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+            Start planning your adventure to the Queen of the Hills today. Experience breathtaking views, rich heritage, and unforgettable memories.
+          </p>
+          <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
+            Plan Your Trip Now
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-foreground text-white py-12">
+        <div className="container">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h4 className="font-bold mb-4">About Shimla</h4>
+              <p className="text-sm text-white/70">
+                Discover the charm and beauty of Shimla, the Queen of the Hills, nestled in the heart of the Himalayas.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-sm text-white/70">
+                <li><a href="#attractions" className="hover:text-white">Attractions</a></li>
+                <li><a href="#itineraries" className="hover:text-white">Itineraries</a></li>
+                <li><a href="#tips" className="hover:text-white">Travel Tips</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4">Contact</h4>
+              <p className="text-sm text-white/70">
+                Email: info@travelshimla.com<br />
+                Phone: +91 (0) 177 2800 000
+              </p>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4">Follow Us</h4>
+              <p className="text-sm text-white/70">
+                Connect with us on social media for travel inspiration and updates.
+              </p>
+            </div>
+          </div>
+          <div className="border-t border-white/20 pt-8 text-center text-sm text-white/70">
+            <p>&copy; 2026 Travel Shimla. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
