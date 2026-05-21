@@ -272,22 +272,13 @@ export default function Home() {
             <p className="text-lg text-white/80 mb-8 max-w-xl">
               Discover the charm of India's most enchanting hill station. Nestled in the Himalayas, Shimla offers breathtaking views, colonial heritage, and unforgettable adventures.
             </p>
-            <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
-              <DialogTrigger asChild>
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white">
-                  Start Exploring <ChevronRight className="w-4 h-4 ml-2" />
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
-                  <DialogTitle>Plan Your Shimla Adventure</DialogTitle>
-                  <DialogDescription>
-                    Join our community and get personalized travel recommendations for Shimla.
-                  </DialogDescription>
-                </DialogHeader>
-                <SignUpForm />
-              </DialogContent>
-            </Dialog>
+            <Button 
+              size="lg" 
+              className="bg-primary hover:bg-primary/90 text-white"
+              onClick={() => setLocation("/login")}
+            >
+              Login <ChevronRight className="w-4 h-4 ml-2" />
+            </Button>
           </div>
         </div>
       </section>
