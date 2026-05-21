@@ -1,9 +1,15 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, Users, Star, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
+import { useState } from "react";
+import { getLoginUrl } from "@/const";
 
 /**
- * Alpine Elegance Design Theme
+ * Alpine Elegance Design Theme with Sign-Up Integration
  * - Deep forest green (#1B4D3E) for primary actions
  * - Warm stone (#D4A574) for secondary elements
  * - Clean white backgrounds with generous whitespace
@@ -12,6 +18,28 @@ import { MapPin, Clock, Users, Star, ChevronRight, Compass, Mountain, Camera } f
  */
 
 export default function Home() {
+  const { user, isAuthenticated, logout } = useAuth();
+  const [signupOpen, setSignupOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    preferredDestination: ""
+  });
+
+  const handleSignupChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSignupSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Sign-up data:", formData);
+    // TODO: Send to backend API
+    setSignupOpen(false);
+    setFormData({ name: "", email: "", phone: "", preferredDestination: "" });
+  };
+
   const attractions = [
     {
       name: "Christ Church",
@@ -115,7 +143,76 @@ export default function Home() {
             <a href="#attractions" className="text-foreground hover:text-primary transition-colors">Attractions</a>
             <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
-            <Button className="bg-primary hover:bg-primary/90">Plan Your Trip</Button>
+            {isAuthenticated ? (
+              <div className="flex items-center gap-4">
+                <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>
+                <Button variant="outline" onClick={logout} size="sm">Logout</Button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
+                  <DialogTrigger asChild>
+                    <Button className="bg-primary hover:bg-primary/90">Sign Up</Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[425px]">
+                    <DialogHeader>
+                      <DialogTitle>Plan Your Shimla Adventure</DialogTitle>
+                      <DialogDescription>
+                        Join our community and get personalized travel recommendations for Shimla.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleSignupSubmit} className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="name">Full Name</Label>
+                        <Input
+                          id="name"
+                          name="name"
+                          placeholder="John Doe"
+                          value={formData.name}
+                          onChange={handleSignupChange}
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input
+                          id="email"
+                          name="email"
+                          type="email"
+                          placeholder="you@example.com"
+                          value={formData.email}
+                          onChange={handleSignupChange}
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">Phone Number</Label>
+                        <Input
+                          id="phone"
+                          name="phone"
+                          placeholder="+91 98765 43210"
+                          value={formData.phone}
+                          onChange={handleSignupChange}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="destination">Preferred Destination</Label>
+                        <Input
+                          id="destination"
+                          name="preferredDestination"
+                          placeholder="e.g., Jakhoo Temple, The Ridge"
+                          value={formData.preferredDestination}
+                          onChange={handleSignupChange}
+                        />
+                      </div>
+                      <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
+                        Complete Sign-Up
+                      </Button>
+                    </form>
+                  </DialogContent>
+                </Dialog>
+              </div>
+            )}
           </div>
         </div>
       </nav>
@@ -142,9 +239,69 @@ export default function Home() {
             <p className="text-lg text-white/80 mb-8 max-w-xl">
               Discover the charm of India's most enchanting hill station. Nestled in the Himalayas, Shimla offers breathtaking views, colonial heritage, and unforgettable adventures.
             </p>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white">
-              Start Exploring <ChevronRight className="w-4 h-4 ml-2" />
-            </Button>
+            <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
+              <DialogTrigger asChild>
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white">
+                  Start Exploring <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Plan Your Shimla Adventure</DialogTitle>
+                  <DialogDescription>
+                    Join our community and get personalized travel recommendations for Shimla.
+                  </DialogDescription>
+                </DialogHeader>
+                <form onSubmit={handleSignupSubmit} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Full Name</Label>
+                    <Input
+                      id="name"
+                      name="name"
+                      placeholder="John Doe"
+                      value={formData.name}
+                      onChange={handleSignupChange}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder="you@example.com"
+                      value={formData.email}
+                      onChange={handleSignupChange}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone Number</Label>
+                    <Input
+                      id="phone"
+                      name="phone"
+                      placeholder="+91 98765 43210"
+                      value={formData.phone}
+                      onChange={handleSignupChange}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="destination">Preferred Destination</Label>
+                    <Input
+                      id="destination"
+                      name="preferredDestination"
+                      placeholder="e.g., Jakhoo Temple, The Ridge"
+                      value={formData.preferredDestination}
+                      onChange={handleSignupChange}
+                    />
+                  </div>
+                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
+                    Complete Sign-Up
+                  </Button>
+                </form>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </section>
@@ -310,9 +467,69 @@ export default function Home() {
           <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
             Start planning your adventure to the Queen of the Hills today. Experience breathtaking views, rich heritage, and unforgettable memories.
           </p>
-          <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
-            Plan Your Trip Now
-          </Button>
+          <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
+            <DialogTrigger asChild>
+              <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
+                Plan Your Trip Now
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+              <DialogHeader>
+                <DialogTitle>Plan Your Shimla Adventure</DialogTitle>
+                <DialogDescription>
+                  Join our community and get personalized travel recommendations for Shimla.
+                </DialogDescription>
+              </DialogHeader>
+              <form onSubmit={handleSignupSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="name">Full Name</Label>
+                  <Input
+                    id="name"
+                    name="name"
+                    placeholder="John Doe"
+                    value={formData.name}
+                    onChange={handleSignupChange}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={formData.email}
+                    onChange={handleSignupChange}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone Number</Label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    placeholder="+91 98765 43210"
+                    value={formData.phone}
+                    onChange={handleSignupChange}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="destination">Preferred Destination</Label>
+                  <Input
+                    id="destination"
+                    name="preferredDestination"
+                    placeholder="e.g., Jakhoo Temple, The Ridge"
+                    value={formData.preferredDestination}
+                    onChange={handleSignupChange}
+                  />
+                </div>
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
+                  Complete Sign-Up
+                </Button>
+              </form>
+            </DialogContent>
+          </Dialog>
         </div>
       </section>
 
