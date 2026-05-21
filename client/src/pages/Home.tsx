@@ -482,8 +482,8 @@ export default function Home() {
             <div>
               <h4 className="font-bold mb-4">Contact</h4>
               <p className="text-sm text-white/70">
-                Email: info@travelshimla.com<br />
-                Phone: +91 (0) 177 2800 000
+                Email: thakurrashi671@gmail.com<br />
+                Phone: 7018636578
               </p>
             </div>
             <div>
