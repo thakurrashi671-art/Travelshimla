@@ -21,6 +21,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 
 export default function Home() {
   const { user, isAuthenticated, logout } = useAuth();
+  const [, setLocation] = useLocation();
   const [signupOpen, setSignupOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -61,28 +62,32 @@ export default function Home() {
       description: "A stunning neo-Gothic church built in 1857, featuring beautiful stained glass windows and commanding views of the valley.",
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-attractions-banner-dMwj6irVuGAoEYXgyi82Fx.webp",
       altitude: "2159m",
-      visitTime: "1-2 hours"
+      visitTime: "1-2 hours",
+      route: "/attraction/christ-church"
     },
     {
       name: "Jakhoo Temple",
       description: "The highest point in Shimla at 2,438 meters, offering panoramic views of the Himalayas and dedicated to Lord Hanuman.",
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-adventure-VvtM9Sj6PtuVT3o9Rrvs5M.webp",
       altitude: "2438m",
-      visitTime: "2-3 hours"
+      visitTime: "2-3 hours",
+      route: "/attraction/jakhoo-temple"
     },
     {
       name: "The Ridge",
       description: "The heart of Shimla's social life, this open plaza offers stunning views and is surrounded by colonial architecture and shops.",
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-nature-section-QQkrWUxKfq4PMusz7BQVSF.webp",
       altitude: "2200m",
-      visitTime: "2-3 hours"
+      visitTime: "2-3 hours",
+      route: "/attraction/the-ridge"
     },
     {
       name: "Kufri",
       description: "A scenic hill station near Shimla, famous for adventure activities, apple orchards, and panoramic mountain views.",
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-QkA45HBnd4Re2WCHGRxCjT.webp",
       altitude: "2622m",
-      visitTime: "Half day"
+      visitTime: "Half day",
+      route: "/attraction/kufri"
     }
   ];
 
@@ -350,7 +355,11 @@ export default function Home() {
                       {attraction.visitTime}
                     </div>
                   </div>
-                  <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                  <Button 
+                    variant="outline" 
+                    className="w-full border-primary text-primary hover:bg-primary/5"
+                    onClick={() => setLocation(attraction.route)}
+                  >
                     View Details
                   </Button>
                 </div>
