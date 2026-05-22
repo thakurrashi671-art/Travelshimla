@@ -10,6 +10,7 @@ import ItineraryDetails from "./pages/ItineraryDetails";
 import JakhooTempleDetails from "./pages/JakhooTempleDetails";
 import AdventureExplorerDetails from "./pages/AdventureExplorerDetails";
 import ChristChurchDetails from "./pages/ChristChurchDetails";
+import TheRidgeDetails from "./pages/TheRidgeDetails";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -21,6 +22,7 @@ function Router() {
       <Route path={"/attraction/jakhoo-temple"} component={JakhooTempleDetails} />
       <Route path={"/itinerary/5-day-adventure"} component={AdventureExplorerDetails} />
       <Route path={"/attraction/christ-church"} component={ChristChurchDetails} />
+      <Route path={"/attraction/the-ridge"} component={TheRidgeDetails} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
