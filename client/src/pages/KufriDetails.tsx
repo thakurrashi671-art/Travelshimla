@@ -1,0 +1,480 @@
+import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Mountain, Zap, Trees } from "lucide-react";
+
+export default function KufriDetails() {
+  const [, navigate] = useLocation();
+
+  const highlights = [
+    {
+      icon: <Mountain className="w-6 h-6" />,
+      title: "Adventure Activities",
+      description: "Paragliding, horse riding, trekking, and zip-lining for thrill-seekers of all levels."
+    },
+    {
+      icon: <Trees className="w-6 h-6" />,
+      title: "Apple Orchards",
+      description: "Visit scenic apple orchards and experience rural Himalayan agriculture."
+    },
+    {
+      icon: <Camera className="w-6 h-6" />,
+      title: "Panoramic Views",
+      description: "Stunning 360-degree views of the snow-capped Himalayas and surrounding valleys."
+    },
+    {
+      icon: <Star className="w-6 h-6" />,
+      title: "Wildlife Zoo",
+      description: "Himalayan Wildlife Zoo showcasing native animals and birds of the region."
+    }
+  ];
+
+  const activities = [
+    {
+      name: "Paragliding",
+      description: "Experience the thrill of flying over Kufri's scenic landscape with professional guides",
+      duration: "2-3 hours",
+      difficulty: "Moderate"
+    },
+    {
+      name: "Horse Riding",
+      description: "Explore the beautiful trails on horseback through apple orchards and mountain paths",
+      duration: "1-2 hours",
+      difficulty: "Easy"
+    },
+    {
+      name: "Trekking",
+      description: "Various trekking routes ranging from easy nature walks to challenging mountain trails",
+      duration: "2-4 hours",
+      difficulty: "Varies"
+    },
+    {
+      name: "Zip-lining",
+      description: "Adrenaline-pumping zip-line adventure with scenic views",
+      duration: "1-2 hours",
+      difficulty: "Moderate"
+    },
+    {
+      name: "Wildlife Zoo Visit",
+      description: "Explore the Himalayan Wildlife Zoo to see native animals and birds",
+      duration: "2-3 hours",
+      difficulty: "Easy"
+    },
+    {
+      name: "Photography",
+      description: "Capture stunning mountain landscapes and wildlife photography opportunities",
+      duration: "2-4 hours",
+      difficulty: "Easy"
+    }
+  ];
+
+  const facilities = [
+    {
+      name: "Horse Riding Center",
+      description: "Professional guides and well-maintained horses for all experience levels"
+    },
+    {
+      name: "Paragliding School",
+      description: "Certified instructors and safety equipment for paragliding adventures"
+    },
+    {
+      name: "Himalayan Wildlife Zoo",
+      description: "Home to snow leopards, Himalayan bears, eagles, and other native species"
+    },
+    {
+      name: "Adventure Sports Center",
+      description: "Zip-lining, rock climbing, and other adventure activities"
+    },
+    {
+      name: "Restaurants & Cafes",
+      description: "Local and international cuisine with mountain views"
+    },
+    {
+      name: "Accommodation",
+      description: "Hotels, resorts, and homestays for all budget ranges"
+    }
+  ];
+
+  const nearbyAttractions = [
+    {
+      name: "Shimla City",
+      distance: "30 km",
+      description: "Historic hill station with colonial architecture and shopping"
+    },
+    {
+      name: "Jakhoo Temple",
+      distance: "35 km",
+      description: "Highest point in Shimla with panoramic views"
+    },
+    {
+      name: "Chadwick Falls",
+      distance: "25 km",
+      description: "Beautiful waterfall in the middle of pine forests"
+    },
+    {
+      name: "Chail",
+      distance: "40 km",
+      description: "Scenic hill station known for adventure sports"
+    },
+    {
+      name: "Narkanda",
+      distance: "55 km",
+      description: "Apple orchards and skiing destination in winter"
+    },
+    {
+      name: "Tattapani",
+      distance: "45 km",
+      description: "Hot springs and adventure activities"
+    }
+  ];
+
+  const bestTimeToVisit = [
+    {
+      season: "Spring (March-May)",
+      weather: "Pleasant, 12-18°C",
+      highlights: "Apple blossoms, clear skies, ideal for paragliding"
+    },
+    {
+      season: "Summer (June-August)",
+      weather: "Cool, 15-20°C",
+      highlights: "Lush greenery, adventure activities, occasional rain"
+    },
+    {
+      season: "Autumn (September-October)",
+      weather: "Crisp, 10-16°C",
+      highlights: "Clear views, comfortable weather, harvest season"
+    },
+    {
+      season: "Winter (November-February)",
+      weather: "Cold, 2-8°C, occasional snow",
+      highlights: "Snow-covered landscape, fewer crowds"
+    }
+  ];
+
+  const visitingInfo = [
+    {
+      label: "Location",
+      value: "30 km from Shimla"
+    },
+    {
+      label: "Altitude",
+      value: "2,622 meters"
+    },
+    {
+      label: "Entry Fee",
+      value: "Free (activities have separate charges)"
+    },
+    {
+      label: "Best Time",
+      value: "March to October"
+    },
+    {
+      label: "Average Visit Duration",
+      value: "Half day to Full day"
+    },
+    {
+      label: "Accessibility",
+      value: "Well-connected by road"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
+        <div className="container flex items-center justify-between py-4">
+          <button
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+          >
+            <ChevronRight className="w-5 h-5 rotate-180" />
+            Back to Home
+          </button>
+          <h1 className="text-xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>
+            Kufri
+          </h1>
+          <div className="w-24" />
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-24 pb-12 relative overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-QkA45HBnd4Re2WCHGRxCjT.webp"
+            alt="Kufri"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/40" />
+        </div>
+
+        <div className="container relative z-10">
+          <div className="max-w-2xl">
+            <h1 className="text-5xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              Kufri
+            </h1>
+            <p className="text-xl text-white/90 mb-6">
+              Adventure paradise in the Himalayas - experience thrilling activities, scenic apple orchards, and wildlife encounters
+            </p>
+            <div className="flex gap-4 flex-wrap">
+              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-lg">
+                <MapPin className="w-5 h-5 text-white" />
+                <span className="text-white">30 km from Shimla</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-lg">
+                <Clock className="w-5 h-5 text-white" />
+                <span className="text-white">Half to Full Day</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-lg">
+                <Zap className="w-5 h-5 text-white" />
+                <span className="text-white">Adventure Hub</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Info */}
+      <section className="py-8 bg-secondary/10 border-b border-border">
+        <div className="container">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary mb-1">2,622m</div>
+              <p className="text-sm text-muted-foreground">Altitude</p>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary mb-1">30 km</div>
+              <p className="text-sm text-muted-foreground">From Shimla</p>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary mb-1">Free</div>
+              <p className="text-sm text-muted-foreground">Entry Fee</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-16">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+            About Kufri
+          </h2>
+          <div className="max-w-3xl">
+            <p className="text-lg text-foreground mb-6 leading-relaxed">
+              Kufri is a scenic hill station located 30 kilometers from Shimla, perched at an altitude of 2,622 meters. The name "Kufri" means "small" in the local Pahari language, but don't let the name fool you - this destination packs a big punch when it comes to adventure and natural beauty.
+            </p>
+            <p className="text-lg text-foreground mb-6 leading-relaxed">
+              Known as the adventure capital of Himachal Pradesh, Kufri offers a perfect blend of thrilling activities and natural beauty. From paragliding over scenic landscapes to exploring apple orchards, visiting the Himalayan Wildlife Zoo, and enjoying panoramic mountain views, Kufri has something for every type of traveler.
+            </p>
+            <p className="text-lg text-foreground leading-relaxed">
+              The region is famous for its apple orchards, which blanket the hillsides with white blossoms during spring. The Himalayan Wildlife Zoo is a major attraction, home to endangered species like snow leopards and Himalayan bears. Whether you're seeking adrenaline-pumping adventures or peaceful nature walks, Kufri is the perfect destination.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Highlights */}
+      <section className="py-16 bg-muted/30">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+            Key Highlights
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {highlights.map((highlight, idx) => (
+              <Card key={idx} className="p-6 border-border hover:shadow-lg transition-shadow">
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 text-primary">
+                    {highlight.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                      {highlight.title}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {highlight.description}
+                    </p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Activities */}
+      <section className="py-16">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+            Adventure Activities
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {activities.map((activity, idx) => (
+              <Card key={idx} className="p-6 border-border hover:border-primary transition-colors">
+                <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                  {activity.name}
+                </h3>
+                <p className="text-foreground mb-3">{activity.description}</p>
+                <div className="flex gap-4 text-sm">
+                  <span className="text-secondary font-semibold">Duration: {activity.duration}</span>
+                  <span className="text-secondary font-semibold">Level: {activity.difficulty}</span>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Facilities */}
+      <section className="py-16 bg-muted/30">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+            Facilities & Services
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {facilities.map((facility, idx) => (
+              <Card key={idx} className="p-6 border-border">
+                <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                  {facility.name}
+                </h3>
+                <p className="text-foreground">{facility.description}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Visiting Information */}
+      <section className="py-16">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+            Visiting Information
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {visitingInfo.map((info, idx) => (
+              <Card key={idx} className="p-6 border-border">
+                <p className="text-sm font-semibold text-muted-foreground mb-2">{info.label}</p>
+                <p className="text-lg font-bold text-foreground">{info.value}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Best Time to Visit */}
+      <section className="py-16 bg-muted/30">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+            Best Time to Visit
+          </h2>
+
+          <div className="space-y-6">
+            {bestTimeToVisit.map((time, idx) => (
+              <Card key={idx} className="p-6 border-border">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 text-primary font-bold">
+                      {idx + 1}
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                      {time.season}
+                    </h3>
+                    <p className="text-foreground mb-2"><strong>Weather:</strong> {time.weather}</p>
+                    <p className="text-foreground"><strong>Highlights:</strong> {time.highlights}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Nearby Attractions */}
+      <section className="py-16">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+            Nearby Attractions
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {nearbyAttractions.map((attraction, idx) => (
+              <Card key={idx} className="p-6 border-border hover:border-primary transition-colors">
+                <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                  {attraction.name}
+                </h3>
+                <p className="text-sm text-secondary font-semibold mb-2">Distance: {attraction.distance}</p>
+                <p className="text-foreground">{attraction.description}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Important Notes */}
+      <section className="py-16 bg-secondary/5 border-t border-b border-border">
+        <div className="container">
+          <h3 className="text-2xl font-bold text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+            Visitor Tips
+          </h3>
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="p-6 bg-white">
+              <h4 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-primary" />
+                Safety Guidelines
+              </h4>
+              <ul className="space-y-2 text-sm text-foreground">
+                <li>• Always use certified guides for adventure activities</li>
+                <li>• Wear appropriate safety gear and equipment</li>
+                <li>• Check weather conditions before outdoor activities</li>
+                <li>• Stay hydrated and bring sun protection</li>
+                <li>• Inform someone about your plans</li>
+                <li>• Follow all safety instructions from guides</li>
+              </ul>
+            </Card>
+
+            <Card className="p-6 bg-white">
+              <h4 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                <Mountain className="w-5 h-5 text-primary" />
+                What to Bring
+              </h4>
+              <ul className="space-y-2 text-sm text-foreground">
+                <li>• Comfortable trekking shoes</li>
+                <li>• Warm clothing and layers</li>
+                <li>• Rain jacket and umbrella</li>
+                <li>• Sunscreen and sunglasses</li>
+                <li>• Water bottle and snacks</li>
+                <li>• Camera for photography</li>
+              </ul>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-primary text-white">
+        <div className="container text-center">
+          <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            Ready for Adventure?
+          </h2>
+          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+            Kufri offers unforgettable adventure experiences and natural beauty. Plan your visit today and create memories that will last a lifetime.
+          </p>
+          <div className="flex gap-4 justify-center flex-wrap">
+            <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
+              Book Adventure Activities
+            </Button>
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+              Find Accommodation
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
