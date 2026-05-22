@@ -9,6 +9,7 @@ import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
+import NotificationCenter from "@/components/NotificationCenter";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -221,6 +222,7 @@ export default function Home() {
             {isAuthenticated ? (
               <div className="flex items-center gap-4">
                 <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>
+                <NotificationCenter />
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
               </div>
             ) : (

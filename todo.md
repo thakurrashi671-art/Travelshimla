@@ -18,6 +18,7 @@
 - [ ] User dashboard to view saved preferences
 
 ## Recently Completed
+- [x] Custom notification system with notification center (bell icon, notification types, mark as read, delete)
 - [x] Itinerary details page with hotel information and pricing (3-star hotels from ₹3,000)
 - [x] Backend API endpoint for storing sign-up data in database
 
