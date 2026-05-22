@@ -22,13 +22,6 @@
       "when": 1779389234847,
       "tag": "0002_needy_cloak",
       "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "5",
-      "when": 1779439639052,
-      "tag": "0003_ambiguous_bloodscream",
-      "breakpoints": true
     }
   ]
 }

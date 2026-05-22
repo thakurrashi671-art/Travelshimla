@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, Notification } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -166,77 +166,4 @@ export async function getEmailLoginByEmail(email: string) {
 
 export function verifyPassword(password: string, hash: string): boolean {
   return hashPassword(password) === hash;
-}
-
-// Notification functions
-export async function createNotification(data: InsertNotification) {
-  const db = await getDb();
-  if (!db) {
-    console.warn("[Database] Cannot create notification: database not available");
-    return undefined;
-  }
-
-  try {
-    const result = await db.insert(notifications).values(data);
-    return result;
-  } catch (error) {
-    console.error("[Database] Failed to create notification:", error);
-    throw error;
-  }
-}
-
-export async function getNotifications(userId?: number) {
-  const db = await getDb();
-  if (!db) {
-    console.warn("[Database] Cannot get notifications: database not available");
-    return [];
-  }
-
-  try {
-    if (userId) {
-      const result = await db.select().from(notifications).where(eq(notifications.userId, userId));
-      return result;
-    } else {
-      const result = await db.select().from(notifications);
-      return result;
-    }
-  } catch (error) {
-    console.error("[Database] Failed to get notifications:", error);
-    return [];
-  }
-}
-
-export async function markNotificationAsRead(notificationId: number) {
-  const db = await getDb();
-  if (!db) {
-    console.warn("[Database] Cannot update notification: database not available");
-    return undefined;
-  }
-
-  try {
-    const result = await db.update(notifications)
-      .set({ isRead: 1 })
-      .where(eq(notifications.id, notificationId));
-    return result;
-  } catch (error) {
-    console.error("[Database] Failed to mark notification as read:", error);
-    throw error;
-  }
-}
-
-export async function deleteNotification(notificationId: number) {
-  const db = await getDb();
-  if (!db) {
-    console.warn("[Database] Cannot delete notification: database not available");
-    return undefined;
-  }
-
-  try {
-    const result = await db.delete(notifications)
-      .where(eq(notifications.id, notificationId));
-    return result;
-  } catch (error) {
-    console.error("[Database] Failed to delete notification:", error);
-    throw error;
-  }
 }

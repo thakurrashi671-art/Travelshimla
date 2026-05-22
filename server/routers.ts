@@ -3,7 +3,7 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
-import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification } from "./db";
+import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword } from "./db";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -104,79 +104,6 @@ export const appRouter = router({
         } catch (error) {
           console.error("Email registration error:", error);
           throw new Error(error instanceof Error ? error.message : "Registration failed");
-        }
-      }),
-  }),
-
-  notifications: router({
-    create: publicProcedure
-      .input(z.object({
-        userId: z.number().optional(),
-        title: z.string().min(1, "Title is required"),
-        message: z.string().min(1, "Message is required"),
-        type: z.enum(["info", "success", "warning", "error", "promotional", "booking", "alert"]).default("info"),
-        actionUrl: z.string().optional(),
-        actionText: z.string().optional(),
-        expiresAt: z.date().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        try {
-          const result = await createNotification(input);
-          return {
-            success: true,
-            message: "Notification created successfully",
-            data: result,
-          };
-        } catch (error) {
-          console.error("Notification creation error:", error);
-          throw new Error("Failed to create notification");
-        }
-      }),
-    list: publicProcedure
-      .input(z.object({
-        userId: z.number().optional(),
-      }))
-      .query(async ({ input }) => {
-        try {
-          const notifs = await getNotifications(input.userId);
-          return notifs;
-        } catch (error) {
-          console.error("Notification list error:", error);
-          return [];
-        }
-      }),
-    markAsRead: publicProcedure
-      .input(z.object({
-        notificationId: z.number(),
-      }))
-      .mutation(async ({ input }) => {
-        try {
-          const result = await markNotificationAsRead(input.notificationId);
-          return {
-            success: true,
-            message: "Notification marked as read",
-            data: result,
-          };
-        } catch (error) {
-          console.error("Mark as read error:", error);
-          throw new Error("Failed to mark notification as read");
-        }
-      }),
-    delete: publicProcedure
-      .input(z.object({
-        notificationId: z.number(),
-      }))
-      .mutation(async ({ input }) => {
-        try {
-          const result = await deleteNotification(input.notificationId);
-          return {
-            success: true,
-            message: "Notification deleted successfully",
-            data: result,
-          };
-        } catch (error) {
-          console.error("Delete notification error:", error);
-          throw new Error("Failed to delete notification");
         }
       }),
   }),
