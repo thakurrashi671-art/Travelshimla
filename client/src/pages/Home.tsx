@@ -225,11 +225,6 @@ export default function Home() {
               </div>
             ) : (
               <div className="flex items-center gap-3">
-                <a href="/login">
-                  <Button variant="outline" size="sm" className="border-primary text-primary hover:bg-primary/5">
-                    Login
-                  </Button>
-                </a>
                 <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
                   <DialogTrigger asChild>
                     <Button className="bg-primary hover:bg-primary/90">Sign Up</Button>
@@ -272,13 +267,25 @@ export default function Home() {
             <p className="text-lg text-white/80 mb-8 max-w-xl">
               Discover the charm of India's most enchanting hill station. Nestled in the Himalayas, Shimla offers breathtaking views, colonial heritage, and unforgettable adventures.
             </p>
-            <Button 
-              size="lg" 
-              className="bg-primary hover:bg-primary/90 text-white"
-              onClick={() => setLocation("/login")}
-            >
-              Login <ChevronRight className="w-4 h-4 ml-2" />
-            </Button>
+            <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
+              <DialogTrigger asChild>
+                <Button 
+                  size="lg" 
+                  className="bg-primary hover:bg-primary/90 text-white"
+                >
+                  Sign Up Now <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Plan Your Shimla Adventure</DialogTitle>
+                  <DialogDescription>
+                    Join our community and get personalized travel recommendations for Shimla.
+                  </DialogDescription>
+                </DialogHeader>
+                <SignUpForm />
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </section>
