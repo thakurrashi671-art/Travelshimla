@@ -49,3 +49,20 @@ export const emailLogins = mysqlTable("emailLogins", {
 
 export type EmailLogin = typeof emailLogins.$inferSelect;
 export type InsertEmailLogin = typeof emailLogins.$inferInsert;
+
+// Notifications table for custom notifications
+export const notifications = mysqlTable("notifications", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId"),
+  title: varchar("title", { length: 255 }).notNull(),
+  message: text("message").notNull(),
+  type: mysqlEnum("type", ["info", "success", "warning", "error", "promotional", "booking", "alert"]).default("info").notNull(),
+  isRead: int("isRead").default(0).notNull(),
+  actionUrl: varchar("actionUrl", { length: 500 }),
+  actionText: varchar("actionText", { length: 100 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  expiresAt: timestamp("expiresAt"),
+});
+
+export type Notification = typeof notifications.$inferSelect;
+export type InsertNotification = typeof notifications.$inferInsert;

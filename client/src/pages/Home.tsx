@@ -9,6 +9,7 @@ import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
+import NotificationCenter from "@/components/NotificationCenter";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -31,7 +32,7 @@ export default function Home() {
   });
 
   const signupMutation = trpc.signup.create.useMutation({
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast.success("Sign-up successful! We'll contact you soon.");
       setSignupOpen(false);
       setFormData({ name: "", email: "", phone: "", preferredDestination: "" });
@@ -218,6 +219,7 @@ export default function Home() {
             <a href="#attractions" className="text-foreground hover:text-primary transition-colors">Attractions</a>
             <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
+            <NotificationCenter />
             {isAuthenticated ? (
               <div className="flex items-center gap-4">
                 <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>
