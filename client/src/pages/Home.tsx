@@ -410,9 +410,11 @@ export default function Home() {
                     </Button>
                   </a>
                 ) : (
-                  <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
-                    View Details
-                  </Button>
+                  <a href="/itinerary/7-day-heritage">
+                    <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                      View Details
+                    </Button>
+                  </a>
                 )}
               </Card>
             ))}
