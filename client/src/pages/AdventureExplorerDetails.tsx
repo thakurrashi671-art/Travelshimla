@@ -78,23 +78,29 @@ export default function AdventureExplorerDetails() {
     {
       name: "Adventure Base Camp Hotel",
       stars: 3,
-      price: 3500,
-      amenities: ["WiFi", "Restaurant", "Trek Support", "Equipment Storage", "Adventure Desk"],
-      description: "Perfect for adventure enthusiasts with trek support and equipment facilities"
+      price: 3000,
+      amenities: ["WiFi", "Restaurant", "Trek Support", "Equipment Storage", "Adventure Desk", "Shared Rooms", "Hot Water"],
+      description: "Budget-friendly option perfect for adventure enthusiasts with trek support and equipment facilities. Shared rooms available.",
+      roomType: "Shared Room",
+      features: ["Basic but comfortable", "Adventure-focused", "Great for group tours", "Trek support included"]
     },
     {
       name: "Mountain Adventure Resort",
       stars: 4,
-      price: 6000,
-      amenities: ["WiFi", "Multi-cuisine Restaurant", "Spa", "Adventure Concierge", "Fitness Center", "Trek Guides"],
-      description: "Comprehensive adventure resort with professional guides and facilities"
+      price: 5500,
+      amenities: ["WiFi", "Multi-cuisine Restaurant", "Spa", "Adventure Concierge", "Fitness Center", "Trek Guides", "Private Rooms", "Hot Shower"],
+      description: "Comprehensive adventure resort with professional guides and excellent facilities. Private rooms with modern amenities.",
+      roomType: "Private Room",
+      features: ["Professional guides", "Excellent food", "Spa facilities", "Modern rooms"]
     },
     {
       name: "Himalayan Adventure Palace",
       stars: 5,
-      price: 9500,
-      amenities: ["WiFi", "Fine Dining", "Spa & Wellness", "Adventure Concierge", "Gym", "Professional Guides", "Equipment Rental"],
-      description: "Luxury adventure resort with premium services and expert guides"
+      price: 9000,
+      amenities: ["WiFi", "Fine Dining", "Spa & Wellness", "Adventure Concierge", "Gym", "Professional Guides", "Equipment Rental", "Suite Rooms", "24/7 Service"],
+      description: "Luxury adventure resort with premium services and expert guides. Spacious suites with premium amenities and personalized service.",
+      roomType: "Luxury Suite",
+      features: ["Luxury suites", "Expert guides", "Premium dining", "Full wellness center"]
     }
   ];
 
@@ -177,7 +183,7 @@ export default function AdventureExplorerDetails() {
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary mb-1">₹3,500</div>
+              <div className="text-2xl font-bold text-primary mb-1">₹3,000</div>
               <p className="text-sm text-muted-foreground">Starting Price (per person)</p>
             </div>
             <div className="text-center">
@@ -267,6 +273,10 @@ export default function AdventureExplorerDetails() {
                   <p className="text-xs text-muted-foreground">Per person (shared room)</p>
                 </div>
 
+                <div className="mb-4">
+                  <p className="text-xs font-semibold text-secondary mb-2">Room Type: {hotel.roomType}</p>
+                </div>
+
                 <div className="mb-6">
                   <p className="text-sm font-semibold text-foreground mb-2">Amenities:</p>
                   <ul className="space-y-1">
@@ -274,6 +284,18 @@ export default function AdventureExplorerDetails() {
                       <li key={amenIdx} className="text-sm text-foreground flex gap-2">
                         <span className="text-secondary">✓</span>
                         {amenity}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mb-6">
+                  <p className="text-sm font-semibold text-foreground mb-2">Why Choose:</p>
+                  <ul className="space-y-1">
+                    {hotel.features.map((feature, featureIdx) => (
+                      <li key={featureIdx} className="text-sm text-foreground flex gap-2">
+                        <span className="text-primary">★</span>
+                        {feature}
                       </li>
                     ))}
                   </ul>
