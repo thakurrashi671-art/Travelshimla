@@ -223,7 +223,7 @@ export default function HeritageNatureDetails() {
           <div className="text-center">
             <Star className="w-8 h-8 mx-auto mb-2 text-[#1B4D3E]" />
             <p className="text-sm text-gray-600">Best Season</p>
-            <p className="font-serif text-lg font-bold text-[#1B4D3E]">Oct-May</p>
+            <p className="font-serif text-lg font-bold text-[#1B4D3E]">Jan-Dec</p>
           </div>
         </div>
       </div>

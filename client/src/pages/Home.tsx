@@ -301,7 +301,7 @@ export default function Home() {
               <p className="text-sm text-muted-foreground">Average Altitude</p>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">Oct-May</div>
+              <div className="text-3xl font-bold text-primary mb-2">Jan-Dec</div>
               <p className="text-sm text-muted-foreground">Best Season</p>
             </div>
             <div className="text-center">

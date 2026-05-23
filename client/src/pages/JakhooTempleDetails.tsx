@@ -231,7 +231,7 @@ export default function JakhooTempleDetails() {
                 Visit during clear weather for the best views. Early morning or sunset offers magical lighting.
               </p>
               <ul className="space-y-2 text-sm text-foreground">
-                <li>• October-May: Best season</li>
+                <li>• January-December: Best season</li>
                 <li>• Early morning: 6-8 AM</li>
                 <li>• Sunset: 4-6 PM</li>
               </ul>
