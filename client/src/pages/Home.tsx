@@ -140,14 +140,7 @@ export default function Home() {
                 <NotificationCenter />
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
               </div>
-            ) : (
-              <Button 
-                variant="outline"
-                onClick={() => setLocation("/login")}
-              >
-                Login
-              </Button>
-            )}
+            ) : null}
           </div>
         </div>
       </nav>

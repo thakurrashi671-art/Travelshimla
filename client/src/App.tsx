@@ -6,7 +6,6 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
-import Login from "./pages/Login";
 import ItineraryDetails from "./pages/ItineraryDetails";
 import JakhooTempleDetails from "./pages/JakhooTempleDetails";
 import AdventureExplorerDetails from "./pages/AdventureExplorerDetails";
@@ -20,7 +19,6 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
-      <Route path={"/login"} component={Login} />
 
       <Route path={"/itinerary/3-day-classic"} component={ItineraryDetails} />
       <Route path={"/attraction/jakhoo-temple"} component={JakhooTempleDetails} />

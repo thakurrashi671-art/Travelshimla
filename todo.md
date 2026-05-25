@@ -39,3 +39,4 @@
 
 ## Current Work
 - [x] Create dedicated login page with full-page experience
+- [x] Remove dedicated login page
