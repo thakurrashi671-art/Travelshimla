@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
@@ -10,7 +10,6 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
-import LoginForm from "@/components/LoginForm";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -142,20 +141,12 @@ export default function Home() {
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
               </div>
             ) : (
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button variant="outline">Login</Button>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-[425px]">
-                  <DialogHeader>
-                    <DialogTitle>Welcome Back</DialogTitle>
-                    <DialogDescription>
-                      Login to your Travel Shimla account to access your bookings and preferences.
-                    </DialogDescription>
-                  </DialogHeader>
-                  <LoginForm />
-                </DialogContent>
-              </Dialog>
+              <Button 
+                variant="outline"
+                onClick={() => setLocation("/login")}
+              >
+                Login
+              </Button>
             )}
           </div>
         </div>

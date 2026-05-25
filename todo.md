@@ -36,3 +36,6 @@
 - [ ] Weather and seasonal information
 - [ ] Interactive map with attraction locations
 - [ ] Payment integration for tour bookings
+
+## Current Work
+- [x] Create dedicated login page with full-page experience

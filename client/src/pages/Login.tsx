@@ -112,18 +112,17 @@ export default function Login() {
           </Card>
 
           {/* Info Section */}
-          <div className="mt-8 p-6 bg-secondary/5 rounded-lg border border-border">
-            <h3 className="font-semibold text-foreground mb-2">Don't have an account?</h3>
+          <div className="mt-8 text-center">
             <p className="text-sm text-muted-foreground mb-4">
-              Create one instantly when you sign in for the first time. It takes just a few seconds!
+              New to Travel Shimla? Explore our attractions and itineraries.
             </p>
             <Button
               variant="outline"
               size="lg"
               className="w-full border-primary text-primary hover:bg-primary/5 font-semibold"
-              onClick={() => setLocation("/#signup")}
+              onClick={() => setLocation("/")}
             >
-              Sign Up Now
+              Back to Home
             </Button>
           </div>
         </div>
