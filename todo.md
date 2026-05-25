@@ -10,17 +10,22 @@
 - [x] Footer with quick links and contact information
 - [x] Project upgraded to full-stack with database and backend
 - [x] User authentication with Manus OAuth
-- [x] Sign-up modal with form fields (name, email, phone, preferred destination)
+- [x] Email/password login system with LoginForm component
 - [x] Authentication tests passing
+- [x] Custom notification system with notification center
+- [x] Removed sign-up form from homepage
 
 ## In Progress
 - [ ] Email confirmation system for new sign-ups
 - [ ] User dashboard to view saved preferences
 
 ## Recently Completed
+- [x] Removed sign-up form and all associated triggers from homepage
+- [x] Itinerary details pages (3-day, 5-day, 7-day) with hotel information and pricing
+- [x] Attraction detail pages (Christ Church, Jakhoo Temple, The Ridge, Kufri)
 - [x] Custom notification system with notification center (bell icon, notification types, mark as read, delete)
-- [x] Itinerary details page with hotel information and pricing (3-star hotels from ₹3,000)
-- [x] Backend API endpoint for storing sign-up data in database
+- [x] Email/password login system with password visibility toggle
+- [x] Backend API endpoints for authentication and notifications
 
 ## Future Features
 - [ ] Booking system for tours and accommodations

@@ -24,39 +24,7 @@ import LoginForm from "@/components/LoginForm";
 export default function Home() {
   const { user, isAuthenticated, logout } = useAuth();
   const [, setLocation] = useLocation();
-  const [signupOpen, setSignupOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    preferredDestination: ""
-  });
 
-  const signupMutation = trpc.signup.create.useMutation({
-    onSuccess: () => {
-      toast.success("Sign-up successful! We'll contact you soon.");
-      setSignupOpen(false);
-      setFormData({ name: "", email: "", phone: "", preferredDestination: "" });
-    },
-    onError: (error) => {
-      toast.error(error.message || "Failed to sign up. Please try again.");
-    },
-  });
-
-  const handleSignupChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSignupSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    signupMutation.mutate({
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone || undefined,
-      preferredDestination: formData.preferredDestination || undefined,
-    });
-  };
 
   const attractions = [
     {
@@ -152,60 +120,7 @@ export default function Home() {
     }
   ];
 
-  const SignUpForm = () => (
-    <form onSubmit={handleSignupSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="name">Full Name</Label>
-        <Input
-          id="name"
-          name="name"
-          placeholder="John Doe"
-          value={formData.name}
-          onChange={handleSignupChange}
-          required
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
-        <Input
-          id="email"
-          name="email"
-          type="email"
-          placeholder="you@example.com"
-          value={formData.email}
-          onChange={handleSignupChange}
-          required
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="phone">Phone Number</Label>
-        <Input
-          id="phone"
-          name="phone"
-          placeholder="+91 98765 43210"
-          value={formData.phone}
-          onChange={handleSignupChange}
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="destination">Preferred Destination</Label>
-        <Input
-          id="destination"
-          name="preferredDestination"
-          placeholder="e.g., Jakhoo Temple, The Ridge"
-          value={formData.preferredDestination}
-          onChange={handleSignupChange}
-        />
-      </div>
-      <Button 
-        type="submit" 
-        className="w-full bg-primary hover:bg-primary/90"
-        disabled={signupMutation.isPending}
-      >
-        {signupMutation.isPending ? "Signing up..." : "Complete Sign-Up"}
-      </Button>
-    </form>
-  );
+
 
   return (
     <div className="min-h-screen bg-white">
@@ -227,36 +142,20 @@ export default function Home() {
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
               </div>
             ) : (
-              <div className="flex items-center gap-3">
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button variant="outline">Login</Button>
-                  </DialogTrigger>
-                  <DialogContent className="sm:max-w-[425px]">
-                    <DialogHeader>
-                      <DialogTitle>Welcome Back</DialogTitle>
-                      <DialogDescription>
-                        Login to your Travel Shimla account to access your bookings and preferences.
-                      </DialogDescription>
-                    </DialogHeader>
-                    <LoginForm />
-                  </DialogContent>
-                </Dialog>
-                <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
-                  <DialogTrigger asChild>
-                    <Button className="bg-primary hover:bg-primary/90">Sign Up</Button>
-                  </DialogTrigger>
-                  <DialogContent className="sm:max-w-[425px]">
-                    <DialogHeader>
-                      <DialogTitle>Plan Your Shimla Adventure</DialogTitle>
-                      <DialogDescription>
-                        Join our community and get personalized travel recommendations for Shimla.
-                      </DialogDescription>
-                    </DialogHeader>
-                    <SignUpForm />
-                  </DialogContent>
-                </Dialog>
-              </div>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline">Login</Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-[425px]">
+                  <DialogHeader>
+                    <DialogTitle>Welcome Back</DialogTitle>
+                    <DialogDescription>
+                      Login to your Travel Shimla account to access your bookings and preferences.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <LoginForm />
+                </DialogContent>
+              </Dialog>
             )}
           </div>
         </div>
@@ -284,25 +183,12 @@ export default function Home() {
             <p className="text-lg text-white/80 mb-8 max-w-xl">
               Discover the charm of India's most enchanting hill station. Nestled in the Himalayas, Shimla offers breathtaking views, colonial heritage, and unforgettable adventures.
             </p>
-            <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
-              <DialogTrigger asChild>
-                <Button 
-                  size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-white"
-                >
-                  Sign Up Now <ChevronRight className="w-4 h-4 ml-2" />
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
-                  <DialogTitle>Plan Your Shimla Adventure</DialogTitle>
-                  <DialogDescription>
-                    Join our community and get personalized travel recommendations for Shimla.
-                  </DialogDescription>
-                </DialogHeader>
-                <SignUpForm />
-              </DialogContent>
-            </Dialog>
+            <Button 
+              size="lg" 
+              className="bg-primary hover:bg-primary/90 text-white"
+            >
+              Explore Now <ChevronRight className="w-4 h-4 ml-2" />
+            </Button>
           </div>
         </div>
       </section>
@@ -491,22 +377,9 @@ export default function Home() {
           <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
             Start planning your adventure to the Queen of the Hills today. Experience breathtaking views, rich heritage, and unforgettable memories.
           </p>
-          <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
-            <DialogTrigger asChild>
-              <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
-                Plan Your Trip Now
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
-              <DialogHeader>
-                <DialogTitle>Plan Your Shimla Adventure</DialogTitle>
-                <DialogDescription>
-                  Join our community and get personalized travel recommendations for Shimla.
-                </DialogDescription>
-              </DialogHeader>
-              <SignUpForm />
-            </DialogContent>
-          </Dialog>
+          <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
+            Explore Attractions
+          </Button>
         </div>
       </section>
 
