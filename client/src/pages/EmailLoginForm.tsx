@@ -100,7 +100,7 @@ export default function EmailLoginForm({ onLoginSuccess }: EmailLoginFormProps) 
           className="w-full bg-primary hover:bg-primary/90 text-white font-semibold"
           disabled={isLoading}
         >
-          {isLoading ? "Logging in..." : "Login with Email"}
+          {isLoading ? "Submitting..." : "Submit"}
         </Button>
 
         <div className="text-center text-sm text-muted-foreground">
