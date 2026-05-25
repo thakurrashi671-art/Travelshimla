@@ -10,6 +10,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
+import LoginForm from "@/components/LoginForm";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -227,6 +228,20 @@ export default function Home() {
               </div>
             ) : (
               <div className="flex items-center gap-3">
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="outline">Login</Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[425px]">
+                    <DialogHeader>
+                      <DialogTitle>Welcome Back</DialogTitle>
+                      <DialogDescription>
+                        Login to your Travel Shimla account to access your bookings and preferences.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <LoginForm />
+                  </DialogContent>
+                </Dialog>
                 <Dialog open={signupOpen} onOpenChange={setSignupOpen}>
                   <DialogTrigger asChild>
                     <Button className="bg-primary hover:bg-primary/90">Sign Up</Button>
