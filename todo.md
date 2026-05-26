@@ -37,6 +37,8 @@
 - [ ] Interactive map with attraction locations
 - [ ] Payment integration for tour bookings
 
-## Current Work
-- [x] Create dedicated login page with full-page experience
-- [x] Remove dedicated login page
+## Recently Completed
+- [x] Add login/auth system with email, password, and phone number with real session creation
+- [x] Email/password signup creates user record and sets authenticated session
+- [x] Email/password login creates session cookie for app authentication
+- [x] Comprehensive test coverage for auth flow

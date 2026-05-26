@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -73,6 +73,36 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     });
   } catch (error) {
     console.error("[Database] Failed to upsert user:", error);
+    throw error;
+  }
+}
+
+export async function createEmailUser(data: { email: string; phone: string; name?: string }) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create email user: database not available");
+    return undefined;
+  }
+
+  try {
+    // Generate a unique openId for email-based users
+    const openId = `email_${data.email.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}`;
+    
+    const result = await db.insert(users).values({
+      openId,
+      name: data.name || data.email.split('@')[0],
+      email: data.email,
+      phone: data.phone,
+      loginMethod: 'email',
+      role: 'user',
+      lastSignedIn: new Date(),
+    });
+    
+    // Get the inserted user
+    const user = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
+    return user.length > 0 ? user[0] : undefined;
+  } catch (error) {
+    console.error("[Database] Failed to create email user:", error);
     throw error;
   }
 }
@@ -235,5 +265,59 @@ export async function deleteNotification(notificationId: number) {
   } catch (error) {
     console.error("[Database] Failed to delete notification:", error);
     throw error;
+  }
+}
+
+// Auth credentials functions (email, phone, password)
+export async function createAuthCredential(data: InsertAuthCredential) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create auth credential: database not available");
+    return undefined;
+  }
+
+  try {
+    // Hash the password before storing
+    const hashedData = {
+      ...data,
+      passwordHash: hashPassword(data.passwordHash),
+    };
+    const result = await db.insert(authCredentials).values(hashedData);
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to create auth credential:", error);
+    throw error;
+  }
+}
+
+export async function getAuthCredentialByEmail(email: string) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get auth credential: database not available");
+    return undefined;
+  }
+
+  try {
+    const result = await db.select().from(authCredentials).where(eq(authCredentials.email, email)).limit(1);
+    return result.length > 0 ? result[0] : undefined;
+  } catch (error) {
+    console.error("[Database] Failed to get auth credential:", error);
+    return undefined;
+  }
+}
+
+export async function getAuthCredentialByPhone(phone: string) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get auth credential: database not available");
+    return undefined;
+  }
+
+  try {
+    const result = await db.select().from(authCredentials).where(eq(authCredentials.phone, phone)).limit(1);
+    return result.length > 0 ? result[0] : undefined;
+  } catch (error) {
+    console.error("[Database] Failed to get auth credential:", error);
+    return undefined;
   }
 }

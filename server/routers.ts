@@ -3,7 +3,8 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
-import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification } from "./db";
+import { sdk } from "./_core/sdk";
+import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId } from "./db";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -126,24 +127,89 @@ export const appRouter = router({
       }))
       .mutation(async ({ input, ctx }) => {
         try {
-          const emailLogin = await getEmailLoginByEmail(input.email);
-          if (!emailLogin) {
+          const authCred = await getAuthCredentialByEmail(input.email);
+          if (!authCred) {
             throw new Error("Invalid email or password");
           }
 
-          const passwordMatch = verifyPassword(input.password, emailLogin.passwordHash);
+          const passwordMatch = verifyPassword(input.password, authCred.passwordHash);
           if (!passwordMatch) {
             throw new Error("Invalid email or password");
           }
 
+          // Get user record to get openId
+          const user = await getUserByOpenId(`email_${authCred.email.replace(/[^a-zA-Z0-9]/g, '_')}`);
+          if (!user) {
+            throw new Error("User not found");
+          }
+
+          // Create session token and set cookie
+          const sessionToken = await sdk.createSessionToken(user.openId);
+          const cookieOptions = getSessionCookieOptions(ctx.req);
+          ctx.res.cookie(COOKIE_NAME, sessionToken, cookieOptions);
+
           return {
             success: true,
             message: "Login successful!",
-            userId: emailLogin.userId,
+            userId: authCred.userId,
           };
         } catch (error) {
           console.error("Email login error:", error);
           throw new Error(error instanceof Error ? error.message : "Login failed");
+        }
+      }),
+    signup: publicProcedure
+      .input(z.object({
+        email: z.string().email("Valid email is required"),
+        phone: z.string().min(10, "Phone number must be at least 10 digits"),
+        password: z.string().min(6, "Password must be at least 6 characters"),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        try {
+          // Check if email already exists
+          const existingEmail = await getAuthCredentialByEmail(input.email);
+          if (existingEmail) {
+            throw new Error("Email already registered");
+          }
+
+          // Check if phone already exists
+          const existingPhone = await getAuthCredentialByPhone(input.phone);
+          if (existingPhone) {
+            throw new Error("Phone number already registered");
+          }
+
+          // Create user record
+          const user = await createEmailUser({
+            email: input.email,
+            phone: input.phone,
+            name: input.email.split('@')[0],
+          });
+
+          if (!user) {
+            throw new Error("Failed to create user");
+          }
+
+          // Create auth credential with email, phone, and password
+          const authCred = await createAuthCredential({
+            userId: user.id,
+            email: input.email,
+            phone: input.phone,
+            passwordHash: input.password,
+          });
+
+          // Create session token and set cookie
+          const sessionToken = await sdk.createSessionToken(user.openId);
+          const cookieOptions = getSessionCookieOptions(ctx.req);
+          ctx.res.cookie(COOKIE_NAME, sessionToken, cookieOptions);
+
+          return {
+            success: true,
+            message: "Account created successfully! You are now logged in.",
+            data: { userId: user.id, email: user.email },
+          };
+        } catch (error) {
+          console.error("Email signup error:", error);
+          throw new Error(error instanceof Error ? error.message : "Signup failed");
         }
       }),
     register: publicProcedure
