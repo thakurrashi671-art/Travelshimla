@@ -135,13 +135,22 @@ export default function Home() {
             <a href="#attractions" className="text-foreground hover:text-primary transition-colors">Attractions</a>
             <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
+          </div>
+          <div className="flex items-center gap-4">
             {isAuthenticated ? (
-              <div className="flex items-center gap-4">
+              <>
                 <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>
                 <NotificationCenter />
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
-              </div>
-            ) : null}
+              </>
+            ) : (
+              <Button size="sm" onClick={() => {
+                const authSection = document.getElementById('auth-section');
+                if (authSection) {
+                  authSection.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}>Login</Button>
+            )}
           </div>
         </div>
       </nav>
@@ -180,7 +189,7 @@ export default function Home() {
 
       {/* Auth Form Section */}
       {!isAuthenticated && (
-        <section className="py-16 bg-gradient-to-br from-primary/5 to-secondary/5 border-b border-border">
+        <section id="auth-section" className="py-16 bg-gradient-to-br from-primary/5 to-secondary/5 border-b border-border">
           <div className="container">
             <div className="max-w-md mx-auto">
               <div className="text-center mb-8">
