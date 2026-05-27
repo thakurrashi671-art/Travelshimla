@@ -42,3 +42,16 @@
 - [x] Email/password signup creates user record and sets authenticated session
 - [x] Email/password login creates session cookie for app authentication
 - [x] Comprehensive test coverage for auth flow
+
+## E-Commerce Features (Completed)
+- [x] Database schema for products, cart items, and orders
+- [x] Product management backend procedures (tRPC routers)
+- [x] Product listing page with filters and sorting
+- [x] Product detail page with images and specifications
+- [x] Shopping cart functionality with add/remove/update
+- [x] Stripe checkout integration with session creation
+- [x] Order management and history pages
+- [x] Checkout success page with order confirmation
+- [ ] Payment confirmation and email notifications (future)
+- [ ] Product reviews and ratings (future)
+- [ ] Inventory management (future)

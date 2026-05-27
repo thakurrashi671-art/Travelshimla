@@ -1,4 +1,4 @@
-import { z } from "zod";
+import z from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
@@ -48,70 +48,60 @@ export const appRouter = router({
   }),
 
   notification: router({
+    list: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.user) throw new Error("Not authenticated");
+      try {
+        const notifications = await getNotifications(ctx.user.id);
+        return notifications;
+      } catch (error) {
+        console.error("Fetch notifications error:", error);
+        throw new Error("Failed to fetch notifications");
+      }
+    }),
     create: publicProcedure
       .input(z.object({
-        userId: z.number().optional(),
-        title: z.string().min(1, "Title is required"),
-        message: z.string().min(1, "Message is required"),
-        type: z.enum(["info", "success", "warning", "error", "promotional", "booking", "alert"]).default("info"),
-        actionUrl: z.string().optional(),
-        actionText: z.string().optional(),
+        title: z.string(),
+        message: z.string(),
+        type: z.enum(["info", "success", "warning", "error"]).default("info"),
       }))
-      .mutation(async ({ input }) => {
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
         try {
-          const result = await createNotification(input);
+          const result = await createNotification({
+            userId: ctx.user.id,
+            title: input.title,
+            message: input.message,
+            type: input.type,
+            read: false,
+          });
           return {
             success: true,
-            message: "Notification created successfully",
             data: result,
           };
         } catch (error) {
-          console.error("Notification creation error:", error);
+          console.error("Create notification error:", error);
           throw new Error("Failed to create notification");
         }
       }),
-    list: publicProcedure
-      .input(z.object({
-        userId: z.number().optional(),
-      }))
-      .query(async ({ input }) => {
-        try {
-          const notifs = await getNotifications(input.userId);
-          return notifs;
-        } catch (error) {
-          console.error("Notification list error:", error);
-          return [];
-        }
-      }),
     markAsRead: publicProcedure
-      .input(z.object({
-        notificationId: z.number(),
-      }))
-      .mutation(async ({ input }) => {
+      .input(z.object({ notificationId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
         try {
-          const result = await markNotificationAsRead(input.notificationId);
-          return {
-            success: true,
-            message: "Notification marked as read",
-            data: result,
-          };
+          await markNotificationAsRead(input.notificationId);
+          return { success: true };
         } catch (error) {
-          console.error("Mark as read error:", error);
+          console.error("Mark notification as read error:", error);
           throw new Error("Failed to mark notification as read");
         }
       }),
     delete: publicProcedure
-      .input(z.object({
-        notificationId: z.number(),
-      }))
-      .mutation(async ({ input }) => {
+      .input(z.object({ notificationId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
         try {
-          const result = await deleteNotification(input.notificationId);
-          return {
-            success: true,
-            message: "Notification deleted successfully",
-            data: result,
-          };
+          await deleteNotification(input.notificationId);
+          return { success: true };
         } catch (error) {
           console.error("Delete notification error:", error);
           throw new Error("Failed to delete notification");
@@ -123,89 +113,88 @@ export const appRouter = router({
     login: publicProcedure
       .input(z.object({
         email: z.string().email("Valid email is required"),
-        password: z.string().min(6, "Password must be at least 6 characters"),
+        password: z.string().min(1, "Password is required"),
       }))
-      .mutation(async ({ input, ctx }) => {
+      .mutation(async ({ ctx, input }) => {
         try {
-          const authCred = await getAuthCredentialByEmail(input.email);
-          if (!authCred) {
+          const credential = await getAuthCredentialByEmail(input.email);
+          if (!credential) {
             throw new Error("Invalid email or password");
           }
 
-          const passwordMatch = verifyPassword(input.password, authCred.passwordHash);
-          if (!passwordMatch) {
+          const isValid = await verifyPassword(input.password, credential.passwordHash);
+          if (!isValid) {
             throw new Error("Invalid email or password");
           }
 
-          // Get user record to get openId
-          const user = await getUserByOpenId(`email_${authCred.email.replace(/[^a-zA-Z0-9]/g, '_')}`);
+          // Get or create user
+          let user = await getUserByOpenId(credential.userId.toString());
           if (!user) {
             throw new Error("User not found");
           }
 
-          // Create session token and set cookie
-          const sessionToken = await sdk.createSessionToken(user.openId);
+          // Create session token
+          const sessionToken = await sdk.createSessionToken(user?.openId || "");
           const cookieOptions = getSessionCookieOptions(ctx.req);
           ctx.res.cookie(COOKIE_NAME, sessionToken, cookieOptions);
 
           return {
             success: true,
             message: "Login successful!",
-            userId: authCred.userId,
+            data: { userId: user.id, email: user.email },
           };
         } catch (error) {
           console.error("Email login error:", error);
           throw new Error(error instanceof Error ? error.message : "Login failed");
         }
       }),
+
     signup: publicProcedure
       .input(z.object({
         email: z.string().email("Valid email is required"),
-        phone: z.string().min(10, "Phone number must be at least 10 digits"),
         password: z.string().min(6, "Password must be at least 6 characters"),
+        phone: z.string().min(10, "Phone number must be at least 10 digits"),
+        name: z.string().min(1, "Name is required"),
       }))
-      .mutation(async ({ input, ctx }) => {
+      .mutation(async ({ ctx, input }) => {
         try {
           // Check if email already exists
-          const existingEmail = await getAuthCredentialByEmail(input.email);
-          if (existingEmail) {
+          const existing = await getAuthCredentialByEmail(input.email);
+          if (existing) {
             throw new Error("Email already registered");
           }
 
           // Check if phone already exists
-          const existingPhone = await getAuthCredentialByPhone(input.phone);
-          if (existingPhone) {
+          const phoneExists = await getAuthCredentialByPhone(input.phone);
+          if (phoneExists) {
             throw new Error("Phone number already registered");
           }
 
-          // Create user record
+          // Create user first
           const user = await createEmailUser({
+            name: input.name,
             email: input.email,
             phone: input.phone,
-            name: input.email.split('@')[0],
           });
 
-          if (!user) {
-            throw new Error("Failed to create user");
-          }
-
-          // Create auth credential with email, phone, and password
-          const authCred = await createAuthCredential({
+          // Create auth credential
+          if (!user) throw new Error("Failed to create user");
+          await createAuthCredential({
             userId: user.id,
             email: input.email,
             phone: input.phone,
             passwordHash: input.password,
           });
 
-          // Create session token and set cookie
-          const sessionToken = await sdk.createSessionToken(user.openId);
+          // Create session token
+          const sessionToken = await sdk.createSessionToken(user.openId || "");
           const cookieOptions = getSessionCookieOptions(ctx.req);
           ctx.res.cookie(COOKIE_NAME, sessionToken, cookieOptions);
 
           return {
             success: true,
             message: "Account created successfully! You are now logged in.",
-            data: { userId: user.id, email: user.email },
+            data: { userId: user.id, email: user.email || "" },
           };
         } catch (error) {
           console.error("Email signup error:", error);
@@ -242,6 +231,171 @@ export const appRouter = router({
         } catch (error) {
           console.error("Email registration error:", error);
           throw new Error(error instanceof Error ? error.message : "Registration failed");
+        }
+      }),
+  }),
+
+  // E-Commerce Routers
+  products: router({
+    list: publicProcedure
+      .input(z.object({
+        limit: z.number().default(50),
+        offset: z.number().default(0),
+      }))
+      .query(async ({ input }) => {
+        const { getAllProducts } = await import("./db");
+        return await getAllProducts(input.limit, input.offset);
+      }),
+    getById: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        const { getProductById } = await import("./db");
+        const product = await getProductById(input.id);
+        if (!product) throw new Error("Product not found");
+        return product;
+      }),
+    getByCategory: publicProcedure
+      .input(z.object({ category: z.string() }))
+      .query(async ({ input }) => {
+        const { getProductsByCategory } = await import("./db");
+        return await getProductsByCategory(input.category);
+      }),
+  }),
+
+  cart: router({
+    getItems: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.user) throw new Error("Not authenticated");
+      const { getCartItems } = await import("./db");
+      return await getCartItems(ctx.user.id);
+    }),
+    addItem: publicProcedure
+      .input(z.object({
+        productId: z.number(),
+        quantity: z.number().min(1),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        const { addToCart } = await import("./db");
+        return await addToCart(ctx.user.id, input.productId, input.quantity);
+      }),
+    updateItem: publicProcedure
+      .input(z.object({
+        cartItemId: z.number(),
+        quantity: z.number().min(0),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        const { updateCartItem } = await import("./db");
+        return await updateCartItem(input.cartItemId, input.quantity);
+      }),
+    removeItem: publicProcedure
+      .input(z.object({ cartItemId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        const { removeFromCart } = await import("./db");
+        return await removeFromCart(input.cartItemId);
+      }),
+    clear: publicProcedure.mutation(async ({ ctx }) => {
+      if (!ctx.user) throw new Error("Not authenticated");
+      const { clearCart } = await import("./db");
+      return await clearCart(ctx.user.id);
+    }),
+  }),
+
+  orders: router({
+    getOrders: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.user) throw new Error("Not authenticated");
+      const { getUserOrders } = await import("./db");
+      return await getUserOrders(ctx.user.id);
+    }),
+    getOrderDetails: publicProcedure
+      .input(z.object({ orderId: z.number() }))
+      .query(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        const { getOrderById, getOrderItems } = await import("./db");
+        const order = await getOrderById(input.orderId);
+        if (!order || order.userId !== ctx.user.id) throw new Error("Order not found");
+        const items = await getOrderItems(input.orderId);
+        return { order, items };
+      }),
+  }),
+
+  // Stripe Checkout Router
+  checkout: router({
+    createSession: publicProcedure
+      .input(z.object({
+        cartItems: z.array(z.object({
+          productId: z.number(),
+          productName: z.string(),
+          price: z.number(),
+          quantity: z.number(),
+        })),
+        shippingAddress: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+
+        try {
+          // Import Stripe
+          const stripeModule = await import("stripe");
+          const Stripe = stripeModule.default || stripeModule;
+          const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
+
+          // Create checkout session
+          const session = await stripe.checkout.sessions.create({
+            payment_method_types: ["card"],
+            line_items: input.cartItems.map((item) => ({
+              price_data: {
+                currency: "inr",
+                product_data: {
+                  name: item.productName,
+                },
+                unit_amount: item.price,
+              },
+              quantity: item.quantity,
+            })),
+            mode: "payment",
+            success_url: `${ctx.req.headers.origin}/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
+            cancel_url: `${ctx.req.headers.origin}/cart`,
+            customer_email: ctx.user.email || undefined,
+            metadata: {
+              userId: ctx.user.id.toString(),
+              customerName: ctx.user.name || "Guest",
+              shippingAddress: input.shippingAddress || "",
+            },
+          });
+
+          return {
+            success: true,
+            sessionId: session.id,
+            url: session.url,
+          };
+        } catch (error) {
+          console.error("Stripe checkout error:", error);
+          throw new Error(
+            error instanceof Error ? error.message : "Failed to create checkout session"
+          );
+        }
+      }),
+
+    getSession: publicProcedure
+      .input(z.object({ sessionId: z.string() }))
+      .query(async ({ input }) => {
+        try {
+          const stripeModule = await import("stripe");
+          const Stripe = stripeModule.default || stripeModule;
+          const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
+
+          const session = await stripe.checkout.sessions.retrieve(input.sessionId);
+          return {
+            success: true,
+            status: session.payment_status,
+            amountTotal: session.amount_total,
+            currency: session.currency,
+          };
+        } catch (error) {
+          console.error("Stripe session retrieval error:", error);
+          throw new Error("Failed to retrieve session");
         }
       }),
   }),

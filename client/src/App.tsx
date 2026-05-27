@@ -13,6 +13,13 @@ import ChristChurchDetails from "./pages/ChristChurchDetails";
 import TheRidgeDetails from "./pages/TheRidgeDetails";
 import KufriDetails from "./pages/KufriDetails";
 import HeritageNatureDetails from "./pages/HeritageNatureDetails";
+import Products from "./pages/Products";
+import ProductDetail from "./pages/ProductDetail";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import CheckoutSuccess from "./pages/CheckoutSuccess";
+import Orders from "./pages/Orders";
+import OrderDetail from "./pages/OrderDetail";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -27,6 +34,13 @@ function Router() {
       <Route path={"/attraction/the-ridge"} component={TheRidgeDetails} />
       <Route path={"/attraction/kufri"} component={KufriDetails} />
       <Route path={"/itinerary/7-day-heritage"} component={HeritageNatureDetails} />
+      <Route path={"/products"} component={Products} />
+      <Route path={"/product/:id"} component={ProductDetail} />
+      <Route path={"/cart"} component={Cart} />
+      <Route path={"/checkout"} component={Checkout} />
+      <Route path={"/checkout-success"} component={CheckoutSuccess} />
+      <Route path={"/orders"} component={Orders} />
+      <Route path={"/order/:id"} component={OrderDetail} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
