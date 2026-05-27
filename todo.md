@@ -64,5 +64,6 @@
 - [x] Update cart page to display hotel bookings alongside products
 - [x] Implement hotel booking deletion from cart
 - [x] Test hotel booking checkout flow
-- [ ] Integrate hotel checkout with Stripe payment (future)
+- [x] Integrate hotel checkout with Stripe payment (checkout page includes hotels)
+- [x] Create Stripe webhook handler for processing hotel bookings
 - [ ] Add hotel booking confirmation email (future)

@@ -330,6 +330,7 @@ export const appRouter = router({
           price: z.number(),
           quantity: z.number(),
         })),
+        hotelBookingIds: z.array(z.number()).optional(),
         shippingAddress: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
@@ -341,19 +342,43 @@ export const appRouter = router({
           const Stripe = stripeModule.default || stripeModule;
           const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
+          // Get hotel bookings if provided
+          let hotelLineItems: any[] = [];
+          if (input.hotelBookingIds && input.hotelBookingIds.length > 0) {
+            const { getHotelBookingById } = await import("./db");
+            for (const bookingId of input.hotelBookingIds) {
+              const booking = await getHotelBookingById(bookingId);
+              if (booking) {
+                hotelLineItems.push({
+                  price_data: {
+                    currency: "inr",
+                    product_data: {
+                      name: `${booking.hotelName} (${booking.nights} night(s))`,
+                    },
+                    unit_amount: booking.totalPrice,
+                  },
+                  quantity: 1,
+                });
+              }
+            }
+          }
+
           // Create checkout session
           const session = await stripe.checkout.sessions.create({
             payment_method_types: ["card"],
-            line_items: input.cartItems.map((item) => ({
-              price_data: {
-                currency: "inr",
-                product_data: {
-                  name: item.productName,
+            line_items: [
+              ...input.cartItems.map((item) => ({
+                price_data: {
+                  currency: "inr",
+                  product_data: {
+                    name: item.productName,
+                  },
+                  unit_amount: item.price,
                 },
-                unit_amount: item.price,
-              },
-              quantity: item.quantity,
-            })),
+                quantity: item.quantity,
+              })),
+              ...hotelLineItems,
+            ],
             mode: "payment",
             success_url: `${ctx.req.headers.origin}/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${ctx.req.headers.origin}/cart`,

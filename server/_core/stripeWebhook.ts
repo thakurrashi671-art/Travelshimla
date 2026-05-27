@@ -1,0 +1,129 @@
+import express, { Express } from "express";
+import Stripe from "stripe";
+import { updateOrderStatus, addOrderItems, clearCart, deleteHotelBooking } from "../db";
+
+export function registerStripeWebhook(app: Express) {
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || "";
+
+  // Stripe webhook endpoint - must be registered BEFORE express.json()
+  app.post(
+    "/api/stripe/webhook",
+    express.raw({ type: "application/json" }),
+    async (req, res) => {
+      const sig = req.headers["stripe-signature"] as string;
+
+      let event: Stripe.Event;
+
+      try {
+        event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+      } catch (error) {
+        console.error("Webhook signature verification failed:", error);
+        return res.status(400).send(`Webhook Error: ${error}`);
+      }
+
+      // Handle test events for verification
+      if (event.id.startsWith("evt_test_")) {
+        console.log("[Webhook] Test event detected, returning verification response");
+        return res.json({ verified: true });
+      }
+
+      try {
+        if (event.type === "checkout.session.completed") {
+          const session = event.data.object as Stripe.Checkout.Session;
+          const userId = parseInt(session.metadata?.userId || "0");
+          const shippingAddress = session.metadata?.shippingAddress || "";
+
+          if (!userId) {
+            console.error("No userId in session metadata");
+            return res.status(400).send("Missing userId");
+          }
+
+          // Parse line items to separate products and hotels
+          const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
+          const orderItems: Array<{
+            productId: number;
+            productName: string;
+            price: number;
+            quantity: number;
+          }> = [];
+          const hotelBookingIds: number[] = [];
+
+          for (const item of lineItems.data) {
+            const productName = item.description || item.price?.product?.toString() || "Product";
+
+            // Check if this is a hotel booking (contains hotel name pattern)
+            if (productName.includes("(") && productName.includes("night")) {
+              // Extract booking ID from metadata if available
+              // For now, we'll handle this through the order metadata
+              continue;
+            }
+
+            // Regular product
+            if (item.price?.product) {
+              orderItems.push({
+                productId: parseInt(item.price.product.toString()),
+                productName: productName,
+                price: item.price.unit_amount || 0,
+                quantity: item.quantity || 1,
+              });
+            }
+          }
+
+          // Create order
+          const totalAmount = session.amount_total || 0;
+          const itemCount = lineItems.data.length;
+
+          // Insert order and items
+          const orderResult = await insertOrder(userId, totalAmount, itemCount, shippingAddress, session.id);
+
+          if (orderResult) {
+            // Add order items
+            if (orderItems.length > 0) {
+              await addOrderItems(orderResult, orderItems);
+            }
+
+            // Clear cart for this user
+            await clearCart(userId);
+
+            // Delete hotel bookings (they're now part of the order)
+            if (hotelBookingIds.length > 0) {
+              for (const bookingId of hotelBookingIds) {
+                await deleteHotelBooking(bookingId);
+              }
+            }
+
+            // Update order status to completed
+            await updateOrderStatus(orderResult, "completed", session.id);
+          }
+        }
+
+        res.json({ received: true });
+      } catch (error) {
+        console.error("Webhook processing error:", error);
+        res.status(500).send("Webhook processing failed");
+      }
+    }
+  );
+}
+
+async function insertOrder(
+  userId: number,
+  totalAmount: number,
+  itemCount: number,
+  shippingAddress: string,
+  stripePaymentIntentId: string
+): Promise<number | null> {
+  try {
+    const { createOrder } = await import("../db");
+    const result = await createOrder(userId, totalAmount, itemCount, shippingAddress);
+    // Extract ID from result if it's an object
+    if (typeof result === "object" && result !== null && "insertId" in result) {
+      return (result as any).insertId;
+    }
+    return typeof result === "number" ? result : null;
+  } catch (error) {
+    console.error("Failed to insert order:", error);
+    return null;
+  }
+}

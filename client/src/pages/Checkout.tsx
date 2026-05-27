@@ -17,16 +17,26 @@ export default function Checkout() {
     enabled: isAuthenticated,
   });
 
+  // Fetch hotel bookings
+  const { data: hotelBookings = [] } = trpc.hotelBookings.getBookings.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
   // Create checkout session mutation
   const createSessionMutation = trpc.checkout.createSession.useMutation();
 
   // Calculate totals
-  const subtotal = cartItems.reduce((sum, item) => {
+  const productSubtotal = cartItems.reduce((sum, item) => {
     return sum + (item.product?.price || 0) * item.quantity;
   }, 0);
 
+  const hotelSubtotal = hotelBookings.reduce((sum, booking) => {
+    return sum + booking.totalPrice;
+  }, 0);
+
+  const subtotal = productSubtotal + hotelSubtotal;
   const tax = Math.round(subtotal * 0.05);
-  const shipping = subtotal > 500000 ? 0 : 10000; // Free shipping over ₹5000
+  const shipping = productSubtotal > 500000 ? 0 : 10000; // Free shipping over ₹5000
   const total = subtotal + tax + shipping;
 
   const handleCheckout = async () => {
@@ -48,6 +58,7 @@ export default function Checkout() {
           price: item.product?.price || 0,
           quantity: item.quantity,
         })),
+        hotelBookingIds: hotelBookings.map((booking) => booking.id),
         shippingAddress,
       },
       {
@@ -142,6 +153,19 @@ export default function Checkout() {
                         ((item.product?.price || 0) * item.quantity) /
                         100
                       ).toFixed(2)}
+                    </span>
+                  </div>
+                ))}
+                {hotelBookings.map((booking) => (
+                  <div
+                    key={booking.id}
+                    className="flex justify-between text-muted-foreground pb-3 border-b border-border"
+                  >
+                    <span>
+                      {booking.hotelName} ({booking.nights} night(s))
+                    </span>
+                    <span>
+                      ₹{(booking.totalPrice / 100).toFixed(2)}
                     </span>
                   </div>
                 ))}
