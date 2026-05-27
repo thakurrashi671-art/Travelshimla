@@ -399,6 +399,62 @@ export const appRouter = router({
         }
       }),
   }),
+  hotelBookings: router({
+    addBooking: publicProcedure
+      .input(z.object({
+        hotelName: z.string().min(1),
+        pricePerNight: z.number().positive(),
+        nights: z.number().positive(),
+        itineraryType: z.string().min(1),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          const { addHotelBooking } = await import("./db");
+          const booking = await addHotelBooking({
+            userId: ctx.user.id,
+            hotelName: input.hotelName,
+            pricePerNight: input.pricePerNight,
+            nights: input.nights,
+            totalPrice: input.pricePerNight * input.nights,
+            itineraryType: input.itineraryType,
+          });
+          return { success: true };
+        } catch (error) {
+          console.error("Hotel booking error:", error);
+          throw new Error(error instanceof Error ? error.message : "Failed to add hotel booking");
+        }
+      }),
+    getBookings: publicProcedure
+      .query(async ({ ctx }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          const { getUserHotelBookings } = await import("./db");
+          const bookings = await getUserHotelBookings(ctx.user.id);
+          return bookings;
+        } catch (error) {
+          console.error("Get bookings error:", error);
+          throw new Error("Failed to get bookings");
+        }
+      }),
+    deleteBooking: publicProcedure
+      .input(z.object({ bookingId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          const { deleteHotelBooking, getHotelBookingById } = await import("./db");
+          const booking = await getHotelBookingById(input.bookingId);
+          if (!booking || booking.userId !== ctx.user.id) {
+            throw new Error("Booking not found or unauthorized");
+          }
+          await deleteHotelBooking(input.bookingId);
+          return { success: true };
+        } catch (error) {
+          console.error("Delete booking error:", error);
+          throw new Error(error instanceof Error ? error.message : "Failed to delete booking");
+        }
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

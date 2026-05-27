@@ -2,10 +2,15 @@ import { ShoppingCart } from "@/components/ShoppingCart";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { Card } from "@/components/ui/card";
+import { Trash2 } from "lucide-react";
 
 export default function CartPage() {
   const { isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
+  const { data: hotelBookings = [] } = trpc.hotelBookings.getBookings.useQuery(undefined, { enabled: isAuthenticated });
+  const deleteHotelBooking = trpc.hotelBookings.deleteBooking.useMutation();
 
   if (!isAuthenticated) {
     return (
@@ -37,7 +42,40 @@ export default function CartPage() {
 
         <div className="grid md:grid-cols-3 gap-12">
           <div className="md:col-span-2">
-            <ShoppingCart />
+            {/* Hotel Bookings Section */}
+            {hotelBookings.length > 0 && (
+              <div className="mb-8">
+                <h2 className="text-2xl font-bold text-foreground mb-4">Hotel Bookings</h2>
+                <div className="space-y-4">
+                  {hotelBookings.map((booking) => (
+                    <Card key={booking.id} className="p-4 border-border">
+                      <div className="flex justify-between items-start">
+                        <div className="flex-1">
+                          <h3 className="font-bold text-foreground">{booking.hotelName}</h3>
+                          <p className="text-sm text-muted-foreground">{booking.nights} night(s)</p>
+                          <p className="text-sm text-muted-foreground">₹{booking.pricePerNight.toLocaleString()} per night</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-foreground">₹{booking.totalPrice.toLocaleString()}</p>
+                          <button
+                            onClick={() => deleteHotelBooking.mutate({ bookingId: booking.id })}
+                            className="text-red-500 hover:text-red-700 mt-2"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {/* Products Section */}
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-4">Products</h2>
+              <ShoppingCart />
+            </div>
           </div>
 
           {/* Sidebar - Additional Info */}

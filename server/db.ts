@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -484,5 +484,32 @@ export async function getOrderItems(orderId: number) {
   return result;
 }
 
-// Import necessary functions
-import { and, desc } from "drizzle-orm";
+// Hotel booking functions
+export async function addHotelBooking(booking: InsertHotelBooking) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(hotelBookings).values(booking);
+  return result;
+}
+
+export async function getUserHotelBookings(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(hotelBookings).where(eq(hotelBookings.userId, userId)).orderBy(desc(hotelBookings.createdAt));
+  return result;
+}
+
+export async function getHotelBookingById(bookingId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(hotelBookings).where(eq(hotelBookings.id, bookingId)).limit(1);
+  return result[0] || null;
+}
+
+export async function deleteHotelBooking(bookingId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(hotelBookings).where(eq(hotelBookings.id, bookingId));
+}
+
+

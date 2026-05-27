@@ -143,3 +143,21 @@ export const orderItems = mysqlTable("orderItems", {
 
 export type OrderItem = typeof orderItems.$inferSelect;
 export type InsertOrderItem = typeof orderItems.$inferInsert;
+
+// Hotel bookings table for itinerary hotel selections
+export const hotelBookings = mysqlTable("hotelBookings", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  hotelName: varchar("hotelName", { length: 255 }).notNull(),
+  pricePerNight: int("pricePerNight").notNull(), // Price in rupees
+  nights: int("nights").default(1).notNull(), // Number of nights
+  totalPrice: int("totalPrice").notNull(), // Total in rupees
+  itineraryType: varchar("itineraryType", { length: 100 }).notNull(), // e.g., "3-day", "5-day", "7-day"
+  checkInDate: timestamp("checkInDate"),
+  checkOutDate: timestamp("checkOutDate"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type HotelBooking = typeof hotelBookings.$inferSelect;
+export type InsertHotelBooking = typeof hotelBookings.$inferInsert;

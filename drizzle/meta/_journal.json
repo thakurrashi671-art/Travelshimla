@@ -43,6 +43,13 @@
       "when": 1779791838182,
       "tag": "0005_funny_paper_doll",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1779898036192,
+      "tag": "0006_lean_quicksilver",
+      "breakpoints": true
     }
   ]
 }

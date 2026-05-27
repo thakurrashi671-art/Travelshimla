@@ -55,3 +55,14 @@
 - [ ] Payment confirmation and email notifications (future)
 - [ ] Product reviews and ratings (future)
 - [ ] Inventory management (future)
+
+
+## Hotel Booking Integration (Completed)
+- [x] Add hotel bookings to shopping cart system
+- [x] Create hotel booking cart items table (hotelBookings)
+- [x] Add Select Hotel button functionality to add hotels to cart
+- [x] Update cart page to display hotel bookings alongside products
+- [x] Implement hotel booking deletion from cart
+- [x] Test hotel booking checkout flow
+- [ ] Integrate hotel checkout with Stripe payment (future)
+- [ ] Add hotel booking confirmation email (future)
