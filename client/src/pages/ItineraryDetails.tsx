@@ -150,8 +150,8 @@ export default function ItineraryDetails() {
                   <span className="text-foreground font-semibold">{itinerary.price}</span>
                 </div>
               </div>
-              <Button className="bg-primary hover:bg-primary/90 text-white">
-                Book Now
+              <Button className="bg-primary hover:bg-primary/90 text-white" onClick={() => setSelectedHotel("Budget Comfort Stay")}>
+                Select Hotel
               </Button>
             </div>
           </div>
