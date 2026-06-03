@@ -161,3 +161,19 @@ export const hotelBookings = mysqlTable("hotelBookings", {
 
 export type HotelBooking = typeof hotelBookings.$inferSelect;
 export type InsertHotelBooking = typeof hotelBookings.$inferInsert;
+
+// Itinerary bookings table for storing itinerary cart items
+export const itineraryBookings = mysqlTable("itineraryBookings", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  itineraryName: varchar("itineraryName", { length: 255 }).notNull(), // e.g., "3-Day Classic Shimla"
+  itineraryType: varchar("itineraryType", { length: 100 }).notNull(), // e.g., "3-day", "5-day", "7-day"
+  price: int("price").notNull(), // Price in rupees
+  duration: varchar("duration", { length: 100 }).notNull(), // e.g., "3 Days / 2 Nights"
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ItineraryBooking = typeof itineraryBookings.$inferSelect;
+export type InsertItineraryBooking = typeof itineraryBookings.$inferInsert;

@@ -67,3 +67,12 @@
 - [x] Integrate hotel checkout with Stripe payment (checkout page includes hotels)
 - [x] Create Stripe webhook handler for processing hotel bookings
 - [ ] Add hotel booking confirmation email (future)
+
+## Itinerary Booking Integration (Completed)
+- [x] Create itinerary bookings database table
+- [x] Add tRPC procedures for itinerary bookings (add, get, delete)
+- [x] Update ItineraryDetails page with Book Now button functionality
+- [x] Update Cart page to display itinerary bookings
+- [x] Update Checkout page to include itinerary bookings in totals
+- [x] Test end-to-end itinerary checkout flow with 5 passing tests
+- [x] Add itinerary booking confirmation handling in Stripe webhook

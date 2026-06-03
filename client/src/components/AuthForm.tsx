@@ -14,6 +14,7 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
@@ -31,6 +32,11 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
 
     if (isSignUp && !phone) {
       toast.error("Phone number is required for sign up");
+      return;
+    }
+
+    if (isSignUp && !name) {
+      toast.error("Name is required for sign up");
       return;
     }
 
@@ -57,11 +63,13 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
           email,
           phone,
           password,
+          name,
         });
         toast.success(result.message);
         setEmail("");
         setPhone("");
         setPassword("");
+        setName("");
         setIsSignUp(false);
       } else {
         const result = await loginMutation.mutateAsync({
@@ -112,6 +120,25 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
             />
           </div>
         </div>
+
+        {/* Name Field (Sign Up Only) */}
+        {isSignUp && (
+          <div>
+            <label className="block text-sm font-medium text-foreground mb-2">
+              Full Name
+            </label>
+            <div className="relative">
+              <Input
+                type="text"
+                placeholder="Your Full Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="pl-3"
+                disabled={isLoading}
+              />
+            </div>
+          </div>
+        )}
 
         {/* Phone Field (Sign Up Only) */}
         {isSignUp && (

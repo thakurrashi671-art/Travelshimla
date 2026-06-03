@@ -1,6 +1,6 @@
 import express, { Express } from "express";
 import Stripe from "stripe";
-import { updateOrderStatus, addOrderItems, clearCart, deleteHotelBooking } from "../db";
+import { updateOrderStatus, addOrderItems, clearCart, deleteHotelBooking, deleteItineraryBooking, clearUserItineraryBookings } from "../db";
 
 export function registerStripeWebhook(app: Express) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -18,14 +18,16 @@ export function registerStripeWebhook(app: Express) {
       try {
         event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
       } catch (error) {
-        console.error("Webhook signature verification failed:", error);
+        console.error("[Webhook] Signature verification failed:", error);
         return res.status(400).send(`Webhook Error: ${error}`);
       }
+
+      console.log(`[Webhook] Event received: ${event.type} (${event.id})`);
 
       // Handle test events for verification
       if (event.id.startsWith("evt_test_")) {
         console.log("[Webhook] Test event detected, returning verification response");
-        return res.json({ verified: true });
+        return res.json({ verified: true, test: true });
       }
 
       try {
@@ -39,7 +41,9 @@ export function registerStripeWebhook(app: Express) {
             return res.status(400).send("Missing userId");
           }
 
-          // Parse line items to separate products and hotels
+          console.log(`[Webhook] Processing checkout.session.completed for user ${userId}, session ${session.id}`);
+
+          // Parse line items to separate products, hotels, and itineraries
           const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
           const orderItems: Array<{
             productId: number;
@@ -48,14 +52,20 @@ export function registerStripeWebhook(app: Express) {
             quantity: number;
           }> = [];
           const hotelBookingIds: number[] = [];
+          const itineraryBookingIds: number[] = [];
 
           for (const item of lineItems.data) {
             const productName = item.description || item.price?.product?.toString() || "Product";
 
-            // Check if this is a hotel booking (contains hotel name pattern)
+            // Check if this is a hotel booking (contains hotel name and night pattern)
             if (productName.includes("(") && productName.includes("night")) {
-              // Extract booking ID from metadata if available
-              // For now, we'll handle this through the order metadata
+              // This is a hotel booking - will be cleaned up separately
+              continue;
+            }
+
+            // Check if this is an itinerary booking (contains duration pattern like "Days")
+            if (productName.includes("(") && productName.includes("Day")) {
+              // This is an itinerary booking - will be cleaned up separately
               continue;
             }
 
@@ -93,14 +103,20 @@ export function registerStripeWebhook(app: Express) {
               }
             }
 
+            // Clear all itinerary bookings for this user (they're now part of the order)
+            await clearUserItineraryBookings(userId);
+
             // Update order status to completed
             await updateOrderStatus(orderResult, "completed", session.id);
+
+            console.log(`[Webhook] Order ${orderResult} completed for user ${userId}`);
           }
         }
 
+        console.log(`[Webhook] Event ${event.type} processed successfully`);
         res.json({ received: true });
       } catch (error) {
-        console.error("Webhook processing error:", error);
+        console.error("[Webhook] Processing error:", error);
         res.status(500).send("Webhook processing failed");
       }
     }
@@ -119,11 +135,17 @@ async function insertOrder(
     const result = await createOrder(userId, totalAmount, itemCount, shippingAddress);
     // Extract ID from result if it's an object
     if (typeof result === "object" && result !== null && "insertId" in result) {
-      return (result as any).insertId;
+      const orderId = (result as any).insertId;
+      console.log(`[Webhook] Order created: ${orderId}`);
+      return orderId;
     }
-    return typeof result === "number" ? result : null;
+    if (typeof result === "number") {
+      console.log(`[Webhook] Order created: ${result}`);
+      return result;
+    }
+    return null;
   } catch (error) {
-    console.error("Failed to insert order:", error);
+    console.error("[Webhook] Failed to insert order:", error);
     return null;
   }
 }

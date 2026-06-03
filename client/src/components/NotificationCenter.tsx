@@ -11,7 +11,7 @@ export default function NotificationCenter() {
   const [isOpen, setIsOpen] = useState(false);
 
   const { data: notifications = [], refetch } = trpc.notification.list.useQuery(
-    { userId: user?.id },
+    undefined,
     { enabled: !!user }
   );
 

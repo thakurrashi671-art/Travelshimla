@@ -10,7 +10,9 @@ export default function CartPage() {
   const { isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
   const { data: hotelBookings = [] } = trpc.hotelBookings.getBookings.useQuery(undefined, { enabled: isAuthenticated });
+  const { data: itineraryBookings = [] } = trpc.itineraryBookings.getBookings.useQuery(undefined, { enabled: isAuthenticated });
   const deleteHotelBooking = trpc.hotelBookings.deleteBooking.useMutation();
+  const deleteItineraryBooking = trpc.itineraryBookings.deleteBooking.useMutation();
 
   if (!isAuthenticated) {
     return (
@@ -42,6 +44,36 @@ export default function CartPage() {
 
         <div className="grid md:grid-cols-3 gap-12">
           <div className="md:col-span-2">
+            {/* Itinerary Bookings Section */}
+            {itineraryBookings.length > 0 && (
+              <div className="mb-8">
+                <h2 className="text-2xl font-bold text-foreground mb-4">Itinerary Bookings</h2>
+                <div className="space-y-4">
+                  {itineraryBookings.map((booking) => (
+                    <Card key={booking.id} className="p-4 border-border">
+                      <div className="flex justify-between items-start">
+                        <div className="flex-1">
+                          <h3 className="font-bold text-foreground">{booking.itineraryName}</h3>
+                          <p className="text-sm text-muted-foreground">{booking.itineraryType}</p>
+                          <p className="text-sm text-muted-foreground">{booking.duration}</p>
+                          {booking.description && <p className="text-sm text-muted-foreground mt-1">{booking.description}</p>}
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-foreground">₹{booking.price.toLocaleString()}</p>
+                          <button
+                            onClick={() => deleteItineraryBooking.mutate({ bookingId: booking.id })}
+                            className="text-red-500 hover:text-red-700 mt-2"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Hotel Bookings Section */}
             {hotelBookings.length > 0 && (
               <div className="mb-8">

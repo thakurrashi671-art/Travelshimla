@@ -1,6 +1,6 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import { and, eq, desc } from "drizzle-orm";
-import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -513,3 +513,40 @@ export async function deleteHotelBooking(bookingId: number) {
 }
 
 
+
+
+// Itinerary booking functions
+export async function addItineraryBooking(booking: InsertItineraryBooking) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(itineraryBookings).values(booking);
+  // Retrieve the created booking
+  const result = await db.select().from(itineraryBookings).where(eq(itineraryBookings.userId, booking.userId)).orderBy(desc(itineraryBookings.createdAt)).limit(1);
+  return result[0];
+}
+
+export async function getUserItineraryBookings(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(itineraryBookings).where(eq(itineraryBookings.userId, userId)).orderBy(desc(itineraryBookings.createdAt));
+  return result;
+}
+
+export async function getItineraryBookingById(bookingId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(itineraryBookings).where(eq(itineraryBookings.id, bookingId)).limit(1);
+  return result[0] || null;
+}
+
+export async function deleteItineraryBooking(bookingId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(itineraryBookings).where(eq(itineraryBookings.id, bookingId));
+}
+
+export async function clearUserItineraryBookings(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(itineraryBookings).where(eq(itineraryBookings.userId, userId));
+}

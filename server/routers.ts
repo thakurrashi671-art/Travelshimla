@@ -72,7 +72,7 @@ export const appRouter = router({
             title: input.title,
             message: input.message,
             type: input.type,
-            read: false,
+            isRead: 0,
           });
           return {
             success: true,
@@ -331,6 +331,7 @@ export const appRouter = router({
           quantity: z.number(),
         })),
         hotelBookingIds: z.array(z.number()).optional(),
+        itineraryBookingIds: z.array(z.number()).optional(),
         shippingAddress: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
@@ -363,6 +364,27 @@ export const appRouter = router({
             }
           }
 
+          // Get itinerary bookings if provided
+          let itineraryLineItems: any[] = [];
+          if (input.itineraryBookingIds && input.itineraryBookingIds.length > 0) {
+            const { getItineraryBookingById } = await import("./db");
+            for (const bookingId of input.itineraryBookingIds) {
+              const booking = await getItineraryBookingById(bookingId);
+              if (booking) {
+                itineraryLineItems.push({
+                  price_data: {
+                    currency: "inr",
+                    product_data: {
+                      name: `${booking.itineraryName} (${booking.duration})`,
+                    },
+                    unit_amount: booking.price,
+                  },
+                  quantity: 1,
+                });
+              }
+            }
+          }
+
           // Create checkout session
           const session = await stripe.checkout.sessions.create({
             payment_method_types: ["card"],
@@ -378,6 +400,7 @@ export const appRouter = router({
                 quantity: item.quantity,
               })),
               ...hotelLineItems,
+              ...itineraryLineItems,
             ],
             mode: "payment",
             success_url: `${ctx.req.headers.origin}/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
@@ -394,6 +417,7 @@ export const appRouter = router({
             success: true,
             sessionId: session.id,
             url: session.url,
+            itineraryBookingIds: input.itineraryBookingIds || [],
           };
         } catch (error) {
           console.error("Stripe checkout error:", error);
@@ -477,6 +501,63 @@ export const appRouter = router({
         } catch (error) {
           console.error("Delete booking error:", error);
           throw new Error(error instanceof Error ? error.message : "Failed to delete booking");
+        }
+      }),
+  }),
+  itineraryBookings: router({
+    addBooking: publicProcedure
+      .input(z.object({
+        itineraryName: z.string().min(1),
+        itineraryType: z.string().min(1),
+        price: z.number().positive(),
+        duration: z.string().min(1),
+        description: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          const { addItineraryBooking } = await import("./db");
+          await addItineraryBooking({
+            userId: ctx.user.id,
+            itineraryName: input.itineraryName,
+            itineraryType: input.itineraryType,
+            price: input.price,
+            duration: input.duration,
+            description: input.description,
+          });
+          return { success: true };
+        } catch (error) {
+          console.error("Itinerary booking error:", error);
+          throw new Error(error instanceof Error ? error.message : "Failed to add itinerary booking");
+        }
+      }),
+    getBookings: publicProcedure
+      .query(async ({ ctx }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          const { getUserItineraryBookings } = await import("./db");
+          const bookings = await getUserItineraryBookings(ctx.user.id);
+          return bookings;
+        } catch (error) {
+          console.error("Get itinerary bookings error:", error);
+          throw new Error("Failed to get itinerary bookings");
+        }
+      }),
+    deleteBooking: publicProcedure
+      .input(z.object({ bookingId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          const { deleteItineraryBooking, getItineraryBookingById } = await import("./db");
+          const booking = await getItineraryBookingById(input.bookingId);
+          if (!booking || booking.userId !== ctx.user.id) {
+            throw new Error("Booking not found or unauthorized");
+          }
+          await deleteItineraryBooking(input.bookingId);
+          return { success: true };
+        } catch (error) {
+          console.error("Delete itinerary booking error:", error);
+          throw new Error(error instanceof Error ? error.message : "Failed to delete itinerary booking");
         }
       }),
   }),

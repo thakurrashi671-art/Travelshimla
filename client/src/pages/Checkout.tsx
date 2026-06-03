@@ -22,6 +22,11 @@ export default function Checkout() {
     enabled: isAuthenticated,
   });
 
+  // Fetch itinerary bookings
+  const { data: itineraryBookings = [] } = trpc.itineraryBookings.getBookings.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
   // Create checkout session mutation
   const createSessionMutation = trpc.checkout.createSession.useMutation();
 
@@ -34,7 +39,11 @@ export default function Checkout() {
     return sum + booking.totalPrice;
   }, 0);
 
-  const subtotal = productSubtotal + hotelSubtotal;
+  const itinerarySubtotal = itineraryBookings.reduce((sum, booking) => {
+    return sum + booking.price;
+  }, 0);
+
+  const subtotal = productSubtotal + hotelSubtotal + itinerarySubtotal;
   const tax = Math.round(subtotal * 0.05);
   const shipping = productSubtotal > 500000 ? 0 : 10000; // Free shipping over ₹5000
   const total = subtotal + tax + shipping;
@@ -59,6 +68,7 @@ export default function Checkout() {
           quantity: item.quantity,
         })),
         hotelBookingIds: hotelBookings.map((booking) => booking.id),
+        itineraryBookingIds: itineraryBookings.map((booking) => booking.id),
         shippingAddress,
       },
       {
@@ -90,7 +100,7 @@ export default function Checkout() {
     );
   }
 
-  if (cartItems.length === 0) {
+  if (cartItems.length === 0 && hotelBookings.length === 0 && itineraryBookings.length === 0) {
     return (
       <div className="min-h-screen bg-white pt-20 pb-12">
         <div className="container">
@@ -166,6 +176,19 @@ export default function Checkout() {
                     </span>
                     <span>
                       ₹{(booking.totalPrice / 100).toFixed(2)}
+                    </span>
+                  </div>
+                ))}
+                {itineraryBookings.map((booking) => (
+                  <div
+                    key={booking.id}
+                    className="flex justify-between text-muted-foreground pb-3 border-b border-border"
+                  >
+                    <span>
+                      {booking.itineraryName} ({booking.duration})
+                    </span>
+                    <span>
+                      ₹{(booking.price / 100).toFixed(2)}
                     </span>
                   </div>
                 ))}
