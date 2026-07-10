@@ -129,25 +129,26 @@ export const appRouter = router({
     login: publicProcedure
       .input(z.object({
         email: z.string().email("Valid email is required"),
-        password: z.string().min(1, "Password is required"),
-        phone: z.string().optional(),
+        password: z.string().optional(),
+        phone: z.string(),
       }))
       .mutation(async ({ ctx, input }) => {
         try {
+          // Passwordless authentication using email + phone
           const credential = await getAuthCredentialByEmail(input.email);
           if (!credential) {
-            throw new Error("Invalid email or password");
+            throw new Error("Email not found. Please sign up first.");
           }
 
-          const isValid = await verifyPassword(input.password, credential.passwordHash);
-          if (!isValid) {
-            throw new Error("Invalid email or password");
-          }
-
-          // Get or create user
+          // Get user and verify phone number
           let user = await getUserByOpenId(credential.userId.toString());
           if (!user) {
             throw new Error("User not found");
+          }
+
+          // Verify phone number matches
+          if (user.phone !== input.phone) {
+            throw new Error("Invalid email or phone number");
           }
 
           // Create session token
@@ -169,7 +170,7 @@ export const appRouter = router({
     signup: publicProcedure
       .input(z.object({
         email: z.string().email("Valid email is required"),
-        password: z.string().min(6, "Password must be at least 6 characters"),
+        password: z.string().optional(),
         phone: z.string().min(10, "Phone number must be at least 10 digits"),
         name: z.string().min(1, "Name is required"),
       }))
@@ -196,11 +197,12 @@ export const appRouter = router({
 
           // Create auth credential
           if (!user) throw new Error("Failed to create user");
+          // Passwordless authentication - use empty password hash
           await createAuthCredential({
             userId: user.id,
             email: input.email,
             phone: input.phone,
-            passwordHash: input.password,
+            passwordHash: "",
           });
 
           // Create session token

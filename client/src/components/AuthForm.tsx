@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { Mail, Lock, Phone, Eye, EyeOff } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 
@@ -13,9 +13,7 @@ interface AuthFormProps {
 export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
   const [name, setName] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
 
@@ -25,7 +23,7 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email || !password || !phone) {
+    if (!email || !phone) {
       toast.error("Please fill in all required fields");
       return;
     }
@@ -57,25 +55,23 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
         const result = await signupMutation.mutateAsync({
           email,
           phone,
-          password,
+          password: "", // Empty password for passwordless auth
           name,
         });
         toast.success(result.message);
         setEmail("");
         setPhone("");
-        setPassword("");
         setName("");
         setIsSignUp(false);
       } else {
         const result = await loginMutation.mutateAsync({
           email,
-          password,
           phone,
+          password: "", // Empty password for passwordless auth
         });
         toast.success(result.message);
         setEmail("");
         setPhone("");
-        setPassword("");
         onAuthSuccess?.();
       }
     } catch (error) {
@@ -118,6 +114,24 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
           </div>
         </div>
 
+        {/* Phone Field */}
+        <div>
+          <label className="block text-sm font-medium text-foreground mb-2">
+            Phone Number
+          </label>
+          <div className="relative">
+            <Phone className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" />
+            <Input
+              type="tel"
+              placeholder="+91 98765 43210"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="pl-10"
+              disabled={isLoading}
+            />
+          </div>
+        </div>
+
         {/* Name Field (Sign Up Only) */}
         {isSignUp && (
           <div>
@@ -137,54 +151,6 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
           </div>
         )}
 
-        {/* Phone Field */}
-        <div>
-          <label className="block text-sm font-medium text-foreground mb-2">
-            Phone Number
-          </label>
-          <div className="relative">
-            <Phone className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" />
-            <Input
-              type="tel"
-              placeholder="+91 98765 43210"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="pl-10"
-              disabled={isLoading}
-            />
-          </div>
-        </div>
-
-        {/* Password Field */}
-        <div>
-          <label className="block text-sm font-medium text-foreground mb-2">
-            Password
-          </label>
-          <div className="relative">
-            <Lock className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" />
-            <Input
-              type={showPassword ? "text" : "password"}
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="pl-10 pr-10"
-              disabled={isLoading}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
-              disabled={isLoading}
-            >
-              {showPassword ? (
-                <EyeOff className="w-5 h-5" />
-              ) : (
-                <Eye className="w-5 h-5" />
-              )}
-            </button>
-          </div>
-        </div>
-
         {/* Submit Button */}
         <Button
           type="submit"
@@ -202,42 +168,26 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
         </Button>
 
         {/* Toggle Sign Up / Login */}
-        <div className="text-center text-sm text-muted-foreground">
-          {isSignUp ? (
-            <>
-              Already have an account?{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  setIsSignUp(false);
-                  setEmail("");
-                  setPhone("");
-                  setPassword("");
-                }}
-                className="text-primary hover:text-primary/80 font-semibold"
-              >
-                Sign In
-              </button>
-            </>
-          ) : (
-            <>
-              Don't have an account?{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  setIsSignUp(true);
-                  setEmail("");
-                  setPassword("");
-                }}
-                className="text-primary hover:text-primary/80 font-semibold"
-              >
-                Sign Up
-              </button>
-            </>
-          )}
+        <div className="text-center pt-4 border-t border-border">
+          <p className="text-sm text-muted-foreground mb-2">
+            {isSignUp
+              ? "Already have an account?"
+              : "Don't have an account?"}
+          </p>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              setIsSignUp(!isSignUp);
+              setEmail("");
+              setPhone("");
+              setName("");
+            }}
+            className="text-primary hover:text-primary/80 font-semibold"
+          >
+            {isSignUp ? "Sign In" : "Sign Up"}
+          </Button>
         </div>
-
-
       </form>
     </Card>
   );
