@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
-import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById } from "./db";
+import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled } from "./db";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -70,6 +70,16 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         if (!ctx.user) throw new Error("Not authenticated");
         try {
+          // Check if notification type is enabled for this user
+          const isEnabled = await isNotificationTypeEnabled(ctx.user.id, input.type);
+          if (!isEnabled) {
+            return {
+              success: false,
+              message: "Notification type is disabled in your preferences",
+              data: null,
+            };
+          }
+
           const result = await createNotification({
             userId: ctx.user.id,
             title: input.title,
@@ -123,6 +133,45 @@ export const appRouter = router({
           throw new Error("Failed to delete notification");
         }
       }),
+    preferences: router({
+      get: publicProcedure.query(async ({ ctx }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          let prefs = await getNotificationPreferences(ctx.user.id);
+          if (!prefs) {
+            prefs = await createNotificationPreferences(ctx.user.id);
+          }
+          return prefs;
+        } catch (error) {
+          console.error("Get notification preferences error:", error);
+          throw new Error("Failed to fetch notification preferences");
+        }
+      }),
+      update: publicProcedure
+        .input(z.object({
+          infoEnabled: z.number().optional(),
+          successEnabled: z.number().optional(),
+          warningEnabled: z.number().optional(),
+          errorEnabled: z.number().optional(),
+          promotionalEnabled: z.number().optional(),
+          bookingEnabled: z.number().optional(),
+          alertEnabled: z.number().optional(),
+          emailNotificationsEnabled: z.number().optional(),
+        }))
+        .mutation(async ({ ctx, input }) => {
+          if (!ctx.user) throw new Error("Not authenticated");
+          try {
+            const updated = await updateNotificationPreferences(ctx.user.id, input);
+            return {
+              success: true,
+              data: updated,
+            };
+          } catch (error) {
+            console.error("Update notification preferences error:", error);
+            throw new Error("Failed to update notification preferences");
+          }
+        }),
+    }),
   }),
 
   emailAuth: router({

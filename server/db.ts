@@ -1,6 +1,6 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import { and, eq, desc } from "drizzle-orm";
-import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -570,4 +570,71 @@ export async function clearUserItineraryBookings(userId: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   return await db.delete(itineraryBookings).where(eq(itineraryBookings.userId, userId));
+}
+
+
+// Notification Preferences Functions
+export async function getNotificationPreferences(userId: number): Promise<NotificationPreference | null> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(notificationPreferences).where(eq(notificationPreferences.userId, userId)).limit(1);
+  return result[0] || null;
+}
+
+export async function createNotificationPreferences(userId: number): Promise<NotificationPreference> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  // Check if preferences already exist
+  const existing = await getNotificationPreferences(userId);
+  if (existing) {
+    return existing;
+  }
+  
+  const result = await db.insert(notificationPreferences).values({
+    userId,
+    infoEnabled: 1,
+    successEnabled: 1,
+    warningEnabled: 1,
+    errorEnabled: 1,
+    promotionalEnabled: 1,
+    bookingEnabled: 1,
+    alertEnabled: 1,
+    emailNotificationsEnabled: 0,
+  });
+  
+  const created = await getNotificationPreferences(userId);
+  if (!created) throw new Error("Failed to create notification preferences");
+  return created;
+}
+
+export async function updateNotificationPreferences(userId: number, updates: Partial<InsertNotificationPreference>): Promise<NotificationPreference> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(notificationPreferences).set(updates).where(eq(notificationPreferences.userId, userId));
+  
+  const updated = await getNotificationPreferences(userId);
+  if (!updated) throw new Error("Failed to update notification preferences");
+  return updated;
+}
+
+export async function isNotificationTypeEnabled(userId: number, type: string): Promise<boolean> {
+  const prefs = await getNotificationPreferences(userId);
+  if (!prefs) return true; // Default to enabled if no preferences exist
+  
+  const typeMap: Record<string, keyof NotificationPreference> = {
+    info: "infoEnabled",
+    success: "successEnabled",
+    warning: "warningEnabled",
+    error: "errorEnabled",
+    promotional: "promotionalEnabled",
+    booking: "bookingEnabled",
+    alert: "alertEnabled",
+  };
+  
+  const key = typeMap[type];
+  if (!key) return true;
+  
+  return (prefs[key] as number) === 1;
 }

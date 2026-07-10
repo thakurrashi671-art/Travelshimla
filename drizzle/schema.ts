@@ -177,3 +177,23 @@ export const itineraryBookings = mysqlTable("itineraryBookings", {
 
 export type ItineraryBooking = typeof itineraryBookings.$inferSelect;
 export type InsertItineraryBooking = typeof itineraryBookings.$inferInsert;
+
+
+// Notification preferences table for user notification settings
+export const notificationPreferences = mysqlTable("notificationPreferences", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  infoEnabled: int("infoEnabled").default(1).notNull(),
+  successEnabled: int("successEnabled").default(1).notNull(),
+  warningEnabled: int("warningEnabled").default(1).notNull(),
+  errorEnabled: int("errorEnabled").default(1).notNull(),
+  promotionalEnabled: int("promotionalEnabled").default(1).notNull(),
+  bookingEnabled: int("bookingEnabled").default(1).notNull(),
+  alertEnabled: int("alertEnabled").default(1).notNull(),
+  emailNotificationsEnabled: int("emailNotificationsEnabled").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type NotificationPreference = typeof notificationPreferences.$inferSelect;
+export type InsertNotificationPreference = typeof notificationPreferences.$inferInsert;
