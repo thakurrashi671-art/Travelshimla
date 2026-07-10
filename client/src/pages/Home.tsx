@@ -10,6 +10,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
+import LoginModal from "@/components/LoginModal";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -23,6 +24,7 @@ import NotificationCenter from "@/components/NotificationCenter";
 export default function Home() {
   const { user, isAuthenticated, logout } = useAuth();
   const [, setLocation] = useLocation();
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
 
   const attractions = [
@@ -143,16 +145,18 @@ export default function Home() {
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
               </>
             ) : (
-              <Button size="sm" onClick={() => {
-                const authSection = document.getElementById('auth-section');
-                if (authSection) {
-                  authSection.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}>Login</Button>
+              <Button size="sm" onClick={() => setIsLoginModalOpen(true)}>Login</Button>
             )}
           </div>
         </div>
       </nav>
+
+      {/* Login Modal */}
+      <LoginModal 
+        isOpen={isLoginModalOpen} 
+        onClose={() => setIsLoginModalOpen(false)}
+        onAuthSuccess={() => window.location.reload()}
+      />
 
       {/* Hero Section */}
       <section className="pt-20 pb-12 md:pb-20 relative overflow-hidden">
