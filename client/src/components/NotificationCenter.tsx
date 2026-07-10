@@ -41,6 +41,12 @@ export default function NotificationCenter() {
         return <AlertCircle className="w-4 h-4 text-yellow-600" />;
       case "error":
         return <AlertCircle className="w-4 h-4 text-red-600" />;
+      case "booking":
+        return <CheckCircle className="w-4 h-4 text-blue-600" />;
+      case "alert":
+        return <AlertCircle className="w-4 h-4 text-orange-600" />;
+      case "promotional":
+        return <Info className="w-4 h-4 text-purple-600" />;
       default:
         return <Info className="w-4 h-4 text-blue-600" />;
     }
@@ -58,6 +64,10 @@ export default function NotificationCenter() {
         return "bg-purple-50 border-purple-200";
       case "booking":
         return "bg-blue-50 border-blue-200";
+      case "alert":
+        return "bg-orange-50 border-orange-200";
+      case "info":
+        return "bg-cyan-50 border-cyan-200";
       default:
         return "bg-gray-50 border-gray-200";
     }

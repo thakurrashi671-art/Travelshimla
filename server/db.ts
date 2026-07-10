@@ -207,8 +207,13 @@ export async function createNotification(data: InsertNotification) {
   }
 
   try {
-    const result = await db.insert(notifications).values(data);
-    return result;
+    await db.insert(notifications).values(data);
+    // Retrieve the created notification
+    if (data.userId) {
+      const result = await db.select().from(notifications).where(eq(notifications.userId, data.userId)).orderBy(desc(notifications.createdAt)).limit(1);
+      return result[0];
+    }
+    return data as any;
   } catch (error) {
     console.error("[Database] Failed to create notification:", error);
     throw error;
@@ -233,6 +238,22 @@ export async function getNotifications(userId?: number) {
   } catch (error) {
     console.error("[Database] Failed to get notifications:", error);
     return [];
+  }
+}
+
+export async function getNotificationById(notificationId: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get notification: database not available");
+    return null;
+  }
+
+  try {
+    const result = await db.select().from(notifications).where(eq(notifications.id, notificationId)).limit(1);
+    return result[0] || null;
+  } catch (error) {
+    console.error("[Database] Failed to get notification:", error);
+    return null;
   }
 }
 

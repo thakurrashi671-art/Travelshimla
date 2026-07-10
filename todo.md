@@ -76,3 +76,11 @@
 - [x] Update Checkout page to include itinerary bookings in totals
 - [x] Test end-to-end itinerary checkout flow with 5 passing tests
 - [x] Add itinerary booking confirmation handling in Stripe webhook
+
+## Custom Notification System (Completed)
+- [x] Enhance notification system with toast notifications
+- [x] Add notification triggers for cart and booking actions
+- [x] Create notification UI components for toast display
+- [x] Integrate notifications into key user flows (cart, checkout, booking)
+- [x] Write tests for notification system (9 tests passing)
+- [x] Verify end-to-end notification flow

@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
-import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId } from "./db";
+import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById } from "./db";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -62,7 +62,10 @@ export const appRouter = router({
       .input(z.object({
         title: z.string(),
         message: z.string(),
-        type: z.enum(["info", "success", "warning", "error"]).default("info"),
+        type: z.enum(["info", "success", "warning", "error", "promotional", "booking", "alert"]).default("info"),
+        actionUrl: z.string().optional(),
+        actionText: z.string().optional(),
+        expiresAt: z.date().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
         if (!ctx.user) throw new Error("Not authenticated");
@@ -73,6 +76,9 @@ export const appRouter = router({
             message: input.message,
             type: input.type,
             isRead: 0,
+            actionUrl: input.actionUrl,
+            actionText: input.actionText,
+            expiresAt: input.expiresAt,
           });
           return {
             success: true,
@@ -88,6 +94,11 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         if (!ctx.user) throw new Error("Not authenticated");
         try {
+          // Verify ownership
+          const notification = await getNotificationById(input.notificationId);
+          if (!notification || notification.userId !== ctx.user.id) {
+            throw new Error("Notification not found or unauthorized");
+          }
           await markNotificationAsRead(input.notificationId);
           return { success: true };
         } catch (error) {
@@ -100,6 +111,11 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         if (!ctx.user) throw new Error("Not authenticated");
         try {
+          // Verify ownership
+          const notification = await getNotificationById(input.notificationId);
+          if (!notification || notification.userId !== ctx.user.id) {
+            throw new Error("Notification not found or unauthorized");
+          }
           await deleteNotification(input.notificationId);
           return { success: true };
         } catch (error) {

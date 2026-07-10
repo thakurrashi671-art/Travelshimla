@@ -5,14 +5,35 @@ import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Card } from "@/components/ui/card";
 import { Trash2 } from "lucide-react";
+import { toast } from "sonner";
 
 export default function CartPage() {
   const { isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
   const { data: hotelBookings = [] } = trpc.hotelBookings.getBookings.useQuery(undefined, { enabled: isAuthenticated });
   const { data: itineraryBookings = [] } = trpc.itineraryBookings.getBookings.useQuery(undefined, { enabled: isAuthenticated });
-  const deleteHotelBooking = trpc.hotelBookings.deleteBooking.useMutation();
-  const deleteItineraryBooking = trpc.itineraryBookings.deleteBooking.useMutation();
+  let loadingToastId: string | number | undefined;
+
+  const deleteHotelBooking = trpc.hotelBookings.deleteBooking.useMutation({
+    onSuccess: () => {
+      if (loadingToastId) toast.dismiss(loadingToastId);
+      toast.success("Hotel booking removed from cart");
+    },
+    onError: () => {
+      if (loadingToastId) toast.dismiss(loadingToastId);
+      toast.error("Failed to remove hotel booking");
+    },
+  });
+  const deleteItineraryBooking = trpc.itineraryBookings.deleteBooking.useMutation({
+    onSuccess: () => {
+      if (loadingToastId) toast.dismiss(loadingToastId);
+      toast.success("Itinerary booking removed from cart");
+    },
+    onError: () => {
+      if (loadingToastId) toast.dismiss(loadingToastId);
+      toast.error("Failed to remove itinerary booking");
+    },
+  });
 
   if (!isAuthenticated) {
     return (
@@ -61,8 +82,12 @@ export default function CartPage() {
                         <div className="text-right">
                           <p className="font-bold text-foreground">₹{booking.price.toLocaleString()}</p>
                           <button
-                            onClick={() => deleteItineraryBooking.mutate({ bookingId: booking.id })}
+                            onClick={() => {
+                              loadingToastId = toast.loading("Removing from cart...");
+                              deleteItineraryBooking.mutate({ bookingId: booking.id });
+                            }}
                             className="text-red-500 hover:text-red-700 mt-2"
+                            title="Remove from cart"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -90,8 +115,12 @@ export default function CartPage() {
                         <div className="text-right">
                           <p className="font-bold text-foreground">₹{booking.totalPrice.toLocaleString()}</p>
                           <button
-                            onClick={() => deleteHotelBooking.mutate({ bookingId: booking.id })}
+                            onClick={() => {
+                              loadingToastId = toast.loading("Removing from cart...");
+                              deleteHotelBooking.mutate({ bookingId: booking.id });
+                            }}
                             className="text-red-500 hover:text-red-700 mt-2"
+                            title="Remove from cart"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>

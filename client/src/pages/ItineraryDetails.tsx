@@ -5,12 +5,27 @@ import { MapPin, Clock, Users, Star, ChevronLeft, Wifi, Utensils, Bed, Zap } fro
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function ItineraryDetails() {
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useAuth();
   const [selectedHotel, setSelectedHotel] = useState<string | null>(null);
-  const addHotelBooking = trpc.hotelBookings.addBooking.useMutation();
+  let loadingToastId: string | number | undefined;
+
+  const addHotelBooking = trpc.hotelBookings.addBooking.useMutation({
+    onSuccess: (data, variables) => {
+      if (loadingToastId) toast.dismiss(loadingToastId);
+      toast.success(`${variables.hotelName} added to cart!`);
+      setSelectedHotel(null);
+      setLocation("/cart");
+    },
+    onError: (error) => {
+      if (loadingToastId) toast.dismiss(loadingToastId);
+      toast.error(`Error: ${error.message}`);
+      setSelectedHotel(null);
+    },
+  });
 
   const itinerary = {
     title: "3-Day Classic Shimla",
@@ -255,26 +270,17 @@ export default function ItineraryDetails() {
                     className="w-full bg-primary hover:bg-primary/90"
                     onClick={() => {
                       if (!isAuthenticated) {
-                        alert("Please log in to select a hotel");
+                        toast.error("Please log in to select a hotel");
                         setLocation("/");
                         return;
                       }
                       setSelectedHotel(hotel.name);
+                      loadingToastId = toast.loading("Adding hotel to cart...");
                       addHotelBooking.mutate({
                         hotelName: hotel.name,
                         pricePerNight: hotel.pricePerNight,
                         nights: 2,
                         itineraryType: "3-day"
-                      }, {
-                        onSuccess: () => {
-                          alert(`${hotel.name} added to your cart!`);
-                          setSelectedHotel(null);
-                          setLocation("/cart");
-                        },
-                        onError: (error) => {
-                          alert(`Error: ${error.message}`);
-                          setSelectedHotel(null);
-                        }
                       });
                     }}
                     disabled={addHotelBooking.isPending || selectedHotel === hotel.name}
@@ -330,7 +336,20 @@ export default function ItineraryDetails() {
             <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
               Choose your preferred hotel and start your unforgettable journey to the Queen of the Hills.
             </p>
-            <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
+            <Button 
+              size="lg" 
+              variant="secondary" 
+              className="bg-white text-primary hover:bg-white/90"
+              onClick={() => {
+                if (!isAuthenticated) {
+                  toast.error("Please log in to book an itinerary");
+                  setLocation("/");
+                  return;
+                }
+                setLocation("/cart");
+                toast.info("Select a hotel to complete your booking");
+              }}
+            >
               Book This Itinerary
             </Button>
           </div>

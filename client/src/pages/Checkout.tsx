@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Checkout() {
   const { user, isAuthenticated } = useAuth();
@@ -27,8 +28,22 @@ export default function Checkout() {
     enabled: isAuthenticated,
   });
 
+  let loadingToastId: string | number | undefined;
+
   // Create checkout session mutation
-  const createSessionMutation = trpc.checkout.createSession.useMutation();
+  const createSessionMutation = trpc.checkout.createSession.useMutation({
+    onSuccess: (data) => {
+      if (loadingToastId) toast.dismiss(loadingToastId);
+      toast.success("Checkout session created! Redirecting to payment...");
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    },
+    onError: (error) => {
+      if (loadingToastId) toast.dismiss(loadingToastId);
+      toast.error(`Checkout failed: ${error.message}`);
+    },
+  });
 
   // Calculate totals
   const productSubtotal = cartItems.reduce((sum, item) => {
@@ -50,38 +65,27 @@ export default function Checkout() {
 
   const handleCheckout = async () => {
     if (!agreeToTerms) {
-      alert("Please agree to the terms and conditions");
+      toast.error("Please agree to the terms and conditions");
       return;
     }
 
     if (!shippingAddress.trim()) {
-      alert("Please enter a shipping address");
+      toast.error("Please enter a shipping address");
       return;
     }
 
-    createSessionMutation.mutate(
-      {
-        cartItems: cartItems.map((item) => ({
-          productId: item.productId,
-          productName: item.product?.name || "Product",
-          price: item.product?.price || 0,
-          quantity: item.quantity,
-        })),
-        hotelBookingIds: hotelBookings.map((booking) => booking.id),
-        itineraryBookingIds: itineraryBookings.map((booking) => booking.id),
-        shippingAddress,
-      },
-      {
-        onSuccess: (data) => {
-          if (data.url) {
-            window.location.href = data.url;
-          }
-        },
-        onError: (error) => {
-          alert(`Error: ${error.message}`);
-        },
-      }
-    );
+    loadingToastId = toast.loading("Processing checkout...");
+    createSessionMutation.mutate({
+      cartItems: cartItems.map((item) => ({
+        productId: item.productId,
+        productName: item.product?.name || "Product",
+        price: item.product?.price || 0,
+        quantity: item.quantity,
+      })),
+      hotelBookingIds: hotelBookings.map((booking) => booking.id),
+      itineraryBookingIds: itineraryBookings.map((booking) => booking.id),
+      shippingAddress,
+    });
   };
 
   if (!isAuthenticated) {
@@ -107,7 +111,10 @@ export default function Checkout() {
           <div className="text-center py-12">
             <h1 className="text-3xl font-bold text-foreground mb-4">Checkout</h1>
             <p className="text-muted-foreground mb-6">Your cart is empty</p>
-            <Button onClick={() => setLocation("/products")}>
+            <Button onClick={() => {
+              toast.info("Redirecting to products...");
+              setLocation("/products");
+            }}>
               Continue Shopping
             </Button>
           </div>
