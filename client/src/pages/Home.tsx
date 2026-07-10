@@ -10,7 +10,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
-import LoginModal from "@/components/LoginModal";
+import AuthForm from "@/components/AuthForm";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -24,7 +24,6 @@ import LoginModal from "@/components/LoginModal";
 export default function Home() {
   const { user, isAuthenticated, logout } = useAuth();
   const [, setLocation] = useLocation();
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
 
   const attractions = [
@@ -145,18 +144,16 @@ export default function Home() {
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
               </>
             ) : (
-              <Button size="sm" onClick={() => setIsLoginModalOpen(true)}>Login</Button>
+              <Button size="sm" onClick={() => {
+                const authSection = document.getElementById('auth-section');
+                if (authSection) {
+                  authSection.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}>Login</Button>
             )}
           </div>
         </div>
       </nav>
-
-      {/* Login Modal */}
-      <LoginModal 
-        isOpen={isLoginModalOpen} 
-        onClose={() => setIsLoginModalOpen(false)}
-        onAuthSuccess={() => window.location.reload()}
-      />
 
       {/* Hero Section */}
       <section className="pt-20 pb-12 md:pb-20 relative overflow-hidden">
@@ -191,6 +188,25 @@ export default function Home() {
       </section>
 
 
+
+      {/* Auth Form Section */}
+      {!isAuthenticated && (
+        <section id="auth-section" className="py-16 bg-gradient-to-br from-primary/5 to-secondary/5 border-b border-border">
+          <div className="container">
+            <div className="max-w-md mx-auto">
+              <div className="text-center mb-8">
+                <h2 className="text-3xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                  Join Travel Shimla
+                </h2>
+                <p className="text-muted-foreground">
+                  Create an account or sign in to explore and book your adventure
+                </p>
+              </div>
+              <AuthForm onAuthSuccess={() => window.location.reload()} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Quick Facts */}
       <section className="py-12 bg-secondary/10 border-b border-border">
