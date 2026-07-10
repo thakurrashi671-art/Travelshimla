@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -197,3 +197,36 @@ export const notificationPreferences = mysqlTable("notificationPreferences", {
 
 export type NotificationPreference = typeof notificationPreferences.$inferSelect;
 export type InsertNotificationPreference = typeof notificationPreferences.$inferInsert;
+
+
+// Favorite itineraries table for bookmarking itineraries
+export const favoriteItineraries = mysqlTable("favoriteItineraries", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  itineraryId: int("itineraryId").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  price: decimal("price", { precision: 10, scale: 2 }),
+  duration: varchar("duration", { length: 100 }),
+  imageUrl: text("imageUrl"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type FavoriteItinerary = typeof favoriteItineraries.$inferSelect;
+export type InsertFavoriteItinerary = typeof favoriteItineraries.$inferInsert;
+
+// Favorite hotels table for bookmarking hotels
+export const favoriteHotels = mysqlTable("favoriteHotels", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  hotelId: int("hotelId").notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  location: varchar("location", { length: 255 }),
+  pricePerNight: decimal("pricePerNight", { precision: 10, scale: 2 }),
+  rating: decimal("rating", { precision: 3, scale: 1 }),
+  imageUrl: text("imageUrl"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type FavoriteHotel = typeof favoriteHotels.$inferSelect;
+export type InsertFavoriteHotel = typeof favoriteHotels.$inferInsert;

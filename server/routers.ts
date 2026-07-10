@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
-import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled } from "./db";
+import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel } from "./db";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -628,7 +628,129 @@ export const appRouter = router({
           throw new Error(error instanceof Error ? error.message : "Failed to delete itinerary booking");
         }
       }),
+    }),
+
+  favorites: router({
+    itinerary: router({
+      add: publicProcedure
+        .input(z.object({
+          itineraryId: z.number(),
+          title: z.string(),
+          description: z.string().optional(),
+          price: z.number().optional(),
+          duration: z.string().optional(),
+          imageUrl: z.string().optional(),
+        }))
+        .mutation(async ({ ctx, input }) => {
+          if (!ctx.user) throw new Error("Not authenticated");
+          try {
+            const result = await addFavoriteItinerary(ctx.user.id, {
+              userId: ctx.user.id,
+              itineraryId: input.itineraryId,
+              title: input.title,
+              description: input.description,
+              price: input.price ? String(input.price) : undefined,
+              duration: input.duration,
+              imageUrl: input.imageUrl,
+            });
+            return { success: true, data: result };
+          } catch (error) {
+            console.error("Add favorite itinerary error:", error);
+            throw new Error("Failed to add favorite itinerary");
+          }
+        }),
+      list: publicProcedure.query(async ({ ctx }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          return await getFavoriteItineraries(ctx.user.id);
+        } catch (error) {
+          console.error("Get favorite itineraries error:", error);
+          throw new Error("Failed to fetch favorite itineraries");
+        }
+      }),
+      remove: publicProcedure
+        .input(z.object({ itineraryId: z.number() }))
+        .mutation(async ({ ctx, input }) => {
+          if (!ctx.user) throw new Error("Not authenticated");
+          try {
+            await removeFavoriteItinerary(ctx.user.id, input.itineraryId);
+            return { success: true };
+          } catch (error) {
+            console.error("Remove favorite itinerary error:", error);
+            throw new Error("Failed to remove favorite itinerary");
+          }
+        }),
+      isFavorite: publicProcedure
+        .input(z.object({ itineraryId: z.number() }))
+        .query(async ({ ctx, input }) => {
+          if (!ctx.user) return false;
+          try {
+            return await isFavoriteItinerary(ctx.user.id, input.itineraryId);
+          } catch (error) {
+            return false;
+          }
+        }),
+    }),
+    hotel: router({
+      add: publicProcedure
+        .input(z.object({
+          hotelId: z.number(),
+          name: z.string(),
+          location: z.string().optional(),
+          pricePerNight: z.number().optional(),
+          rating: z.number().optional(),
+          imageUrl: z.string().optional(),
+        }))
+        .mutation(async ({ ctx, input }) => {
+          if (!ctx.user) throw new Error("Not authenticated");
+          try {
+            const result = await addFavoriteHotel(ctx.user.id, {
+              userId: ctx.user.id,
+              hotelId: input.hotelId,
+              name: input.name,
+              location: input.location,
+              pricePerNight: input.pricePerNight ? String(input.pricePerNight) : undefined,
+              rating: input.rating ? String(input.rating) : undefined,
+              imageUrl: input.imageUrl,
+            });
+            return { success: true, data: result };
+          } catch (error) {
+            console.error("Add favorite hotel error:", error);
+            throw new Error("Failed to add favorite hotel");
+          }
+        }),
+      list: publicProcedure.query(async ({ ctx }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          return await getFavoriteHotels(ctx.user.id);
+        } catch (error) {
+          console.error("Get favorite hotels error:", error);
+          throw new Error("Failed to fetch favorite hotels");
+        }
+      }),
+      remove: publicProcedure
+        .input(z.object({ hotelId: z.number() }))
+        .mutation(async ({ ctx, input }) => {
+          if (!ctx.user) throw new Error("Not authenticated");
+          try {
+            await removeFavoriteHotel(ctx.user.id, input.hotelId);
+            return { success: true };
+          } catch (error) {
+            console.error("Remove favorite hotel error:", error);
+            throw new Error("Failed to remove favorite hotel");
+          }
+        }),
+      isFavorite: publicProcedure
+        .input(z.object({ hotelId: z.number() }))
+        .query(async ({ ctx, input }) => {
+          if (!ctx.user) return false;
+          try {
+            return await isFavoriteHotel(ctx.user.id, input.hotelId);
+          } catch (error) {
+            return false;
+          }
+        }),
+    }),
   }),
 });
-
 export type AppRouter = typeof appRouter;

@@ -6,6 +6,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 import { toast } from "sonner";
+import SaveToFavoritesButton from "@/components/SaveToFavoritesButton";
 
 export default function ItineraryDetails() {
   const [, setLocation] = useLocation();
@@ -165,9 +166,20 @@ export default function ItineraryDetails() {
                   <span className="text-foreground font-semibold">{itinerary.price}</span>
                 </div>
               </div>
-              <Button className="bg-primary hover:bg-primary/90 text-white" onClick={() => setSelectedHotel("Budget Comfort Stay")}>
-                Select Hotel
-              </Button>
+              <div className="flex gap-3">
+                <Button className="bg-primary hover:bg-primary/90 text-white" onClick={() => setSelectedHotel("Budget Comfort Stay")}>
+                  Select Hotel
+                </Button>
+                <SaveToFavoritesButton
+                  type="itinerary"
+                  id={1}
+                  title={itinerary.title}
+                  description={itinerary.description}
+                  price={8999}
+                  duration={itinerary.duration}
+                  imageUrl="/shimla-hero.jpg"
+                />
+              </div>
             </div>
           </div>
         </section>

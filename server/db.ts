@@ -1,6 +1,6 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import { and, eq, desc } from "drizzle-orm";
-import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference, favoriteItineraries, InsertFavoriteItinerary, FavoriteItinerary, favoriteHotels, InsertFavoriteHotel, FavoriteHotel } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -637,4 +637,107 @@ export async function isNotificationTypeEnabled(userId: number, type: string): P
   if (!key) return true;
   
   return (prefs[key] as number) === 1;
+}
+
+
+// Favorite Itineraries Functions
+export async function addFavoriteItinerary(userId: number, itinerary: InsertFavoriteItinerary): Promise<FavoriteItinerary> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  // Check if already favorited
+  const existing = await db.select().from(favoriteItineraries)
+    .where(and(eq(favoriteItineraries.userId, userId), eq(favoriteItineraries.itineraryId, itinerary.itineraryId)))
+    .limit(1);
+  
+  if (existing.length > 0) {
+    return existing[0];
+  }
+  
+  await db.insert(favoriteItineraries).values({
+    ...itinerary,
+    userId,
+  });
+  
+  const created = await db.select().from(favoriteItineraries)
+    .where(and(eq(favoriteItineraries.userId, userId), eq(favoriteItineraries.itineraryId, itinerary.itineraryId)))
+    .limit(1);
+  
+  if (!created[0]) throw new Error("Failed to add favorite itinerary");
+  return created[0];
+}
+
+export async function getFavoriteItineraries(userId: number): Promise<FavoriteItinerary[]> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.select().from(favoriteItineraries)
+    .where(eq(favoriteItineraries.userId, userId))
+    .orderBy(desc(favoriteItineraries.createdAt));
+}
+
+export async function removeFavoriteItinerary(userId: number, itineraryId: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(favoriteItineraries)
+    .where(and(eq(favoriteItineraries.userId, userId), eq(favoriteItineraries.itineraryId, itineraryId)));
+}
+
+export async function isFavoriteItinerary(userId: number, itineraryId: number): Promise<boolean> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(favoriteItineraries)
+    .where(and(eq(favoriteItineraries.userId, userId), eq(favoriteItineraries.itineraryId, itineraryId)))
+    .limit(1);
+  return result.length > 0;
+}
+
+// Favorite Hotels Functions
+export async function addFavoriteHotel(userId: number, hotel: InsertFavoriteHotel): Promise<FavoriteHotel> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  // Check if already favorited
+  const existing = await db.select().from(favoriteHotels)
+    .where(and(eq(favoriteHotels.userId, userId), eq(favoriteHotels.hotelId, hotel.hotelId)))
+    .limit(1);
+  
+  if (existing.length > 0) {
+    return existing[0];
+  }
+  
+  await db.insert(favoriteHotels).values({
+    ...hotel,
+    userId,
+  });
+  
+  const created = await db.select().from(favoriteHotels)
+    .where(and(eq(favoriteHotels.userId, userId), eq(favoriteHotels.hotelId, hotel.hotelId)))
+    .limit(1);
+  
+  if (!created[0]) throw new Error("Failed to add favorite hotel");
+  return created[0];
+}
+
+export async function getFavoriteHotels(userId: number): Promise<FavoriteHotel[]> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.select().from(favoriteHotels)
+    .where(eq(favoriteHotels.userId, userId))
+    .orderBy(desc(favoriteHotels.createdAt));
+}
+
+export async function removeFavoriteHotel(userId: number, hotelId: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(favoriteHotels)
+    .where(and(eq(favoriteHotels.userId, userId), eq(favoriteHotels.hotelId, hotelId)));
+}
+
+export async function isFavoriteHotel(userId: number, hotelId: number): Promise<boolean> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(favoriteHotels)
+    .where(and(eq(favoriteHotels.userId, userId), eq(favoriteHotels.hotelId, hotelId)))
+    .limit(1);
+  return result.length > 0;
 }
