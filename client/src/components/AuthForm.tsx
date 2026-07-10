@@ -25,13 +25,8 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email || !password) {
+    if (!email || !password || !phone) {
       toast.error("Please fill in all required fields");
-      return;
-    }
-
-    if (isSignUp && !phone) {
-      toast.error("Phone number is required for sign up");
       return;
     }
 
@@ -48,7 +43,7 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
     }
 
     // Basic phone validation (10-15 digits)
-    if (isSignUp && phone) {
+    if (phone) {
       const phoneRegex = /^\d{10,15}$/;
       if (!phoneRegex.test(phone.replace(/\D/g, ""))) {
         toast.error("Please enter a valid phone number (10-15 digits)");
@@ -75,9 +70,11 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
         const result = await loginMutation.mutateAsync({
           email,
           password,
+          phone,
         });
         toast.success(result.message);
         setEmail("");
+        setPhone("");
         setPassword("");
         onAuthSuccess?.();
       }
@@ -140,25 +137,23 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
           </div>
         )}
 
-        {/* Phone Field (Sign Up Only) */}
-        {isSignUp && (
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Phone Number
-            </label>
-            <div className="relative">
-              <Phone className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" />
-              <Input
-                type="tel"
-                placeholder="+91 98765 43210"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="pl-10"
-                disabled={isLoading}
-              />
-            </div>
+        {/* Phone Field */}
+        <div>
+          <label className="block text-sm font-medium text-foreground mb-2">
+            Phone Number
+          </label>
+          <div className="relative">
+            <Phone className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" />
+            <Input
+              type="tel"
+              placeholder="+91 98765 43210"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="pl-10"
+              disabled={isLoading}
+            />
           </div>
-        )}
+        </div>
 
         {/* Password Field */}
         <div>

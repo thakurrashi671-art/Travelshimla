@@ -130,6 +130,7 @@ export const appRouter = router({
       .input(z.object({
         email: z.string().email("Valid email is required"),
         password: z.string().min(1, "Password is required"),
+        phone: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
         try {
