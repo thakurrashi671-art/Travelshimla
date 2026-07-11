@@ -355,33 +355,6 @@ export default function KufriDetails() {
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="py-16 bg-muted/30">
-        <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
-            Location on Map
-          </h2>
-          <div className="h-96 rounded-lg overflow-hidden border border-border shadow-lg">
-            <MapView
-              initialCenter={{ lat: 31.1975, lng: 77.2500 }}
-              initialZoom={14}
-              onMapReady={(map) => {
-                try {
-                  if (window.google?.maps?.Marker) {
-                    new window.google.maps.Marker({
-                      map,
-                      position: { lat: 31.1975, lng: 77.2500 },
-                      title: "Kufri",
-                    });
-                  }
-                } catch (error) {
-                  console.error("Error creating marker:", error);
-                }
-              }}
-            />
-          </div>
-        </div>
-      </section>
 
       {/* Visiting Information */}
       <section className="py-16">

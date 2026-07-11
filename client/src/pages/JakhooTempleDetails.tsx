@@ -251,33 +251,6 @@ export default function JakhooTempleDetails() {
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
-            Location on Map
-          </h2>
-          <div className="h-96 rounded-lg overflow-hidden border border-border shadow-lg">
-            <MapView
-              initialCenter={{ lat: 31.8061, lng: 77.1675 }}
-              initialZoom={14}
-              onMapReady={(map) => {
-                try {
-                  if (window.google?.maps?.Marker) {
-                    new window.google.maps.Marker({
-                      map,
-                      position: { lat: 31.8061, lng: 77.1675 },
-                      title: "Jakhoo Temple",
-                    });
-                  }
-                } catch (error) {
-                  console.error("Error creating marker:", error);
-                }
-              }}
-            />
-          </div>
-        </div>
-      </section>
 
       {/* Visitor Information */}
       <section className="py-20 bg-muted/30">
