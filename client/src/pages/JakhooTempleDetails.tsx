@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import { ChevronLeft, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils } from "lucide-react";
-import { useRef } from "react";
 import { MapView } from "@/components/Map";
 
 export default function JakhooTempleDetails() {
@@ -253,11 +252,17 @@ export default function JakhooTempleDetails() {
               initialCenter={{ lat: 31.8061, lng: 77.1675 }}
               initialZoom={14}
               onMapReady={(map) => {
-                new google.maps.marker.AdvancedMarkerElement({
-                  map,
-                  position: { lat: 31.8061, lng: 77.1675 },
-                  title: "Jakhoo Temple",
-                });
+                try {
+                  if (window.google?.maps?.Marker) {
+                    new window.google.maps.Marker({
+                      map,
+                      position: { lat: 31.8061, lng: 77.1675 },
+                      title: "Jakhoo Temple",
+                    });
+                  }
+                } catch (error) {
+                  console.error("Error creating marker:", error);
+                }
               }}
             />
           </div>

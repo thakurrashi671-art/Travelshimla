@@ -2,7 +2,6 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, ShoppingBag, Utensils } from "lucide-react";
-import { useRef } from "react";
 import { MapView } from "@/components/Map";
 
 export default function TheRidgeDetails() {
@@ -304,11 +303,17 @@ export default function TheRidgeDetails() {
               initialCenter={{ lat: 31.7975, lng: 77.1800 }}
               initialZoom={14}
               onMapReady={(map) => {
-                new google.maps.marker.AdvancedMarkerElement({
-                  map,
-                  position: { lat: 31.7975, lng: 77.1800 },
-                  title: "The Ridge",
-                });
+                try {
+                  if (window.google?.maps?.Marker) {
+                    new window.google.maps.Marker({
+                      map,
+                      position: { lat: 31.7975, lng: 77.1800 },
+                      title: "The Ridge",
+                    });
+                  }
+                } catch (error) {
+                  console.error("Error creating marker:", error);
+                }
               }}
             />
           </div>

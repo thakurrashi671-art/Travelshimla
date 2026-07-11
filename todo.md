@@ -18,6 +18,7 @@
 ## In Progress
 - [ ] Email confirmation system for new sign-ups
 - [ ] User dashboard to view saved preferences
+- [ ] Create Chajohli/Bhutti attraction page with Google Maps
 
 ## Recently Completed
 - [x] Removed sign-up form and all associated triggers from homepage
@@ -94,3 +95,11 @@
 - [x] Add authentication and authorization checks
 - [x] Implement toast notifications for user feedback
 - [x] All 35 tests passing
+
+## Google Maps Integration (Completed)
+- [x] Add Google Maps to Kufri details page with location marker
+- [x] Add Google Maps to The Ridge details page with location marker
+- [x] Add Google Maps to Jakhoo Temple details page with location marker
+- [x] Add Google Maps to Christ Church details page with location marker
+- [x] Interactive maps with zoom controls and location markers
+- [x] All 35 tests passing with no breaking changes
