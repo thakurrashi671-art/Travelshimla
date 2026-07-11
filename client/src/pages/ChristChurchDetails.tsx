@@ -2,6 +2,8 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, Info } from "lucide-react";
+import { useRef } from "react";
+import { MapView } from "@/components/Map";
 
 export default function ChristChurchDetails() {
   const [, navigate] = useLocation();
@@ -218,6 +220,28 @@ export default function ChristChurchDetails() {
                 </div>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-16 bg-muted/30">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+            Location on Map
+          </h2>
+          <div className="h-96 rounded-lg overflow-hidden border border-border shadow-lg">
+            <MapView
+              initialCenter={{ lat: 31.7975, lng: 77.1800 }}
+              initialZoom={14}
+              onMapReady={(map) => {
+                new google.maps.marker.AdvancedMarkerElement({
+                  map,
+                  position: { lat: 31.7975, lng: 77.1800 },
+                  title: "Christ Church",
+                });
+              }}
+            />
           </div>
         </div>
       </section>

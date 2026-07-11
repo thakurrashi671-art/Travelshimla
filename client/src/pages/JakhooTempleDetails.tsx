@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import { ChevronLeft, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils } from "lucide-react";
+import { useRef } from "react";
+import { MapView } from "@/components/Map";
 
 export default function JakhooTempleDetails() {
   const [, setLocation] = useLocation();
@@ -236,6 +238,28 @@ export default function JakhooTempleDetails() {
                 <li>• Sunset: 4-6 PM</li>
               </ul>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-20 bg-muted/30">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+            Location on Map
+          </h2>
+          <div className="h-96 rounded-lg overflow-hidden border border-border shadow-lg">
+            <MapView
+              initialCenter={{ lat: 31.8061, lng: 77.1675 }}
+              initialZoom={14}
+              onMapReady={(map) => {
+                new google.maps.marker.AdvancedMarkerElement({
+                  map,
+                  position: { lat: 31.8061, lng: 77.1675 },
+                  title: "Jakhoo Temple",
+                });
+              }}
+            />
           </div>
         </div>
       </section>
