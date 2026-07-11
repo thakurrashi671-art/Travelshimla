@@ -84,3 +84,13 @@
 - [x] Integrate notifications into key user flows (cart, checkout, booking)
 - [x] Write tests for notification system (9 tests passing)
 - [x] Verify end-to-end notification flow
+
+## Save to Favorites Feature (Completed)
+- [x] Create favoriteItineraries and favoriteHotels database tables
+- [x] Add tRPC procedures for favorites (add, list, remove, isFavorite)
+- [x] Create SaveToFavoritesButton component with Heart icon
+- [x] Integrate favorites button into ItineraryDetails page
+- [x] Create dedicated Favorites page to view and manage saved items
+- [x] Add authentication and authorization checks
+- [x] Implement toast notifications for user feedback
+- [x] All 35 tests passing
