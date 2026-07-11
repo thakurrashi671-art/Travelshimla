@@ -4,6 +4,10 @@ import { useLocation } from "wouter";
 import { ChevronLeft, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils } from "lucide-react";
 import { MapView } from "@/components/Map";
 
+const openGoogleMaps = (name: string, lat: number, lng: number) => {
+  window.open(`https://www.google.com/maps/search/${name}/@${lat},${lng},14z`, '_blank');
+};
+
 export default function JakhooTempleDetails() {
   const [, setLocation] = useLocation();
 
@@ -48,6 +52,12 @@ export default function JakhooTempleDetails() {
             <p className="text-lg text-white/80 mb-8 max-w-xl">
               Experience spiritual tranquility at the highest temple in Shimla, dedicated to Lord Hanuman, with breathtaking panoramic views of the Himalayas.
             </p>
+            <Button
+              onClick={() => openGoogleMaps('Jakhoo+Temple+Shimla', 31.8061, 77.1675)}
+              className="bg-white text-primary hover:bg-white/90"
+            >
+              Get Directions
+            </Button>
           </div>
         </div>
       </section>

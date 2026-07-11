@@ -4,6 +4,10 @@ import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, Info } from "lucide-react";
 import { MapView } from "@/components/Map";
 
+const openGoogleMaps = (name: string, lat: number, lng: number) => {
+  window.open(`https://www.google.com/maps/search/${name}/@${lat},${lng},14z`, '_blank');
+};
+
 export default function ChristChurchDetails() {
   const [, navigate] = useLocation();
 
@@ -139,7 +143,7 @@ export default function ChristChurchDetails() {
             <div className="flex gap-4 flex-wrap">
               <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-lg">
                 <MapPin className="w-5 h-5 text-white" />
-                <span className="text-white">The Ridge, Shimla</span>
+                <span className="text-white">City Center</span>
               </div>
               <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-lg">
                 <Clock className="w-5 h-5 text-white" />
@@ -149,6 +153,12 @@ export default function ChristChurchDetails() {
                 <Users className="w-5 h-5 text-white" />
                 <span className="text-white">Free Entry</span>
               </div>
+              <Button
+                onClick={() => openGoogleMaps('Christ+Church+Shimla', 31.7975, 77.1800)}
+                className="bg-white text-primary hover:bg-white/90"
+              >
+                Get Directions
+              </Button>
             </div>
           </div>
         </div>

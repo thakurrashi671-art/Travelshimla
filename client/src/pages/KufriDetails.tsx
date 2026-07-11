@@ -231,6 +231,12 @@ export default function KufriDetails() {
                 <Zap className="w-5 h-5 text-white" />
                 <span className="text-white">Adventure Hub</span>
               </div>
+              <Button
+                onClick={() => window.open('https://www.google.com/maps/search/Kufri+Shimla/@31.1975,77.2500,14z', '_blank')}
+                className="bg-white text-primary hover:bg-white/90"
+              >
+                Get Directions
+              </Button>
             </div>
           </div>
         </div>
