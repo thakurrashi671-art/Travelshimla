@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Auth from "./pages/Auth";
 
 import ItineraryDetails from "./pages/ItineraryDetails";
 import JakhooTempleDetails from "./pages/JakhooTempleDetails";
@@ -27,6 +28,7 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/auth"} component={Auth} />
 
       <Route path={"/itinerary/3-day-classic"} component={ItineraryDetails} />
       <Route path={"/attraction/jakhoo-temple"} component={JakhooTempleDetails} />

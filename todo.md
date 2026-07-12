@@ -18,12 +18,14 @@
 ## In Progress
 - [ ] Create Chajohli/Bhutti attraction page with Google Maps
 
-## Authentication System (Removed)
-- [x] Removed AuthForm component from Home.tsx
-- [x] Removed useAuth hook and authentication state from Home.tsx
-- [x] Removed login/logout buttons from navigation
-- [x] Removed NotificationCenter from authenticated users section
-- [x] Removed auth form section from homepage
+## Authentication System (Re-implemented with Dedicated Page)
+- [x] Created dedicated Auth.tsx page for login and registration
+- [x] Added /auth route to App.tsx
+- [x] Added Login button to Home.tsx navigation
+- [x] Login button navigates to /auth page
+- [x] Authenticated users see Welcome message, Notification Center, and Logout button
+- [x] Inline form validation on Auth page (email, phone, name)
+- [x] Loading spinner and success messages on Auth page
 - [x] All 35 tests passing
 
 ## Recently Completed

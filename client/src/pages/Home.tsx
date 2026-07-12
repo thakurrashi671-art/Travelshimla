@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
 import { useLocation } from "wouter";
+import { useAuth } from "@/_core/hooks/useAuth";
+import NotificationCenter from "@/components/NotificationCenter";
 import { SEO } from "@/components/SEO";
 
 /**
@@ -15,6 +17,7 @@ import { SEO } from "@/components/SEO";
 
 export default function Home() {
   const [, setLocation] = useLocation();
+  const { user, isAuthenticated, logout } = useAuth();
 
 
   const attractions = [
@@ -145,7 +148,17 @@ export default function Home() {
             <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
-          <div className="flex items-center gap-4"></div>
+          <div className="flex items-center gap-4">
+            {isAuthenticated ? (
+              <>
+                <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>
+                <NotificationCenter />
+                <Button variant="outline" onClick={logout} size="sm">Logout</Button>
+              </>
+            ) : (
+              <Button size="sm" onClick={() => setLocation("/auth")}>Login</Button>
+            )}
+          </div>
         </div>
       </nav>
 
