@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone, Loader2, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 
@@ -16,6 +16,8 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
   const [name, setName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
 
   const loginMutation = trpc.emailAuth.login.useMutation();
   const signupMutation = trpc.emailAuth.signup.useMutation();
@@ -58,21 +60,33 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
           password: "", // Empty password for passwordless auth
           name,
         });
+        setSuccessMessage(result.message);
+        setShowSuccess(true);
         toast.success(result.message);
-        setEmail("");
-        setPhone("");
-        setName("");
-        setIsSignUp(false);
+        // Reset form after 2 seconds
+        setTimeout(() => {
+          setEmail("");
+          setPhone("");
+          setName("");
+          setIsSignUp(false);
+          setShowSuccess(false);
+        }, 2000);
       } else {
         const result = await loginMutation.mutateAsync({
           email,
           phone,
           password: "", // Empty password for passwordless auth
         });
+        setSuccessMessage(result.message);
+        setShowSuccess(true);
         toast.success(result.message);
-        setEmail("");
-        setPhone("");
-        onAuthSuccess?.();
+        // Call success callback after 2 seconds
+        setTimeout(() => {
+          setEmail("");
+          setPhone("");
+          setShowSuccess(false);
+          onAuthSuccess?.();
+        }, 2000);
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Authentication failed";
@@ -151,13 +165,26 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
           </div>
         )}
 
+        {/* Success Message */}
+        {showSuccess && (
+          <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
+            <div className="flex-1">
+              <p className="text-sm font-medium text-green-800">{successMessage}</p>
+            </div>
+          </div>
+        )}
+
         {/* Submit Button */}
         <Button
           type="submit"
           size="lg"
           className="w-full bg-primary hover:bg-primary/90 text-white font-semibold"
-          disabled={isLoading}
+          disabled={isLoading || showSuccess}
         >
+          {isLoading && (
+            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+          )}
           {isLoading
             ? isSignUp
               ? "Creating Account..."
