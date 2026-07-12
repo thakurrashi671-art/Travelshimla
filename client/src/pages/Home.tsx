@@ -39,7 +39,7 @@ export default function Home() {
     {
       name: "Jakhoo Temple",
       description: "The highest point in Shimla at 2,438 meters, offering panoramic views of the Himalayas and dedicated to Lord Hanuman.",
-      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-QkA45HBnd4Re2WCHGRxCjT.webp",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-nature-section-QQkrWUxKfq4PMusz7BQVSF.webp",
       altitude: "2438m",
       visitTime: "2-3 hours",
       route: "/attraction/jakhoo-temple"
@@ -47,7 +47,7 @@ export default function Home() {
     {
       name: "The Ridge",
       description: "The heart of Shimla's social life, this open plaza offers stunning views and is surrounded by colonial architecture and shops.",
-      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-nature-section-QQkrWUxKfq4PMusz7BQVSF.webp",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-QkA45HBnd4Re2WCHGRxCjT.webp",
       altitude: "2200m",
       visitTime: "2-3 hours",
       route: "/attraction/the-ridge"
