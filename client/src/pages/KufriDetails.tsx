@@ -2,6 +2,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Mountain, Zap, Trees } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 
 export default function KufriDetails() {
@@ -181,6 +182,20 @@ export default function KufriDetails() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title="Kufri - Adventure Hub Near Shimla"
+        description="Explore Kufri, Shimla's adventure paradise. Enjoy horse riding, skiing, yak rides, and stunning Himalayan views at this popular hill station destination."
+        keywords="Kufri Shimla, Kufri adventure, horse riding Kufri, skiing Shimla, Himalayan views, Kufri tourism"
+        canonicalPath="/attractions/kufri"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "TouristAttraction",
+          "name": "Kufri",
+          "description": "Adventure hub near Shimla with horse riding, skiing, and Himalayan views",
+          "address": { "@type": "PostalAddress", "addressLocality": "Kufri", "addressRegion": "Himachal Pradesh", "addressCountry": "IN" },
+          "geo": { "@type": "GeoCoordinates", "latitude": 31.1975, "longitude": 77.2500 }
+        }}
+      />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
         <div className="container flex items-center justify-between py-4">
@@ -203,7 +218,7 @@ export default function KufriDetails() {
         <div className="absolute inset-0 z-0">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-QkA45HBnd4Re2WCHGRxCjT.webp"
-            alt="Kufri"
+            alt="Kufri adventure hub near Shimla with snow-capped Himalayan peaks and lush green forests"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/40" />

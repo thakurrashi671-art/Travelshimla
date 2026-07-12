@@ -2,6 +2,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, Info } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 export default function ChristChurchDetails() {
   const [, navigate] = useLocation();
@@ -99,6 +100,21 @@ export default function ChristChurchDetails() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title="Christ Church - Historic Neo-Gothic Church in Shimla"
+        description="Explore Christ Church, Shimla's iconic neo-Gothic landmark built in 1857. Admire stunning stained glass windows, Victorian architecture, and panoramic hill views."
+        keywords="Christ Church Shimla, neo-Gothic church India, Shimla landmarks, colonial architecture, stained glass windows Shimla"
+        canonicalPath="/attractions/christ-church"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "Church",
+          "name": "Christ Church",
+          "description": "Historic neo-Gothic church built in 1857, one of Shimla's most iconic landmarks",
+          "address": { "@type": "PostalAddress", "addressLocality": "Shimla", "addressRegion": "Himachal Pradesh", "addressCountry": "IN" },
+          "geo": { "@type": "GeoCoordinates", "latitude": 31.7975, "longitude": 77.1800 },
+          "foundingDate": "1857"
+        }}
+      />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
         <div className="container flex items-center justify-between py-4">
@@ -121,7 +137,7 @@ export default function ChristChurchDetails() {
         <div className="absolute inset-0 z-0">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-attractions-banner-dMwj6irVuGAoEYXgyi82Fx.webp"
-            alt="Christ Church"
+            alt="Christ Church Shimla - stunning neo-Gothic church built in 1857 with stained glass windows and Victorian architecture"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/40" />

@@ -7,6 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 import { toast } from "sonner";
 import SaveToFavoritesButton from "@/components/SaveToFavoritesButton";
+import { SEO } from "@/components/SEO";
 
 export default function ItineraryDetails() {
   const [, setLocation] = useLocation();
@@ -126,6 +127,12 @@ export default function ItineraryDetails() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title="Shimla Itineraries - Curated Travel Plans"
+        description="Browse curated Shimla travel itineraries with hotel options, daily activities, and expert recommendations for the perfect hill station vacation."
+        keywords="Shimla itinerary, Shimla travel plan, Shimla vacation package, hill station trip, Shimla tour guide"
+        canonicalPath="/itineraries"
+      />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
         <div className="container flex items-center justify-between py-4">

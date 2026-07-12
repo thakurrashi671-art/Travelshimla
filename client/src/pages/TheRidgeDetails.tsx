@@ -2,6 +2,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, ShoppingBag, Utensils } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 export default function TheRidgeDetails() {
   const [, navigate] = useLocation();
@@ -147,6 +148,21 @@ export default function TheRidgeDetails() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title="The Ridge - Heart of Shimla"
+        description="Visit The Ridge, Shimla's iconic open plaza with panoramic Himalayan views, colonial architecture, vibrant culture, and free entry year-round."
+        keywords="The Ridge Shimla, Shimla city center, colonial architecture Shimla, panoramic views Shimla, free attractions Shimla"
+        canonicalPath="/attractions/the-ridge"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "TouristAttraction",
+          "name": "The Ridge",
+          "description": "Historic open plaza at the heart of Shimla with panoramic Himalayan views",
+          "address": { "@type": "PostalAddress", "addressLocality": "Shimla", "addressRegion": "Himachal Pradesh", "addressCountry": "IN" },
+          "geo": { "@type": "GeoCoordinates", "latitude": 31.7975, "longitude": 77.1800 },
+          "isAccessibleForFree": true
+        }}
+      />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
         <div className="container flex items-center justify-between py-4">
@@ -169,7 +185,7 @@ export default function TheRidgeDetails() {
         <div className="absolute inset-0 z-0">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-nature-section-QQkrWUxKfq4PMusz7BQVSF.webp"
-            alt="The Ridge Shimla"
+            alt="The Ridge Shimla - historic open plaza with panoramic mountain views and colonial architecture"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/40" />

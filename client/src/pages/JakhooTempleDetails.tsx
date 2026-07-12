@@ -2,12 +2,27 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import { ChevronLeft, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 export default function JakhooTempleDetails() {
   const [, setLocation] = useLocation();
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title="Jakhoo Temple - Highest Point in Shimla"
+        description="Visit Jakhoo Temple, the highest point in Shimla at 2,455m. Famous for its 108-foot Hanuman statue, panoramic views, and spiritual significance."
+        keywords="Jakhoo Temple Shimla, Hanuman statue Shimla, highest point Shimla, Shimla temples, spiritual tourism Shimla"
+        canonicalPath="/attractions/jakhoo-temple"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "HinduTemple",
+          "name": "Jakhoo Temple",
+          "description": "Ancient temple dedicated to Lord Hanuman at the highest point in Shimla",
+          "address": { "@type": "PostalAddress", "addressLocality": "Shimla", "addressRegion": "Himachal Pradesh", "addressCountry": "IN" },
+          "geo": { "@type": "GeoCoordinates", "latitude": 31.8061, "longitude": 77.1675 }
+        }}
+      />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
         <div className="container flex items-center justify-between py-4">
@@ -32,7 +47,7 @@ export default function JakhooTempleDetails() {
         <div className="absolute inset-0 z-0">
           <img
             src="/manus-storage/jakhoo-temple-video-frame_988bee94.jpg"
-            alt="Jakhoo Temple"
+            alt="Jakhoo Temple Shimla - ancient Hindu temple with 108-foot Hanuman statue at the highest point in Shimla"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/40"></div>
@@ -102,7 +117,7 @@ export default function JakhooTempleDetails() {
             <div>
               <img
                 src="/manus-storage/jakhoo-temple-video-frame_988bee94.jpg"
-                alt="Jakhoo Temple view"
+                alt="Panoramic view from Jakhoo Temple showing Shimla city and surrounding Himalayan mountains"
                 className="rounded-lg shadow-lg w-full h-96 object-cover"
               />
             </div>

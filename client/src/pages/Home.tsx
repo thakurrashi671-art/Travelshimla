@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
 import AuthForm from "@/components/AuthForm";
+import { SEO } from "@/components/SEO";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -124,6 +125,24 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title="Shimla Travel Guide - Attractions, Itineraries & Hotels"
+        description="Plan your perfect Shimla trip with curated itineraries, top attractions like The Ridge, Jakhoo Temple, and Kufri, hotel bookings, and expert travel tips for India's Queen of Hills."
+        keywords="Shimla travel guide, Shimla attractions, Shimla itineraries, Shimla hotels, Himachal Pradesh tourism, hill station India, The Ridge Shimla, Jakhoo Temple"
+        canonicalPath="/"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "TravelAgency",
+          "name": "Travel Shimla",
+          "description": "Your ultimate guide to exploring Shimla, India's Queen of Hills",
+          "url": "https://shimlaguide.click",
+          "areaServed": {
+            "@type": "Place",
+            "name": "Shimla, Himachal Pradesh, India"
+          },
+          "sameAs": []
+        }}
+      />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
         <div className="container flex items-center justify-between py-4">
@@ -160,7 +179,7 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-NicZ3tb6fG7jcPYgRrChMG.png"
-            alt="Shimla landscape"
+            alt="Panoramic view of Shimla hill station nestled in the Himalayas with colonial architecture and lush green mountains"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/30"></div>
