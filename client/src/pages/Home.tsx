@@ -126,7 +126,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="Shimla Travel Guide - Attractions, Itineraries & Hotels"
+        title="Shimla Travel Guide - Attractions & Hotels"
         description="Plan your perfect Shimla trip with curated itineraries, top attractions like The Ridge, Jakhoo Temple, and Kufri, hotel bookings, and expert travel tips for India's Queen of Hills."
         keywords="Shimla travel guide, Shimla attractions, Shimla itineraries, Shimla hotels, Himachal Pradesh tourism, hill station India, The Ridge Shimla, Jakhoo Temple"
         canonicalPath="/"
