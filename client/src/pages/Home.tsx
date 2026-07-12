@@ -2,9 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
 import { useLocation } from "wouter";
-import { useAuth } from "@/_core/hooks/useAuth";
-import NotificationCenter from "@/components/NotificationCenter";
-import AuthForm from "@/components/AuthForm";
 import { SEO } from "@/components/SEO";
 
 /**
@@ -17,7 +14,6 @@ import { SEO } from "@/components/SEO";
  */
 
 export default function Home() {
-  const { user, isAuthenticated, logout } = useAuth();
   const [, setLocation] = useLocation();
 
 
@@ -149,22 +145,7 @@ export default function Home() {
             <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
-          <div className="flex items-center gap-4">
-            {isAuthenticated ? (
-              <>
-                <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>
-                <NotificationCenter />
-                <Button variant="outline" onClick={logout} size="sm">Logout</Button>
-              </>
-            ) : (
-              <Button size="sm" onClick={() => {
-                const authSection = document.getElementById('auth-section');
-                if (authSection) {
-                  authSection.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}>Login</Button>
-            )}
-          </div>
+          <div className="flex items-center gap-4"></div>
         </div>
       </nav>
 
@@ -202,24 +183,7 @@ export default function Home() {
 
 
 
-      {/* Auth Form Section */}
-      {!isAuthenticated && (
-        <section id="auth-section" className="py-16 bg-gradient-to-br from-primary/5 to-secondary/5 border-b border-border">
-          <div className="container">
-            <div className="max-w-md mx-auto">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
-                  Join Travel Shimla
-                </h2>
-                <p className="text-muted-foreground">
-                  Create an account or sign in to explore and book your adventure
-                </p>
-              </div>
-              <AuthForm onAuthSuccess={() => window.location.reload()} />
-            </div>
-          </div>
-        </section>
-      )}
+
 
       {/* Quick Facts */}
       <section className="py-12 bg-secondary/10 border-b border-border">

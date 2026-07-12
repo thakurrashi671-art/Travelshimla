@@ -16,9 +16,15 @@
 - [x] Removed sign-up form from homepage
 
 ## In Progress
-- [ ] Email confirmation system for new sign-ups
-- [ ] User dashboard to view saved preferences
 - [ ] Create Chajohli/Bhutti attraction page with Google Maps
+
+## Authentication System (Removed)
+- [x] Removed AuthForm component from Home.tsx
+- [x] Removed useAuth hook and authentication state from Home.tsx
+- [x] Removed login/logout buttons from navigation
+- [x] Removed NotificationCenter from authenticated users section
+- [x] Removed auth form section from homepage
+- [x] All 35 tests passing
 
 ## Recently Completed
 - [x] Removed sign-up form and all associated triggers from homepage
