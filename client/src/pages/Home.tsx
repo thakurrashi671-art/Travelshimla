@@ -265,13 +265,18 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 gap-8">
             {attractions.map((attraction, idx) => (
-              <Card key={idx} className="overflow-hidden hover:shadow-lg transition-shadow duration-300 border-border">
+              <Card
+                key={idx}
+                className="overflow-hidden hover:shadow-lg transition-shadow duration-300 border-border cursor-pointer group"
+                onClick={() => setLocation(attraction.route)}
+              >
                 <div className="relative h-64 overflow-hidden">
                   <img
                     src={attraction.image}
                     alt={attraction.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
                 </div>
                 <div className="p-6">
                   <h3 className="text-2xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
@@ -290,12 +295,12 @@ export default function Home() {
                       {attraction.visitTime}
                     </div>
                   </div>
-                  <Button 
-                    variant="outline" 
-                    className="w-full border-primary text-primary hover:bg-primary/5"
-                    onClick={() => setLocation(attraction.route)}
+                  <Button
+                    variant="outline"
+                    className="w-full border-primary text-primary hover:bg-primary hover:text-white transition-colors duration-200"
+                    onClick={(e) => { e.stopPropagation(); setLocation(attraction.route); }}
                   >
-                    View Details
+                    View Details <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </div>
               </Card>
@@ -411,7 +416,12 @@ export default function Home() {
           <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
             Start planning your adventure to the Queen of the Hills today. Experience breathtaking views, rich heritage, and unforgettable memories.
           </p>
-          <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
+          <Button
+            size="lg"
+            variant="secondary"
+            className="bg-white text-primary hover:bg-white/90"
+            onClick={() => document.getElementById('attractions')?.scrollIntoView({ behavior: 'smooth' })}
+          >
             Explore Attractions
           </Button>
         </div>
