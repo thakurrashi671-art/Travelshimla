@@ -101,7 +101,7 @@ export default function ChristChurchDetails() {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="Christ Church - Historic Neo-Gothic Church in Shimla"
+        title="Christ Church Shimla - Historic Landmark"
         description="Explore Christ Church, Shimla's iconic neo-Gothic landmark built in 1857. Admire stunning stained glass windows, Victorian architecture, and panoramic hill views."
         keywords="Christ Church Shimla, neo-Gothic church India, Shimla landmarks, colonial architecture, stained glass windows Shimla"
         canonicalPath="/attractions/christ-church"

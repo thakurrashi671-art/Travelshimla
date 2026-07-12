@@ -21,7 +21,7 @@ export function SEO({
 }: SEOProps) {
   const siteName = "Travel Shimla";
   const baseUrl = "https://shimlaguide.click";
-  const fullTitle = title ? `${title} | ${siteName}` : `${siteName} - Your Ultimate Guide to the Queen of Hills`;
+  const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | Explore the Queen of Hills`;
   const defaultDescription = "Discover Shimla's charm with expert travel guides, curated itineraries, hotel bookings, and authentic experiences in India's Queen of Hills.";
   const metaDescription = description || defaultDescription;
   const canonicalUrl = canonicalPath ? `${baseUrl}${canonicalPath}` : baseUrl;
