@@ -1,4 +1,5 @@
 import { drizzle } from "drizzle-orm/mysql2";
+import { createHash } from "crypto";
 import { and, eq, desc } from "drizzle-orm";
 import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference, favoriteItineraries, InsertFavoriteItinerary, FavoriteItinerary, favoriteHotels, InsertFavoriteHotel, FavoriteHotel } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -153,8 +154,7 @@ export async function getAllSignups() {
 
 // Hash password using SHA256
 function hashPassword(password: string): string {
-  const crypto = require('crypto');
-  return crypto.createHash('sha256').update(password).digest('hex');
+  return createHash('sha256').update(password).digest('hex');
 }
 
 export async function createEmailLogin(data: InsertEmailLogin) {
