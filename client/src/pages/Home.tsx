@@ -163,56 +163,69 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="pt-20 pb-12 md:pb-20 relative overflow-hidden">
+      {/* Hero + Auth Section */}
+      <section className="pt-20 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-NicZ3tb6fG7jcPYgRrChMG.png"
             alt="Panoramic view of Shimla hill station nestled in the Himalayas with colonial architecture and lush green mountains"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/30"></div>
+          <div className="absolute inset-0 bg-black/50"></div>
         </div>
 
-        <div className="container relative z-10 flex flex-col items-start justify-center min-h-[500px]">
-          <div className="max-w-2xl">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
-              Shimla
-            </h1>
-            <p className="text-2xl text-white/90 mb-2" style={{ fontFamily: "Georgia, serif" }}>
-              Queen of the Hills
-            </p>
-            <p className="text-lg text-white/80 mb-8 max-w-xl">
-              Discover the charm of India's most enchanting hill station. Nestled in the Himalayas, Shimla offers breathtaking views, colonial heritage, and unforgettable adventures.
-            </p>
-            <Button 
-              size="lg" 
-              className="bg-primary hover:bg-primary/90 text-white"
-            >
-              Explore Now <ChevronRight className="w-4 h-4 ml-2" />
-            </Button>
+        <div className="container relative z-10 py-16 md:py-24">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left: Hero Text */}
+            <div>
+              <h1 className="text-5xl md:text-6xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
+                Shimla
+              </h1>
+              <p className="text-2xl text-white/90 mb-3" style={{ fontFamily: "Georgia, serif" }}>
+                Queen of the Hills
+              </p>
+              <p className="text-lg text-white/80 mb-8 max-w-xl">
+                Discover the charm of India's most enchanting hill station. Nestled in the Himalayas, Shimla offers breathtaking views, colonial heritage, and unforgettable adventures.
+              </p>
+              <Button
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-white"
+                onClick={() => {
+                  document.getElementById('attractions')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                Explore Now <ChevronRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+
+            {/* Right: Auth Form */}
+            <div id="auth-section">
+              {isAuthenticated ? (
+                <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8 text-center">
+                  <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Mountain className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                    Welcome back, {user?.name?.split(' ')[0]}!
+                  </h3>
+                  <p className="text-white/80 mb-6">You're signed in and ready to explore Shimla.</p>
+                  <Button
+                    variant="outline"
+                    className="border-white text-white hover:bg-white hover:text-primary"
+                    onClick={logout}
+                  >
+                    Sign Out
+                  </Button>
+                </div>
+              ) : (
+                <div className="bg-white rounded-2xl shadow-2xl p-8">
+                  <AuthForm onAuthSuccess={() => window.location.reload()} />
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Auth Form Section */}
-      {!isAuthenticated && (
-        <section id="auth-section" className="py-16 bg-gradient-to-br from-primary/5 to-secondary/5 border-b border-border">
-          <div className="container">
-            <div className="max-w-md mx-auto">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
-                  Join Travel Shimla
-                </h2>
-                <p className="text-muted-foreground">
-                  Create an account or sign in to explore and book your adventure
-                </p>
-              </div>
-              <AuthForm onAuthSuccess={() => window.location.reload()} />
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Quick Facts */}
       <section className="py-12 bg-secondary/10 border-b border-border">
