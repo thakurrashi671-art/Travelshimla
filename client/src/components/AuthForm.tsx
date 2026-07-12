@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { Mail, Phone, Loader2, CheckCircle } from "lucide-react";
+import { Mail, Phone, Loader2, CheckCircle, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 
@@ -18,12 +18,59 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
   const [isSignUp, setIsSignUp] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
+  const [nameError, setNameError] = useState("");
 
   const loginMutation = trpc.emailAuth.login.useMutation();
   const signupMutation = trpc.emailAuth.signup.useMutation();
 
+  // Email validation regex
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Phone validation regex (10-15 digits)
+  const phoneRegex = /^\d{10,15}$/;
+
+  // Validate email on change
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+    if (value && !emailRegex.test(value)) {
+      setEmailError("Please enter a valid email address");
+    } else {
+      setEmailError("");
+    }
+  };
+
+  // Validate phone on change
+  const handlePhoneChange = (value: string) => {
+    setPhone(value);
+    const digitsOnly = value.replace(/\D/g, "");
+    if (value && digitsOnly.length > 0 && digitsOnly.length < 10) {
+      setPhoneError("Phone number must be at least 10 digits");
+    } else if (value && digitsOnly.length > 15) {
+      setPhoneError("Phone number must be at most 15 digits");
+    } else {
+      setPhoneError("");
+    }
+  };
+
+  // Validate name on change
+  const handleNameChange = (value: string) => {
+    setName(value);
+    if (value && value.trim().length < 2) {
+      setNameError("Name must be at least 2 characters");
+    } else {
+      setNameError("");
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Clear previous errors
+    setEmailError("");
+    setPhoneError("");
+    setNameError("");
     
     if (!email || !phone) {
       toast.error("Please fill in all required fields");
@@ -31,24 +78,31 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
     }
 
     if (isSignUp && !name) {
+      setNameError("Name is required");
       toast.error("Name is required for sign up");
       return;
     }
 
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Validate email
     if (!emailRegex.test(email)) {
+      setEmailError("Please enter a valid email address");
       toast.error("Please enter a valid email address");
       return;
     }
 
-    // Basic phone validation (10-15 digits)
-    if (phone) {
-      const phoneRegex = /^\d{10,15}$/;
-      if (!phoneRegex.test(phone.replace(/\D/g, ""))) {
-        toast.error("Please enter a valid phone number (10-15 digits)");
-        return;
-      }
+    // Validate phone
+    const digitsOnly = phone.replace(/\D/g, "");
+    if (!phoneRegex.test(digitsOnly)) {
+      setPhoneError("Phone number must be 10-15 digits");
+      toast.error("Please enter a valid phone number (10-15 digits)");
+      return;
+    }
+
+    // Validate name for signup
+    if (isSignUp && name.trim().length < 2) {
+      setNameError("Name must be at least 2 characters");
+      toast.error("Name must be at least 2 characters");
+      return;
     }
 
     setIsLoading(true);
@@ -121,11 +175,19 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
               type="email"
               placeholder="your@email.com"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="pl-10"
+              onChange={(e) => handleEmailChange(e.target.value)}
+              className={`pl-10 ${
+                emailError ? "border-red-500 focus:ring-red-500" : ""
+              }`}
               disabled={isLoading}
             />
           </div>
+          {emailError && (
+            <div className="flex items-center gap-2 mt-2 text-red-600">
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+              <p className="text-sm">{emailError}</p>
+            </div>
+          )}
         </div>
 
         {/* Phone Field */}
@@ -139,11 +201,19 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
               type="tel"
               placeholder="+91 98765 43210"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="pl-10"
+              onChange={(e) => handlePhoneChange(e.target.value)}
+              className={`pl-10 ${
+                phoneError ? "border-red-500 focus:ring-red-500" : ""
+              }`}
               disabled={isLoading}
             />
           </div>
+          {phoneError && (
+            <div className="flex items-center gap-2 mt-2 text-red-600">
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+              <p className="text-sm">{phoneError}</p>
+            </div>
+          )}
         </div>
 
         {/* Name Field (Sign Up Only) */}
@@ -157,11 +227,19 @@ export default function AuthForm({ onAuthSuccess }: AuthFormProps) {
                 type="text"
                 placeholder="Your Full Name"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="pl-3"
+                onChange={(e) => handleNameChange(e.target.value)}
+                className={`pl-3 ${
+                  nameError ? "border-red-500 focus:ring-red-500" : ""
+                }`}
                 disabled={isLoading}
               />
             </div>
+            {nameError && (
+              <div className="flex items-center gap-2 mt-2 text-red-600">
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <p className="text-sm">{nameError}</p>
+              </div>
+            )}
           </div>
         )}
 

@@ -123,3 +123,13 @@
 - [x] Disable form during loading state
 - [x] Show success message for 2 seconds before resetting form
 - [x] All 35 tests passing
+
+
+## Inline Form Validation (Completed)
+- [x] Add real-time email format validation with error messages
+- [x] Add real-time phone number length validation (10-15 digits)
+- [x] Add real-time name length validation (minimum 2 characters)
+- [x] Display AlertCircle icon with error messages below fields
+- [x] Highlight input fields with red border on validation errors
+- [x] Clear errors when user corrects input
+- [x] All 35 tests passing
