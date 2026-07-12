@@ -164,12 +164,7 @@ export default function ChristChurchDetails() {
                 <Users className="w-5 h-5 text-white" />
                 <span className="text-white">Free Entry</span>
               </div>
-              <Button
-                onClick={() => window.open('https://www.google.com/maps/search/Christ+Church+Shimla/@31.7975,77.1800,14z', '_blank')}
-                className="bg-white text-primary hover:bg-white/90"
-              >
-                Get Directions
-              </Button>
+
             </div>
           </div>
         </div>
