@@ -2,11 +2,6 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, ShoppingBag, Utensils } from "lucide-react";
-import { MapView } from "@/components/Map";
-
-const openGoogleMaps = (name: string, lat: number, lng: number) => {
-  window.open(`https://www.google.com/maps/search/${name}/@${lat},${lng},14z`, '_blank');
-};
 
 export default function TheRidgeDetails() {
   const [, navigate] = useLocation();

@@ -2,11 +2,6 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, Info } from "lucide-react";
-import { MapView } from "@/components/Map";
-
-const openGoogleMaps = (name: string, lat: number, lng: number) => {
-  window.open(`https://www.google.com/maps/search/${name}/@${lat},${lng},14z`, '_blank');
-};
 
 export default function ChristChurchDetails() {
   const [, navigate] = useLocation();
@@ -154,7 +149,7 @@ export default function ChristChurchDetails() {
                 <span className="text-white">Free Entry</span>
               </div>
               <Button
-                onClick={() => openGoogleMaps('Christ+Church+Shimla', 31.7975, 77.1800)}
+                onClick={() => window.open('https://www.google.com/maps/search/Christ+Church+Shimla/@31.7975,77.1800,14z', '_blank')}
                 className="bg-white text-primary hover:bg-white/90"
               >
                 Get Directions

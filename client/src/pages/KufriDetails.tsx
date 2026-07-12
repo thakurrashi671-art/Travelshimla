@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Mountain, Zap, Trees } from "lucide-react";
 
-import { MapView } from "@/components/Map";
 
 export default function KufriDetails() {
   const [, navigate] = useLocation();
