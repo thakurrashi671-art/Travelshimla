@@ -49,7 +49,7 @@ export default function Home() {
     {
       name: "Kufri",
       description: "A scenic hill station near Shimla, famous for adventure activities, apple orchards, and panoramic mountain views.",
-      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-adventure-VvtM9Sj6PtuVT3o9Rrvs5M.webp",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/kufri-shimla-eXMr8qbhnNwRjFUBeWfHBQ.webp",
       altitude: "2622m",
       visitTime: "Half day",
       route: "/attraction/kufri"

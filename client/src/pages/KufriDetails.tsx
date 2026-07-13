@@ -217,8 +217,8 @@ export default function KufriDetails() {
       <section className="pt-24 pb-12 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-QkA45HBnd4Re2WCHGRxCjT.webp"
-            alt="Kufri adventure hub near Shimla with snow-capped Himalayan peaks and lush green forests"
+            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/kufri-shimla-eXMr8qbhnNwRjFUBeWfHBQ.webp"
+            alt="Kufri adventure hub near Shimla with snow-capped Himalayan peaks, yaks and horses on snowy slopes"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/40" />
