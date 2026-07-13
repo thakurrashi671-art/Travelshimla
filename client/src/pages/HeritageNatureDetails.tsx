@@ -97,7 +97,7 @@ export default function HeritageNatureDetails() {
     {
       name: "Budget Heritage Homestay",
       stars: 2,
-      pricePerNight: 600,
+      pricePerNight: 4000,
       roomType: "Shared Room",
       amenities: [
         "Basic WiFi",
