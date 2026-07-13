@@ -46,7 +46,7 @@ export default function JakhooTempleDetails() {
       <section className="pt-20 pb-12 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="/manus-storage/jakhoo-temple-video-frame_988bee94.jpg"
+            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp"
             alt="Jakhoo Temple Shimla - ancient Hindu temple with 108-foot Hanuman statue at the highest point in Shimla"
             className="w-full h-full object-cover"
           />
@@ -111,7 +111,7 @@ export default function JakhooTempleDetails() {
             </div>
             <div>
               <img
-                src="/manus-storage/jakhoo-temple-video-frame_988bee94.jpg"
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp"
                 alt="Panoramic view from Jakhoo Temple showing Shimla city and surrounding Himalayan mountains"
                 className="rounded-lg shadow-lg w-full h-96 object-cover"
               />
