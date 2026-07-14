@@ -457,6 +457,114 @@ export default function HeritageNatureDetails() {
               </ul>
             </div>
           </div>
+                </section>
+
+        {/* Customer Reviews Section */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-serif font-bold text-[#1B4D3E] mb-8">Guest Reviews & Testimonials</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Review 1 */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="text-sm text-gray-600">5.0</span>
+              </div>
+              <p className="text-gray-700 mb-4">"An absolutely unforgettable experience! The guides were knowledgeable, the accommodations comfortable, and every moment was magical. The heritage tours combined with nature trekking was the perfect balance."</p>
+              <div>
+                <p className="font-semibold text-[#1B4D3E]">Priya Sharma</p>
+                <p className="text-sm text-gray-600">Delhi, India</p>
+              </div>
+            </Card>
+
+            {/* Review 2 */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="text-sm text-gray-600">5.0</span>
+              </div>
+              <p className="text-gray-700 mb-4">"Worth every rupee! The meals were delicious, the trekking routes were well-planned, and the cultural programs gave us genuine insights into local life. Highly recommended for anyone visiting Shimla."</p>
+              <div>
+                <p className="font-semibold text-[#1B4D3E]">Rajesh Kumar</p>
+                <p className="text-sm text-gray-600">Mumbai, India</p>
+              </div>
+            </Card>
+
+            {/* Review 3 */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="text-sm text-gray-600">5.0</span>
+              </div>
+              <p className="text-gray-700 mb-4">"The photography sessions were incredible! Our guide helped us capture stunning moments at every location. The sunset views from Jakhoo Temple were breathtaking. This itinerary is perfect for nature lovers."</p>
+              <div>
+                <p className="font-semibold text-[#1B4D3E]">Sarah Johnson</p>
+                <p className="text-sm text-gray-600">London, UK</p>
+              </div>
+            </Card>
+
+            {/* Review 4 */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="text-sm text-gray-600">5.0</span>
+              </div>
+              <p className="text-gray-700 mb-4">"Excellent organization and attention to detail. The homestay experience was authentic and welcoming. I felt like part of the local community. Can't wait to come back for another adventure!"</p>
+              <div>
+                <p className="font-semibold text-[#1B4D3E]">Amit Patel</p>
+                <p className="text-sm text-gray-600">Bangalore, India</p>
+              </div>
+            </Card>
+
+            {/* Review 5 */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="text-sm text-gray-600">5.0</span>
+              </div>
+              <p className="text-gray-700 mb-4">"The trekking was challenging but rewarding. Our guide was patient and encouraging throughout. The views from Shimla Peak were absolutely stunning. A truly transformative experience!"</p>
+              <div>
+                <p className="font-semibold text-[#1B4D3E]">Maria Garcia</p>
+                <p className="text-sm text-gray-600">Barcelona, Spain</p>
+              </div>
+            </Card>
+
+            {/* Review 6 */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="text-sm text-gray-600">5.0</span>
+              </div>
+              <p className="text-gray-700 mb-4">"Perfect blend of adventure and relaxation. The heritage sites were fascinating, the nature was pristine, and the hospitality was outstanding. This is the best way to experience Shimla!"</p>
+              <div>
+                <p className="font-semibold text-[#1B4D3E]">David Chen</p>
+                <p className="text-sm text-gray-600">Singapore</p>
+              </div>
+            </Card>
+          </div>
         </section>
 
         {/* CTA */}
