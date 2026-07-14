@@ -317,6 +317,96 @@ export default function HeritageNatureDetails() {
           </div>
         </section>
 
+        {/* Price Breakdown Section */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-serif font-bold text-[#1B4D3E] mb-8">What's Included in ₹4,000 Per Night</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Meals */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/20 hover:border-[#1B4D3E]/40 transition-colors">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-[#1B4D3E]/10 rounded-lg flex items-center justify-center">
+                  <span className="text-lg">🍽️</span>
+                </div>
+                <h3 className="text-xl font-serif font-bold text-[#1B4D3E]">Meals</h3>
+              </div>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Daily breakfast</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Lunch (packed or at hotel)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Dinner at heritage restaurant</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Tea & coffee throughout day</span>
+                </li>
+              </ul>
+            </Card>
+
+            {/* Activities */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/20 hover:border-[#1B4D3E]/40 transition-colors">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-[#1B4D3E]/10 rounded-lg flex items-center justify-center">
+                  <span className="text-lg">🥾</span>
+                </div>
+                <h3 className="text-xl font-serif font-bold text-[#1B4D3E]">Activities</h3>
+              </div>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Guided heritage tours</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Mountain trekking (6 days)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Photography sessions</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Cultural programs & workshops</span>
+                </li>
+              </ul>
+            </Card>
+
+            {/* Facilities */}
+            <Card className="p-6 border-2 border-[#1B4D3E]/20 hover:border-[#1B4D3E]/40 transition-colors">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-[#1B4D3E]/10 rounded-lg flex items-center justify-center">
+                  <span className="text-lg">🏨</span>
+                </div>
+                <h3 className="text-xl font-serif font-bold text-[#1B4D3E]">Facilities</h3>
+              </div>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Comfortable accommodation</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>WiFi & hot water 24/7</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>Professional guide services</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#1B4D3E] flex-shrink-0 mt-0.5" />
+                  <span>First aid & emergency support</span>
+                </li>
+              </ul>
+            </Card>
+          </div>
+        </section>
+
         {/* What's Included */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           <div>
