@@ -13,6 +13,7 @@ import AdventureExplorerDetails from "./pages/AdventureExplorerDetails";
 import ChristChurchDetails from "./pages/ChristChurchDetails";
 import TheRidgeDetails from "./pages/TheRidgeDetails";
 import KufriDetails from "./pages/KufriDetails";
+import NarkandaDetails from "./pages/NarkandaDetails";
 import HeritageNatureDetails from "./pages/HeritageNatureDetails";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
@@ -36,6 +37,7 @@ function Router() {
       <Route path={"/attraction/christ-church"} component={ChristChurchDetails} />
       <Route path={"/attraction/the-ridge"} component={TheRidgeDetails} />
       <Route path={"/attraction/kufri"} component={KufriDetails} />
+      <Route path={"/attraction/narkanda"} component={NarkandaDetails} />
       <Route path={"/itinerary/7-day-heritage"} component={HeritageNatureDetails} />
       <Route path={"/products"} component={Products} />
       <Route path={"/product/:id"} component={ProductDetail} />
