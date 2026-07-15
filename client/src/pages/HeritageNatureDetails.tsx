@@ -464,7 +464,7 @@ export default function HeritageNatureDetails() {
           <h2 className="text-3xl font-serif font-bold text-[#1B4D3E] mb-8">Guest Reviews & Testimonials</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Review 1 */}
-            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:border-[#1B4D3E]/40 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
               <div className="flex items-center gap-2 mb-3">
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
@@ -481,7 +481,7 @@ export default function HeritageNatureDetails() {
             </Card>
 
             {/* Review 2 */}
-            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:border-[#1B4D3E]/40 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
               <div className="flex items-center gap-2 mb-3">
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
@@ -498,7 +498,7 @@ export default function HeritageNatureDetails() {
             </Card>
 
             {/* Review 3 */}
-            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:border-[#1B4D3E]/40 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
               <div className="flex items-center gap-2 mb-3">
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
@@ -515,7 +515,7 @@ export default function HeritageNatureDetails() {
             </Card>
 
             {/* Review 4 */}
-            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:border-[#1B4D3E]/40 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
               <div className="flex items-center gap-2 mb-3">
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
@@ -532,7 +532,7 @@ export default function HeritageNatureDetails() {
             </Card>
 
             {/* Review 5 */}
-            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:border-[#1B4D3E]/40 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
               <div className="flex items-center gap-2 mb-3">
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
@@ -549,7 +549,7 @@ export default function HeritageNatureDetails() {
             </Card>
 
             {/* Review 6 */}
-            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:shadow-lg transition-shadow">
+            <Card className="p-6 border-2 border-[#1B4D3E]/10 hover:border-[#1B4D3E]/40 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer">
               <div className="flex items-center gap-2 mb-3">
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
