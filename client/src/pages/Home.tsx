@@ -53,6 +53,14 @@ export default function Home() {
       altitude: "2622m",
       visitTime: "Half day",
       route: "/attraction/kufri"
+    },
+    {
+      name: "Narkanda",
+      description: "A scenic hill station famous for skiing, snow sports, and panoramic Himalayan views. Perfect for winter adventures and nature lovers.",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/narkanda-shimla-NvYyHs7yMyxScYnsy7FWyF.webp",
+      altitude: "2708m",
+      visitTime: "Full day",
+      route: "/attraction/narkanda"
     }
   ];
 
