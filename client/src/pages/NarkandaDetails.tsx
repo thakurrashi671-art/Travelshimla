@@ -1,10 +1,41 @@
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, Users, Star, Check, X, ArrowLeft, Snowflake, Zap } from "lucide-react";
+import { MapPin, Clock, Users, Star, Check, X, ArrowLeft, Snowflake, Zap, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocation } from "wouter";
 
 export default function NarkandaDetails() {
   const [, setLocation] = useLocation();
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+  const galleryImages = [
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/narkanda-shimla-m4deoqh8aBPQhcaugsswMD.png",
+      alt: "Winter - Snow-covered slopes",
+      season: "Winter",
+      description: "December to February - Perfect for skiing and snow sports"
+    },
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/narkanda-spring-SNWtpWQze8gj67oiot7w2F.webp",
+      alt: "Spring - Blooming flowers",
+      season: "Spring",
+      description: "April to May - Lush green meadows with wildflowers"
+    },
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/narkanda-autumn-ErL7nqfupX6TL4n6Chagpa.webp",
+      alt: "Autumn - Golden foliage",
+      season: "Autumn",
+      description: "September to October - Golden colors and misty valleys"
+    }
+  ];
+
+  const handlePrevious = () => {
+    setSelectedImageIndex((prev) => (prev === 0 ? galleryImages.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setSelectedImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -77,6 +108,67 @@ export default function NarkandaDetails() {
             <p className="text-gray-700 leading-relaxed">
               The town transforms into a winter wonderland during the snow season (December to February), attracting adventure enthusiasts, photographers, and nature lovers from across India and abroad. With its well-maintained ski slopes, adventure activities, and warm hospitality, Narkanda offers an unforgettable experience for all seasons.
             </p>
+          </div>
+        </section>
+
+        {/* Image Gallery */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-serif font-bold text-[#1B4D3E] mb-8">Narkanda Through the Seasons</h2>
+          <div className="space-y-6">
+            {/* Main Image Display */}
+            <div className="relative bg-gray-100 rounded-lg overflow-hidden h-96 md:h-[500px]">
+              <img
+                src={galleryImages[selectedImageIndex].src}
+                alt={galleryImages[selectedImageIndex].alt}
+                className="w-full h-full object-cover"
+              />
+              
+              {/* Navigation Buttons */}
+              <button
+                onClick={handlePrevious}
+                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full transition-all"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-6 h-6 text-[#1B4D3E]" />
+              </button>
+              <button
+                onClick={handleNext}
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full transition-all"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-6 h-6 text-[#1B4D3E]" />
+              </button>
+
+              {/* Image Info */}
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                <h3 className="text-2xl font-semibold text-white mb-1">{galleryImages[selectedImageIndex].season}</h3>
+                <p className="text-white/90">{galleryImages[selectedImageIndex].description}</p>
+              </div>
+            </div>
+
+            {/* Thumbnail Navigation */}
+            <div className="flex gap-4 justify-center">
+              {galleryImages.map((image, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedImageIndex(index)}
+                  className={`relative w-20 h-20 rounded-lg overflow-hidden transition-all ${
+                    index === selectedImageIndex
+                      ? 'ring-2 ring-[#1B4D3E] scale-110'
+                      : 'opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                    <span className="text-white text-xs font-semibold">{image.season}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 
