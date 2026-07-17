@@ -1,11 +1,36 @@
+import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, ShoppingBag, Utensils } from "lucide-react";
+import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, ShoppingBag, Utensils, ChevronLeft } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 export default function TheRidgeDetails() {
   const [, navigate] = useLocation();
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+  const galleryImages = [
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/ridge-spring-TUf2CqQXVRL32DnQjvGGV3.webp",
+      alt: "Spring - Blooming flowers",
+      season: "Spring",
+      description: "April to May - Colonial buildings with blooming flowers and clear skies"
+    },
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/ridge-autumn-6Wat2eh4Hf2AS3rPu8vCAL.webp",
+      alt: "Autumn - Golden foliage",
+      season: "Autumn",
+      description: "September to October - Golden colors with clear mountain views"
+    }
+  ];
+
+  const handlePrevious = () => {
+    setSelectedImageIndex((prev) => (prev === 0 ? galleryImages.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setSelectedImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
+  };
 
   const highlights = [
     {
@@ -254,6 +279,69 @@ export default function TheRidgeDetails() {
             <p className="text-lg text-foreground leading-relaxed">
               Today, The Ridge continues to be the vibrant center of Shimla's life. Whether you're shopping at the nearby boutiques, dining at one of the many restaurants, enjoying the panoramic views, or simply soaking in the local atmosphere, The Ridge offers an authentic Shimla experience that captures the essence of this enchanting hill station.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Image Gallery */}
+      <section className="py-16">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>The Ridge Through the Seasons</h2>
+          <div className="space-y-6">
+            {/* Main Image Display */}
+            <div className="relative bg-gray-100 rounded-lg overflow-hidden h-96 md:h-[500px]">
+              <img
+                src={galleryImages[selectedImageIndex].src}
+                alt={galleryImages[selectedImageIndex].alt}
+                className="w-full h-full object-cover"
+              />
+              
+              {/* Navigation Buttons */}
+              <button
+                onClick={handlePrevious}
+                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full transition-all"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-6 h-6 text-primary" />
+              </button>
+              <button
+                onClick={handleNext}
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full transition-all"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-6 h-6 text-primary" />
+              </button>
+
+              {/* Image Info */}
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                <h3 className="text-2xl font-semibold text-white mb-1">{galleryImages[selectedImageIndex].season}</h3>
+                <p className="text-white/90">{galleryImages[selectedImageIndex].description}</p>
+              </div>
+            </div>
+
+            {/* Thumbnail Navigation */}
+            <div className="flex gap-4 justify-center">
+              {galleryImages.map((image, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedImageIndex(index)}
+                  className={`relative w-20 h-20 rounded-lg overflow-hidden transition-all ${
+                    index === selectedImageIndex
+                      ? 'ring-2 ring-primary scale-110'
+                      : 'opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                    <span className="text-white text-xs font-semibold">{image.season}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>

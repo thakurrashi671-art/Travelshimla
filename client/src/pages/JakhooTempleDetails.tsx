@@ -1,11 +1,42 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
-import { ChevronLeft, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 export default function JakhooTempleDetails() {
   const [, setLocation] = useLocation();
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+  const galleryImages = [
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp",
+      alt: "Winter - Snow-covered temple",
+      season: "Winter",
+      description: "December to February - Snow-covered temple with pristine white landscape"
+    },
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-spring-GSNe2uVKrQ7TjGbyHUyxQK.webp",
+      alt: "Spring - Blooming flowers",
+      season: "Spring",
+      description: "April to May - Temple surrounded by blooming rhododendron flowers"
+    },
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-autumn-VdMheN4TZYaMRwLEEmmanA.webp",
+      alt: "Autumn - Golden foliage",
+      season: "Autumn",
+      description: "September to October - Golden colors with clear Shimla city views"
+    }
+  ];
+
+  const handlePrevious = () => {
+    setSelectedImageIndex((prev) => (prev === 0 ? galleryImages.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setSelectedImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -115,6 +146,69 @@ export default function JakhooTempleDetails() {
                 alt="Panoramic view from Jakhoo Temple showing Shimla city and surrounding Himalayan mountains"
                 className="rounded-lg shadow-lg w-full h-96 object-cover"
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Image Gallery */}
+      <section className="py-20">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>Jakhoo Through the Seasons</h2>
+          <div className="space-y-6">
+            {/* Main Image Display */}
+            <div className="relative bg-gray-100 rounded-lg overflow-hidden h-96 md:h-[500px]">
+              <img
+                src={galleryImages[selectedImageIndex].src}
+                alt={galleryImages[selectedImageIndex].alt}
+                className="w-full h-full object-cover"
+              />
+              
+              {/* Navigation Buttons */}
+              <button
+                onClick={handlePrevious}
+                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full transition-all"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-6 h-6 text-primary" />
+              </button>
+              <button
+                onClick={handleNext}
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full transition-all"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-6 h-6 text-primary" />
+              </button>
+
+              {/* Image Info */}
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                <h3 className="text-2xl font-semibold text-white mb-1">{galleryImages[selectedImageIndex].season}</h3>
+                <p className="text-white/90">{galleryImages[selectedImageIndex].description}</p>
+              </div>
+            </div>
+
+            {/* Thumbnail Navigation */}
+            <div className="flex gap-4 justify-center">
+              {galleryImages.map((image, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedImageIndex(index)}
+                  className={`relative w-20 h-20 rounded-lg overflow-hidden transition-all ${
+                    index === selectedImageIndex
+                      ? 'ring-2 ring-primary scale-110'
+                      : 'opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                    <span className="text-white text-xs font-semibold">{image.season}</span>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
         </div>
