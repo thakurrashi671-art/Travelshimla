@@ -214,6 +214,82 @@ export default function JakhooTempleDetails() {
         </div>
       </section>
 
+      {/* Best Time to Visit */}
+      <section className="py-20">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>Best Time to Visit</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="p-6 border-border">
+              <div className="mb-4">
+                <h3 className="text-xl font-bold text-foreground mb-2">Spring</h3>
+                <p className="text-sm text-muted-foreground">March - May</p>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Temperature</p>
+                  <p className="text-sm text-muted-foreground">10-18°C</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Highlights</p>
+                  <p className="text-sm text-muted-foreground">Blooming flowers, clear views, pleasant weather</p>
+                </div>
+              </div>
+            </Card>
+
+            <Card className="p-6 border-border">
+              <div className="mb-4">
+                <h3 className="text-xl font-bold text-foreground mb-2">Summer</h3>
+                <p className="text-sm text-muted-foreground">June - August</p>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Temperature</p>
+                  <p className="text-sm text-muted-foreground">12-20°C</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Highlights</p>
+                  <p className="text-sm text-muted-foreground">Lush greenery, trekking season, occasional rain</p>
+                </div>
+              </div>
+            </Card>
+
+            <Card className="p-6 border-border">
+              <div className="mb-4">
+                <h3 className="text-xl font-bold text-foreground mb-2">Autumn</h3>
+                <p className="text-sm text-muted-foreground">September - October</p>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Temperature</p>
+                  <p className="text-sm text-muted-foreground">8-16°C</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Highlights</p>
+                  <p className="text-sm text-muted-foreground">Crystal clear views, golden foliage, best photography</p>
+                </div>
+              </div>
+            </Card>
+
+            <Card className="p-6 border-border">
+              <div className="mb-4">
+                <h3 className="text-xl font-bold text-foreground mb-2">Winter</h3>
+                <p className="text-sm text-muted-foreground">November - February</p>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Temperature</p>
+                  <p className="text-sm text-muted-foreground">0-8°C, occasional snow</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Highlights</p>
+                  <p className="text-sm text-muted-foreground">Snow-covered peaks, spiritual atmosphere, fewer visitors</p>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Highlights Section */}
       <section className="py-20 bg-muted/30">
         <div className="container">
