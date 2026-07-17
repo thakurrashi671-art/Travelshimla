@@ -56,19 +56,37 @@ export default function JakhooTempleDetails() {
       />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
-        <div className="container flex items-center justify-between py-4">
-          <div className="flex items-center gap-4">
-            <Button
-              variant="ghost"
-              size="icon"
+        <div className="container py-4">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+            <button
               onClick={() => setLocation("/")}
-              className="hover:bg-secondary/10"
+              className="hover:text-foreground transition-colors"
             >
-              <ChevronLeft className="w-5 h-5" />
-            </Button>
-            <span className="text-xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>
+              Home
+            </button>
+            <ChevronRight className="w-4 h-4" />
+            <button
+              onClick={() => setLocation("/#attractions")}
+              className="hover:text-foreground transition-colors"
+            >
+              Attractions
+            </button>
+            <ChevronRight className="w-4 h-4" />
+            <span className="text-foreground font-semibold">Jakhoo Temple</span>
+          </div>
+          {/* Title */}
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>
               Jakhoo Temple
-            </span>
+            </h1>
+            <button
+              onClick={() => setLocation("/#attractions")}
+              className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+            >
+              <ChevronRight className="w-5 h-5 rotate-180" />
+              Back to Attractions
+            </button>
           </div>
         </div>
       </nav>

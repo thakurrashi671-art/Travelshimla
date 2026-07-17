@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, Check, X, ArrowLeft, Snowflake, Zap, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocation } from "wouter";
@@ -39,8 +39,45 @@ export default function NarkandaDetails() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
+        <div className="container py-4">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+            <button
+              onClick={() => setLocation("/")}
+              className="hover:text-foreground transition-colors"
+            >
+              Home
+            </button>
+            <ChevronRight className="w-4 h-4" />
+            <button
+              onClick={() => setLocation("/#attractions")}
+              className="hover:text-foreground transition-colors"
+            >
+              Attractions
+            </button>
+            <ChevronRight className="w-4 h-4" />
+            <span className="text-foreground font-semibold">Narkanda</span>
+          </div>
+          {/* Title */}
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>
+              Narkanda
+            </h1>
+            <button
+              onClick={() => setLocation("/#attractions")}
+              className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+            >
+              <ChevronRight className="w-5 h-5 rotate-180" />
+              Back to Attractions
+            </button>
+          </div>
+        </div>
+      </nav>
+
       {/* Hero Section */}
-      <div className="relative h-96 overflow-hidden">
+      <div className="relative h-96 overflow-hidden mt-24">
         <img
           src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/narkanda-shimla-m4deoqh8aBPQhcaugsswMD.png"
           alt="Narkanda"
@@ -55,17 +92,7 @@ export default function NarkandaDetails() {
         </div>
       </div>
 
-      {/* Back Button */}
-      <div className="container mx-auto px-4 py-6">
-        <Button
-          onClick={() => setLocation("/")}
-          variant="outline"
-          className="flex items-center gap-2 border-[#1B4D3E] text-[#1B4D3E] hover:bg-[#1B4D3E]/10"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Home
-        </Button>
-      </div>
+
 
       {/* Main Content */}
       <div className="container mx-auto px-4 pb-16">

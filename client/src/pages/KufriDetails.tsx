@@ -228,18 +228,38 @@ export default function KufriDetails() {
       />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
-        <div className="container flex items-center justify-between py-4">
-          <button
-            onClick={() => navigate("/")}
-            className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
-          >
-            <ChevronRight className="w-5 h-5 rotate-180" />
-            Back to Home
-          </button>
-          <h1 className="text-xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>
-            Kufri
-          </h1>
-          <div className="w-24" />
+        <div className="container py-4">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+            <button
+              onClick={() => navigate("/")}
+              className="hover:text-foreground transition-colors"
+            >
+              Home
+            </button>
+            <ChevronRight className="w-4 h-4" />
+            <button
+              onClick={() => navigate("/#attractions")}
+              className="hover:text-foreground transition-colors"
+            >
+              Attractions
+            </button>
+            <ChevronRight className="w-4 h-4" />
+            <span className="text-foreground font-semibold">Kufri</span>
+          </div>
+          {/* Title */}
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>
+              Kufri
+            </h1>
+            <button
+              onClick={() => navigate("/#attractions")}
+              className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+            >
+              <ChevronRight className="w-5 h-5 rotate-180" />
+              Back to Attractions
+            </button>
+          </div>
         </div>
       </nav>
 
