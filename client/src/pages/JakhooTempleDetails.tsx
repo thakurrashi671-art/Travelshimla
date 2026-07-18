@@ -1,13 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
-import { ChevronLeft, ChevronRight, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils, Share2, Facebook, Twitter, Mail } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 export default function JakhooTempleDetails() {
   const [, setLocation] = useLocation();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  const handleFavorite = () => {
+    setIsFavorite(!isFavorite);
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    if (!isFavorite) {
+      if (!favorites.includes('jakhoo')) {
+        favorites.push('jakhoo');
+      }
+    } else {
+      const index = favorites.indexOf('jakhoo');
+      if (index > -1) {
+        favorites.splice(index, 1);
+      }
+    }
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+  };
+
+  useEffect(() => {
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    setIsFavorite(favorites.includes('jakhoo'));
+  }, []);
 
   const galleryImages = [
     {
@@ -551,6 +573,18 @@ export default function JakhooTempleDetails() {
               <p className="text-sm text-muted-foreground">Help others discover Jakhoo Temple</p>
             </div>
             <div className="flex gap-3">
+              <button
+                onClick={handleFavorite}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+                  isFavorite
+                    ? 'bg-red-500 text-white hover:bg-red-600'
+                    : 'bg-gray-400 text-white hover:bg-gray-500'
+                }`}
+                title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+              >
+                <Heart className={`w-5 h-5 ${isFavorite ? 'fill-current' : ''}`} />
+                <span className="hidden sm:inline">{isFavorite ? 'Saved' : 'Save'}</span>
+              </button>
               <button
                 onClick={() => {
                   const url = window.location.href;

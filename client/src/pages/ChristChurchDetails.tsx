@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, Info } from "lucide-react";
+import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, Info, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 export default function ChristChurchDetails() {
@@ -100,6 +100,28 @@ export default function ChristChurchDetails() {
   ];
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  const handleFavorite = () => {
+    setIsFavorite(!isFavorite);
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    if (!isFavorite) {
+      if (!favorites.includes('christchurch')) {
+        favorites.push('christchurch');
+      }
+    } else {
+      const index = favorites.indexOf('christchurch');
+      if (index > -1) {
+        favorites.splice(index, 1);
+      }
+    }
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+  };
+
+  useEffect(() => {
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    setIsFavorite(favorites.includes('christchurch'));
+  }, []);
 
   const galleryImages = [
     {
@@ -439,6 +461,88 @@ export default function ChristChurchDetails() {
                 <li>• Spring (March-May) is ideal</li>
               </ul>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Share Section */}
+      <section className="py-12 bg-muted/50 border-t border-border">
+        <div className="container">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+              <h3 className="text-xl font-bold text-foreground mb-2">Share This Attraction</h3>
+              <p className="text-sm text-muted-foreground">Help others discover Christ Church</p>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={handleFavorite}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+                  isFavorite
+                    ? 'bg-red-500 text-white hover:bg-red-600'
+                    : 'bg-gray-400 text-white hover:bg-gray-500'
+                }`}
+                title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+              >
+                <Heart className={`w-5 h-5 ${isFavorite ? 'fill-current' : ''}`} />
+                <span className="hidden sm:inline">{isFavorite ? 'Saved' : 'Save'}</span>
+              </button>
+              <button
+                onClick={() => {
+                  const url = window.location.href;
+                  window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'width=600,height=400');
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                title="Share on Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+                <span className="hidden sm:inline">Facebook</span>
+              </button>
+              <button
+                onClick={() => {
+                  const url = window.location.href;
+                  const text = "Check out Christ Church - Historic Neo-Gothic Landmark in Shimla! #Shimla #Travel";
+                  window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-sky-500 text-white rounded-lg hover:bg-sky-600 transition-colors"
+                title="Share on Twitter"
+              >
+                <Twitter className="w-5 h-5" />
+                <span className="hidden sm:inline">Twitter</span>
+              </button>
+              <button
+                onClick={() => {
+                  const url = window.location.href;
+                  const subject = "Check out Christ Church - Historic Neo-Gothic Landmark in Shimla";
+                  const body = `I found this amazing attraction: ${url}`;
+                  window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+                title="Share via Email"
+              >
+                <Mail className="w-5 h-5" />
+                <span className="hidden sm:inline">Email</span>
+              </button>
+              <button
+                onClick={() => {
+                  const url = window.location.href;
+                  if (navigator.share) {
+                    navigator.share({
+                      title: 'Christ Church - Shimla',
+                      text: 'Check out this amazing attraction!',
+                      url: url
+                    });
+                  } else {
+                    navigator.clipboard.writeText(url);
+                    alert('Link copied to clipboard!');
+                  }
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
+                title="Share or Copy Link"
+              >
+                <Share2 className="w-5 h-5" />
+                <span className="hidden sm:inline">Share</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>

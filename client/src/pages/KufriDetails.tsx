@@ -1,13 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Mountain, Zap, Trees, ChevronLeft, Share2, Facebook, Twitter, Mail } from "lucide-react";
+import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Mountain, Zap, Trees, ChevronLeft, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 export default function KufriDetails() {
   const [, navigate] = useLocation();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  const handleFavorite = () => {
+    setIsFavorite(!isFavorite);
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    if (!isFavorite) {
+      if (!favorites.includes('kufri')) {
+        favorites.push('kufri');
+      }
+    } else {
+      const index = favorites.indexOf('kufri');
+      if (index > -1) {
+        favorites.splice(index, 1);
+      }
+    }
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+  };
+
+  useEffect(() => {
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    setIsFavorite(favorites.includes('kufri'));
+  }, []);
 
   const galleryImages = [
     {
@@ -672,6 +694,18 @@ export default function KufriDetails() {
               <p className="text-sm text-muted-foreground">Help others discover Kufri</p>
             </div>
             <div className="flex gap-3">
+              <button
+                onClick={handleFavorite}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+                  isFavorite
+                    ? 'bg-red-500 text-white hover:bg-red-600'
+                    : 'bg-gray-400 text-white hover:bg-gray-500'
+                }`}
+                title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+              >
+                <Heart className={`w-5 h-5 ${isFavorite ? 'fill-current' : ''}`} />
+                <span className="hidden sm:inline">{isFavorite ? 'Saved' : 'Save'}</span>
+              </button>
               <button
                 onClick={() => {
                   const url = window.location.href;
