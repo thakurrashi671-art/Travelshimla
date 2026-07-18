@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, Users, Star, Check, X, ArrowLeft, Snowflake, Zap, ChevronLeft, ChevronRight } from "lucide-react";
+import { MapPin, Clock, Users, Star, Check, X, ArrowLeft, Snowflake, Zap, ChevronLeft, ChevronRight, Share2, Facebook, Twitter, Mail } from "lucide-react";
 import { useLocation } from "wouter";
 
 export default function NarkandaDetails() {
@@ -332,6 +332,74 @@ export default function NarkandaDetails() {
               <h3 className="font-semibold text-[#1B4D3E] mb-2">Safety Precautions</h3>
               <p className="text-gray-700">Follow instructions from trained guides and instructors. Use proper safety equipment for all activities. Check weather conditions before planning outdoor activities.</p>
             </Card>
+          </div>
+        </section>
+
+        {/* Share Section */}
+        <section className="py-12 bg-gray-50 rounded-lg border-2 border-[#1B4D3E]/10 mb-12">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 px-6">
+            <div>
+              <h3 className="text-xl font-bold text-[#1B4D3E] mb-2">Share This Attraction</h3>
+              <p className="text-sm text-gray-600">Help others discover Narkanda</p>
+            </div>
+            <div className="flex gap-3 flex-wrap">
+              <button
+                onClick={() => {
+                  const url = window.location.href;
+                  window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'width=600,height=400');
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                title="Share on Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+                <span className="hidden sm:inline">Facebook</span>
+              </button>
+              <button
+                onClick={() => {
+                  const url = window.location.href;
+                  const text = "Check out Narkanda - Shimla's Premier Skiing Destination! #Shimla #Travel";
+                  window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-sky-500 text-white rounded-lg hover:bg-sky-600 transition-colors"
+                title="Share on Twitter"
+              >
+                <Twitter className="w-5 h-5" />
+                <span className="hidden sm:inline">Twitter</span>
+              </button>
+              <button
+                onClick={() => {
+                  const url = window.location.href;
+                  const subject = "Check out Narkanda - Shimla's Premier Skiing Destination";
+                  const body = `I found this amazing attraction: ${url}`;
+                  window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+                title="Share via Email"
+              >
+                <Mail className="w-5 h-5" />
+                <span className="hidden sm:inline">Email</span>
+              </button>
+              <button
+                onClick={() => {
+                  const url = window.location.href;
+                  if (navigator.share) {
+                    navigator.share({
+                      title: 'Narkanda - Shimla\'s Premier Skiing Destination',
+                      text: 'Check out this amazing attraction!',
+                      url: url
+                    });
+                  } else {
+                    navigator.clipboard.writeText(url);
+                    alert('Link copied to clipboard!');
+                  }
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
+                title="Share or Copy Link"
+              >
+                <Share2 className="w-5 h-5" />
+                <span className="hidden sm:inline">Share</span>
+              </button>
+            </div>
           </div>
         </section>
 
