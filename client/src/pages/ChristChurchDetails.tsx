@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -97,6 +98,31 @@ export default function ChristChurchDetails() {
       description: "Historic viewpoint with romantic sunset views"
     }
   ];
+
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+  const galleryImages = [
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/christ-church-spring-W2wLoZ5SWAoNwHMQ79WUFg.webp",
+      alt: "Spring - Blooming flowers around Christ Church",
+      season: "Spring",
+      description: "April to May - Blooming flowers and fresh green foliage"
+    },
+    {
+      src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/christ-church-autumn-UcF7Kb4B7cP6wez5qZHe2m.webp",
+      alt: "Autumn - Golden foliage around Christ Church",
+      season: "Autumn",
+      description: "September to October - Golden colors and misty valleys"
+    }
+  ];
+
+  const handlePrevious = () => {
+    setSelectedImageIndex((prev) => (prev === 0 ? galleryImages.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setSelectedImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -206,6 +232,74 @@ export default function ChristChurchDetails() {
             <p className="text-lg text-foreground leading-relaxed">
               The church is surrounded by well-maintained gardens and offers panoramic views of the Shimla valley. It serves as a significant landmark in Shimla's colonial heritage and is a must-visit destination for history enthusiasts, architecture lovers, and spiritual seekers.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Image Gallery */}
+      <section className="py-16 bg-white">
+        <div className="container">
+          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>Seasonal Views</h2>
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Main Image Display */}
+            <div className="lg:col-span-2">
+              <div className="relative overflow-hidden rounded-lg shadow-lg">
+                <img
+                  src={galleryImages[selectedImageIndex].src}
+                  alt={galleryImages[selectedImageIndex].alt}
+                  className="w-full h-96 object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                  <div className="p-6 text-white">
+                    <h3 className="text-2xl font-bold mb-2">{galleryImages[selectedImageIndex].season}</h3>
+                    <p className="text-sm">{galleryImages[selectedImageIndex].description}</p>
+                  </div>
+                </div>
+              </div>
+              {/* Navigation Buttons */}
+              <div className="flex justify-between items-center mt-6">
+                <button
+                  onClick={handlePrevious}
+                  className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+                >
+                  <ChevronRight className="w-5 h-5 rotate-180" />
+                  Previous
+                </button>
+                <span className="text-sm text-muted-foreground">
+                  {selectedImageIndex + 1} of {galleryImages.length}
+                </span>
+                <button
+                  onClick={handleNext}
+                  className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+                >
+                  Next
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            {/* Thumbnails */}
+            <div className="space-y-4">
+              {galleryImages.map((image, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setSelectedImageIndex(idx)}
+                  className={`w-full overflow-hidden rounded-lg transition-all ${
+                    selectedImageIndex === idx
+                      ? "ring-2 ring-primary scale-105"
+                      : "opacity-70 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-24 object-cover"
+                  />
+                  <div className="bg-muted p-2 text-center text-sm font-semibold text-foreground">
+                    {image.season}
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
