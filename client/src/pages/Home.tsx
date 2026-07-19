@@ -22,6 +22,8 @@ export default function Home() {
   const { user, isAuthenticated, logout } = useAuth();
   const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const categories = ['Nature', 'Historical', 'Adventure'];
 
   // Load favorites from localStorage on mount
   useEffect(() => {
@@ -39,7 +41,8 @@ export default function Home() {
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-attractions-banner-dMwj6irVuGAoEYXgyi82Fx.webp",
       altitude: "2159m",
       visitTime: "1-2 hours",
-      route: "/attraction/christ-church"
+      route: "/attraction/christ-church",
+      category: "Historical"
     },
     {
       name: "Jakhoo Temple",
@@ -47,7 +50,8 @@ export default function Home() {
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp",
       altitude: "2438m",
       visitTime: "2-3 hours",
-      route: "/attraction/jakhoo-temple"
+      route: "/attraction/jakhoo-temple",
+      category: "Nature"
     },
     {
       name: "The Ridge",
@@ -55,7 +59,8 @@ export default function Home() {
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-QkA45HBnd4Re2WCHGRxCjT.webp",
       altitude: "2200m",
       visitTime: "2-3 hours",
-      route: "/attraction/the-ridge"
+      route: "/attraction/the-ridge",
+      category: "Historical"
     },
     {
       name: "Kufri",
@@ -63,7 +68,8 @@ export default function Home() {
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/kufri-shimla-eXMr8qbhnNwRjFUBeWfHBQ.webp",
       altitude: "2622m",
       visitTime: "Half day",
-      route: "/attraction/kufri"
+      route: "/attraction/kufri",
+      category: "Adventure"
     },
     {
       name: "Narkanda",
@@ -71,7 +77,8 @@ export default function Home() {
       image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/narkanda-shimla-NvYyHs7yMyxScYnsy7FWyF.webp",
       altitude: "2708m",
       visitTime: "Full day",
-      route: "/attraction/narkanda"
+      route: "/attraction/narkanda",
+      category: "Adventure"
     }
   ];
 
@@ -298,9 +305,40 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Category Filters */}
+          <div className="mb-8 flex flex-wrap gap-3">
+            <button
+              onClick={() => setSelectedCategory(null)}
+              className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+                selectedCategory === null
+                  ? 'bg-primary text-white'
+                  : 'bg-gray-200 text-foreground hover:bg-gray-300'
+              }`}
+            >
+              All Categories
+            </button>
+            {categories.map(category => (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+                  selectedCategory === category
+                    ? 'bg-primary text-white'
+                    : 'bg-gray-200 text-foreground hover:bg-gray-300'
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
           <div className="grid md:grid-cols-2 gap-8">
             {attractions
-              .filter(attraction => !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]))
+              .filter(attraction => {
+                const isFavorited = !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]);
+                const matchesCategory = !selectedCategory || attraction.category === selectedCategory;
+                return isFavorited && matchesCategory;
+              })
               .map((attraction, idx) => (
               <Card
                 key={idx}
