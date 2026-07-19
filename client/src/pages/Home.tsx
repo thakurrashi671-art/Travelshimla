@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
 import { useLocation } from "wouter";
@@ -19,6 +20,16 @@ import { SEO } from "@/components/SEO";
 export default function Home() {
   const [, setLocation] = useLocation();
   const { user, isAuthenticated, logout } = useAuth();
+  const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>([]);
+
+  // Load favorites from localStorage on mount
+  useEffect(() => {
+    const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    setFavorites(savedFavorites);
+  }, []);
+
+  const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda'];
 
 
   const attractions = [
@@ -263,16 +274,34 @@ export default function Home() {
       <section id="attractions" className="py-20">
         <div className="container">
           <div className="mb-12">
-            <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
-              Must-Visit Attractions
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl">
-              Explore Shimla's most iconic landmarks and natural wonders that make it a world-class destination.
-            </p>
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+                  Must-Visit Attractions
+                </h2>
+                <p className="text-lg text-muted-foreground max-w-2xl">
+                  Explore Shimla's most iconic landmarks and natural wonders that make it a world-class destination.
+                </p>
+              </div>
+              {favorites.length > 0 && (
+                <button
+                  onClick={() => setShowOnlyFavorites(!showOnlyFavorites)}
+                  className={`px-4 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap ${
+                    showOnlyFavorites
+                      ? 'bg-red-500 text-white hover:bg-red-600'
+                      : 'bg-gray-200 text-foreground hover:bg-gray-300'
+                  }`}
+                >
+                  {showOnlyFavorites ? 'Show All' : `Favorites (${favorites.length})`}
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {attractions.map((attraction, idx) => (
+            {attractions
+              .filter(attraction => !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]))
+              .map((attraction, idx) => (
               <Card
                 key={idx}
                 className="overflow-hidden hover:shadow-lg transition-shadow duration-300 border-border cursor-pointer group"
