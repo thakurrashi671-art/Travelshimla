@@ -332,6 +332,18 @@ export default function Home() {
             ))}
           </div>
 
+          {/* Result Count */}
+          <div className="mb-6 text-sm text-muted-foreground">
+            {(() => {
+              const filteredCount = attractions.filter(attraction => {
+                const isFavorited = !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]);
+                const matchesCategory = !selectedCategory || attraction.category === selectedCategory;
+                return isFavorited && matchesCategory;
+              }).length;
+              return `Showing ${filteredCount} of ${attractions.length} attractions`;
+            })()}
+          </div>
+
           <div className="grid md:grid-cols-2 gap-8">
             {attractions
               .filter(attraction => {
