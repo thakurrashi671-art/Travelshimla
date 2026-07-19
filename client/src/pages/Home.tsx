@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera } from "lucide-react";
+import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera, Search, X } from "lucide-react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
@@ -23,6 +23,7 @@ export default function Home() {
   const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
   const categories = ['Nature', 'Historical', 'Adventure'];
 
   // Load favorites from localStorage on mount
@@ -305,6 +306,28 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Search Bar */}
+          <div className="mb-8">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+              <input
+                type="text"
+                placeholder="Search attractions by name..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-10 py-2 rounded-lg border border-border bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              )}
+            </div>
+          </div>
+
           {/* Category Filters */}
           <div className="mb-8 flex flex-wrap gap-3">
             <button
@@ -338,7 +361,8 @@ export default function Home() {
               const filteredCount = attractions.filter(attraction => {
                 const isFavorited = !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]);
                 const matchesCategory = !selectedCategory || attraction.category === selectedCategory;
-                return isFavorited && matchesCategory;
+                const matchesSearch = !searchQuery || attraction.name.toLowerCase().includes(searchQuery.toLowerCase()) || attraction.description.toLowerCase().includes(searchQuery.toLowerCase());
+                return isFavorited && matchesCategory && matchesSearch;
               }).length;
               return `Showing ${filteredCount} of ${attractions.length} attractions`;
             })()}
@@ -349,7 +373,8 @@ export default function Home() {
               .filter(attraction => {
                 const isFavorited = !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]);
                 const matchesCategory = !selectedCategory || attraction.category === selectedCategory;
-                return isFavorited && matchesCategory;
+                const matchesSearch = !searchQuery || attraction.name.toLowerCase().includes(searchQuery.toLowerCase()) || attraction.description.toLowerCase().includes(searchQuery.toLowerCase());
+                return isFavorited && matchesCategory && matchesSearch;
               })
               .map((attraction, idx) => (
               <Card
