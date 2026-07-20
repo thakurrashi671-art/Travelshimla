@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera, Search, X } from "lucide-react";
+import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera, Search, X, Sparkles, Loader } from "lucide-react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
@@ -24,6 +24,8 @@ export default function Home() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [suggestedItinerary, setSuggestedItinerary] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
   const categories = ['Nature', 'Historical', 'Adventure'];
 
   // Load favorites from localStorage on mount
@@ -42,6 +44,35 @@ export default function Home() {
     return parts.map((part, idx) => 
       regex.test(part) ? <mark key={idx} className="bg-yellow-200 font-semibold">{part}</mark> : part
     );
+  };
+
+  const generateItinerary = async () => {
+    if (favorites.length === 0) {
+      alert('Please save some favorite attractions first!');
+      return;
+    }
+    setIsGenerating(true);
+    try {
+      const favoriteAttractions = attractions.filter((_, idx) => 
+        favorites.includes(attractionIds[idx])
+      );
+      const names = favoriteAttractions.map(a => a.name).join(', ');
+      const prompt = `Create a day trip itinerary for Shimla visiting: ${names}`;
+      const response = await fetch('/api/trpc/system.generateItinerary', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input: { prompt } })
+      });
+      const data = await response.json();
+      if (data.result?.data) {
+        setSuggestedItinerary(data.result.data);
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Failed to generate itinerary.');
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
 
@@ -292,7 +323,7 @@ export default function Home() {
       <section id="attractions" className="py-20">
         <div className="container">
           <div className="mb-12">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
                   Must-Visit Attractions
@@ -301,18 +332,30 @@ export default function Home() {
                   Explore Shimla's most iconic landmarks and natural wonders that make it a world-class destination.
                 </p>
               </div>
-              {favorites.length > 0 && (
-                <button
-                  onClick={() => setShowOnlyFavorites(!showOnlyFavorites)}
-                  className={`px-4 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap ${
-                    showOnlyFavorites
-                      ? 'bg-red-500 text-white hover:bg-red-600'
-                      : 'bg-gray-200 text-foreground hover:bg-gray-300'
-                  }`}
-                >
-                  {showOnlyFavorites ? 'Show All' : `Favorites (${favorites.length})`}
-                </button>
-              )}
+              <div className="flex gap-3 flex-wrap justify-end">
+                {favorites.length > 0 && (
+                  <>
+                    <button
+                      onClick={generateItinerary}
+                      disabled={isGenerating}
+                      className="px-4 py-2 rounded-lg font-semibold bg-primary text-white hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center gap-2 disabled:opacity-50"
+                    >
+                      {isGenerating ? <Loader className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                      Suggest Itinerary
+                    </button>
+                    <button
+                      onClick={() => setShowOnlyFavorites(!showOnlyFavorites)}
+                      className={`px-4 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap ${
+                        showOnlyFavorites
+                          ? 'bg-red-500 text-white hover:bg-red-600'
+                          : 'bg-gray-200 text-foreground hover:bg-gray-300'
+                      }`}
+                    >
+                      {showOnlyFavorites ? 'Show All' : `Favorites (${favorites.length})`}
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           </div>
 
@@ -376,6 +419,22 @@ export default function Home() {
               </button>
             ))}
           </div>
+
+          {/* Suggested Itinerary */}
+          {suggestedItinerary && (
+            <Card className="mb-8 p-6 bg-primary/5 border-primary/20">
+              <div className="flex justify-between items-start mb-4">
+                <h3 className="text-xl font-bold text-foreground">Your Suggested Day Trip</h3>
+                <button
+                  onClick={() => setSuggestedItinerary(null)}
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <p className="text-foreground whitespace-pre-wrap">{suggestedItinerary}</p>
+            </Card>
+          )}
 
           {/* Result Count */}
           <div className="mb-6 text-sm text-muted-foreground">
