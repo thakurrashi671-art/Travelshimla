@@ -316,9 +316,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Search Bar */}
-          <div className="mb-8">
-            <div className="relative">
+          {/* Search Bar and Clear Filters */}
+          <div className="mb-8 flex gap-3">
+            <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
               <input
                 type="text"
@@ -336,6 +336,18 @@ export default function Home() {
                 </button>
               )}
             </div>
+            {(searchQuery || selectedCategory !== null || showOnlyFavorites) && (
+              <button
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedCategory(null);
+                  setShowOnlyFavorites(false);
+                }}
+                className="px-4 py-2 rounded-lg font-semibold bg-gray-200 text-foreground hover:bg-gray-300 transition-colors whitespace-nowrap"
+              >
+                Clear All
+              </button>
+            )}
           </div>
 
           {/* Category Filters */}
