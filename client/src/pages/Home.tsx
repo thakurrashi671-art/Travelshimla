@@ -26,6 +26,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [suggestedItinerary, setSuggestedItinerary] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [tripDuration, setTripDuration] = useState<'half-day' | 'full-day'>('full-day');
   const categories = ['Nature', 'Historical', 'Adventure'];
 
   // Load favorites from localStorage on mount
@@ -57,7 +58,8 @@ export default function Home() {
         favorites.includes(attractionIds[idx])
       );
       const names = favoriteAttractions.map(a => a.name).join(', ');
-      const prompt = `Create a day trip itinerary for Shimla visiting: ${names}`;
+      const durationText = tripDuration === 'half-day' ? '4-5 hours' : 'full day (8-10 hours)';
+      const prompt = `Create a ${tripDuration} (${durationText}) itinerary for Shimla visiting: ${names}`;
       const response = await fetch('/api/trpc/system.generateItinerary', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -335,14 +337,24 @@ export default function Home() {
               <div className="flex gap-3 flex-wrap justify-end">
                 {favorites.length > 0 && (
                   <>
-                    <button
-                      onClick={generateItinerary}
-                      disabled={isGenerating}
-                      className="px-4 py-2 rounded-lg font-semibold bg-primary text-white hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center gap-2 disabled:opacity-50"
-                    >
-                      {isGenerating ? <Loader className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                      Suggest Itinerary
-                    </button>
+                    <div className="flex gap-2 items-center">
+                      <select
+                        value={tripDuration}
+                        onChange={(e) => setTripDuration(e.target.value as 'half-day' | 'full-day')}
+                        className="px-3 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-semibold"
+                      >
+                        <option value="half-day">Half-Day</option>
+                        <option value="full-day">Full-Day</option>
+                      </select>
+                      <button
+                        onClick={generateItinerary}
+                        disabled={isGenerating}
+                        className="px-4 py-2 rounded-lg font-semibold bg-primary text-white hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center gap-2 disabled:opacity-50"
+                      >
+                        {isGenerating ? <Loader className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                        Suggest Itinerary
+                      </button>
+                    </div>
                     <button
                       onClick={() => setShowOnlyFavorites(!showOnlyFavorites)}
                       className={`px-4 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap ${
