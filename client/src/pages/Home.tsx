@@ -34,6 +34,16 @@ export default function Home() {
 
   const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda'];
 
+  // Function to highlight matching search terms
+  const highlightText = (text: string, query: string) => {
+    if (!query) return text;
+    const regex = new RegExp(`(${query})`, 'gi');
+    const parts = text.split(regex);
+    return parts.map((part, idx) => 
+      regex.test(part) ? <mark key={idx} className="bg-yellow-200 font-semibold">{part}</mark> : part
+    );
+  };
+
 
   const attractions = [
     {
@@ -392,10 +402,10 @@ export default function Home() {
                 </div>
                 <div className="p-6">
                   <h3 className="text-2xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
-                    {attraction.name}
+                    {highlightText(attraction.name, searchQuery)}
                   </h3>
                   <p className="text-muted-foreground mb-4">
-                    {attraction.description}
+                    {highlightText(attraction.description, searchQuery)}
                   </p>
                   <div className="flex gap-4 text-sm text-muted-foreground mb-4">
                     <div className="flex items-center gap-1">
