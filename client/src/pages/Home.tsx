@@ -425,12 +425,22 @@ export default function Home() {
             <Card className="mb-8 p-6 bg-primary/5 border-primary/20">
               <div className="flex justify-between items-start mb-4">
                 <h3 className="text-xl font-bold text-foreground">Your Suggested Day Trip</h3>
-                <button
-                  onClick={() => setSuggestedItinerary(null)}
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="flex gap-2">
+                  <button
+                    onClick={generateItinerary}
+                    disabled={isGenerating}
+                    className="px-3 py-1 rounded text-sm font-semibold bg-primary text-white hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center gap-1"
+                  >
+                    {isGenerating ? <Loader className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                    Regenerate
+                  </button>
+                  <button
+                    onClick={() => setSuggestedItinerary(null)}
+                    className="text-muted-foreground hover:text-foreground"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
               <p className="text-foreground whitespace-pre-wrap">{suggestedItinerary}</p>
             </Card>
