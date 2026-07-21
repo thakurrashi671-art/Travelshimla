@@ -142,3 +142,11 @@
 - [x] Highlight input fields with red border on validation errors
 - [x] Clear errors when user corrects input
 - [x] All 35 tests passing
+
+
+## Itinerary Reordering with Drag-and-Drop (Completed)
+- [x] Add drag-and-drop functionality to itinerary display
+- [x] Allow users to manually reorder attractions
+- [x] Add visual feedback during drag operations (opacity, border color)
+- [x] Draggable items with hover effects
+- [x] All 35 tests passing

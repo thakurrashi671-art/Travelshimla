@@ -27,6 +27,8 @@ export default function Home() {
   const [suggestedItinerary, setSuggestedItinerary] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [tripDuration, setTripDuration] = useState<'half-day' | 'full-day'>('full-day');
+  const [itineraryItems, setItineraryItems] = useState<string[]>([]);
+  const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const categories = ['Nature', 'Historical', 'Adventure'];
 
   // Load favorites from localStorage on mount
@@ -68,6 +70,8 @@ export default function Home() {
       const data = await response.json();
       if (data.result?.data) {
         setSuggestedItinerary(data.result.data);
+        const lines = data.result.data.split('\n').filter((line: string) => line.trim());
+        setItineraryItems(lines);
       }
     } catch (error) {
       console.error('Error:', error);
@@ -77,6 +81,26 @@ export default function Home() {
     }
   };
 
+  const handleDragStart = (index: number) => {
+    setDraggedIndex(index);
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+  };
+
+  const handleDrop = (index: number) => {
+    if (draggedIndex === null || draggedIndex === index) {
+      setDraggedIndex(null);
+      return;
+    }
+    const newItems = [...itineraryItems];
+    const draggedItem = newItems[draggedIndex];
+    newItems.splice(draggedIndex, 1);
+    newItems.splice(index, 0, draggedItem);
+    setItineraryItems(newItems);
+    setDraggedIndex(null);
+  };
 
   const attractions = [
     {
@@ -441,7 +465,10 @@ export default function Home() {
           {suggestedItinerary && (
             <Card className="mb-8 p-6 bg-primary/5 border-primary/20">
               <div className="flex justify-between items-start mb-4">
-                <h3 className="text-xl font-bold text-foreground">Your Suggested Day Trip</h3>
+                <div>
+                  <h3 className="text-xl font-bold text-foreground">Your Suggested Day Trip</h3>
+                  <p className="text-sm text-muted-foreground mt-1">Drag items to reorder</p>
+                </div>
                 <div className="flex gap-2">
                   <button
                     onClick={generateItinerary}
@@ -459,7 +486,24 @@ export default function Home() {
                   </button>
                 </div>
               </div>
-              <p className="text-foreground whitespace-pre-wrap">{suggestedItinerary}</p>
+              <div className="space-y-2">
+                {itineraryItems.map((line: string, idx: number) => (
+                  <div
+                    key={idx}
+                    draggable
+                    onDragStart={() => handleDragStart(idx)}
+                    onDragOver={handleDragOver}
+                    onDrop={() => handleDrop(idx)}
+                    className={`p-3 rounded-lg border-2 cursor-move transition-all ${
+                      draggedIndex === idx
+                        ? 'bg-primary/20 border-primary opacity-50'
+                        : 'bg-background border-border hover:border-primary'
+                    }`}
+                  >
+                    <p className="text-foreground text-sm">{line}</p>
+                  </div>
+                ))}
+              </div>
             </Card>
           )}
 
