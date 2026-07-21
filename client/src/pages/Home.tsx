@@ -57,9 +57,9 @@ export default function Home() {
       const favoriteAttractions = attractions.filter((_, idx) => 
         favorites.includes(attractionIds[idx])
       );
-      const names = favoriteAttractions.map(a => a.name).join(', ');
+      const attractionDetails = favoriteAttractions.map(a => `${a.name} (${a.distanceFromCenter} from center, ${a.visitTime} visit time)`).join(', ');
       const durationText = tripDuration === 'half-day' ? '4-5 hours' : 'full day (8-10 hours)';
-      const prompt = `Create a ${tripDuration} (${durationText}) itinerary for Shimla visiting: ${names}`;
+      const prompt = `Create a ${tripDuration} (${durationText}) itinerary for Shimla visiting: ${attractionDetails}. Include: start time, estimated travel time between each location (assume 30-40 min per km on mountain roads), time at each location, lunch/break recommendations, and practical tips. Format clearly with times and distances.`;
       const response = await fetch('/api/trpc/system.generateItinerary', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -86,7 +86,8 @@ export default function Home() {
       altitude: "2159m",
       visitTime: "1-2 hours",
       route: "/attraction/christ-church",
-      category: "Historical"
+      category: "Historical",
+      distanceFromCenter: "0.5 km"
     },
     {
       name: "Jakhoo Temple",
@@ -95,7 +96,8 @@ export default function Home() {
       altitude: "2438m",
       visitTime: "2-3 hours",
       route: "/attraction/jakhoo-temple",
-      category: "Nature"
+      category: "Nature",
+      distanceFromCenter: "2.5 km"
     },
     {
       name: "The Ridge",
@@ -104,7 +106,8 @@ export default function Home() {
       altitude: "2200m",
       visitTime: "2-3 hours",
       route: "/attraction/the-ridge",
-      category: "Historical"
+      category: "Historical",
+      distanceFromCenter: "0.2 km"
     },
     {
       name: "Kufri",
@@ -113,7 +116,8 @@ export default function Home() {
       altitude: "2622m",
       visitTime: "Half day",
       route: "/attraction/kufri",
-      category: "Adventure"
+      category: "Adventure",
+      distanceFromCenter: "16 km"
     },
     {
       name: "Narkanda",
@@ -122,7 +126,8 @@ export default function Home() {
       altitude: "2708m",
       visitTime: "Full day",
       route: "/attraction/narkanda",
-      category: "Adventure"
+      category: "Adventure",
+      distanceFromCenter: "64 km"
     }
   ];
 
