@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera, Search, X, Sparkles, Loader } from "lucide-react";
 import { useLocation } from "wouter";
@@ -7,6 +7,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
 import AuthForm from "@/components/AuthForm";
 import { SEO } from "@/components/SEO";
+import { MapView } from "@/components/Map";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -111,7 +112,9 @@ export default function Home() {
       visitTime: "1-2 hours",
       route: "/attraction/christ-church",
       category: "Historical",
-      distanceFromCenter: "0.5 km"
+      distanceFromCenter: "0.5 km",
+      lat: 31.7975,
+      lng: 77.1745
     },
     {
       name: "Jakhoo Temple",
@@ -121,7 +124,9 @@ export default function Home() {
       visitTime: "2-3 hours",
       route: "/attraction/jakhoo-temple",
       category: "Nature",
-      distanceFromCenter: "2.5 km"
+      distanceFromCenter: "2.5 km",
+      lat: 31.8225,
+      lng: 77.1695
     },
     {
       name: "The Ridge",
@@ -131,7 +136,9 @@ export default function Home() {
       visitTime: "2-3 hours",
       route: "/attraction/the-ridge",
       category: "Historical",
-      distanceFromCenter: "0.2 km"
+      distanceFromCenter: "0.2 km",
+      lat: 31.7975,
+      lng: 77.1755
     },
     {
       name: "Kufri",
@@ -141,7 +148,9 @@ export default function Home() {
       visitTime: "Half day",
       route: "/attraction/kufri",
       category: "Adventure",
-      distanceFromCenter: "16 km"
+      distanceFromCenter: "16 km",
+      lat: 31.5975,
+      lng: 77.2495
     },
     {
       name: "Narkanda",
@@ -151,7 +160,9 @@ export default function Home() {
       visitTime: "Full day",
       route: "/attraction/narkanda",
       category: "Adventure",
-      distanceFromCenter: "64 km"
+      distanceFromCenter: "64 km",
+      lat: 31.5225,
+      lng: 77.6245
     }
   ];
 
@@ -463,7 +474,8 @@ export default function Home() {
 
           {/* Suggested Itinerary */}
           {suggestedItinerary && (
-            <Card className="mb-8 p-6 bg-primary/5 border-primary/20">
+            <div className="mb-8 grid lg:grid-cols-2 gap-6">
+              <Card className="p-6 bg-primary/5 border-primary/20">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <h3 className="text-xl font-bold text-foreground">Your Suggested Day Trip</h3>
@@ -504,7 +516,14 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-            </Card>
+              </Card>
+              
+              {/* Map View */}
+              <Card className="p-6 bg-background border-border">
+                <h3 className="text-lg font-bold text-foreground mb-4">Route Map</h3>
+                <MapPreview favorites={favorites} attractions={attractions} attractionIds={attractionIds} />
+              </Card>
+            </div>
           )}
 
           {/* Result Count */}
@@ -729,5 +748,59 @@ export default function Home() {
         </div>
       </footer>
     </div>
+  );
+}
+
+function MapPreview({ favorites, attractions, attractionIds }: any) {
+  const mapRef = useRef<google.maps.Map | null>(null);
+
+  const handleMapReady = (map: google.maps.Map) => {
+    mapRef.current = map;
+
+    const favoriteAttractions = attractions.filter((_: any, idx: number) =>
+      favorites.includes(attractionIds[idx])
+    );
+
+    if (favoriteAttractions.length === 0) return;
+
+    favoriteAttractions.forEach((attraction: any) => {
+      new google.maps.marker.AdvancedMarkerElement({
+        map,
+        position: { lat: attraction.lat, lng: attraction.lng },
+        title: attraction.name,
+      });
+    });
+
+    if (favoriteAttractions.length > 1) {
+      const path = favoriteAttractions.map((a: any) => ({
+        lat: a.lat,
+        lng: a.lng,
+      }));
+
+      new google.maps.Polyline({
+        path,
+        geodesic: true,
+        strokeColor: '#1B4D3E',
+        strokeOpacity: 0.7,
+        strokeWeight: 3,
+        map,
+      });
+    }
+
+    const center = {
+      lat: favoriteAttractions[0].lat,
+      lng: favoriteAttractions[0].lng,
+    };
+    map.setCenter(center);
+    map.setZoom(11);
+  };
+
+  return (
+    <MapView
+      initialCenter={{ lat: 31.7975, lng: 77.1745 }}
+      initialZoom={11}
+      onMapReady={handleMapReady}
+      className="w-full h-96 rounded-lg"
+    />
   );
 }
