@@ -225,7 +225,55 @@ export default function Home() {
     }
   ];
 
+  const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number) => {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng/2) * Math.sin(dLng/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c;
+  };
 
+  const optimizeRoute = () => {
+    const favoriteAttractions = attractions.filter((_: any, idx: number) =>
+      favorites.includes(attractionIds[idx])
+    );
+
+    if (favoriteAttractions.length <= 1) return;
+
+    const optimized = [favoriteAttractions[0]];
+    const remaining = favoriteAttractions.slice(1);
+
+    while (remaining.length > 0) {
+      const lastAttraction = optimized[optimized.length - 1];
+      let nearestIdx = 0;
+      let minDistance = Infinity;
+
+      remaining.forEach((attraction: any, idx: number) => {
+        const distance = calculateDistance(
+          lastAttraction.lat,
+          lastAttraction.lng,
+          attraction.lat,
+          attraction.lng
+        );
+        if (distance < minDistance) {
+          minDistance = distance;
+          nearestIdx = idx;
+        }
+      });
+
+      optimized.push(remaining[nearestIdx]);
+      remaining.splice(nearestIdx, 1);
+    }
+
+    const optimizedText = optimized.map((a: any, idx: number) => {
+      const time = 9 + (idx * 2);
+      return `${time}:00 - ${a.name} (${a.visitTime})`;
+    }).join('\n');
+
+    setSuggestedItinerary(optimizedText);
+    setItineraryItems(optimizedText.split('\n'));
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -482,6 +530,13 @@ export default function Home() {
                   <p className="text-sm text-muted-foreground mt-1">Drag items to reorder</p>
                 </div>
                 <div className="flex gap-2">
+                  <button
+                    onClick={optimizeRoute}
+                    className="px-3 py-1 rounded text-sm font-semibold bg-secondary text-white hover:bg-secondary/90 transition-colors flex items-center gap-1"
+                  >
+                    <Compass className="w-4 h-4" />
+                    Optimize Route
+                  </button>
                   <button
                     onClick={generateItinerary}
                     disabled={isGenerating}
