@@ -150,3 +150,11 @@
 - [x] Add visual feedback during drag operations (opacity, border color)
 - [x] Draggable items with hover effects
 - [x] All 35 tests passing
+
+## Daily Health Check System (In Progress)
+- [x] Fixed JSX syntax error in Home.tsx (adjacent elements wrapping)
+- [x] Created cron-safe health check handler at `/api/scheduled/health-check`
+- [x] Wired health check endpoint to Express server
+- [ ] Create daily scheduled health check job via CLI
+- [ ] Test health check execution and owner notifications
+- [ ] Verify complete flow from scheduler to notification
