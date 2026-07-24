@@ -172,6 +172,9 @@
 
 
 ## End-to-End Verification (Pending Scheduled Execution)
+- [x] Health check handler created and tested with 10/10 passing tests
+- [x] Endpoint wired to Express server at /api/scheduled/health-check
+- [x] Owner notification logic implemented in handler
 - [ ] Monitor first scheduled execution at 9:00 AM UTC
 - [ ] Verify `manus-heartbeat logs --task-uid 973EgjcRpuJvF24G8F3eu3` shows successful run
 - [ ] Confirm owner notification is received on warning/critical status
