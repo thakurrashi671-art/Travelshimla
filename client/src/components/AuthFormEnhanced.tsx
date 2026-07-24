@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 import { validateEmailRealTime, validatePhoneRealTime, ValidationResult } from "@/lib/validation";
 import { ValidationIndicator, FieldValidationIcon } from "./ValidationIndicator";
-import { SocialLoginButtons } from "./SocialLoginButtons";
+
 
 interface AuthFormProps {
   onAuthSuccess?: () => void;
@@ -569,18 +569,7 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
           </div>
         )}
 
-        {/* Social Login Buttons */}
-        {!isLoading && !showSuccess && (
-          <SocialLoginButtons
-            isLoading={isLoading}
-            onGoogleClick={() => {
-              toast.info("Google login coming soon!");
-            }}
-            onGithubClick={() => {
-              toast.info("GitHub login coming soon!");
-            }}
-          />
-        )}
+
 
         {/* Toggle Sign Up / Login */}
         <div className="text-center pt-4 border-t border-border">
