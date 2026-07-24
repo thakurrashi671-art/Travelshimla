@@ -5,7 +5,7 @@ import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera, Search, X, Spar
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
-import AuthForm from "@/components/AuthForm";
+import AuthFormEnhanced from "@/components/AuthFormEnhanced";
 import { SEO } from "@/components/SEO";
 import { MapView } from "@/components/Map";
 
@@ -377,7 +377,7 @@ export default function Home() {
                 </div>
               ) : (
                 <div className="bg-white rounded-2xl shadow-2xl p-8">
-                  <AuthForm onAuthSuccess={() => window.location.reload()} />
+                  <AuthFormEnhanced onAuthSuccess={() => window.location.reload()} />
                 </div>
               )}
             </div>
