@@ -1,4 +1,3 @@
-import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
@@ -15,6 +14,7 @@ import TheRidgeDetails from "./pages/TheRidgeDetails";
 import KufriDetails from "./pages/KufriDetails";
 import NarkandaDetails from "./pages/NarkandaDetails";
 import HeritageNatureDetails from "./pages/HeritageNatureDetails";
+import { ChajohliBhuttiDetails } from "./pages/ChajohliBhuttiDetails";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
@@ -38,6 +38,7 @@ function Router() {
       <Route path={"/attraction/the-ridge"} component={TheRidgeDetails} />
       <Route path={"/attraction/kufri"} component={KufriDetails} />
       <Route path={"/attraction/narkanda"} component={NarkandaDetails} />
+      <Route path={"/attraction/chajohli-bhutti"} component={ChajohliBhuttiDetails} />
       <Route path={"/itinerary/7-day-heritage"} component={HeritageNatureDetails} />
       <Route path={"/products"} component={Products} />
       <Route path={"/product/:id"} component={ProductDetail} />
@@ -58,21 +59,16 @@ function Router() {
 // - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
 //   to keep consistent foreground/background color across components
 // - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+// - Theme context is used to persist theme preference in localStorage
 
-function App() {
+export default function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
-          <Toaster />
           <Router />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
 }
-
-export default App;
