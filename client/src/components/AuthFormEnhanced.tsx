@@ -8,6 +8,7 @@ import { trpc } from "@/lib/trpc";
 import { validateEmailRealTime, validatePhoneRealTime, ValidationResult } from "@/lib/validation";
 import { ValidationIndicator, FieldValidationIcon } from "./ValidationIndicator";
 
+import { ForgotPasswordModal } from "./ForgotPasswordModal";
 
 interface AuthFormProps {
   onAuthSuccess?: () => void;
@@ -39,6 +40,7 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
   const [lastErrorType, setLastErrorType] = useState<ErrorType | null>(null);
   const [attemptCount, setAttemptCount] = useState(0);
   const [fieldFocused, setFieldFocused] = useState<string | null>(null);
+  const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
 
   // Real-time validation states
   const [emailValidation, setEmailValidation] = useState<ValidationResult>({
@@ -571,6 +573,19 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
 
 
 
+        {/* Forgot Password Link - Only show in login mode */}
+        {!isSignUp && !isLoading && !showSuccess && (
+          <div className="text-center pt-2">
+            <button
+              type="button"
+              onClick={() => setShowForgotPasswordModal(true)}
+              className="text-sm text-primary hover:underline transition-colors"
+            >
+              Forgot password?
+            </button>
+          </div>
+        )}
+
         {/* Toggle Sign Up / Login */}
         <div className="text-center pt-4 border-t border-border">
           <p className="text-sm text-muted-foreground mb-2">
@@ -611,6 +626,12 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
           </Button>
         </div>
       </form>
+
+      {/* Forgot Password Modal */}
+      <ForgotPasswordModal
+        isOpen={showForgotPasswordModal}
+        onClose={() => setShowForgotPasswordModal(false)}
+      />
     </Card>
   );
 }

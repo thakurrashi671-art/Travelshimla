@@ -234,3 +234,24 @@
 - [x] Implement consistent redirect_uri handling across login and callback
 - [x] Google OAuth endpoints registered and accessible
 - [x] All 44 tests passing (100% success rate)
+
+
+## Forgot Password Feature (Completed)
+- [x] Create ForgotPasswordModal component with email input and success states
+- [x] Add password reset request logic with email validation
+- [x] Add 'Forgot Password' link below Sign In button in AuthFormEnhanced
+- [x] Create backend endpoint for password reset requests (trpc.auth.requestPasswordReset)
+- [x] Implement password reset token generation and validation logic
+- [x] Create comprehensive tests for password reset (14 tests, all passing)
+- [x] Verify end-to-end password reset flow with security checks
+- [x] All 58 tests passing (100% success rate)
+
+## Password Reset Implementation - Database & Token Storage (Completed)
+- [x] Add passwordResetTokens table to database schema
+- [x] Implement secure token generation (32 bytes, SHA256 hash)
+- [x] Implement token validation with expiry checking (1-hour expiry)
+- [x] Implement token invalidation after use (mark usedAt timestamp)
+- [x] Create password hash update logic in resetPasswordWithToken
+- [x] Create token cleanup function for expired tokens
+- [x] All 58 tests passing (100% success rate)
+- [x] Database migration applied successfully

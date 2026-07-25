@@ -230,3 +230,16 @@ export const favoriteHotels = mysqlTable("favoriteHotels", {
 
 export type FavoriteHotel = typeof favoriteHotels.$inferSelect;
 export type InsertFavoriteHotel = typeof favoriteHotels.$inferInsert;
+
+// Password reset tokens table for secure password reset flow
+export const passwordResetTokens = mysqlTable("passwordResetTokens", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  tokenHash: varchar("tokenHash", { length: 255 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  usedAt: timestamp("usedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
+export type InsertPasswordResetToken = typeof passwordResetTokens.$inferInsert;
