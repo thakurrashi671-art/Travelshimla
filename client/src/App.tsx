@@ -15,6 +15,7 @@ import KufriDetails from "./pages/KufriDetails";
 import NarkandaDetails from "./pages/NarkandaDetails";
 import HeritageNatureDetails from "./pages/HeritageNatureDetails";
 import { ChajohliBhuttiDetails } from "./pages/ChajohliBhuttiDetails";
+import { ResetPassword } from "./pages/ResetPassword";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
@@ -48,6 +49,7 @@ function Router() {
       <Route path={"/orders"} component={Orders} />
       <Route path={"/order/:id"} component={OrderDetail} />
       <Route path={"/favorites"} component={Favorites} />
+      <Route path={"/reset-password"} component={ResetPassword} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

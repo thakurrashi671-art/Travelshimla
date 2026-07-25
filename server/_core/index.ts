@@ -5,6 +5,7 @@ import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { registerGoogleOAuthRoutes } from "../google-oauth-routes";
+import { createPasswordResetRoutes } from "../password-reset-routes";
 import { registerStorageProxy } from "./storageProxy";
 import { registerStripeWebhook } from "./stripeWebhook";
 import { healthCheckScheduledHandler } from "../scheduled/health-check-handler";
@@ -42,6 +43,7 @@ async function startServer() {
   registerStorageProxy(app);
   registerOAuthRoutes(app);
   registerGoogleOAuthRoutes(app);
+  app.use("/api/auth", createPasswordResetRoutes());
   
   // Scheduled health check endpoint (must be before tRPC)
   app.post("/api/scheduled/health-check", healthCheckScheduledHandler);

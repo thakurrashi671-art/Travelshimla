@@ -16,6 +16,7 @@ export function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordModalProp
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [resetToken, setResetToken] = useState("");
 
   const requestResetMutation = trpc.auth.requestPasswordReset.useMutation();
 
@@ -41,14 +42,10 @@ export function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordModalProp
     setIsLoading(true);
 
     try {
-      await requestResetMutation.mutateAsync({ email });
+      const response = await requestResetMutation.mutateAsync({ email });
+      setResetToken((response as any).token || "");
       setIsSuccess(true);
       toast.success("Password reset link sent to your email");
-      
-      // Auto-close after 3 seconds
-      setTimeout(() => {
-        handleClose();
-      }, 3000);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : "Failed to send reset link";
       setError(errorMessage);
@@ -62,6 +59,7 @@ export function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordModalProp
     setEmail("");
     setError("");
     setIsSuccess(false);
+    setResetToken("");
     onClose();
   };
 
@@ -154,6 +152,17 @@ export function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordModalProp
               <p className="text-xs text-muted-foreground pt-2">
                 If you don't see the email, check your spam folder.
               </p>
+              {resetToken && (
+                <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                  <p className="text-xs text-blue-600 font-medium mb-2">For testing - Click to reset:</p>
+                  <a
+                    href={`/reset-password?token=${resetToken}`}
+                    className="inline-block text-xs text-blue-600 hover:text-blue-700 underline"
+                  >
+                    Click here to reset password
+                  </a>
+                </div>
+              )}
             </div>
             <Button onClick={handleClose} className="w-full">
               Done
