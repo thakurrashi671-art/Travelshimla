@@ -162,23 +162,12 @@
 - [x] Draggable items with hover effects
 - [x] All 35 tests passing
 
-## Daily Health Check System (Completed)
-- [x] Fixed JSX syntax error in Home.tsx (adjacent elements wrapping)
-- [x] Created cron-safe health check handler at `/api/scheduled/health-check`
-- [x] Wired health check endpoint to Express server
-- [x] Created daily scheduled health check job via CLI (runs daily at 9:00 AM UTC)
-- [x] Comprehensive test coverage (10/10 tests passing)
-- [x] Full documentation and management guide (HEALTH_CHECK_SYSTEM.md)
-
-
-## End-to-End Verification (Pending Scheduled Execution)
-- [x] Health check handler created and tested with 10/10 passing tests
-- [x] Endpoint wired to Express server at /api/scheduled/health-check
-- [x] Owner notification logic implemented in handler
-- [ ] Monitor first scheduled execution at 9:00 AM UTC
-- [ ] Verify `manus-heartbeat logs --task-uid 973EgjcRpuJvF24G8F3eu3` shows successful run
-- [ ] Confirm owner notification is received on warning/critical status
-- [ ] Document any issues and adjust thresholds if needed
+## Daily Health Check System (Removed)
+- [x] Removed health check handler files (server/health-check.ts, server/scheduled/health-check-handler.ts)
+- [x] Removed health check route registration from server/_core/index.ts
+- [x] Removed HEALTH_CHECK_SYSTEM.md documentation
+- [x] Removed scheduled health check job (Task UID: 973EgjcRpuJvF24G8F3eu3)
+- [x] All 66 tests passing (no regressions after removal)
 
 
 ## Authentication UI Enhancements (Completed)
@@ -256,15 +245,6 @@
 - [x] All 58 tests passing (100% success rate)
 - [x] Database migration applied successfully
 
-
-## Password Reset Link Fix (In Progress)
-- [ ] Diagnose password reset link issues
-- [ ] Create password reset page component with token validation
-- [ ] Implement email delivery or alternative notification for reset links
-- [ ] Add route for password reset page (/reset-password?token=...)
-- [ ] Integrate password reset page with reset flow
-- [ ] Test end-to-end password reset flow
-- [ ] Verify reset link works and password is updated successfully
 
 ## Password Reset Link Fix (Completed)
 - [x] Create ResetPassword page component with token validation

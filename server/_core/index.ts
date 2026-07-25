@@ -8,7 +8,7 @@ import { registerGoogleOAuthRoutes } from "../google-oauth-routes";
 import { createPasswordResetRoutes } from "../password-reset-routes";
 import { registerStorageProxy } from "./storageProxy";
 import { registerStripeWebhook } from "./stripeWebhook";
-import { healthCheckScheduledHandler } from "../scheduled/health-check-handler";
+
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
@@ -45,8 +45,7 @@ async function startServer() {
   registerGoogleOAuthRoutes(app);
   app.use("/api/auth", createPasswordResetRoutes());
   
-  // Scheduled health check endpoint (must be before tRPC)
-  app.post("/api/scheduled/health-check", healthCheckScheduledHandler);
+
   
   // tRPC API
   app.use(
