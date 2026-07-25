@@ -275,5 +275,8 @@
 - [x] Add /reset-password route to App.tsx
 - [x] Update ForgotPasswordModal to display reset link for testing
 - [x] Implement complete password reset flow (request → token → reset)
+- [x] Add automatic redirect to login page after successful password reset
+- [x] Display success toast notification before redirect (2-second delay)
+- [x] Use router navigation instead of window.location for better UX
 - [x] All 58 tests passing
-- [x] Password reset link now fully functional
+- [x] Password reset link now fully functional with redirect

@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -6,6 +7,7 @@ import { Lock, Eye, EyeOff, CheckCircle, AlertCircle, Loader2 } from "lucide-rea
 import { toast } from "sonner";
 
 export function ResetPassword() {
+  const [, navigate] = useRouter() as unknown as [string, (path: string) => void];
   const [token, setToken] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -88,7 +90,7 @@ export function ResetPassword() {
 
       // Redirect to login after 2 seconds
       setTimeout(() => {
-        window.location.href = "/";
+        navigate("/");
       }, 2000);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : "Failed to reset password";
@@ -111,7 +113,7 @@ export function ResetPassword() {
             The password reset link is invalid or has expired. Please request a new one.
           </p>
           <Button
-            onClick={() => (window.location.href = "/")}
+            onClick={() => navigate("/")}
             className="w-full"
           >
             Back to Login
