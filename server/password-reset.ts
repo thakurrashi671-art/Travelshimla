@@ -2,6 +2,7 @@ import { getDb } from "./db";
 import { authCredentials, passwordResetTokens, users } from "../drizzle/schema";
 import { eq, and, isNull } from "drizzle-orm";
 import crypto from "crypto";
+import { sendPasswordResetEmail } from "./email-service";
 
 interface PasswordResetResponse {
   success: boolean;
@@ -54,18 +55,30 @@ export async function requestPasswordReset(
       expiresAt: expiresAt,
     });
 
-    // TODO: In production, send email with reset link
-    // const resetLink = `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
-    // await sendPasswordResetEmail(email, resetLink);
+    // Send password reset email
+    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    const resetLink = `${frontendUrl}/reset-password?token=${resetToken}`;
+    
+    const emailSent = await sendPasswordResetEmail({
+      recipientEmail: email,
+      resetToken: resetToken,
+      resetLink: resetLink,
+    });
+
+    if (!emailSent) {
+      console.warn(
+        `[Password Reset] Failed to send email to ${email}, but token was created`
+      );
+    }
 
     console.log(
-      `[Password Reset] Reset token generated for ${email}. Expires at ${expiresAt.toISOString()}`
+      `[Password Reset] Reset token generated for ${email}. Expires at ${expiresAt.toISOString()}. Email sent: ${emailSent}`
     );
 
     return {
       success: true,
       message: "If an account exists with this email, a reset link will be sent.",
-      token: resetToken, // Only for testing/dev - remove in production
+      token: process.env.NODE_ENV === "development" ? resetToken : undefined,
     };
   } catch (error) {
     console.error("[Password Reset] Error:", error);
