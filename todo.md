@@ -347,3 +347,23 @@
 - [x] Add to App.tsx for global availability
 - [x] Configure WhatsApp number to user's phone (7018636578 with +91 country code)
 - [x] All 66 tests passing (no regressions)
+
+
+## Loading Skeleton Animation for Attractions (Completed)
+- [x] Create AttractionsSkeletonLoader component
+- [x] Implement 6 skeleton cards matching attraction card layout
+- [x] Add animated shimmer effect using Tailwind utilities
+- [x] Create shimmer keyframe animation (2s infinite loop)
+- [x] Add skeleton loaders for:
+  - [x] Image placeholder with gradient
+  - [x] Title skeleton (3 lines with varying widths)
+  - [x] Description skeleton (2 lines)
+  - [x] Info row skeleton (altitude, visit time)
+  - [x] Button skeleton (full-width)
+- [x] Add loading state to Home.tsx component
+- [x] Implement 800ms simulated loading delay
+- [x] Integrate skeleton loader with attractions display
+- [x] Show skeleton while loading, attractions when ready
+- [x] Hide result count during loading
+- [x] Add shimmer animation styles to index.css
+- [x] All 66 tests passing (no regressions)

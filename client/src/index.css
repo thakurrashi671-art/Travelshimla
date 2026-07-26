@@ -142,6 +142,22 @@
   }
 }
 
+@layer utilities {
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
 @layer components {
   /**
    * Custom container utility that centers content and adds responsive padding.

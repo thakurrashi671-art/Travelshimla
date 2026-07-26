@@ -8,6 +8,7 @@ import NotificationCenter from "@/components/NotificationCenter";
 import AuthFormEnhanced from "@/components/AuthFormEnhanced";
 import { SEO } from "@/components/SEO";
 import { MapView } from "@/components/Map";
+import AttractionsSkeletonLoader from "@/components/AttractionsSkeletonLoader";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -31,7 +32,17 @@ export default function Home() {
   const [itineraryItems, setItineraryItems] = useState<string[]>([]);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState<'default' | 'popularity' | 'distance' | 'bestTime'>('default');
+  const [isLoadingAttractions, setIsLoadingAttractions] = useState(true);
   const categories = ['Nature', 'Historical', 'Adventure'];
+
+  // Simulate loading attractions data
+  useEffect(() => {
+    // In a real app, this would be replaced with actual API call
+    const timer = setTimeout(() => {
+      setIsLoadingAttractions(false);
+    }, 800); // Simulate 800ms loading time
+    return () => clearTimeout(timer);
+  }, []);
 
   // Popularity scores for attractions (based on typical visitor counts)
   const popularityScores: { [key: string]: number } = {
@@ -672,18 +683,24 @@ export default function Home() {
           )}
 
           {/* Result Count */}
-          <div className="mb-6 text-sm text-muted-foreground">
-            {(() => {
-              const filteredCount = attractions.filter(attraction => {
-                const isFavorited = !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]);
-                const matchesCategory = !selectedCategory || attraction.category === selectedCategory;
-                const matchesSearch = !searchQuery || attraction.name.toLowerCase().includes(searchQuery.toLowerCase()) || attraction.description.toLowerCase().includes(searchQuery.toLowerCase());
-                return isFavorited && matchesCategory && matchesSearch;
-              }).length;
-              return `Showing ${filteredCount} of ${attractions.length} attractions`;
-            })()}
-          </div>
+          {!isLoadingAttractions && (
+            <div className="mb-6 text-sm text-muted-foreground">
+              {(() => {
+                const filteredCount = attractions.filter(attraction => {
+                  const isFavorited = !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]);
+                  const matchesCategory = !selectedCategory || attraction.category === selectedCategory;
+                  const matchesSearch = !searchQuery || attraction.name.toLowerCase().includes(searchQuery.toLowerCase()) || attraction.description.toLowerCase().includes(searchQuery.toLowerCase());
+                  return isFavorited && matchesCategory && matchesSearch;
+                }).length;
+                return `Showing ${filteredCount} of ${attractions.length} attractions`;
+              })()}
+            </div>
+          )}
 
+          {/* Loading Skeleton or Attractions Grid */}
+          {isLoadingAttractions ? (
+            <AttractionsSkeletonLoader />
+          ) : (
           <div className="grid md:grid-cols-2 gap-8">
             {getSortedAttractions(attractions
               .filter(attraction => {
@@ -734,6 +751,7 @@ export default function Home() {
               </Card>
             ))}
           </div>
+          )}
         </div>
       </section>
 
