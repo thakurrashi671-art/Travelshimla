@@ -2,16 +2,16 @@ import { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
 
 /**
- * WhatsApp ChatBot Component - In-Website Chat Interface
+ * WhatsApp ChatBot Component - In-Website Chat with WhatsApp Forwarding
  * Displays a floating chat button that opens an in-website chat interface
- * Users can send inquiries and stay on the website for conversations
- * Messages are stored and can be retrieved by support team
+ * Messages are forwarded to admin's WhatsApp for direct communication
  */
 export default function WhatsAppChatBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState<Array<{ id: string; text: string; sender: 'user' | 'bot'; timestamp: Date }>>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [whatsappLink, setWhatsappLink] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom when new messages arrive
@@ -25,7 +25,7 @@ export default function WhatsAppChatBot() {
       setMessages([
         {
           id: '1',
-          text: '👋 Welcome to Travel Shimla! How can we help you today?',
+          text: '👋 Welcome to Travel Shimla! How can we help you today?\n\nYour message will be forwarded to our WhatsApp support team for quick response.',
           sender: 'bot',
           timestamp: new Date()
         }
@@ -45,6 +45,7 @@ export default function WhatsAppChatBot() {
     };
 
     setMessages(prev => [...prev, userMessage]);
+    const messageText = message;
     setMessage('');
     setIsLoading(true);
 
@@ -56,16 +57,24 @@ export default function WhatsAppChatBot() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          message: message,
+          message: messageText,
           timestamp: new Date().toISOString()
         })
       });
 
       if (response.ok) {
-        // Add bot response
+        // Get WhatsApp forwarding link
+        const whatsappResponse = await fetch('/api/whatsapp/admin-link');
+        const whatsappData = await whatsappResponse.json();
+        
+        if (whatsappData.success) {
+          setWhatsappLink(whatsappData.whatsappLink);
+        }
+
+        // Add bot response with WhatsApp option
         const botMessage = {
           id: (Date.now() + 1).toString(),
-          text: 'Thank you for your message! Our support team will get back to you shortly.',
+          text: '✅ Message received! Your inquiry has been forwarded to our WhatsApp support team.\n\n📱 You can also contact us directly via WhatsApp for instant support.',
           sender: 'bot' as const,
           timestamp: new Date()
         };
@@ -82,6 +91,24 @@ export default function WhatsAppChatBot() {
       setMessages(prev => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleContactWhatsApp = async () => {
+    try {
+      if (!whatsappLink) {
+        // Fetch the link if not already fetched
+        const response = await fetch('/api/whatsapp/admin-link');
+        const data = await response.json();
+        
+        if (data.success && data.whatsappLink) {
+          window.open(data.whatsappLink, '_blank');
+        }
+      } else {
+        window.open(whatsappLink, '_blank');
+      }
+    } catch (error) {
+      console.error('Error opening WhatsApp:', error);
     }
   };
 
@@ -103,7 +130,7 @@ export default function WhatsAppChatBot() {
       setTimeout(() => {
         const botMessage = {
           id: (Date.now() + 1).toString(),
-          text: 'Thank you for your inquiry! Our support team will respond shortly with detailed information.',
+          text: '✅ Your inquiry has been forwarded to our WhatsApp team. We will respond shortly!',
           sender: 'bot' as const,
           timestamp: new Date()
         };
@@ -144,7 +171,7 @@ export default function WhatsAppChatBot() {
                 <MessageCircle className="w-5 h-5" />
                 <div>
                   <h3 className="font-bold text-sm">Travel Shimla Support</h3>
-                  <p className="text-xs text-green-100">We reply during business hours</p>
+                  <p className="text-xs text-green-100">WhatsApp forwarding enabled</p>
                 </div>
               </div>
               <button
@@ -169,7 +196,7 @@ export default function WhatsAppChatBot() {
                     className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-xs px-4 py-2 rounded-lg ${
+                      className={`max-w-xs px-4 py-2 rounded-lg whitespace-pre-wrap ${
                         msg.sender === 'user'
                           ? 'bg-green-500 text-white rounded-br-none'
                           : 'bg-white text-foreground border border-border rounded-bl-none'
@@ -212,6 +239,19 @@ export default function WhatsAppChatBot() {
                     </button>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* WhatsApp Direct Contact Button */}
+            {messages.length > 1 && (
+              <div className="border-t border-border p-3 bg-green-50 flex-shrink-0">
+                <button
+                  onClick={handleContactWhatsApp}
+                  className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Contact via WhatsApp
+                </button>
               </div>
             )}
 

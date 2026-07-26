@@ -8,7 +8,7 @@ import { registerGoogleOAuthRoutes } from "../google-oauth-routes";
 import { createPasswordResetRoutes } from "../password-reset-routes";
 import { createChatRoutes } from "../chat-routes";
 import monitoringRoutes from "../monitoring-routes";
-import whatsappRoutes from "../whatsapp-routes";
+import whatsappSimpleRoutes from "../whatsapp-simple-routes";
 import { registerStorageProxy } from "./storageProxy";
 import { registerStripeWebhook } from "./stripeWebhook";
 
@@ -49,7 +49,7 @@ async function startServer() {
   app.use("/api/auth", createPasswordResetRoutes());
   app.use("/api/chat", createChatRoutes());
   app.use("/api/monitoring", monitoringRoutes);
-  app.use("/api/whatsapp", whatsappRoutes);
+  app.use("/api/whatsapp", whatsappSimpleRoutes);
   
   // Health check endpoint
   app.get("/health", (req, res) => {
