@@ -39,35 +39,19 @@ export default function LahaulSpitiDetails() {
     console.log("Map initialized for Lahaul and Spiti");
   };
 
+  // SEO Meta Tags - using Helmet or meta tags in document head
+  // Note: In React SPA, meta tags should be set via useEffect or a meta tag library
+  // For now, we'll use useEffect to update document title
+  React.useEffect(() => {
+    document.title = "Lahaul and Spiti - Remote Himalayan Region | Travel Shimla";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Explore Lahaul and Spiti, a remote high-altitude region in Himachal Pradesh. Discover stunning landscapes, Buddhist monasteries, and adventure activities.');
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      {/* SEO Meta Tags */}
-      <head>
-        <title>Lahaul and Spiti - Remote Himalayan Region | Travel Shimla</title>
-        <meta name="description" content="Explore Lahaul and Spiti, a remote high-altitude region in Himachal Pradesh. Discover stunning landscapes, Buddhist monasteries, and adventure activities." />
-        <meta name="keywords" content="Lahaul Spiti, Himachal Pradesh, Keylong, Tso Moriri, Tso Kar, Buddhist monasteries, adventure travel" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "TouristAttraction",
-            "name": "Lahaul and Spiti",
-            "description": "A remote high-altitude region in Himachal Pradesh known for stunning landscapes and Buddhist culture",
-            "image": images[0].url,
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": "32.7597",
-              "longitude": "77.5770"
-            },
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Keylong",
-              "addressRegion": "Himachal Pradesh",
-              "postalCode": "175132",
-              "addressCountry": "IN"
-            }
-          })}
-        </script>
-      </head>
 
       {/* Hero Section with Image Gallery */}
       <div className="relative h-96 overflow-hidden bg-slate-900">
