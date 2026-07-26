@@ -12,7 +12,8 @@ export default function WhatsAppChatBot() {
 
   // WhatsApp Business number (replace with your actual number)
   // Format: country code + number (e.g., 919876543210 for India)
-  const WHATSAPP_NUMBER = '919876543210';
+  // Updated to user's number: 7018636578 with India country code (+91)
+  const WHATSAPP_NUMBER = '917018636578';
   const DEFAULT_MESSAGE = 'Hello! I am interested in learning more about Shimla travel packages and attractions.';
 
   const handleSendMessage = () => {
