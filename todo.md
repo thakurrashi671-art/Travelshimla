@@ -313,3 +313,17 @@
 - [x] Dropdown includes four options: Default, Popularity, Distance, Best Time
 - [x] Sorting works seamlessly with existing filters (search, category, favorites)
 - [x] All 66 tests passing (no regressions)
+
+
+## Clear All Filters Button (Completed)
+- [x] Add Clear All button next to sorting dropdown
+- [x] Button appears only when filters are active (search, category, sorting, or favorites)
+- [x] Clear All button resets all active filters:
+  - [x] Clears search query
+  - [x] Resets category filter to null (shows all categories)
+  - [x] Resets sorting to default order
+  - [x] Disables favorites-only view
+- [x] Button styled with red background (bg-red-500) to indicate reset action
+- [x] Smooth hover effect (hover:bg-red-600)
+- [x] Positioned next to sorting dropdown for easy access
+- [x] All 66 tests passing (no regressions)

@@ -488,16 +488,31 @@ export default function Home() {
                 </p>
               </div>
               <div className="flex gap-3 flex-wrap justify-end items-center">
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as 'default' | 'popularity' | 'distance' | 'bestTime')}
-                  className="px-3 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-semibold"
-                >
-                  <option value="default">Sort By: Default</option>
-                  <option value="popularity">Sort By: Popularity</option>
-                  <option value="distance">Sort By: Distance</option>
-                  <option value="bestTime">Sort By: Best Time</option>
-                </select>
+                <div className="flex gap-2 items-center">
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as 'default' | 'popularity' | 'distance' | 'bestTime')}
+                    className="px-3 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-semibold"
+                  >
+                    <option value="default">Sort By: Default</option>
+                    <option value="popularity">Sort By: Popularity</option>
+                    <option value="distance">Sort By: Distance</option>
+                    <option value="bestTime">Sort By: Best Time</option>
+                  </select>
+                  {(searchQuery || selectedCategory !== null || sortBy !== 'default' || showOnlyFavorites) && (
+                    <button
+                      onClick={() => {
+                        setSearchQuery('');
+                        setSelectedCategory(null);
+                        setSortBy('default');
+                        setShowOnlyFavorites(false);
+                      }}
+                      className="px-4 py-2 rounded-lg font-semibold bg-red-500 text-white hover:bg-red-600 transition-colors whitespace-nowrap text-sm"
+                    >
+                      Clear All
+                    </button>
+                  )}
+                </div>
                 {favorites.length > 0 && (
                   <>
                     <div className="flex gap-2 items-center">
