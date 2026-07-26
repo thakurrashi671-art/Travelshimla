@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import { createHash } from "crypto";
 import { and, eq, desc } from "drizzle-orm";
-import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference, favoriteItineraries, InsertFavoriteItinerary, FavoriteItinerary, favoriteHotels, InsertFavoriteHotel, FavoriteHotel } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference, favoriteItineraries, InsertFavoriteItinerary, FavoriteItinerary, favoriteHotels, InsertFavoriteHotel, FavoriteHotel, chatMessages, InsertChatMessage, ChatMessage } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -740,4 +740,44 @@ export async function isFavoriteHotel(userId: number, hotelId: number): Promise<
     .where(and(eq(favoriteHotels.userId, userId), eq(favoriteHotels.hotelId, hotelId)))
     .limit(1);
   return result.length > 0;
+}
+
+// Chat Messages Functions
+export async function createChatMessage(message: InsertChatMessage): Promise<ChatMessage> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(chatMessages).values(message);
+  
+  const created = await db.select().from(chatMessages)
+    .where(eq(chatMessages.sessionId, message.sessionId))
+    .orderBy(desc(chatMessages.createdAt))
+    .limit(1);
+  
+  if (!created[0]) throw new Error("Failed to create chat message");
+  return created[0];
+}
+
+export async function getChatMessages(sessionId: string): Promise<ChatMessage[]> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.select().from(chatMessages)
+    .where(eq(chatMessages.sessionId, sessionId))
+    .orderBy(desc(chatMessages.createdAt));
+  
+  return result;
+}
+
+export async function getUserChatSessions(userId: number): Promise<string[]> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.select({ sessionId: chatMessages.sessionId })
+    .from(chatMessages)
+    .where(eq(chatMessages.userId, userId))
+    .groupBy(chatMessages.sessionId)
+    .orderBy(desc(chatMessages.createdAt));
+  
+  return result.map(r => r.sessionId);
 }

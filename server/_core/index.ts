@@ -6,6 +6,7 @@ import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { registerGoogleOAuthRoutes } from "../google-oauth-routes";
 import { createPasswordResetRoutes } from "../password-reset-routes";
+import { createChatRoutes } from "../chat-routes";
 import { registerStorageProxy } from "./storageProxy";
 import { registerStripeWebhook } from "./stripeWebhook";
 
@@ -44,8 +45,7 @@ async function startServer() {
   registerOAuthRoutes(app);
   registerGoogleOAuthRoutes(app);
   app.use("/api/auth", createPasswordResetRoutes());
-  
-
+  app.use("/api/chat", createChatRoutes());
   
   // tRPC API
   app.use(

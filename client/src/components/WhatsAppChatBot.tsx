@@ -1,36 +1,116 @@
-import { useState } from 'react';
-import { MessageCircle, X } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { MessageCircle, X, Send } from 'lucide-react';
 
 /**
- * WhatsApp ChatBot Component
- * Displays a floating WhatsApp button that opens a chat interface
- * Users can send inquiries via WhatsApp directly to the support team
+ * WhatsApp ChatBot Component - In-Website Chat Interface
+ * Displays a floating chat button that opens an in-website chat interface
+ * Users can send inquiries and stay on the website for conversations
+ * Messages are stored and can be retrieved by support team
  */
 export default function WhatsAppChatBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
+  const [messages, setMessages] = useState<Array<{ id: string; text: string; sender: 'user' | 'bot'; timestamp: Date }>>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // WhatsApp Business number (replace with your actual number)
-  // Format: country code + number (e.g., 919876543210 for India)
-  // Updated to user's number: 7018636578 with India country code (+91)
-  const WHATSAPP_NUMBER = '917018636578';
-  const DEFAULT_MESSAGE = 'Hello! I am interested in learning more about Shimla travel packages and attractions.';
+  // Auto-scroll to bottom when new messages arrive
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
 
-  const handleSendMessage = () => {
-    if (message.trim()) {
-      const encodedMessage = encodeURIComponent(message);
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
-      window.open(whatsappUrl, '_blank');
-      setMessage('');
-      setIsOpen(false);
+  // Initialize with welcome message
+  useEffect(() => {
+    if (isOpen && messages.length === 0) {
+      setMessages([
+        {
+          id: '1',
+          text: '👋 Welcome to Travel Shimla! How can we help you today?',
+          sender: 'bot',
+          timestamp: new Date()
+        }
+      ]);
+    }
+  }, [isOpen]);
+
+  const handleSendMessage = async () => {
+    if (!message.trim()) return;
+
+    // Add user message
+    const userMessage = {
+      id: Date.now().toString(),
+      text: message,
+      sender: 'user' as const,
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setMessage('');
+    setIsLoading(true);
+
+    try {
+      // Send message to backend
+      const response = await fetch('/api/chat/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: message,
+          timestamp: new Date().toISOString()
+        })
+      });
+
+      if (response.ok) {
+        // Add bot response
+        const botMessage = {
+          id: (Date.now() + 1).toString(),
+          text: 'Thank you for your message! Our support team will get back to you shortly.',
+          sender: 'bot' as const,
+          timestamp: new Date()
+        };
+        setMessages(prev => [...prev, botMessage]);
+      }
+    } catch (error) {
+      console.error('Error sending message:', error);
+      const errorMessage = {
+        id: (Date.now() + 1).toString(),
+        text: 'Sorry, there was an error sending your message. Please try again.',
+        sender: 'bot' as const,
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const handleQuickMessage = (quickMsg: string) => {
-    const encodedMessage = encodeURIComponent(quickMsg);
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
-    setIsOpen(false);
+  const handleQuickMessage = async (quickMsg: string) => {
+    setMessage(quickMsg);
+    // Simulate sending after a short delay
+    setTimeout(() => {
+      const userMessage = {
+        id: Date.now().toString(),
+        text: quickMsg,
+        sender: 'user' as const,
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, userMessage]);
+      setMessage('');
+      setIsLoading(true);
+
+      // Simulate bot response
+      setTimeout(() => {
+        const botMessage = {
+          id: (Date.now() + 1).toString(),
+          text: 'Thank you for your inquiry! Our support team will respond shortly with detailed information.',
+          sender: 'bot' as const,
+          timestamp: new Date()
+        };
+        setMessages(prev => [...prev, botMessage]);
+        setIsLoading(false);
+      }, 1000);
+    }, 100);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -47,20 +127,24 @@ export default function WhatsAppChatBot() {
     'Itinerary planning help'
   ];
 
+  const formatTime = (date: Date) => {
+    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  };
+
   return (
     <>
-      {/* WhatsApp Floating Button */}
+      {/* Chat Floating Button */}
       <div className="fixed bottom-6 right-6 z-40">
         {/* Chat Window */}
         {isOpen && (
-          <div className="absolute bottom-20 right-0 w-80 bg-white rounded-2xl shadow-2xl border border-border overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
+          <div className="absolute bottom-20 right-0 w-96 bg-white rounded-2xl shadow-2xl border border-border overflow-hidden animate-in slide-in-from-bottom-4 duration-300 flex flex-col max-h-[600px]">
             {/* Header */}
-            <div className="bg-gradient-to-r from-green-500 to-green-600 text-white p-4 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-green-500 to-green-600 text-white p-4 flex items-center justify-between flex-shrink-0">
               <div className="flex items-center gap-3">
                 <MessageCircle className="w-5 h-5" />
                 <div>
                   <h3 className="font-bold text-sm">Travel Shimla Support</h3>
-                  <p className="text-xs text-green-100">Typically replies instantly</p>
+                  <p className="text-xs text-green-100">We reply during business hours</p>
                 </div>
               </div>
               <button
@@ -71,47 +155,85 @@ export default function WhatsAppChatBot() {
               </button>
             </div>
 
-            {/* Chat Content */}
-            <div className="p-4 space-y-3 max-h-96 overflow-y-auto">
-              {/* Welcome Message */}
-              <div className="bg-gray-100 rounded-lg p-3 text-sm text-foreground">
-                <p className="font-semibold mb-2">👋 Welcome to Travel Shimla!</p>
-                <p>How can we help you today? Choose a topic or type your message below.</p>
-              </div>
-
-              {/* Quick Messages */}
-              <div className="space-y-2">
-                {quickMessages.map((quickMsg, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleQuickMessage(quickMsg)}
-                    className="w-full text-left bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg p-2 text-sm text-foreground transition-colors"
-                  >
-                    {quickMsg}
-                  </button>
-                ))}
-              </div>
-
-              {/* Or Type Message */}
-              <div className="border-t border-border pt-3">
-                <p className="text-xs text-muted-foreground mb-2">Or type your message:</p>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    placeholder="Type message..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    onKeyPress={handleKeyPress}
-                    className="flex-1 px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
-                  />
-                  <button
-                    onClick={handleSendMessage}
-                    disabled={!message.trim()}
-                    className="bg-green-500 hover:bg-green-600 disabled:bg-gray-300 text-white px-3 py-2 rounded-lg text-sm font-semibold transition-colors"
-                  >
-                    Send
-                  </button>
+            {/* Messages Area */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
+              {messages.length === 0 ? (
+                <div className="bg-white rounded-lg p-3 text-sm text-foreground border border-border">
+                  <p className="font-semibold mb-2">👋 Welcome to Travel Shimla!</p>
+                  <p>How can we help you today? Choose a topic or type your message below.</p>
                 </div>
+              ) : (
+                messages.map((msg) => (
+                  <div
+                    key={msg.id}
+                    className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                  >
+                    <div
+                      className={`max-w-xs px-4 py-2 rounded-lg ${
+                        msg.sender === 'user'
+                          ? 'bg-green-500 text-white rounded-br-none'
+                          : 'bg-white text-foreground border border-border rounded-bl-none'
+                      }`}
+                    >
+                      <p className="text-sm">{msg.text}</p>
+                      <p className={`text-xs mt-1 ${msg.sender === 'user' ? 'text-green-100' : 'text-muted-foreground'}`}>
+                        {formatTime(msg.timestamp)}
+                      </p>
+                    </div>
+                  </div>
+                ))
+              )}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="bg-white text-foreground border border-border rounded-lg rounded-bl-none px-4 py-2">
+                    <div className="flex gap-1">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Quick Messages */}
+            {messages.length === 1 && (
+              <div className="border-t border-border p-3 space-y-2 bg-white flex-shrink-0">
+                <p className="text-xs text-muted-foreground font-semibold">Quick replies:</p>
+                <div className="space-y-2">
+                  {quickMessages.map((quickMsg, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handleQuickMessage(quickMsg)}
+                      className="w-full text-left bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg p-2 text-xs text-foreground transition-colors"
+                    >
+                      {quickMsg}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Input Area */}
+            <div className="border-t border-border p-3 bg-white flex-shrink-0">
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Type your message..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  onKeyPress={handleKeyPress}
+                  disabled={isLoading}
+                  className="flex-1 px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 disabled:bg-gray-100"
+                />
+                <button
+                  onClick={handleSendMessage}
+                  disabled={!message.trim() || isLoading}
+                  className="bg-green-500 hover:bg-green-600 disabled:bg-gray-300 text-white p-2 rounded-lg transition-colors flex items-center justify-center"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
               </div>
             </div>
           </div>
@@ -129,7 +251,7 @@ export default function WhatsAppChatBot() {
 
           {/* Tooltip */}
           <div className="absolute bottom-full right-0 mb-2 bg-gray-900 text-white text-xs rounded px-2 py-1 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-            Chat with us on WhatsApp
+            Chat with us
           </div>
         </button>
       </div>

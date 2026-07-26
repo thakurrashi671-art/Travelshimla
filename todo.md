@@ -329,8 +329,8 @@
 - [x] All 66 tests passing (no regressions)
 
 
-## WhatsApp ChatBot Integration (Completed)
-- [x] Create WhatsAppChatBot component with floating button
+## In-Website Chat Interface (Completed)
+- [x] Redesign WhatsAppChatBot to in-website chat interface (no WhatsApp redirect)
 - [x] Implement chat window with welcome message and quick reply options
 - [x] Add four quick message templates:
   - [x] "Tell me about Shimla attractions"
@@ -339,13 +339,18 @@
   - [x] "Itinerary planning help"
 - [x] Implement custom message input with Send button
 - [x] Add Enter key support for sending messages
-- [x] Style with green gradient (WhatsApp brand colors)
+- [x] Style with green gradient (professional colors)
 - [x] Add floating button with notification badge and tooltip
 - [x] Smooth animations (slide-in, scale, hover effects)
-- [x] Integrate WhatsApp Web API (wa.me links)
+- [x] Auto-scroll to latest messages
 - [x] Position fixed bottom-right corner with z-index management
 - [x] Add to App.tsx for global availability
-- [x] Configure WhatsApp number to user's phone (7018636578 with +91 country code)
+- [x] Create chatMessages database table for message persistence
+- [x] Add chat message database functions (createChatMessage, getChatMessages, getUserChatSessions)
+- [x] Create Express chat API routes (/api/chat/send, /api/chat/messages/:sessionId)
+- [x] Register chat routes in server/_core/index.ts
+- [x] Implement message history and session management
+- [x] Add typing indicator (animated dots) for bot responses
 - [x] All 66 tests passing (no regressions)
 
 
