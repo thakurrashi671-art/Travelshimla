@@ -5,6 +5,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Auth from "./pages/Auth";
+import WhatsAppChatBot from "./components/WhatsAppChatBot";
 
 import ItineraryDetails from "./pages/ItineraryDetails";
 import JakhooTempleDetails from "./pages/JakhooTempleDetails";
@@ -71,6 +72,7 @@ export default function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Router />
+          <WhatsAppChatBot />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
