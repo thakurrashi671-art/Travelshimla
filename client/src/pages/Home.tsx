@@ -30,7 +30,28 @@ export default function Home() {
   const [tripDuration, setTripDuration] = useState<'half-day' | 'full-day'>('full-day');
   const [itineraryItems, setItineraryItems] = useState<string[]>([]);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
+  const [sortBy, setSortBy] = useState<'default' | 'popularity' | 'distance' | 'bestTime'>('default');
   const categories = ['Nature', 'Historical', 'Adventure'];
+
+  // Popularity scores for attractions (based on typical visitor counts)
+  const popularityScores: { [key: string]: number } = {
+    'christ-church': 95,
+    'jakhoo': 98,
+    'the-ridge': 99,
+    'kufri': 85,
+    'narkanda': 70,
+    'lahaul-spiti': 60
+  };
+
+  // Best time to visit order (earlier in year = higher priority)
+  const bestTimeOrder: { [key: string]: number } = {
+    'the-ridge': 1,
+    'christ-church': 2,
+    'jakhoo': 3,
+    'kufri': 4,
+    'narkanda': 5,
+    'lahaul-spiti': 6
+  };
 
   // Load favorites from localStorage on mount
   useEffect(() => {
@@ -80,6 +101,38 @@ export default function Home() {
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  const getSortedAttractions = (attractionsToSort: any[]) => {
+    if (sortBy === 'default') return attractionsToSort;
+    
+    const sorted = [...attractionsToSort];
+    
+    if (sortBy === 'popularity') {
+      sorted.sort((a, b) => {
+        const idxA = attractions.indexOf(a);
+        const idxB = attractions.indexOf(b);
+        const scoreA = popularityScores[attractionIds[idxA]] || 0;
+        const scoreB = popularityScores[attractionIds[idxB]] || 0;
+        return scoreB - scoreA; // Higher popularity first
+      });
+    } else if (sortBy === 'distance') {
+      sorted.sort((a, b) => {
+        const distA = parseInt(a.distanceFromCenter);
+        const distB = parseInt(b.distanceFromCenter);
+        return distA - distB; // Closer first
+      });
+    } else if (sortBy === 'bestTime') {
+      sorted.sort((a, b) => {
+        const idxA = attractions.indexOf(a);
+        const idxB = attractions.indexOf(b);
+        const orderA = bestTimeOrder[attractionIds[idxA]] || 999;
+        const orderB = bestTimeOrder[attractionIds[idxB]] || 999;
+        return orderA - orderB; // Best time first
+      });
+    }
+    
+    return sorted;
   };
 
   const handleDragStart = (index: number) => {
@@ -434,7 +487,17 @@ export default function Home() {
                   Explore Shimla's most iconic landmarks and natural wonders that make it a world-class destination.
                 </p>
               </div>
-              <div className="flex gap-3 flex-wrap justify-end">
+              <div className="flex gap-3 flex-wrap justify-end items-center">
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as 'default' | 'popularity' | 'distance' | 'bestTime')}
+                  className="px-3 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-semibold"
+                >
+                  <option value="default">Sort By: Default</option>
+                  <option value="popularity">Sort By: Popularity</option>
+                  <option value="distance">Sort By: Distance</option>
+                  <option value="bestTime">Sort By: Best Time</option>
+                </select>
                 {favorites.length > 0 && (
                   <>
                     <div className="flex gap-2 items-center">
@@ -607,13 +670,13 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {attractions
+            {getSortedAttractions(attractions
               .filter(attraction => {
                 const isFavorited = !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]);
                 const matchesCategory = !selectedCategory || attraction.category === selectedCategory;
                 const matchesSearch = !searchQuery || attraction.name.toLowerCase().includes(searchQuery.toLowerCase()) || attraction.description.toLowerCase().includes(searchQuery.toLowerCase());
                 return isFavorited && matchesCategory && matchesSearch;
-              })
+              }))
               .map((attraction, idx) => (
               <Card
                 key={idx}

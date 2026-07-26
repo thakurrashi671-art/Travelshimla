@@ -298,3 +298,18 @@
 - [x] Add route to App.tsx (/attraction/lahaul-spiti)
 - [x] Add Lahaul and Spiti to attractions listing on homepage (showing 6 of 6 attractions)
 - [x] All 66 tests passing (no regressions)
+
+
+## Attractions Sorting Feature (Completed)
+- [x] Add sorting state (sortBy) to Home.tsx component
+- [x] Create popularity scores for all attractions (based on typical visitor counts)
+- [x] Create best time to visit order for seasonal sorting
+- [x] Implement getSortedAttractions function with three sorting modes:
+  - [x] Popularity: Sort by visitor popularity scores (highest first)
+  - [x] Distance: Sort by distance from Shimla center (closest first)
+  - [x] Best Time: Sort by seasonal priority (best season first)
+- [x] Add sorting dropdown to attractions section header
+- [x] Integrate sorting with attractions display grid
+- [x] Dropdown includes four options: Default, Popularity, Distance, Best Time
+- [x] Sorting works seamlessly with existing filters (search, category, favorites)
+- [x] All 66 tests passing (no regressions)
