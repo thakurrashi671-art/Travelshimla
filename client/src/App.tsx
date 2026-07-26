@@ -15,6 +15,7 @@ import KufriDetails from "./pages/KufriDetails";
 import NarkandaDetails from "./pages/NarkandaDetails";
 import HeritageNatureDetails from "./pages/HeritageNatureDetails";
 import { ChajohliBhuttiDetails } from "./pages/ChajohliBhuttiDetails";
+import LahaulSpitiDetails from "./pages/LahaulSpitiDetails";
 import { ResetPassword } from "./pages/ResetPassword";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
@@ -40,6 +41,7 @@ function Router() {
       <Route path={"/attraction/kufri"} component={KufriDetails} />
       <Route path={"/attraction/narkanda"} component={NarkandaDetails} />
       <Route path={"/attraction/chajohli-bhutti"} component={ChajohliBhuttiDetails} />
+      <Route path={"/attraction/lahaul-spiti"} component={LahaulSpitiDetails} />
       <Route path={"/itinerary/7-day-heritage"} component={HeritageNatureDetails} />
       <Route path={"/products"} component={Products} />
       <Route path={"/product/:id"} component={ProductDetail} />
