@@ -7,6 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { registerGoogleOAuthRoutes } from "../google-oauth-routes";
 import { createPasswordResetRoutes } from "../password-reset-routes";
 import { createChatRoutes } from "../chat-routes";
+import monitoringRoutes from "../monitoring-routes";
 import { registerStorageProxy } from "./storageProxy";
 import { registerStripeWebhook } from "./stripeWebhook";
 
@@ -46,6 +47,12 @@ async function startServer() {
   registerGoogleOAuthRoutes(app);
   app.use("/api/auth", createPasswordResetRoutes());
   app.use("/api/chat", createChatRoutes());
+  app.use("/api/monitoring", monitoringRoutes);
+  
+  // Health check endpoint
+  app.get("/health", (req, res) => {
+    res.json({ status: "ok", timestamp: Date.now() });
+  });
   
   // tRPC API
   app.use(
