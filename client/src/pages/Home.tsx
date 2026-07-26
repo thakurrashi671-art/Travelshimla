@@ -38,7 +38,7 @@ export default function Home() {
     setFavorites(savedFavorites);
   }, []);
 
-  const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda'];
+  const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda', 'lahaul-spiti'];
 
   // Function to highlight matching search terms
   const highlightText = (text: string, query: string) => {
@@ -163,6 +163,18 @@ export default function Home() {
       distanceFromCenter: "64 km",
       lat: 31.5225,
       lng: 77.6245
+    },
+    {
+      name: "Lahaul and Spiti",
+      description: "A remote high-altitude region known for stunning mountain landscapes, ancient Buddhist monasteries, pristine lakes, and authentic Himalayan culture.",
+      image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop",
+      altitude: "3000-4500m",
+      visitTime: "2-3 days",
+      route: "/attraction/lahaul-spiti",
+      category: "Nature",
+      distanceFromCenter: "280 km",
+      lat: 32.7597,
+      lng: 77.5770
     }
   ];
 

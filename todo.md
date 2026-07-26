@@ -296,4 +296,5 @@
 - [x] Add Book a Tour button and Contact Us CTA
 - [x] Implement SEO metadata and JSON-LD structured data (TouristAttraction schema)
 - [x] Add route to App.tsx (/attraction/lahaul-spiti)
+- [x] Add Lahaul and Spiti to attractions listing on homepage (showing 6 of 6 attractions)
 - [x] All 66 tests passing (no regressions)
