@@ -495,3 +495,13 @@
 - [x] Add hotel selection UI with checkboxes and ratings
 - [x] Implement multi-step checkout: details → hotels → payment → confirmation
 - [x] All 66 tests passing (no regressions)
+
+
+## Hotel Search & Price Filter (Completed)
+- [x] Add search and price filter state to hotel selection
+- [x] Create search bar UI for hotel name search
+- [x] Create price range filter with dual range sliders
+- [x] Implement hotel filtering logic (name + price)
+- [x] Add 5 hotel options with varied pricing
+- [x] Display "No hotels found" message when filters return no results
+- [x] All 66 tests passing (no regressions)

@@ -16,6 +16,8 @@ export default function CartCheckout() {
   const [step, setStep] = useState<"details" | "hotels" | "payment" | "confirmation">("details");
   const [copied, setCopied] = useState(false);
   const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
+  const [hotelSearch, setHotelSearch] = useState("");
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);
   const [formData, setFormData] = useState({
     fullName: user?.name || "",
     email: user?.email || "",
@@ -167,13 +169,57 @@ export default function CartCheckout() {
                   <CardDescription>Choose hotels for your stay (optional)</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
+                  {/* Search and Filter */}
+                  <div className="space-y-4">
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        placeholder="Search hotels by name..."
+                        value={hotelSearch}
+                        onChange={(e) => setHotelSearch(e.target.value)}
+                        className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-semibold text-gray-900">Price Range: ₹{priceRange[0].toLocaleString()} - ₹{priceRange[1].toLocaleString()}</label>
+                      <div className="flex gap-4">
+                        <input
+                          type="range"
+                          min="0"
+                          max="10000"
+                          step="500"
+                          value={priceRange[0]}
+                          onChange={(e) => setPriceRange([parseInt(e.target.value), priceRange[1]])}
+                          className="flex-1"
+                        />
+                        <input
+                          type="range"
+                          min="0"
+                          max="10000"
+                          step="500"
+                          value={priceRange[1]}
+                          onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
+                          className="flex-1"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
                   {/* Mock Hotels */}
                   <div className="space-y-4">
                     {[
                       { id: "1", name: "Shimla Palace Hotel", price: 5000, rating: 4.8 },
                       { id: "2", name: "Mountain View Resort", price: 7500, rating: 4.6 },
                       { id: "3", name: "Heritage Inn", price: 3500, rating: 4.5 },
-                    ].map((hotel) => (
+                      { id: "4", name: "Luxury Shimla Retreat", price: 8500, rating: 4.9 },
+                      { id: "5", name: "Budget Stay Inn", price: 2500, rating: 4.2 },
+                    ]
+                      .filter((hotel) =>
+                        hotel.name.toLowerCase().includes(hotelSearch.toLowerCase()) &&
+                        hotel.price >= priceRange[0] &&
+                        hotel.price <= priceRange[1]
+                      )
+                      .map((hotel) => (
                       <div
                         key={hotel.id}
                         className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 cursor-pointer transition-colors"
@@ -200,6 +246,22 @@ export default function CartCheckout() {
                         <p className="text-sm font-semibold text-gray-900">⭐ {hotel.rating}</p>
                       </div>
                     ))}
+                    {[
+                      { id: "1", name: "Shimla Palace Hotel", price: 5000, rating: 4.8 },
+                      { id: "2", name: "Mountain View Resort", price: 7500, rating: 4.6 },
+                      { id: "3", name: "Heritage Inn", price: 3500, rating: 4.5 },
+                      { id: "4", name: "Luxury Shimla Retreat", price: 8500, rating: 4.9 },
+                      { id: "5", name: "Budget Stay Inn", price: 2500, rating: 4.2 },
+                    ].filter((hotel) =>
+                      hotel.name.toLowerCase().includes(hotelSearch.toLowerCase()) &&
+                      hotel.price >= priceRange[0] &&
+                      hotel.price <= priceRange[1]
+                    ).length === 0 && (
+                      <div className="text-center py-8 text-gray-500">
+                        <p className="font-semibold">No hotels found</p>
+                        <p className="text-sm">Try adjusting your search or price range</p>
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-2">
