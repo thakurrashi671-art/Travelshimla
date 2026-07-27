@@ -26,6 +26,7 @@ import CheckoutSuccess from "./pages/CheckoutSuccess";
 import Orders from "./pages/Orders";
 import OrderDetail from "./pages/OrderDetail";
 import Favorites from "./pages/Favorites";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -52,6 +53,7 @@ function Router() {
       <Route path={"/orders"} component={Orders} />
       <Route path={"/order/:id"} component={OrderDetail} />
       <Route path={"/favorites"} component={Favorites} />
+      <Route path={"/admin/dashboard"} component={AdminDashboard} />
       <Route path={"/reset-password"} component={ResetPassword} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
