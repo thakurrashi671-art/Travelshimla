@@ -3,7 +3,6 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { BookingCartProvider } from "./contexts/BookingCartContext";
 import Home from "./pages/Home";
 import Auth from "./pages/Auth";
 import WhatsAppChatBot from "./components/WhatsAppChatBot";
@@ -27,16 +26,11 @@ import CheckoutSuccess from "./pages/CheckoutSuccess";
 import Orders from "./pages/Orders";
 import OrderDetail from "./pages/OrderDetail";
 import Favorites from "./pages/Favorites";
-import AdminDashboard from "./pages/AdminDashboard";
-import MyBookings from "./pages/MyBookings";
-import ToursListing from "./pages/ToursListing";
-import CartCheckout from "./pages/CartCheckout";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
-    <BookingCartProvider>
-      <Switch>
+    <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/auth"} component={Auth} />
 
@@ -58,16 +52,11 @@ function Router() {
       <Route path={"/orders"} component={Orders} />
       <Route path={"/order/:id"} component={OrderDetail} />
       <Route path={"/favorites"} component={Favorites} />
-      <Route path={"/admin/dashboard"} component={AdminDashboard} />
-      <Route path={"/my-bookings"} component={MyBookings} />
-      <Route path={"/tours"} component={ToursListing} />
-      <Route path={"/cart-checkout"} component={CartCheckout} />
       <Route path={"/reset-password"} component={ResetPassword} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>
-    </BookingCartProvider>
   );
 }
 
