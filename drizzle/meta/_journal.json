@@ -92,6 +92,13 @@
       "when": 1785092439728,
       "tag": "0012_faulty_amazoness",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "5",
+      "when": 1785171275272,
+      "tag": "0013_lumpy_jack_flag",
+      "breakpoints": true
     }
   ]
 }

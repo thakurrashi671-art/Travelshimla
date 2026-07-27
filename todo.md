@@ -418,3 +418,22 @@
 - [x] Update WhatsApp forwarding to include phone number in notification
 - [x] Format WhatsApp message with user contact details (name, phone, email)
 - [x] All 66 tests passing (no regressions)
+
+
+## Tour Booking System with PhonePe Integration (In Progress)
+- [x] Create database schema for tours, bookings, payments, reviews
+- [x] Add PhonePe configuration table
+- [x] Create migration and apply to database
+- [ ] Create backend database helper functions for tours
+- [ ] Create tRPC routers for tour operations
+- [ ] Create Tours Listing page component
+- [ ] Create Tour Details page component
+- [ ] Create Tour Booking Form component
+- [ ] Implement PhonePe QR code payment page
+- [ ] Add booking confirmation page
+- [ ] Create My Bookings page
+- [ ] Create Tour Review form
+- [ ] Create admin booking management dashboard
+- [ ] Add email notifications for bookings
+- [ ] Test end-to-end booking flow
+- [ ] Deploy and verify on live site
