@@ -6,6 +6,7 @@ import { publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
 import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel } from "./db";
 import { requestPasswordReset } from "./password-reset";
+import { toursRouter } from "./tours-router";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -766,5 +767,7 @@ export const appRouter = router({
         }),
     }),
   }),
+
+  tours: toursRouter,
 });
 export type AppRouter = typeof appRouter;
