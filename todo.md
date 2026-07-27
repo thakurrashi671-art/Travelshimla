@@ -451,3 +451,20 @@
 - [x] Add admin role check (only admins can access)
 - [x] Add route to App.tsx (/admin/dashboard)
 - [x] All 62 tests passing (4 pre-existing failures unrelated to tour system)
+
+
+## Tour Booking System - My Bookings Page (Completed)
+- [x] Create My Bookings page for users (MyBookings.tsx)
+- [x] Display user's tour bookings with filtering (all, confirmed, pending, cancelled)
+- [x] Show booking details (tour name, booking code, total price, status)
+- [x] Display participant information for each booking
+- [x] Show tour dates and booking dates
+- [x] Add status badges (confirmed, pending, cancelled)
+- [x] Add payment status badges (pending, completed, failed)
+- [x] Implement booking details modal with itinerary
+- [x] Add print/download booking details functionality
+- [x] Add cancel booking button for confirmed bookings
+- [x] Add complete payment button for pending payments
+- [x] Add authentication check (only signed-in users)
+- [x] Add route to App.tsx (/my-bookings)
+- [x] All 66 tests passing (no regressions)
