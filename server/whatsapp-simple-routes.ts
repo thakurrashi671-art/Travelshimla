@@ -27,7 +27,8 @@ router.post('/forward-message', async (req: Request, res: Response) => {
     const notificationMessage = simpleWhatsAppForwarder.createNotificationMessage(
       senderName,
       message,
-      senderEmail
+      senderEmail,
+      req.body.senderPhone
     );
 
     // Generate WhatsApp Web link

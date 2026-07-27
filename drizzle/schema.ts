@@ -251,6 +251,9 @@ export const chatMessages = mysqlTable("chatMessages", {
   message: text("message").notNull(),
   sender: mysqlEnum("sender", ["user", "bot"]).notNull(),
   sessionId: varchar("sessionId", { length: 255 }).notNull(),
+  senderName: varchar("senderName", { length: 255 }),
+  senderPhone: varchar("senderPhone", { length: 20 }),
+  senderEmail: varchar("senderEmail", { length: 320 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

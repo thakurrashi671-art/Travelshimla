@@ -406,3 +406,15 @@
 - [x] All 66 tests passing (no regressions)
 - [x] WhatsApp number configured: 7018636578 (917018636578)
 - [x] No external API credentials required
+
+
+## Chat User Info Collection (Completed)
+- [x] Add senderName, senderPhone, senderEmail fields to chatMessages table
+- [x] Create user info collection form in chat UI
+- [x] Implement form validation for name and phone number
+- [x] Add optional email field
+- [x] Update chat message sending to include user contact info
+- [x] Store user contact details in database with messages
+- [x] Update WhatsApp forwarding to include phone number in notification
+- [x] Format WhatsApp message with user contact details (name, phone, email)
+- [x] All 66 tests passing (no regressions)

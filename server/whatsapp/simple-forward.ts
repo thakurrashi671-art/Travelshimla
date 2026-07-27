@@ -63,11 +63,15 @@ export class SimpleWhatsAppForwarder {
   createNotificationMessage(
     senderName: string,
     messageText: string,
-    senderEmail?: string
+    senderEmail?: string,
+    senderPhone?: string
   ): string {
     const timestamp = new Date().toLocaleString('en-IN');
     let notification = `🔔 *New Chat from Travel Shimla Website*\n\n`;
     notification += `👤 *From:* ${senderName}\n`;
+    if (senderPhone) {
+      notification += `📱 *Phone:* ${senderPhone}\n`;
+    }
     if (senderEmail) {
       notification += `📧 *Email:* ${senderEmail}\n`;
     }

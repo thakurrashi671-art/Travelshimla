@@ -14,7 +14,7 @@ export function createChatRoutes(): Router {
    */
   router.post("/send", async (req, res) => {
     try {
-      const { message, timestamp } = req.body;
+      const { message, timestamp, senderName, senderPhone, senderEmail } = req.body;
 
       // Validate input
       if (!message || typeof message !== "string" || !message.trim()) {
@@ -27,12 +27,15 @@ export function createChatRoutes(): Router {
       // Generate a session ID (in a real app, this would be tied to user session)
       const sessionId = req.headers["x-session-id"] as string || `session-${Date.now()}`;
 
-      // Create chat message
+      // Create chat message with user contact info
       const chatMessage = await createChatMessage({
         message: message.trim(),
         sender: "user",
         sessionId,
         userId: null, // Can be populated if user is authenticated
+        senderName: senderName || undefined,
+        senderPhone: senderPhone || undefined,
+        senderEmail: senderEmail || undefined,
         createdAt: new Date(timestamp || Date.now()),
       });
 
