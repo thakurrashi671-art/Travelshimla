@@ -13,8 +13,9 @@ export default function CartCheckout() {
   const { user } = useAuth();
   const [, navigate] = useLocation();
   const { cart, cartTotal, clearCart } = useBookingCart();
-  const [step, setStep] = useState<"details" | "payment" | "confirmation">("details");
+  const [step, setStep] = useState<"details" | "hotels" | "payment" | "confirmation">("details");
   const [copied, setCopied] = useState(false);
+  const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
   const [formData, setFormData] = useState({
     fullName: user?.name || "",
     email: user?.email || "",
@@ -53,11 +54,15 @@ export default function CartCheckout() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleProceedToPayment = () => {
+  const handleProceedToHotels = () => {
     if (!formData.fullName || !formData.email || !formData.phone) {
       alert("Please fill in all required fields");
       return;
     }
+    setStep("hotels");
+  };
+
+  const handleProceedToPayment = () => {
     setStep("payment");
   };
 
@@ -146,11 +151,72 @@ export default function CartCheckout() {
                   </div>
 
                   <Button
-                    onClick={handleProceedToPayment}
+                    onClick={handleProceedToHotels}
                     className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3"
                   >
-                    Proceed to Payment
+                    Select Hotels (Optional)
                   </Button>
+                </CardContent>
+              </Card>
+            )}
+
+            {step === "hotels" && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Select Hotels</CardTitle>
+                  <CardDescription>Choose hotels for your stay (optional)</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {/* Mock Hotels */}
+                  <div className="space-y-4">
+                    {[
+                      { id: "1", name: "Shimla Palace Hotel", price: 5000, rating: 4.8 },
+                      { id: "2", name: "Mountain View Resort", price: 7500, rating: 4.6 },
+                      { id: "3", name: "Heritage Inn", price: 3500, rating: 4.5 },
+                    ].map((hotel) => (
+                      <div
+                        key={hotel.id}
+                        className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 cursor-pointer transition-colors"
+                        onClick={() =>
+                          setSelectedHotels((prev) =>
+                            prev.includes(hotel.id)
+                              ? prev.filter((id) => id !== hotel.id)
+                              : [...prev, hotel.id]
+                          )
+                        }
+                      >
+                        <div className="flex items-center gap-4">
+                          <input
+                            type="checkbox"
+                            checked={selectedHotels.includes(hotel.id)}
+                            readOnly
+                            className="w-5 h-5 cursor-pointer"
+                          />
+                          <div>
+                            <p className="font-semibold text-gray-900">{hotel.name}</p>
+                            <p className="text-sm text-gray-600">₹{hotel.price.toLocaleString()} per night</p>
+                          </div>
+                        </div>
+                        <p className="text-sm font-semibold text-gray-900">⭐ {hotel.rating}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="space-y-2">
+                    <Button
+                      onClick={handleProceedToPayment}
+                      className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3"
+                    >
+                      Proceed to Payment
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => setStep("details")}
+                      className="w-full"
+                    >
+                      Back to Details
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             )}

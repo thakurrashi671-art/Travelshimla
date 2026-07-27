@@ -485,3 +485,13 @@
 - [x] Add cart routes to App.tsx (/tours, /cart-checkout)
 - [x] Wrap App with BookingCartProvider
 - [x] All 62 tests passing (pre-existing test failures unrelated to cart)
+
+
+## Booking Cart Button on Homepage (Completed)
+- [x] Create BookingCartButton component with cart icon and item count badge
+- [x] Add hotel selection step to CartCheckout (3-step flow: details → hotels → payment)
+- [x] Integrate BookingCartButton into homepage navigation header
+- [x] Display cart count badge with pulsing animation
+- [x] Add hotel selection UI with checkboxes and ratings
+- [x] Implement multi-step checkout: details → hotels → payment → confirmation
+- [x] All 66 tests passing (no regressions)
