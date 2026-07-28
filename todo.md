@@ -456,5 +456,10 @@
 - [x] Integrate BookingCartProvider into main.tsx
 - [x] Add PhonePe checkout and success routes to App.tsx
 - [x] Integrate BookingButton into HeritageNatureDetails page
+- [x] Create CartButton component with item count badge
+- [x] Add CartButton to homepage navigation header
+- [x] Create dedicated BookingCart page to view and manage cart items
+- [x] Add BookingCart page route to App.tsx
 - [x] All 66 tests passing (no regressions)
 - [x] Booking flow: Select Itinerary → Select Hotel → PhonePe Checkout → Payment Verification → Success
+- [x] Cart button visible in header showing item count and total price on hover
