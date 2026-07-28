@@ -807,7 +807,7 @@ export default function Home() {
                 ) : (
                   <a href="/itinerary/7-day-heritage">
                     <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
-                      View Details
+                      Book Now
                     </Button>
                   </a>
                 )}
