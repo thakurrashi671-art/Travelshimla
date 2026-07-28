@@ -309,7 +309,7 @@ export default function HeritageNatureDetails() {
                   </div>
 
                   <Button className="w-full bg-[#1B4D3E] hover:bg-[#0f2f26] text-white">
-                    Book Now - ₹{(hotel.pricePerNight * 6).toLocaleString()} for 6 nights
+                    Book Now
                   </Button>
                 </div>
               </Card>

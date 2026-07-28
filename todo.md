@@ -48,6 +48,9 @@
 - [x] Email/password login system with password visibility toggle
 - [x] Backend API endpoints for authentication and notifications
 
+## UI Refinements (Completed)
+- [x] Remove price from "Book Now" buttons on 7-day heritage itinerary
+
 ## Future Features
 - [ ] Booking system for tours and accommodations
 - [ ] Photo gallery with user-submitted images
