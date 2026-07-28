@@ -6,7 +6,6 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
 import AuthFormEnhanced from "@/components/AuthFormEnhanced";
-import { CartButton } from "@/components/CartButton";
 import { SEO } from "@/components/SEO";
 import { MapView } from "@/components/Map";
 import AttractionsSkeletonLoader from "@/components/AttractionsSkeletonLoader";
@@ -385,7 +384,6 @@ export default function Home() {
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
           <div className="flex items-center gap-4">
-            <CartButton />
             {isAuthenticated ? (
               <>
                 <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>
