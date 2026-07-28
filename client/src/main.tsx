@@ -8,6 +8,7 @@ import { Toaster } from "sonner";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import { getLoginUrl } from "./const";
+import { BookingCartProvider } from "./contexts/BookingCartContext";
 import "./index.css";
 
 const queryClient = new QueryClient();
@@ -63,9 +64,12 @@ createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
     <trpc.Provider client={trpcClient} queryClient={queryClient}>
       <QueryClientProvider client={queryClient}>
-        <App />
-        <Toaster position="bottom-right" richColors closeButton />
+        <BookingCartProvider>
+          <App />
+          <Toaster position="bottom-right" richColors closeButton />
+        </BookingCartProvider>
       </QueryClientProvider>
     </trpc.Provider>
   </HelmetProvider>
 );
+
