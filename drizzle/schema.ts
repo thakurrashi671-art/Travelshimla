@@ -379,3 +379,55 @@ export const phonepeConfig = mysqlTable("phonepeConfig", {
 
 export type PhonepeConfig = typeof phonepeConfig.$inferSelect;
 export type InsertPhonepeConfig = typeof phonepeConfig.$inferInsert;
+
+// Itinerary cart items table for managing itinerary selections in cart
+export const itineraryCartItems = mysqlTable("itineraryCartItems", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  itineraryType: varchar("itineraryType", { length: 100 }).notNull(), // e.g., "3-day", "5-day", "7-day"
+  itineraryName: varchar("itineraryName", { length: 255 }).notNull(),
+  price: int("price").notNull(), // Price in rupees
+  duration: varchar("duration", { length: 100 }).notNull(),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ItineraryCartItem = typeof itineraryCartItems.$inferSelect;
+export type InsertItineraryCartItem = typeof itineraryCartItems.$inferInsert;
+
+// Hotel cart items table for managing hotel selections in cart
+export const hotelCartItems = mysqlTable("hotelCartItems", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  hotelName: varchar("hotelName", { length: 255 }).notNull(),
+  pricePerNight: int("pricePerNight").notNull(), // Price in rupees
+  nights: int("nights").default(1).notNull(),
+  totalPrice: int("totalPrice").notNull(), // Total in rupees
+  itineraryType: varchar("itineraryType", { length: 100 }).notNull(),
+  checkInDate: timestamp("checkInDate"),
+  checkOutDate: timestamp("checkOutDate"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type HotelCartItem = typeof hotelCartItems.$inferSelect;
+export type InsertHotelCartItem = typeof hotelCartItems.$inferInsert;
+
+// PhonePe payments table for tracking PhonePe payments with QR codes
+export const phonePePayments = mysqlTable("phonePePayments", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  orderId: int("orderId"),
+  amount: int("amount").notNull(), // Amount in rupees
+  paymentStatus: mysqlEnum("paymentStatus", ["pending", "completed", "failed", "cancelled"]).default("pending").notNull(),
+  transactionId: varchar("transactionId", { length: 255 }).unique(),
+  upiTransactionId: varchar("upiTransactionId", { length: 255 }),
+  verificationCode: varchar("verificationCode", { length: 100 }),
+  verifiedAt: timestamp("verifiedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PhonePePayment = typeof phonePePayments.$inferSelect;
+export type InsertPhonePePayment = typeof phonePePayments.$inferInsert;

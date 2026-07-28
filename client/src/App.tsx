@@ -26,6 +26,8 @@ import CheckoutSuccess from "./pages/CheckoutSuccess";
 import Orders from "./pages/Orders";
 import OrderDetail from "./pages/OrderDetail";
 import Favorites from "./pages/Favorites";
+import { PhonePeCheckout } from "./pages/PhonePeCheckout";
+import { PhonePeSuccess } from "./pages/PhonePeSuccess";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -52,6 +54,8 @@ function Router() {
       <Route path={"/orders"} component={Orders} />
       <Route path={"/order/:id"} component={OrderDetail} />
       <Route path={"/favorites"} component={Favorites} />
+      <Route path={"/phonepe-checkout"} component={PhonePeCheckout} />
+      <Route path={"/phonepe-success"} component={PhonePeSuccess} />
       <Route path={"/reset-password"} component={ResetPassword} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
