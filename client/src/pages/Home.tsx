@@ -9,7 +9,6 @@ import AuthFormEnhanced from "@/components/AuthFormEnhanced";
 import { SEO } from "@/components/SEO";
 import { MapView } from "@/components/Map";
 import AttractionsSkeletonLoader from "@/components/AttractionsSkeletonLoader";
-import { BookingButton } from "@/components/BookingButton";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -247,40 +246,27 @@ export default function Home() {
     {
       title: "3-Day Classic Shimla",
       duration: "3 Days",
-      price: 15000,
       description: "Experience the best of Shimla with iconic landmarks, colonial heritage, and mountain views.",
       days: [
         "Day 1: Arrive in Shimla, visit The Ridge and Christ Church",
         "Day 2: Trek to Jakhoo Temple, explore Mall Road",
         "Day 3: Day trip to Kufri, return to Shimla"
-      ],
-      hotels: [
-        { name: "Hotel Shimla Palace", pricePerNight: 3000, rating: 4.5 },
-        { name: "The Oberoi Cecil", pricePerNight: 5000, rating: 4.8 },
-        { name: "Wildflower Hall", pricePerNight: 7000, rating: 4.9 }
       ]
     },
     {
       title: "5-Day Adventure Explorer",
       duration: "5 Days",
-      price: 25000,
       description: "Perfect for adventure seekers combining trekking, nature, and cultural experiences.",
       days: [
         "Day 1-2: Shimla city exploration and acclimatization",
         "Day 3: Trek to Chadwick Falls",
         "Day 4: Adventure at Kufri with activities",
         "Day 5: Relax at local cafes and shopping"
-      ],
-      hotels: [
-        { name: "Hotel Shimla Palace", pricePerNight: 3000, rating: 4.5 },
-        { name: "The Oberoi Cecil", pricePerNight: 5000, rating: 4.8 },
-        { name: "Wildflower Hall", pricePerNight: 7000, rating: 4.9 }
       ]
     },
     {
       title: "7-Day Heritage & Nature",
       duration: "7 Days",
-      price: 35000,
       description: "Deep dive into Shimla's rich history, culture, and stunning natural landscapes.",
       days: [
         "Day 1-2: Colonial architecture and museums",
@@ -288,11 +274,6 @@ export default function Home() {
         "Day 5: Visit nearby villages and local markets",
         "Day 6: Nature walks and photography",
         "Day 7: Leisure and departure"
-      ],
-      hotels: [
-        { name: "Hotel Shimla Palace", pricePerNight: 3000, rating: 4.5 },
-        { name: "The Oberoi Cecil", pricePerNight: 5000, rating: 4.8 },
-        { name: "Wildflower Hall", pricePerNight: 7000, rating: 4.9 }
       ]
     }
   ];
@@ -811,29 +792,25 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-lg font-bold text-foreground">₹{itinerary.price?.toLocaleString()}</span>
-                    <span className="text-sm text-muted-foreground">per person</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <a href={idx === 0 ? "/itinerary/3-day-classic" : idx === 1 ? "/itinerary/5-day-adventure" : "/itinerary/7-day-heritage"}>
-                      <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
-                        View Details
-                      </Button>
-                    </a>
-                    <BookingButton
-                      itineraryType={idx === 0 ? "3-day-classic" : idx === 1 ? "5-day-adventure" : "7-day-heritage"}
-                      itineraryName={itinerary.title}
-                      price={itinerary.price || 0}
-                      duration={itinerary.duration}
-                      description={itinerary.description}
-                      hotels={itinerary.hotels || []}
-                      nights={parseInt(itinerary.duration.split("-")[0]) - 1}
-                      className="w-full"
-                    />
-                  </div>
-                </div>
+                {idx === 0 ? (
+                  <a href="/itinerary/3-day-classic">
+                    <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                      View Details
+                    </Button>
+                  </a>
+                ) : idx === 1 ? (
+                  <a href="/itinerary/5-day-adventure">
+                    <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                      View Details
+                    </Button>
+                  </a>
+                ) : (
+                  <a href="/itinerary/7-day-heritage">
+                    <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                      View Details
+                    </Button>
+                  </a>
+                )}
               </Card>
             ))}
           </div>

@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, Check, X, ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
-import { BookingButton } from "@/components/BookingButton";
 
 export default function HeritageNatureDetails() {
   const [, setLocation] = useLocation();
@@ -309,16 +308,9 @@ export default function HeritageNatureDetails() {
                     </ul>
                   </div>
 
-                  <BookingButton
-                    itineraryType="7-day-heritage"
-                    itineraryName="7-Day Heritage & Nature"
-                    price={28000}
-                    duration="7 Days"
-                    description="Experience the perfect blend of heritage and nature in Shimla"
-                    hotels={hotels}
-                    nights={6}
-                    className="w-full"
-                  />
+                  <Button className="w-full bg-[#1B4D3E] hover:bg-[#0f2f26] text-white">
+                    Book Now
+                  </Button>
                 </div>
               </Card>
             ))}
