@@ -50,6 +50,7 @@
 
 ## UI Refinements (Completed)
 - [x] Remove price from "Book Now" buttons on 7-day heritage itinerary
+- [x] Change "Book Now" to "View Details" on 7-day heritage homepage button
 
 ## Future Features
 - [ ] Booking system for tours and accommodations
