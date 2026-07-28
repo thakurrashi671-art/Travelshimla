@@ -939,19 +939,22 @@ export const appRouter = router({
         amount: z.number().positive(),
         itineraryCartIds: z.array(z.number()).optional(),
         hotelCartIds: z.array(z.number()).optional(),
+        guestEmail: z.string().email().optional(),
+        guestPhone: z.string().optional(),
+        guestName: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
-        if (!ctx.user) throw new Error("Not authenticated");
         try {
-          const { createPhonePePayment, getPhonePePaymentById } = await import("./db");
+          const { createPhonePePayment, getUserPhonePePayments } = await import("./db");
+          // Allow both authenticated and non-authenticated users
+          const userId = ctx.user?.id || 0; // Use 0 for guest users
           await createPhonePePayment({
-            userId: ctx.user.id,
+            userId,
             amount: input.amount,
             paymentStatus: "pending",
           });
-          // Get the latest payment for this user
-          const { getUserPhonePePayments } = await import("./db");
-          const payments = await getUserPhonePePayments(ctx.user.id);
+          // Get the latest payment
+          const payments = await getUserPhonePePayments(userId);
           const latestPayment = payments[0];
           return { success: true, paymentId: latestPayment?.id, data: latestPayment };
         } catch (error) {
@@ -981,12 +984,15 @@ export const appRouter = router({
         verificationCode: z.string(),
       }))
       .mutation(async ({ ctx, input }) => {
-        if (!ctx.user) throw new Error("Not authenticated");
         try {
           const { updatePhonePePaymentStatus, getPhonePePaymentById } = await import("./db");
           const payment = await getPhonePePaymentById(input.paymentId);
-          if (!payment || payment.userId !== ctx.user.id) {
+          if (!payment) {
             throw new Error("Payment not found");
+          }
+          // Allow both authenticated users (check userId) and guest users (userId = 0)
+          if (ctx.user && payment.userId !== ctx.user.id && payment.userId !== 0) {
+            throw new Error("Unauthorized");
           }
           await updatePhonePePaymentStatus(input.paymentId, "completed", input.verificationCode);
           return { success: true };

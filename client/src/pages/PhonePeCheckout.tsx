@@ -6,50 +6,77 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocation } from 'wouter';
 import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import { toast } from 'sonner';
 
 export const PhonePeCheckout: React.FC = () => {
-  const { user, isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { cart, clearCart } = useBookingCart();
   const [, navigate] = useLocation();
   const [paymentStatus, setPaymentStatus] = useState<'pending' | 'completed' | 'failed'>('pending');
   const [verificationCode, setVerificationCode] = useState('');
   const [paymentId, setPaymentId] = useState<number | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  
+  // Guest checkout form
+  const [guestEmail, setGuestEmail] = useState('');
+  const [guestPhone, setGuestPhone] = useState('');
+  const [guestName, setGuestName] = useState('');
+  const [showGuestForm, setShowGuestForm] = useState(!isAuthenticated);
 
   // tRPC mutations
   const createPaymentMutation = trpc.phonePePayment.createPayment.useMutation();
   const verifyPaymentMutation = trpc.phonePePayment.verifyPayment.useMutation();
 
-  // Redirect if not authenticated
-  useEffect(() => {
-    if (!isAuthenticated) {
-      navigate('/');
-    }
-  }, [isAuthenticated, navigate]);
-
   // Redirect if cart is empty
   useEffect(() => {
     if (cart.totalPrice === 0) {
-      navigate('/cart');
+      navigate('/booking-cart');
     }
   }, [cart.totalPrice, navigate]);
 
+  const validateGuestForm = () => {
+    if (!guestName.trim()) {
+      toast.error('Please enter your name');
+      return false;
+    }
+    if (!guestEmail.trim() || !guestEmail.includes('@')) {
+      toast.error('Please enter a valid email');
+      return false;
+    }
+    if (!guestPhone.trim() || guestPhone.length < 10) {
+      toast.error('Please enter a valid phone number');
+      return false;
+    }
+    return true;
+  };
+
   const handleInitiatePayment = async () => {
+    // Validate guest form if not authenticated
+    if (!isAuthenticated && !validateGuestForm()) {
+      return;
+    }
+
     try {
       setIsProcessing(true);
       const result = await createPaymentMutation.mutateAsync({
         amount: cart.totalPrice,
         itineraryCartIds: cart.itineraries.map(i => i.id),
         hotelCartIds: cart.hotels.map(h => h.id),
+        guestEmail: !isAuthenticated ? guestEmail : undefined,
+        guestPhone: !isAuthenticated ? guestPhone : undefined,
+        guestName: !isAuthenticated ? guestName : undefined,
       });
 
       if (result.paymentId) {
         setPaymentId(result.paymentId);
         setPaymentStatus('pending');
+        setShowGuestForm(false);
+        toast.success('Payment initiated! Scan the QR code to pay.');
       }
     } catch (error) {
       console.error('Failed to create payment:', error);
       setPaymentStatus('failed');
+      toast.error('Failed to initiate payment');
     } finally {
       setIsProcessing(false);
     }
@@ -57,7 +84,7 @@ export const PhonePeCheckout: React.FC = () => {
 
   const handleVerifyPayment = async () => {
     if (!paymentId || !verificationCode.trim()) {
-      alert('Please enter the verification code');
+      toast.error('Please enter the verification code');
       return;
     }
 
@@ -78,17 +105,24 @@ export const PhonePeCheckout: React.FC = () => {
     } catch (error) {
       console.error('Failed to verify payment:', error);
       setPaymentStatus('failed');
+      toast.error('Payment verification failed');
     } finally {
       setIsProcessing(false);
     }
   };
 
-  if (!isAuthenticated) {
+  if (cart.totalPrice === 0) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 mt-20">
         <Card>
-          <CardContent className="pt-6">
-            <p className="text-center text-gray-500">Please log in to proceed with checkout</p>
+          <CardContent className="pt-6 text-center">
+            <p className="text-center text-gray-500">Your cart is empty. Please add items before checkout.</p>
+            <Button
+              onClick={() => navigate('/booking-cart')}
+              className="mt-4 bg-teal-600 hover:bg-teal-700"
+            >
+              Back to Cart
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -96,7 +130,7 @@ export const PhonePeCheckout: React.FC = () => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-2xl">
+    <div className="container mx-auto px-4 py-8 mt-20 max-w-2xl">
       <h1 className="text-3xl font-bold mb-8">PhonePe Payment Checkout</h1>
 
       {/* Order Summary */}
@@ -125,6 +159,52 @@ export const PhonePeCheckout: React.FC = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Guest Checkout Form */}
+      {showGuestForm && !isAuthenticated && (
+        <Card className="mb-6 border-blue-200 bg-blue-50">
+          <CardHeader>
+            <CardTitle className="text-lg">Your Details</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-2">Full Name</label>
+                <input
+                  type="text"
+                  value={guestName}
+                  onChange={(e) => setGuestName(e.target.value)}
+                  placeholder="Enter your full name"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  disabled={isProcessing}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2">Email Address</label>
+                <input
+                  type="email"
+                  value={guestEmail}
+                  onChange={(e) => setGuestEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  disabled={isProcessing}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2">Phone Number</label>
+                <input
+                  type="tel"
+                  value={guestPhone}
+                  onChange={(e) => setGuestPhone(e.target.value)}
+                  placeholder="Enter your phone number"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  disabled={isProcessing}
+                />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Payment Instructions */}
       {paymentStatus === 'pending' && !paymentId && (
@@ -251,7 +331,7 @@ export const PhonePeCheckout: React.FC = () => {
       {paymentStatus === 'pending' && !paymentId && (
         <Button
           variant="outline"
-          onClick={() => navigate('/cart')}
+          onClick={() => navigate('/booking-cart')}
           className="w-full mt-4"
         >
           Back to Cart

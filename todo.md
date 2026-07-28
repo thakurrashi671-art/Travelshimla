@@ -463,3 +463,13 @@
 - [x] All 66 tests passing (no regressions)
 - [x] Booking flow: Select Itinerary → Select Hotel → PhonePe Checkout → Payment Verification → Success
 - [x] Cart button visible in header showing item count and total price on hover
+
+
+## Guest Checkout System (Completed)
+- [x] Allow non-authenticated users to add items to cart
+- [x] Allow non-authenticated users to proceed to checkout
+- [x] Create guest checkout form (name, email, phone)
+- [x] Update PhonePeCheckout page to collect guest details
+- [x] Update backend to accept guest user payments (userId = 0)
+- [x] All 66 tests passing (no regressions)
+- [x] Guest users can make payments without login

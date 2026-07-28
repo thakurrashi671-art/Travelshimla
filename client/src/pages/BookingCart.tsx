@@ -1,6 +1,5 @@
 import React from 'react';
 import { useBookingCart } from '@/_core/hooks/useBookingCart';
-import { useAuth } from '@/_core/hooks/useAuth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,21 +8,7 @@ import { BookingCartSummary } from '@/components/BookingCartSummary';
 
 export const BookingCartPage: React.FC = () => {
   const { cart, removeItinerary, removeHotel, isLoading } = useBookingCart();
-  const { isAuthenticated } = useAuth();
   const [, navigate] = useLocation();
-
-  if (!isAuthenticated) {
-    return (
-      <div className="container mx-auto px-4 py-16 text-center">
-        <ShoppingCart className="w-16 h-16 mx-auto mb-4 text-gray-400" />
-        <h1 className="text-2xl font-bold mb-4">Please Log In</h1>
-        <p className="text-gray-600 mb-6">You need to be logged in to view your booking cart</p>
-        <Button onClick={() => navigate('/auth')} className="bg-teal-600 hover:bg-teal-700">
-          Go to Login
-        </Button>
-      </div>
-    );
-  }
 
   return (
     <div className="container mx-auto px-4 py-8 mt-20">

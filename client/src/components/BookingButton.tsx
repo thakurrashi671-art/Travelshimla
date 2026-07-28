@@ -42,16 +42,9 @@ export const BookingButton: React.FC<BookingButtonProps> = ({
   const [isAddingItinerary, setIsAddingItinerary] = useState(false);
 
   const handleBooking = async () => {
-    // Check authentication
-    if (!isAuthenticated) {
-      toast.error('Please log in to book');
-      navigate('/auth');
-      return;
-    }
-
     try {
       setIsAddingItinerary(true);
-      // Add itinerary to cart
+      // Add itinerary to cart (works for both authenticated and non-authenticated users)
       await addItinerary({
         itineraryType,
         itineraryName,
@@ -67,7 +60,7 @@ export const BookingButton: React.FC<BookingButtonProps> = ({
         setIsHotelModalOpen(true);
       } else {
         // Navigate to cart if no hotels
-        navigate('/phonepe-checkout');
+        navigate('/booking-cart');
       }
     } catch (error) {
       toast.error('Failed to add itinerary to cart');
