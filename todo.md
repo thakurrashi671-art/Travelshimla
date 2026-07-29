@@ -463,3 +463,13 @@
 - [x] Integrate actual PhonePe QR code image (Rashi Thakur)
 - [x] Upload QR code to storage and reference in checkout page
 - [x] All 66 tests passing
+
+
+## QR Code Scanner Feature (Completed)
+- [x] Install QR code scanner library (html5-qrcode)
+- [x] Create QRCodeScanner component with camera access
+- [x] Add scan button to PhonePe checkout page
+- [x] Implement camera permission handling
+- [x] Add toggle between manual entry and camera scan
+- [x] Test QR code scanning functionality
+- [x] All 66 tests passing

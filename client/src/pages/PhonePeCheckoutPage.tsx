@@ -3,8 +3,9 @@ import { useLocation } from 'wouter';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ArrowLeft, CheckCircle, Clock, AlertCircle, Copy } from 'lucide-react';
+import { ArrowLeft, CheckCircle, Clock, AlertCircle, Copy, Smartphone } from 'lucide-react';
 import { toast } from 'sonner';
+import QRCodeScanner from '@/components/QRCodeScanner';
 
 interface BookingData {
   itineraryType: string;
@@ -29,6 +30,7 @@ export default function PhonePeCheckoutPage() {
   const [isVerifying, setIsVerifying] = useState(false);
   const [paymentStatus, setPaymentStatus] = useState<'pending' | 'verifying' | 'success' | 'failed'>('pending');
   const [transactionId, setTransactionId] = useState('');
+  const [showScanner, setShowScanner] = useState(false);
 
   useEffect(() => {
     // Retrieve booking data from session storage
@@ -235,13 +237,23 @@ export default function PhonePeCheckoutPage() {
                       maxLength={6}
                       className="text-center text-2xl tracking-widest font-bold"
                     />
-                    <Button
-                      onClick={handleVerifyPayment}
-                      disabled={isVerifying || verificationCode.length < 4}
-                      className="w-full bg-purple-600 hover:bg-purple-700 text-white"
-                    >
-                      {isVerifying ? 'Verifying...' : 'Verify & Complete Payment'}
-                    </Button>
+                    <div className="flex gap-3">
+                      <Button
+                        onClick={handleVerifyPayment}
+                        disabled={isVerifying || verificationCode.length < 4}
+                        className="flex-1 bg-purple-600 hover:bg-purple-700 text-white"
+                      >
+                        {isVerifying ? 'Verifying...' : 'Verify & Complete Payment'}
+                      </Button>
+                      <Button
+                        onClick={() => setShowScanner(true)}
+                        variant="outline"
+                        className="border-purple-600 text-purple-600 hover:bg-purple-50"
+                        title="Scan verification code from device camera"
+                      >
+                        <Smartphone className="w-4 h-4" />
+                      </Button>
+                    </div>
                   </div>
                 </Card>
 
@@ -309,6 +321,17 @@ export default function PhonePeCheckoutPage() {
             <span className="font-semibold">🔒 Secure Payment:</span> Your payment is protected by PhonePe's secure payment gateway. No card details are stored on our servers.
           </p>
         </Card>
+
+        {/* QR Code Scanner Modal */}
+        {showScanner && (
+          <QRCodeScanner
+            onScanSuccess={(decodedText) => {
+              setVerificationCode(decodedText);
+              setShowScanner(false);
+            }}
+            onClose={() => setShowScanner(false)}
+          />
+        )}
       </div>
     </div>
   );
