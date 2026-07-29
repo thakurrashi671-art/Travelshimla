@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
-import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel } from "./db";
+import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel, createBookingTimeSlot, getAvailableSlots, getSlotById, updateSlotBookings, createBookingConfirmation, getBookingConfirmation, getUserBookings, updateBookingStatus, updatePaymentStatus } from "./db";
 import { requestPasswordReset } from "./password-reset";
 
 export const appRouter = router({
@@ -765,6 +765,96 @@ export const appRouter = router({
           }
         }),
     }),
+  }),
+  bookings: router({
+    getAvailableSlots: publicProcedure
+      .input(z.object({
+        itineraryType: z.string(),
+        startDate: z.string(),
+        endDate: z.string(),
+      }))
+      .query(async ({ input }) => {
+        try {
+          return await getAvailableSlots(input.itineraryType, input.startDate, input.endDate);
+        } catch (error) {
+          console.error("Get available slots error:", error);
+          throw new Error("Failed to fetch available slots");
+        }
+      }),
+    createBooking: publicProcedure
+      .input(z.object({
+        itineraryType: z.string(),
+        itineraryName: z.string(),
+        slotId: z.number(),
+        bookingDate: z.string(),
+        startTime: z.string(),
+        endTime: z.string(),
+        hotelName: z.string().optional(),
+        numberOfGuests: z.number().default(1),
+        totalPrice: z.number(),
+        guestName: z.string(),
+        guestEmail: z.string().email(),
+        guestPhone: z.string(),
+        specialRequests: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          const booking = await createBookingConfirmation({
+            userId: ctx.user.id,
+            itineraryType: input.itineraryType,
+            itineraryName: input.itineraryName,
+            slotId: input.slotId,
+            bookingDate: input.bookingDate as any,
+            startTime: input.startTime,
+            endTime: input.endTime,
+            hotelName: input.hotelName,
+            numberOfGuests: input.numberOfGuests,
+            totalPrice: input.totalPrice,
+            guestName: input.guestName,
+            guestEmail: input.guestEmail,
+            guestPhone: input.guestPhone,
+            specialRequests: input.specialRequests,
+          });
+          await updateSlotBookings(input.slotId, 1);
+          return { success: true, booking };
+        } catch (error) {
+          console.error("Create booking error:", error);
+          throw new Error("Failed to create booking");
+        }
+      }),
+    getBooking: publicProcedure
+      .input(z.object({ bookingId: z.number() }))
+      .query(async ({ input }) => {
+        try {
+          return await getBookingConfirmation(input.bookingId);
+        } catch (error) {
+          console.error("Get booking error:", error);
+          throw new Error("Failed to fetch booking");
+        }
+      }),
+    getUserBookings: publicProcedure
+      .query(async ({ ctx }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          return await getUserBookings(ctx.user.id);
+        } catch (error) {
+          console.error("Get user bookings error:", error);
+          throw new Error("Failed to fetch bookings");
+        }
+      }),
+    updateBookingStatus: publicProcedure
+      .input(z.object({ bookingId: z.number(), status: z.string() }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) throw new Error("Not authenticated");
+        try {
+          await updateBookingStatus(input.bookingId, input.status);
+          return { success: true };
+        } catch (error) {
+          console.error("Update booking status error:", error);
+          throw new Error("Failed to update booking status");
+        }
+      }),
   }),
 });
 export type AppRouter = typeof appRouter;

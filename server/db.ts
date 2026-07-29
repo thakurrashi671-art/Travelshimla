@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import { createHash } from "crypto";
 import { and, eq, desc } from "drizzle-orm";
-import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference, favoriteItineraries, InsertFavoriteItinerary, FavoriteItinerary, favoriteHotels, InsertFavoriteHotel, FavoriteHotel, chatMessages, InsertChatMessage, ChatMessage } from "../drizzle/schema";
+import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference, favoriteItineraries, InsertFavoriteItinerary, FavoriteItinerary, favoriteHotels, InsertFavoriteHotel, FavoriteHotel, chatMessages, InsertChatMessage, ChatMessage, bookingTimeSlots, InsertBookingTimeSlot, BookingTimeSlot, bookingConfirmations, InsertBookingConfirmation, BookingConfirmation } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -780,4 +780,108 @@ export async function getUserChatSessions(userId: number): Promise<string[]> {
     .orderBy(desc(chatMessages.createdAt));
   
   return result.map(r => r.sessionId);
+}
+
+
+// Booking Time Slots Functions
+export async function createBookingTimeSlot(slot: InsertBookingTimeSlot): Promise<BookingTimeSlot> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(bookingTimeSlots).values(slot);
+  const created = await db.select().from(bookingTimeSlots)
+    .where(and(eq(bookingTimeSlots.date, slot.date), eq(bookingTimeSlots.startTime, slot.startTime)))
+    .orderBy(desc(bookingTimeSlots.createdAt))
+    .limit(1);
+  if (!created[0]) throw new Error("Failed to create booking slot");
+  return created[0];
+}
+
+export async function getAvailableSlots(itineraryType: string, startDate: string, endDate: string): Promise<BookingTimeSlot[]> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(bookingTimeSlots)
+    .where(and(
+      eq(bookingTimeSlots.itineraryType, itineraryType),
+      eq(bookingTimeSlots.isAvailable, true)
+    ))
+    .orderBy(bookingTimeSlots.date);
+  return result;
+}
+
+export async function getSlotById(slotId: number): Promise<BookingTimeSlot | null> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(bookingTimeSlots)
+    .where(eq(bookingTimeSlots.id, slotId))
+    .limit(1);
+  return result[0] || null;
+}
+
+export async function updateSlotBookings(slotId: number, increment: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const slot = await getSlotById(slotId);
+  if (!slot) throw new Error("Slot not found");
+  
+  const newBookings = Math.max(0, slot.currentBookings + increment);
+  const isAvailable = newBookings < slot.maxCapacity;
+  
+  await db.update(bookingTimeSlots)
+    .set({ currentBookings: newBookings, isAvailable })
+    .where(eq(bookingTimeSlots.id, slotId));
+}
+
+// Booking Confirmations Functions
+export async function createBookingConfirmation(booking: InsertBookingConfirmation): Promise<BookingConfirmation> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  // Generate confirmation code
+  const confirmationCode = `SHIMLA-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+  
+  await db.insert(bookingConfirmations).values({
+    ...booking,
+    confirmationCode,
+  });
+  
+  const created = await db.select().from(bookingConfirmations)
+    .where(eq(bookingConfirmations.confirmationCode, confirmationCode))
+    .limit(1);
+  
+  if (!created[0]) throw new Error("Failed to create booking confirmation");
+  return created[0];
+}
+
+export async function getBookingConfirmation(confirmationId: number): Promise<BookingConfirmation | null> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(bookingConfirmations)
+    .where(eq(bookingConfirmations.id, confirmationId))
+    .limit(1);
+  return result[0] || null;
+}
+
+export async function getUserBookings(userId: number): Promise<BookingConfirmation[]> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(bookingConfirmations)
+    .where(eq(bookingConfirmations.userId, userId))
+    .orderBy(desc(bookingConfirmations.createdAt));
+  return result;
+}
+
+export async function updateBookingStatus(bookingId: number, status: string): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(bookingConfirmations)
+    .set({ bookingStatus: status as any })
+    .where(eq(bookingConfirmations.id, bookingId));
+}
+
+export async function updatePaymentStatus(bookingId: number, status: string): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(bookingConfirmations)
+    .set({ paymentStatus: status as any })
+    .where(eq(bookingConfirmations.id, bookingId));
 }

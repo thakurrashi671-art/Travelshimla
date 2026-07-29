@@ -26,6 +26,7 @@ import CheckoutSuccess from "./pages/CheckoutSuccess";
 import Orders from "./pages/Orders";
 import OrderDetail from "./pages/OrderDetail";
 import Favorites from "./pages/Favorites";
+import BookingConfirmation from "./pages/BookingConfirmation";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -53,6 +54,7 @@ function Router() {
       <Route path={"/order/:id"} component={OrderDetail} />
       <Route path={"/favorites"} component={Favorites} />
       <Route path={"/reset-password"} component={ResetPassword} />
+      <Route path={"/booking-confirmation"} component={BookingConfirmation} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

@@ -379,3 +379,101 @@ export const phonepeConfig = mysqlTable("phonepeConfig", {
 
 export type PhonepeConfig = typeof phonepeConfig.$inferSelect;
 export type InsertPhonepeConfig = typeof phonepeConfig.$inferInsert;
+
+// Itinerary cart items table for managing itinerary selections in cart
+export const itineraryCartItems = mysqlTable("itineraryCartItems", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  itineraryType: varchar("itineraryType", { length: 100 }).notNull(), // e.g., "3-day", "5-day", "7-day"
+  itineraryName: varchar("itineraryName", { length: 255 }).notNull(),
+  price: int("price").notNull(), // Price in rupees
+  duration: varchar("duration", { length: 100 }).notNull(),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ItineraryCartItem = typeof itineraryCartItems.$inferSelect;
+export type InsertItineraryCartItem = typeof itineraryCartItems.$inferInsert;
+
+// Hotel cart items table for managing hotel selections in cart
+export const hotelCartItems = mysqlTable("hotelCartItems", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  hotelName: varchar("hotelName", { length: 255 }).notNull(),
+  pricePerNight: int("pricePerNight").notNull(), // Price in rupees
+  nights: int("nights").default(1).notNull(),
+  totalPrice: int("totalPrice").notNull(), // Total in rupees
+  itineraryType: varchar("itineraryType", { length: 100 }).notNull(),
+  checkInDate: timestamp("checkInDate"),
+  checkOutDate: timestamp("checkOutDate"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type HotelCartItem = typeof hotelCartItems.$inferSelect;
+export type InsertHotelCartItem = typeof hotelCartItems.$inferInsert;
+
+// PhonePe payments table for tracking PhonePe payments with QR codes
+export const phonePePayments = mysqlTable("phonePePayments", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  orderId: int("orderId"),
+  amount: int("amount").notNull(), // Amount in rupees
+  paymentStatus: mysqlEnum("paymentStatus", ["pending", "completed", "failed", "cancelled"]).default("pending").notNull(),
+  transactionId: varchar("transactionId", { length: 255 }).unique(),
+  upiTransactionId: varchar("upiTransactionId", { length: 255 }),
+  verificationCode: varchar("verificationCode", { length: 100 }),
+  verifiedAt: timestamp("verifiedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PhonePePayment = typeof phonePePayments.$inferSelect;
+export type InsertPhonePePayment = typeof phonePePayments.$inferInsert;
+
+
+// Booking time slots table for managing available time slots for tours
+export const bookingTimeSlots = mysqlTable("bookingTimeSlots", {
+  id: int("id").autoincrement().primaryKey(),
+  itineraryType: varchar("itineraryType", { length: 100 }).notNull(), // e.g., "3-day-classic", "5-day-adventure"
+  date: date("date").notNull(), // The date of the slot
+  startTime: varchar("startTime", { length: 10 }).notNull(), // e.g., "09:00"
+  endTime: varchar("endTime", { length: 10 }).notNull(), // e.g., "17:00"
+  maxCapacity: int("maxCapacity").default(10).notNull(), // Maximum bookings for this slot
+  currentBookings: int("currentBookings").default(0).notNull(), // Current number of bookings
+  price: int("price").notNull(), // Price in rupees
+  isAvailable: boolean("isAvailable").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type BookingTimeSlot = typeof bookingTimeSlots.$inferSelect;
+export type InsertBookingTimeSlot = typeof bookingTimeSlots.$inferInsert;
+
+// Booking confirmations table for storing confirmed bookings
+export const bookingConfirmations = mysqlTable("bookingConfirmations", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  itineraryType: varchar("itineraryType", { length: 100 }).notNull(),
+  itineraryName: varchar("itineraryName", { length: 255 }).notNull(),
+  slotId: int("slotId").notNull(), // Reference to bookingTimeSlots
+  bookingDate: date("bookingDate").notNull(), // The date selected
+  startTime: varchar("startTime", { length: 10 }).notNull(),
+  endTime: varchar("endTime", { length: 10 }).notNull(),
+  hotelName: varchar("hotelName", { length: 255 }),
+  numberOfGuests: int("numberOfGuests").default(1).notNull(),
+  totalPrice: int("totalPrice").notNull(), // Total price in rupees
+  guestName: varchar("guestName", { length: 255 }).notNull(),
+  guestEmail: varchar("guestEmail", { length: 320 }).notNull(),
+  guestPhone: varchar("guestPhone", { length: 20 }).notNull(),
+  specialRequests: text("specialRequests"),
+  bookingStatus: mysqlEnum("bookingStatus", ["pending", "confirmed", "cancelled", "completed"]).default("pending").notNull(),
+  paymentStatus: mysqlEnum("paymentStatus", ["pending", "completed", "failed"]).default("pending").notNull(),
+  confirmationCode: varchar("confirmationCode", { length: 50 }).unique(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type BookingConfirmation = typeof bookingConfirmations.$inferSelect;
+export type InsertBookingConfirmation = typeof bookingConfirmations.$inferInsert;
