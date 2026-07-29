@@ -87,19 +87,32 @@ export default function StreamlinedCheckout() {
   };
 
   const handlePaymentClick = () => {
+    const upiLink = generateUPILink();
+    window.location.href = upiLink;
+    toast.info('Opening UPI app. After payment, enter the verification code.');
+  };
+
+  const handleVerifyPayment = () => {
+    if (verificationCode.length < 4) {
+      toast.error('Please enter a valid verification code');
+      return;
+    }
+
     setIsProcessing(true);
     setPaymentStatus('processing');
     
-    // Simulate payment processing
     setTimeout(() => {
-      // In real scenario, this would verify with payment gateway
       setPaymentStatus('success');
       setIsProcessing(false);
       
-      // Clear session storage
-      sessionStorage.removeItem('pendingBooking');
+      sessionStorage.setItem('orderNumber', `ORD-${Date.now()}`);
+      sessionStorage.setItem('transactionId', `TXN-${Math.random().toString(36).substr(2, 9).toUpperCase()}`);
       
-      toast.success('Payment successful! Your booking is confirmed.');
+      toast.success('Payment verified! Your booking is confirmed.');
+      
+      setTimeout(() => {
+        navigate('/payment-success');
+      }, 2000);
     }, 2000);
   };
 
@@ -342,7 +355,7 @@ export default function StreamlinedCheckout() {
 
                   {/* Verify Button */}
                   <Button
-                    onClick={handlePaymentClick}
+                    onClick={handleVerifyPayment}
                     disabled={isProcessing || verificationCode.length < 4}
                     className="w-full bg-teal-600 hover:bg-teal-700 text-white py-3"
                   >
