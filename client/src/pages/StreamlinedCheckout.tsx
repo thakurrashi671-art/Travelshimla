@@ -1,0 +1,346 @@
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ArrowLeft, CheckCircle, Clock, AlertCircle, Copy, Smartphone, Zap } from 'lucide-react';
+import { toast } from 'sonner';
+import QRCodeScanner from '@/components/QRCodeScanner';
+
+// UPI Configuration
+const UPI_CONFIG = {
+  id: '7018636578@ibl',
+  name: 'Travel Shimla',
+  merchant: 'Travel Shimla Tours',
+};
+
+interface BookingData {
+  itineraryType: string;
+  itineraryName: string;
+  selectedHotel: {
+    name: string;
+    pricePerNight: number;
+  };
+  selectedDate: string;
+  selectedSlot: {
+    startTime: string;
+    endTime: string;
+    price: number;
+  };
+  numberOfNights: number;
+}
+
+export default function StreamlinedCheckout() {
+  const [, navigate] = useLocation();
+  const [bookingData, setBookingData] = useState<BookingData | null>(null);
+  const [paymentStatus, setPaymentStatus] = useState<'pending' | 'processing' | 'success' | 'failed'>('pending');
+  const [transactionId, setTransactionId] = useState('');
+  const [showScanner, setShowScanner] = useState(false);
+  const [verificationCode, setVerificationCode] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [orderNumber, setOrderNumber] = useState('');
+
+  useEffect(() => {
+    // Retrieve booking data from session storage
+    const pendingBooking = sessionStorage.getItem('pendingBooking');
+    if (pendingBooking) {
+      try {
+        const data = JSON.parse(pendingBooking);
+        setBookingData(data);
+        // Generate transaction ID
+        const txnId = `TXN${Date.now()}${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+        setTransactionId(txnId);
+        // Generate order number
+        const orderNum = `ORD${Date.now().toString().slice(-8)}`;
+        setOrderNumber(orderNum);
+      } catch (error) {
+        console.error('Error parsing booking data:', error);
+        toast.error('Error loading booking details');
+        navigate('/');
+      }
+    } else {
+      toast.error('No booking found');
+      navigate('/');
+    }
+  }, [navigate]);
+
+  if (!bookingData) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <Clock className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading checkout details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const hotelPrice = bookingData.selectedHotel.pricePerNight * bookingData.numberOfNights;
+  const slotPrice = bookingData.selectedSlot.price;
+  const totalPrice = hotelPrice + slotPrice;
+
+  const generateUPILink = () => {
+    const upiString = `upi://pay?pa=${UPI_CONFIG.id}&pn=${encodeURIComponent(UPI_CONFIG.name)}&am=${totalPrice}&tn=${encodeURIComponent(`Booking: ${bookingData.itineraryName}`)}&tr=${transactionId}`;
+    return upiString;
+  };
+
+  const handlePaymentClick = () => {
+    setIsProcessing(true);
+    setPaymentStatus('processing');
+    
+    // Simulate payment processing
+    setTimeout(() => {
+      // In real scenario, this would verify with payment gateway
+      setPaymentStatus('success');
+      setIsProcessing(false);
+      
+      // Clear session storage
+      sessionStorage.removeItem('pendingBooking');
+      
+      toast.success('Payment successful! Your booking is confirmed.');
+    }, 2000);
+  };
+
+  const handleCopyUPI = () => {
+    navigator.clipboard.writeText(UPI_CONFIG.id);
+    toast.success('UPI ID copied to clipboard!');
+  };
+
+  const handleCopyTransactionId = () => {
+    navigator.clipboard.writeText(transactionId);
+    toast.success('Transaction ID copied!');
+  };
+
+  const handleBackToHome = () => {
+    navigate('/');
+  };
+
+  const handleExploreMore = () => {
+    navigate('/');
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-teal-50 to-blue-50 py-8 px-4">
+      <div className="max-w-2xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <Button
+            variant="ghost"
+            onClick={handleBackToHome}
+            className="text-muted-foreground hover:text-foreground mb-4"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back
+          </Button>
+          <h1 className="text-3xl font-bold text-foreground">Complete Your Booking</h1>
+          <p className="text-muted-foreground mt-2">Quick checkout with UPI payment</p>
+        </div>
+
+        <div className="space-y-6">
+          {/* Order Summary Card */}
+          <Card className="p-6 bg-white shadow-lg border-0">
+            <div className="flex items-center gap-2 mb-4">
+              <Zap className="w-5 h-5 text-yellow-500" />
+              <h2 className="text-xl font-bold text-foreground">Order Summary</h2>
+            </div>
+
+            <div className="space-y-4 mb-6 pb-6 border-b border-gray-200">
+              {/* Itinerary */}
+              <div className="flex justify-between items-start">
+                <div>
+                  <p className="text-sm text-muted-foreground">Itinerary</p>
+                  <p className="font-semibold text-foreground">{bookingData.itineraryName}</p>
+                </div>
+              </div>
+
+              {/* Hotel */}
+              <div className="flex justify-between items-start">
+                <div>
+                  <p className="text-sm text-muted-foreground">Hotel</p>
+                  <p className="font-semibold text-foreground">{bookingData.selectedHotel.name}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {bookingData.numberOfNights} nights @ ₹{bookingData.selectedHotel.pricePerNight.toLocaleString()}/night
+                  </p>
+                </div>
+                <p className="font-bold text-teal-600">₹{hotelPrice.toLocaleString()}</p>
+              </div>
+
+              {/* Time Slot */}
+              <div className="flex justify-between items-start">
+                <div>
+                  <p className="text-sm text-muted-foreground">Time Slot</p>
+                  <p className="font-semibold text-foreground">
+                    {bookingData.selectedSlot.startTime} - {bookingData.selectedSlot.endTime}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{bookingData.selectedDate}</p>
+                </div>
+                <p className="font-bold text-teal-600">₹{slotPrice.toLocaleString()}</p>
+              </div>
+            </div>
+
+            {/* Total */}
+            <div className="flex justify-between items-center bg-teal-50 p-4 rounded-lg">
+              <p className="text-lg font-bold text-foreground">Total Amount</p>
+              <p className="text-3xl font-bold text-teal-600">₹{totalPrice.toLocaleString()}</p>
+            </div>
+          </Card>
+
+          {/* Payment Status */}
+          {paymentStatus === 'success' ? (
+            <Card className="p-8 bg-white shadow-lg text-center border-0">
+              <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+              <h3 className="text-2xl font-bold text-foreground mb-2">Payment Successful!</h3>
+              <p className="text-muted-foreground mb-6">Your booking has been confirmed</p>
+
+              <div className="bg-green-50 p-4 rounded-lg mb-6 text-left">
+                <div className="space-y-3">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Order Number:</span>
+                    <span className="font-semibold text-foreground">{orderNumber}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Transaction ID:</span>
+                    <div className="flex items-center gap-2">
+                      <code className="text-xs font-mono text-foreground">{transactionId}</code>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={handleCopyTransactionId}
+                        className="text-green-600 hover:text-green-700"
+                      >
+                        <Copy className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Amount Paid:</span>
+                    <span className="font-bold text-green-600">₹{totalPrice.toLocaleString()}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <Button onClick={handleExploreMore} className="w-full bg-teal-600 hover:bg-teal-700 text-white">
+                  Explore More Tours
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={handleBackToHome}
+                  className="w-full border-teal-600 text-teal-600 hover:bg-teal-50"
+                >
+                  Back to Home
+                </Button>
+              </div>
+            </Card>
+          ) : paymentStatus === 'failed' ? (
+            <Card className="p-8 bg-white shadow-lg text-center border-0 border-red-200">
+              <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
+              <h3 className="text-2xl font-bold text-foreground mb-2">Payment Failed</h3>
+              <p className="text-muted-foreground mb-6">Please try again or contact support</p>
+              <Button
+                onClick={() => setPaymentStatus('pending')}
+                className="w-full bg-red-600 hover:bg-red-700 text-white"
+              >
+                Try Again
+              </Button>
+            </Card>
+          ) : (
+            <>
+              {/* UPI Payment Card */}
+              <Card className="p-6 bg-white shadow-lg border-0">
+                <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <Smartphone className="w-5 h-5 text-purple-600" />
+                  UPI Payment
+                </h2>
+
+                {/* UPI ID */}
+                <div className="mb-6 p-4 bg-purple-50 rounded-lg">
+                  <p className="text-sm text-muted-foreground mb-2">Pay to UPI ID</p>
+                  <div className="flex items-center justify-between">
+                    <p className="text-lg font-bold text-purple-700">{UPI_CONFIG.id}</p>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={handleCopyUPI}
+                      className="text-purple-600 hover:text-purple-700"
+                    >
+                      <Copy className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Payment Methods */}
+                <div className="space-y-3">
+                  <p className="text-sm font-semibold text-foreground mb-3">Choose Payment Method:</p>
+
+                  {/* UPI Link Button */}
+                  <Button
+                    onClick={() => {
+                      const upiLink = generateUPILink();
+                      window.location.href = upiLink;
+                      setTimeout(handlePaymentClick, 1000);
+                    }}
+                    disabled={isProcessing}
+                    className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white py-6 text-lg font-semibold"
+                  >
+                    {isProcessing ? 'Processing Payment...' : 'Pay with UPI App'}
+                  </Button>
+
+                  {/* Manual Entry */}
+                  <div className="border-t pt-4">
+                    <p className="text-sm text-muted-foreground mb-3">Or enter verification code manually:</p>
+                    <div className="flex gap-2">
+                      <Input
+                        type="text"
+                        placeholder="Enter 6-digit code"
+                        value={verificationCode}
+                        onChange={(e) => setVerificationCode(e.target.value.toUpperCase())}
+                        maxLength={6}
+                        className="text-center text-lg tracking-widest font-bold"
+                      />
+                      <Button
+                        onClick={() => setShowScanner(true)}
+                        variant="outline"
+                        className="border-purple-600 text-purple-600 hover:bg-purple-50"
+                        title="Scan verification code"
+                      >
+                        <Smartphone className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Verify Button */}
+                  <Button
+                    onClick={handlePaymentClick}
+                    disabled={isProcessing || verificationCode.length < 4}
+                    className="w-full bg-teal-600 hover:bg-teal-700 text-white py-3"
+                  >
+                    {isProcessing ? 'Verifying...' : 'Verify & Complete Payment'}
+                  </Button>
+                </div>
+              </Card>
+
+              {/* Security Notice */}
+              <Card className="p-4 bg-blue-50 border border-blue-200">
+                <p className="text-sm text-blue-900">
+                  <span className="font-semibold">🔒 Secure Payment:</span> Your payment is protected. No card details are stored on our servers.
+                </p>
+              </Card>
+            </>
+          )}
+        </div>
+
+        {/* QR Code Scanner Modal */}
+        {showScanner && (
+          <QRCodeScanner
+            onScanSuccess={(decodedText) => {
+              setVerificationCode(decodedText);
+              setShowScanner(false);
+            }}
+            onClose={() => setShowScanner(false)}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

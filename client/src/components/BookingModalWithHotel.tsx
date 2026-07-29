@@ -79,7 +79,7 @@ export const BookingModalWithHotel: React.FC<BookingModalWithHotelProps> = ({
     sessionStorage.setItem('pendingBooking', JSON.stringify(bookingData));
     
     onClose();
-    navigate('/phonepe-checkout');
+    navigate('/streamlined-checkout');
   };
 
   const handleBack = () => {
