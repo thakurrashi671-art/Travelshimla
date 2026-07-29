@@ -52,15 +52,28 @@
 - [x] Remove price from "Book Now" buttons on 7-day heritage itinerary
 - [x] Change "Book Now" to "View Details" on 7-day heritage homepage button
 
+## Booking System with Calendar & Time Slots (Completed)
+- [x] Create database schema for bookingTimeSlots table
+- [x] Create database schema for bookingConfirmations table
+- [x] Apply database migrations successfully
+- [x] Add backend tRPC procedures for slot and booking management
+- [x] Create BookingCalendar component with date selection
+- [x] Create TimeSlotSelector component with availability tracking
+- [x] Create BookingModal with multi-step flow
+- [x] Create BookingConfirmation page
+- [x] Create BookNowButton component
+- [x] Integrate into HeritageNatureDetails page
+- [x] All 66 tests passing
+
 ## Future Features
-- [ ] Booking system for tours and accommodations
 - [ ] Photo gallery with user-submitted images
 - [ ] Contact/inquiry form for custom itineraries
 - [ ] Newsletter subscription
 - [ ] Review and rating system for attractions
 - [ ] Weather and seasonal information
-- [ ] Interactive map with attraction locations
-- [ ] Payment integration for tour bookings
+- [ ] Payment integration for tour bookings (PhonePe/Stripe)
+- [ ] Booking cancellation and rescheduling
+- [ ] Booking reminders and notifications
 
 ## Recently Completed
 - [x] Add login/auth system with email, password, and phone number with real session creation
