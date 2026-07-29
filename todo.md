@@ -550,3 +550,8 @@
 - [x] Keep only QR code scanner for verification
 - [x] Update verify button to only require scanned code
 - [x] All 66 tests passing
+
+
+## Button Text Updates (Completed)
+- [x] Change "Select Hotel" to "Book Now" on 3-Day Classic itinerary
+- [x] All 66 tests passing

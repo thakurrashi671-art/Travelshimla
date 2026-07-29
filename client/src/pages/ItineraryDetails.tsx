@@ -318,7 +318,7 @@ export default function ItineraryDetails() {
                     }}
                     disabled={addHotelBooking.isPending || selectedHotel === hotel.name}
                   >
-                    {selectedHotel === hotel.name && addHotelBooking.isPending ? "Adding..." : "Select Hotel"}
+                    {selectedHotel === hotel.name && addHotelBooking.isPending ? "Adding..." : "Book Now"}
                   </Button>
                 </Card>
               ))}
