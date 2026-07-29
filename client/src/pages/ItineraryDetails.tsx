@@ -10,11 +10,14 @@ import SaveToFavoritesButton from "@/components/SaveToFavoritesButton";
 import { SEO } from "@/components/SEO";
 import { BookNowButton } from "@/components/BookNowButton";
 import { BookNowWithHotelButton } from "@/components/BookNowWithHotelButton";
+import { BookingModalWithHotel } from "@/components/BookingModalWithHotel";
 
 export default function ItineraryDetails() {
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useAuth();
   const [selectedHotel, setSelectedHotel] = useState<string | null>(null);
+  const [showBookingModal, setShowBookingModal] = useState(false);
+  const [selectedHotelForBooking, setSelectedHotelForBooking] = useState<any>(null);
   let loadingToastId: string | number | undefined;
 
   const addHotelBooking = trpc.hotelBookings.addBooking.useMutation({
@@ -303,22 +306,15 @@ export default function ItineraryDetails() {
                     className="w-full bg-primary hover:bg-primary/90"
                     onClick={() => {
                       if (!isAuthenticated) {
-                        toast.error("Please log in to select a hotel");
+                        toast.error("Please log in to book");
                         setLocation("/");
                         return;
                       }
-                      setSelectedHotel(hotel.name);
-                      loadingToastId = toast.loading("Adding hotel to cart...");
-                      addHotelBooking.mutate({
-                        hotelName: hotel.name,
-                        pricePerNight: hotel.pricePerNight,
-                        nights: 2,
-                        itineraryType: "3-day"
-                      });
+                      setSelectedHotelForBooking(hotel);
+                      setShowBookingModal(true);
                     }}
-                    disabled={addHotelBooking.isPending || selectedHotel === hotel.name}
                   >
-                    {selectedHotel === hotel.name && addHotelBooking.isPending ? "Adding..." : "Book Now"}
+                    Book Now
                   </Button>
                 </Card>
               ))}
@@ -388,6 +384,29 @@ export default function ItineraryDetails() {
           </div>
         </section>
       </main>
+
+      {/* Booking Modal */}
+      {showBookingModal && selectedHotelForBooking && (
+        <BookingModalWithHotel
+          isOpen={showBookingModal}
+          onClose={() => {
+            setShowBookingModal(false);
+            setSelectedHotelForBooking(null);
+          }}
+          itineraryType="3-day"
+          itineraryName={itinerary.title}
+          hotels={itinerary.hotels.map((h: any) => ({
+            id: h.name,
+            name: h.name,
+            stars: h.stars,
+            roomType: "Standard",
+            pricePerNight: h.pricePerNight,
+            description: h.description,
+            amenities: h.amenities
+          }))}
+          numberOfNights={2}
+        />
+      )}
 
       {/* Footer */}
       <footer className="bg-foreground text-white py-8">

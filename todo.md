@@ -555,3 +555,12 @@
 ## Button Text Updates (Completed)
 - [x] Change "Select Hotel" to "Book Now" on 3-Day Classic itinerary
 - [x] All 66 tests passing
+
+
+## Direct Booking Modal Link (Completed)
+- [x] Update Book Now button to open booking calendar modal
+- [x] Pass hotel data to modal for immediate booking
+- [x] Remove intermediate hotel selection step
+- [x] Direct flow: Book Now → Calendar → Time Slots → Checkout
+- [x] Implement on 3-Day Classic itinerary
+- [x] All 66 tests passing
