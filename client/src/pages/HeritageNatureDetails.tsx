@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, Check, X, ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
 import { BookNowButton } from "@/components/BookNowButton";
+import { BookNowWithHotelButton } from "@/components/BookNowWithHotelButton";
 
 export default function HeritageNatureDetails() {
   const [, setLocation] = useLocation();
@@ -309,9 +310,19 @@ export default function HeritageNatureDetails() {
                     </ul>
                   </div>
 
-                  <BookNowButton
+                  <BookNowWithHotelButton
                     itineraryType="7-day-heritage"
                     itineraryName="7-Day Heritage & Nature"
+                    hotels={hotels.map((h) => ({
+                      id: h.name,
+                      name: h.name,
+                      stars: h.stars,
+                      roomType: 'Standard Room',
+                      pricePerNight: h.pricePerNight,
+                      description: h.description,
+                      amenities: h.amenities,
+                    }))}
+                    numberOfNights={6}
                     className="w-full"
                   />
                 </div>

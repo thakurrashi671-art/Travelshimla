@@ -2,6 +2,8 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Backpack, Camera, Mountain } from "lucide-react";
+import { BookNowButton } from "@/components/BookNowButton";
+import { BookNowWithHotelButton } from "@/components/BookNowWithHotelButton";
 
 export default function AdventureExplorerDetails() {
   const [, navigate] = useLocation();
@@ -301,9 +303,21 @@ export default function AdventureExplorerDetails() {
                   </ul>
                 </div>
 
-                <Button className="w-full bg-primary hover:bg-primary/90">
-                  Book Now
-                </Button>
+                <BookNowWithHotelButton
+                  itineraryType="5-day-adventure"
+                  itineraryName="5-Day Adventure Explorer"
+                  hotels={hotels.map((h) => ({
+                    id: h.name,
+                    name: h.name,
+                    stars: h.stars,
+                    roomType: h.roomType,
+                    pricePerNight: h.price,
+                    description: h.description,
+                    amenities: h.amenities,
+                  }))}
+                  numberOfNights={4}
+                  className="w-full"
+                />
               </Card>
             ))}
           </div>

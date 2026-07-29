@@ -8,6 +8,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import SaveToFavoritesButton from "@/components/SaveToFavoritesButton";
 import { SEO } from "@/components/SEO";
+import { BookNowButton } from "@/components/BookNowButton";
+import { BookNowWithHotelButton } from "@/components/BookNowWithHotelButton";
 
 export default function ItineraryDetails() {
   const [, setLocation] = useLocation();
@@ -174,9 +176,21 @@ export default function ItineraryDetails() {
                 </div>
               </div>
               <div className="flex gap-3">
-                <Button className="bg-primary hover:bg-primary/90 text-white" onClick={() => setSelectedHotel("Budget Comfort Stay")}>
-                  Select Hotel
-                </Button>
+                <BookNowWithHotelButton
+                  itineraryType="3-day-classic"
+                  itineraryName="3-Day Classic Shimla"
+                  hotels={itinerary.hotels.map((h) => ({
+                    id: h.name,
+                    name: h.name,
+                    stars: h.stars,
+                    roomType: 'Standard Room',
+                    pricePerNight: h.pricePerNight,
+                    description: h.description,
+                    amenities: h.amenities,
+                  }))}
+                  numberOfNights={2}
+                  className="flex-1"
+                />
                 <SaveToFavoritesButton
                   type="itinerary"
                   id={1}
