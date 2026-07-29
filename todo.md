@@ -500,3 +500,12 @@
 - [x] Add StreamlinedCheckout route to App.tsx
 - [x] Test complete checkout flow
 - [x] All 66 tests passing
+
+
+## Cancel Payment Feature (Completed)
+- [x] Add 'Cancel Payment' button to StreamlinedCheckout
+- [x] Implement safe return to booking review
+- [x] Preserve booking data in session storage
+- [x] Add confirmation dialog for cancellation
+- [x] Test cancel flow
+- [x] All 66 tests passing

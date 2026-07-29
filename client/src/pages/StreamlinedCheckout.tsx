@@ -3,7 +3,7 @@ import { useLocation } from 'wouter';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ArrowLeft, CheckCircle, Clock, AlertCircle, Copy, Smartphone, Zap } from 'lucide-react';
+import { ArrowLeft, CheckCircle, Clock, AlertCircle, Copy, Smartphone, Zap, X } from 'lucide-react';
 import { toast } from 'sonner';
 import QRCodeScanner from '@/components/QRCodeScanner';
 
@@ -39,6 +39,7 @@ export default function StreamlinedCheckout() {
   const [verificationCode, setVerificationCode] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [orderNumber, setOrderNumber] = useState('');
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
 
   useEffect(() => {
     // Retrieve booking data from session storage
@@ -113,6 +114,22 @@ export default function StreamlinedCheckout() {
 
   const handleBackToHome = () => {
     navigate('/');
+  };
+
+  const handleCancelPayment = () => {
+    // Save booking data back to session storage for recovery
+    if (bookingData) {
+      sessionStorage.setItem('pendingBooking', JSON.stringify(bookingData));
+    }
+    // Close confirmation dialog
+    setShowCancelConfirm(false);
+    // Navigate back to home
+    navigate('/');
+    toast.info('Booking saved. You can resume anytime.');
+  };
+
+  const handleConfirmCancel = () => {
+    setShowCancelConfirm(true);
   };
 
   const handleExploreMore = () => {
@@ -317,6 +334,17 @@ export default function StreamlinedCheckout() {
                   >
                     {isProcessing ? 'Verifying...' : 'Verify & Complete Payment'}
                   </Button>
+
+                  {/* Cancel Payment Button */}
+                  <Button
+                    onClick={handleConfirmCancel}
+                    disabled={isProcessing}
+                    variant="outline"
+                    className="w-full border-red-600 text-red-600 hover:bg-red-50 py-3"
+                  >
+                    <X className="w-4 h-4 mr-2" />
+                    Cancel Payment
+                  </Button>
                 </div>
               </Card>
 
@@ -339,6 +367,43 @@ export default function StreamlinedCheckout() {
             }}
             onClose={() => setShowScanner(false)}
           />
+        )}
+
+        {/* Cancel Confirmation Dialog */}
+        {showCancelConfirm && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+            <Card className="max-w-sm w-full bg-white shadow-xl border-0">
+              <div className="p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-bold text-foreground">Cancel Payment?</h3>
+                  <button
+                    onClick={() => setShowCancelConfirm(false)}
+                    className="text-muted-foreground hover:text-foreground"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+                <p className="text-muted-foreground">
+                  Your booking details will be saved. You can resume your booking anytime.
+                </p>
+                <div className="flex gap-3 pt-4">
+                  <Button
+                    onClick={() => setShowCancelConfirm(false)}
+                    variant="outline"
+                    className="flex-1 border-gray-300"
+                  >
+                    Continue Payment
+                  </Button>
+                  <Button
+                    onClick={handleCancelPayment}
+                    className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+                  >
+                    Yes, Cancel
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          </div>
         )}
       </div>
     </div>
