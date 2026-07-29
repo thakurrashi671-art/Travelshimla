@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { ArrowLeft, CheckCircle, Clock, AlertCircle, Copy, Smartphone, Zap, X } from 'lucide-react';
 import { toast } from 'sonner';
 import QRCodeScanner from '@/components/QRCodeScanner';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 // UPI Configuration
 const UPI_CONFIG = {
@@ -203,7 +204,20 @@ export default function StreamlinedCheckout() {
           </Card>
 
           {/* Payment Status */}
-          {paymentStatus === 'success' ? (
+          {paymentStatus === 'processing' ? (
+            <Card className="p-8 bg-white shadow-lg text-center border-0">
+              <LoadingSpinner
+                message="Verifying Payment"
+                subMessage="Please wait while we confirm your transaction..."
+                size="lg"
+              />
+              <div className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <p className="text-sm text-blue-900">
+                  <span className="font-semibold">Transaction ID:</span> {transactionId}
+                </p>
+              </div>
+            </Card>
+          ) : paymentStatus === 'success' ? (
             <Card className="p-8 bg-white shadow-lg text-center border-0">
               <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-foreground mb-2">Payment Successful!</h3>
