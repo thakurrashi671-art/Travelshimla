@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { BookingCalendar } from './BookingCalendar';
 import { TimeSlotSelector } from './TimeSlotSelector';
+import { GuestSelector } from './GuestSelector';
 import { ChevronRight, ChevronLeft, Star, Check } from 'lucide-react';
 import { useLocation } from 'wouter';
 
@@ -36,7 +37,7 @@ interface BookingModalWithHotelProps {
   numberOfNights?: number;
 }
 
-type Step = 'hotel' | 'calendar' | 'timeSlot' | 'review';
+type Step = 'guests' | 'hotel' | 'calendar' | 'timeSlot' | 'review';
 
 export const BookingModalWithHotel: React.FC<BookingModalWithHotelProps> = ({
   isOpen,
@@ -47,7 +48,9 @@ export const BookingModalWithHotel: React.FC<BookingModalWithHotelProps> = ({
   numberOfNights = 3,
 }) => {
   const [, navigate] = useLocation();
-  const [step, setStep] = useState<Step>('hotel');
+  const [step, setStep] = useState<Step>('guests');
+  const [adults, setAdults] = useState(1);
+  const [children, setChildren] = useState(0);
   const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
@@ -97,6 +100,8 @@ export const BookingModalWithHotel: React.FC<BookingModalWithHotelProps> = ({
 
   const getStepTitle = () => {
     switch (step) {
+      case 'guests':
+        return 'Select Guests';
       case 'hotel':
         return 'Select Hotel';
       case 'calendar':
@@ -112,6 +117,8 @@ export const BookingModalWithHotel: React.FC<BookingModalWithHotelProps> = ({
 
   const getStepDescription = () => {
     switch (step) {
+      case 'guests':
+        return 'How many people will be traveling?';
       case 'hotel':
         return 'Choose your preferred accommodation';
       case 'calendar':
@@ -134,6 +141,17 @@ export const BookingModalWithHotel: React.FC<BookingModalWithHotelProps> = ({
         </DialogHeader>
 
         <div className="py-6">
+          {/* Guest Selection Step */}
+          {step === 'guests' && (
+            <GuestSelector
+              adults={adults}
+              children={children}
+              onAdultsChange={setAdults}
+              onChildrenChange={setChildren}
+              onNext={() => setStep('hotel')}
+            />
+          )}
+
           {/* Hotel Selection Step */}
           {step === 'hotel' && (
             <div className="grid gap-4">

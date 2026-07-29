@@ -564,3 +564,13 @@
 - [x] Direct flow: Book Now → Calendar → Time Slots → Checkout
 - [x] Implement on 3-Day Classic itinerary
 - [x] All 66 tests passing
+
+
+## Guest Selection Step (Completed)
+- [x] Create GuestSelector component for adults/children selection
+- [x] Add guest count to booking modal flow
+- [x] Update booking modal steps to include guest selection
+- [x] Add guest selector as first step in booking flow
+- [x] Add guest count display and controls
+- [x] Test guest selection flow
+- [x] All 66 tests passing
