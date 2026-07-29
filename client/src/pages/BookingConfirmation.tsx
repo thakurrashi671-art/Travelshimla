@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, MapPin, Calendar, Clock, Users, IndianRupee, ArrowLeft } from 'lucide-react';
+import { CheckCircle, MapPin, Calendar, Clock, Users, IndianRupee, ArrowLeft, Home } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface BookingDetails {
@@ -59,14 +59,24 @@ export default function BookingConfirmation() {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <Button
-            variant="ghost"
-            onClick={() => navigate('/')}
-            className="mb-4 text-teal-600 hover:text-teal-700"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Home
-          </Button>
+          <div className="flex flex-wrap gap-2 mb-4">
+            <Button
+              variant="outline"
+              onClick={() => navigate('/')}
+              className="text-teal-600 border-teal-600 hover:bg-teal-50"
+            >
+              <Home className="w-4 h-4 mr-2" />
+              Home
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => navigate('/itinerary/7-day-heritage')}
+              className="text-teal-600 border-teal-600 hover:bg-teal-50"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Itinerary
+            </Button>
+          </div>
         </div>
 
         {/* Success Message */}
@@ -207,11 +217,10 @@ export default function BookingConfirmation() {
             Share Confirmation
           </Button>
           <Button
-            onClick={() => navigate('/')}
-            variant="outline"
-            className="flex-1"
+            onClick={() => navigate('/attractions')}
+            className="flex-1 bg-teal-600 hover:bg-teal-700 text-white"
           >
-            Continue Shopping
+            Explore More Tours
           </Button>
         </div>
 
