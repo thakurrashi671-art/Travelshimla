@@ -184,8 +184,8 @@ export default function PhonePeCheckoutPage() {
                   {/* PhonePe QR Code */}
                   <div className="bg-gray-100 p-4 rounded-lg mb-6 flex items-center justify-center">
                     <img
-                      src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/AccountQRCodeStateBankofIndia-6213_LIGHT_THEME(1)_1Ym0Wy8xqJDJPjHxKvZ2nQ.png"
-                      alt="PhonePe QR Code"
+                      src="/manus-storage/AccountQRCodeStateBankofIndia-6213_LIGHT_THEME(1)_827486f1.png"
+                      alt="PhonePe QR Code - Rashi Thakur"
                       className="w-64 h-64 object-contain"
                     />
                   </div>

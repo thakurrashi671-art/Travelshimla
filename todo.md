@@ -460,4 +460,6 @@
 - [x] Display PhonePe UPI ID with copy functionality
 - [x] Implement payment status tracking (pending, verifying, success, failed)
 - [x] Add security notice and transaction information
+- [x] Integrate actual PhonePe QR code image (Rashi Thakur)
+- [x] Upload QR code to storage and reference in checkout page
 - [x] All 66 tests passing
