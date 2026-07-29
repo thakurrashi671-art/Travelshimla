@@ -9,6 +9,7 @@ import AuthFormEnhanced from "@/components/AuthFormEnhanced";
 import { SEO } from "@/components/SEO";
 import { MapView } from "@/components/Map";
 import AttractionsSkeletonLoader from "@/components/AttractionsSkeletonLoader";
+import QuickBookingSection from "@/components/QuickBookingSection";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -816,6 +817,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Quick Booking Section */}
+      <QuickBookingSection />
 
       {/* Travel Tips Section */}
       <section id="tips" className="py-20">
