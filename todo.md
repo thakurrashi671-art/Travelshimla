@@ -543,3 +543,10 @@
 - [x] Navigate to success page only after verification
 - [x] Test payment flow with verification
 - [x] All 66 tests passing
+
+
+## Manual Entry Removal (Completed)
+- [x] Remove "Or enter verification code manually" section
+- [x] Keep only QR code scanner for verification
+- [x] Update verify button to only require scanned code
+- [x] All 66 tests passing

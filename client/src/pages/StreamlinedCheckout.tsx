@@ -330,33 +330,10 @@ export default function StreamlinedCheckout() {
                     {isProcessing ? 'Processing Payment...' : 'Pay with UPI App'}
                   </Button>
 
-                  {/* Manual Entry */}
-                  <div className="border-t pt-4">
-                    <p className="text-sm text-muted-foreground mb-3">Or enter verification code manually:</p>
-                    <div className="flex gap-2">
-                      <Input
-                        type="text"
-                        placeholder="Enter 6-digit code"
-                        value={verificationCode}
-                        onChange={(e) => setVerificationCode(e.target.value.toUpperCase())}
-                        maxLength={6}
-                        className="text-center text-lg tracking-widest font-bold"
-                      />
-                      <Button
-                        onClick={() => setShowScanner(true)}
-                        variant="outline"
-                        className="border-purple-600 text-purple-600 hover:bg-purple-50"
-                        title="Scan verification code"
-                      >
-                        <Smartphone className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-
                   {/* Verify Button */}
                   <Button
                     onClick={handleVerifyPayment}
-                    disabled={isProcessing || verificationCode.length < 4}
+                    disabled={isProcessing || verificationCode.length === 0}
                     className="w-full bg-teal-600 hover:bg-teal-700 text-white py-3"
                   >
                     {isProcessing ? 'Verifying...' : 'Verify & Complete Payment'}
