@@ -29,6 +29,7 @@ import Favorites from "./pages/Favorites";
 import BookingConfirmation from "./pages/BookingConfirmation";
 import PhonePeCheckoutPage from "./pages/PhonePeCheckoutPage";
 import StreamlinedCheckout from "./pages/StreamlinedCheckout";
+import PaymentSuccessPage from "./pages/PaymentSuccessPage";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -59,6 +60,7 @@ function Router() {
       <Route path={"/booking-confirmation"} component={BookingConfirmation} />
       <Route path={"/phonepe-checkout"} component={PhonePeCheckoutPage} />
       <Route path={"/streamlined-checkout"} component={StreamlinedCheckout} />
+      <Route path={"/payment-success"} component={PaymentSuccessPage} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
