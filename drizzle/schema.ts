@@ -477,3 +477,61 @@ export const bookingConfirmations = mysqlTable("bookingConfirmations", {
 
 export type BookingConfirmation = typeof bookingConfirmations.$inferSelect;
 export type InsertBookingConfirmation = typeof bookingConfirmations.$inferInsert;
+
+
+// Gallery images table for user-submitted photos
+export const galleryImages = mysqlTable("galleryImages", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  imageUrl: varchar("imageUrl", { length: 500 }).notNull(),
+  imageKey: varchar("imageKey", { length: 255 }).notNull(), // S3 key for storage
+  location: varchar("location", { length: 255 }), // Where the photo was taken
+  season: varchar("season", { length: 50 }), // Summer, Monsoon, Winter, Autumn
+  approved: boolean("approved").default(false).notNull(), // Moderation flag
+  likes: int("likes").default(0).notNull(),
+  views: int("views").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type GalleryImage = typeof galleryImages.$inferSelect;
+export type InsertGalleryImage = typeof galleryImages.$inferInsert;
+
+// Contact inquiries table for custom itinerary requests
+export const contactInquiries = mysqlTable("contactInquiries", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId"),
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 20 }).notNull(),
+  itineraryPreference: varchar("itineraryPreference", { length: 100 }), // 3-day, 5-day, 7-day, custom
+  message: text("message").notNull(),
+  budget: varchar("budget", { length: 100 }),
+  travelDates: varchar("travelDates", { length: 100 }),
+  numberOfPeople: int("numberOfPeople"),
+  status: mysqlEnum("status", ["new", "read", "responded", "closed"]).default("new").notNull(),
+  respondedAt: timestamp("respondedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ContactInquiry = typeof contactInquiries.$inferSelect;
+export type InsertContactInquiry = typeof contactInquiries.$inferInsert;
+
+// Newsletter subscribers table
+export const newsletterSubscribers = mysqlTable("newsletterSubscribers", {
+  id: int("id").autoincrement().primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  name: varchar("name", { length: 255 }),
+  subscribed: boolean("subscribed").default(true).notNull(),
+  confirmationToken: varchar("confirmationToken", { length: 255 }),
+  confirmedAt: timestamp("confirmedAt"),
+  unsubscribedAt: timestamp("unsubscribedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
+export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;

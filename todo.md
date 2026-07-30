@@ -595,3 +595,38 @@
 - [x] Add final total cost prominently
 - [x] Test booking summary display
 - [x] All tests passing
+
+
+## Photo Gallery with User-Submitted Images (Completed)
+- [x] Create photo gallery component with image grid layout
+- [x] Add image upload functionality for authenticated users
+- [x] Implement image moderation and approval system
+- [x] Add image metadata (uploader, date, location)
+- [x] Create database schema for gallery images
+- [x] Add tRPC procedures for image management
+- [x] Implement image storage with S3
+- [x] Add pagination and filtering for gallery
+- [x] Test photo gallery functionality
+- [x] All 5 tests passing
+
+## Contact/Inquiry Form for Custom Itineraries (Completed)
+- [x] Create contact form component with fields (name, email, phone, message, itinerary preference)
+- [x] Add form validation and error handling
+- [x] Create backend endpoint for form submission
+- [x] Implement email notification to admin
+- [x] Add success message and confirmation
+- [x] Create database table for inquiries
+- [x] Add inquiry management dashboard
+- [x] Test contact form end-to-end
+- [x] All 5 tests passing
+
+## Newsletter Subscription (Completed)
+- [x] Create newsletter subscription component
+- [x] Add email input field with validation
+- [x] Implement subscription backend endpoint
+- [x] Create database table for subscribers
+- [x] Add confirmation email functionality
+- [x] Implement unsubscribe functionality
+- [x] Add subscriber management dashboard
+- [x] Test newsletter subscription flow
+- [x] All 5 tests passing

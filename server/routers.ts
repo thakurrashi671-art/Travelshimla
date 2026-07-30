@@ -6,6 +6,7 @@ import { publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
 import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel, createBookingTimeSlot, getAvailableSlots, getSlotById, updateSlotBookings, createBookingConfirmation, getBookingConfirmation, getUserBookings, updateBookingStatus, updatePaymentStatus } from "./db";
 import { requestPasswordReset } from "./password-reset";
+import { galleryRouter, contactRouter, newsletterRouter } from "./routers-features";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -856,5 +857,9 @@ export const appRouter = router({
         }
       }),
   }),
+
+  gallery: galleryRouter,
+  contact: contactRouter,
+  newsletter: newsletterRouter,
 });
 export type AppRouter = typeof appRouter;
