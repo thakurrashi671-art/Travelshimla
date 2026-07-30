@@ -79,6 +79,8 @@ export const BookingModalWithHotel: React.FC<BookingModalWithHotelProps> = ({
       selectedDate,
       selectedSlot,
       numberOfNights,
+      adults,
+      children,
     };
     sessionStorage.setItem('pendingBooking', JSON.stringify(bookingData));
     

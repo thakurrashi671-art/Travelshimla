@@ -7,6 +7,8 @@ import { ArrowLeft, CheckCircle, Clock, AlertCircle, Copy, Smartphone, Zap, X } 
 import { toast } from 'sonner';
 import QRCodeScanner from '@/components/QRCodeScanner';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import { BookingSummary } from '@/components/BookingSummary';
+import { calculateTotalCost } from '@/lib/pricingUtils';
 
 // UPI Configuration
 const UPI_CONFIG = {
@@ -21,6 +23,8 @@ interface BookingData {
   selectedHotel: {
     name: string;
     pricePerNight: number;
+    stars?: number;
+    roomType?: string;
   };
   selectedDate: string;
   selectedSlot: {
@@ -29,6 +33,8 @@ interface BookingData {
     price: number;
   };
   numberOfNights: number;
+  adults?: number;
+  children?: number;
 }
 
 export default function StreamlinedCheckout() {
@@ -168,8 +174,28 @@ export default function StreamlinedCheckout() {
         </div>
 
         <div className="space-y-6">
-          {/* Order Summary Card */}
-          <Card className="p-6 bg-white shadow-lg border-0">
+          {/* Booking Summary */}
+          {bookingData && (
+            <BookingSummary
+              itineraryName={bookingData.itineraryName}
+              hotelName={bookingData.selectedHotel.name}
+              hotelStars={bookingData.selectedHotel.stars || 4}
+              checkInDate={new Date(bookingData.selectedDate)}
+              checkOutDate={new Date(new Date(bookingData.selectedDate).getTime() + bookingData.numberOfNights * 24 * 60 * 60 * 1000)}
+              adults={bookingData.adults || 1}
+              children={bookingData.children || 0}
+              roomType={bookingData.selectedHotel.roomType || 'Standard Room'}
+              adultCost={calculateTotalCost(bookingData.adults || 1, 0, bookingData.selectedHotel.pricePerNight, bookingData.numberOfNights).adultCost}
+              childCost={calculateTotalCost(0, bookingData.children || 0, bookingData.selectedHotel.pricePerNight, bookingData.numberOfNights).childCost}
+              packageCost={bookingData.selectedSlot.price}
+              hotelCost={hotelPrice}
+              totalCost={totalPrice}
+              numberOfNights={bookingData.numberOfNights}
+            />
+          )}
+
+          {/* Old Order Summary Card - Hidden */}
+          <Card className="p-6 bg-white shadow-lg border-0 hidden">
             <div className="flex items-center gap-2 mb-4">
               <Zap className="w-5 h-5 text-yellow-500" />
               <h2 className="text-xl font-bold text-foreground">Order Summary</h2>
