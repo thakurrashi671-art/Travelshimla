@@ -69,6 +69,7 @@
 - [x] Photo gallery with user-submitted images
 - [x] Contact/inquiry form for custom itineraries
 - [x] Newsletter subscription
+- [x] Narkanda attraction update with enhanced image and description
 - [ ] Review and rating system for attractions
 - [ ] Weather and seasonal information
 - [ ] Payment integration for tour bookings (PhonePe/Stripe)
