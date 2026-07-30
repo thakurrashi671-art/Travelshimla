@@ -219,8 +219,8 @@ export default function Home() {
     },
     {
       name: "Narkanda",
-      description: "A scenic hill station famous for skiing, snow sports, and panoramic Himalayan views. Perfect for winter adventures and nature lovers.",
-      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/narkanda-shimla-NvYyHs7yMyxScYnsy7FWyF.webp",
+      description: "A scenic hill station famous for skiing, snow sports, apple orchards, and panoramic Himalayan views. Perfect for winter adventures, trekking, and nature lovers. Altitude: 2,708m with breathtaking mountain vistas.",
+      image: "/manus-storage/WiTaaTbpOS3I_5eb363eb.jpg",
       altitude: "2708m",
       visitTime: "Full day",
       route: "/attraction/narkanda",
