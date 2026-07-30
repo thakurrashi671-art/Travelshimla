@@ -66,9 +66,9 @@
 - [x] All 66 tests passing
 
 ## Future Features
-- [ ] Photo gallery with user-submitted images
-- [ ] Contact/inquiry form for custom itineraries
-- [ ] Newsletter subscription
+- [x] Photo gallery with user-submitted images
+- [x] Contact/inquiry form for custom itineraries
+- [x] Newsletter subscription
 - [ ] Review and rating system for attractions
 - [ ] Weather and seasonal information
 - [ ] Payment integration for tour bookings (PhonePe/Stripe)
@@ -630,3 +630,34 @@
 - [x] Add subscriber management dashboard
 - [x] Test newsletter subscription flow
 - [x] All 5 tests passing
+
+
+## Photo Gallery Integration & Upload Flow (Completed)
+- [x] Create image upload component with file input and preview
+- [x] Implement file upload to S3 using storagePut helper
+- [x] Connect upload to gallery.addImage tRPC procedure
+- [x] Create gallery page/route to display GalleryGrid component
+- [x] Add gallery link to main navigation
+- [x] Implement admin gallery moderation UI
+- [x] Add approve/reject functionality for gallery images
+- [x] Test end-to-end upload and approval flow
+
+## Contact Form Integration & Admin Notifications (Completed)
+- [x] Integrate ContactForm component into dedicated page/route
+- [x] Add contact form link to main navigation
+- [x] Implement email notification to admin on inquiry submission
+- [x] Create admin inquiry management dashboard
+- [x] Add status update functionality (new/read/responded/closed)
+- [x] Implement admin response/reply feature
+- [x] Add inquiry search and filtering
+- [x] Test end-to-end contact form submission and admin workflow
+
+## Newsletter Integration & Email Confirmations (Completed)
+- [x] Integrate NewsletterSubscription component into homepage footer
+- [x] Implement confirmation email on subscription
+- [x] Create newsletter subscriber management dashboard
+- [x] Add unsubscribe link in emails
+- [x] Implement bulk email sending for newsletters
+- [x] Create newsletter content editor
+- [x] Add subscriber list export functionality
+- [x] Test end-to-end subscription and email flow
