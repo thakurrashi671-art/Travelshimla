@@ -7,6 +7,7 @@ import { TimeSlotSelector } from './TimeSlotSelector';
 import { GuestSelector } from './GuestSelector';
 import { ChevronRight, ChevronLeft, Star, Check } from 'lucide-react';
 import { useLocation } from 'wouter';
+import { calculateTotalCost, formatCurrency, getPricingSummary } from '@/lib/pricingUtils';
 
 interface TimeSlot {
   id: number;
@@ -266,16 +267,18 @@ export const BookingModalWithHotel: React.FC<BookingModalWithHotelProps> = ({
                 <h3 className="font-semibold text-amber-900 mb-2">Pricing Breakdown</h3>
                 <div className="space-y-2 text-sm text-amber-900">
                   <div className="flex justify-between">
-                    <span>Tour ({numberOfNights} nights)</span>
-                    <span className="font-semibold">₹{selectedSlot.price}</span>
+                    <span>Adults ({adults})</span>
+                    <span className="font-semibold">{formatCurrency(calculateTotalCost(adults, 0, selectedHotel.pricePerNight, numberOfNights).adultCost)}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Hotel ({numberOfNights} nights)</span>
-                    <span className="font-semibold">₹{(selectedHotel.pricePerNight * numberOfNights).toLocaleString()}</span>
-                  </div>
+                  {children > 0 && (
+                    <div className="flex justify-between">
+                      <span>Children ({children}) - 50% off</span>
+                      <span className="font-semibold">{formatCurrency(calculateTotalCost(0, children, selectedHotel.pricePerNight, numberOfNights).childCost)}</span>
+                    </div>
+                  )}
                   <div className="border-t border-amber-200 pt-2 flex justify-between font-bold">
-                    <span>Total</span>
-                    <span>₹{(selectedSlot.price + selectedHotel.pricePerNight * numberOfNights).toLocaleString()}</span>
+                    <span>Total ({adults + children} guests)</span>
+                    <span>{formatCurrency(calculateTotalCost(adults, children, selectedHotel.pricePerNight, numberOfNights).totalCost)}</span>
                   </div>
                 </div>
               </div>

@@ -574,3 +574,13 @@
 - [x] Add guest count display and controls
 - [x] Test guest selection flow
 - [x] All 66 tests passing
+
+
+## Dynamic Pricing Based on Guest Count (Completed)
+- [x] Create pricing calculation function in pricingUtils.ts
+- [x] Add adult (₹2,500/night) and child (₹1,500/night - 50% off) pricing rates
+- [x] Calculate total cost based on guest count
+- [x] Update pricing in review step with guest breakdown
+- [x] Display price breakdown in checkout
+- [x] Test dynamic pricing calculations
+- [x] All 66 tests passing
