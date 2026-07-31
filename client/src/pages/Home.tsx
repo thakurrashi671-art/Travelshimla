@@ -52,6 +52,7 @@ export default function Home() {
     'the-ridge': 99,
     'kufri': 85,
     'narkanda': 70,
+    'kinnaur': 80,
     'lahaul-spiti': 60
   };
 
@@ -61,8 +62,9 @@ export default function Home() {
     'christ-church': 2,
     'jakhoo': 3,
     'kufri': 4,
-    'narkanda': 5,
-    'lahaul-spiti': 6
+    'kinnaur': 5,
+    'narkanda': 6,
+    'lahaul-spiti': 7
   };
 
   // Load favorites from localStorage on mount
@@ -71,7 +73,7 @@ export default function Home() {
     setFavorites(savedFavorites);
   }, []);
 
-  const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda', 'lahaul-spiti'];
+  const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda', 'kinnaur', 'lahaul-spiti'];
 
   // Function to highlight matching search terms
   const highlightText = (text: string, query: string) => {
@@ -228,6 +230,18 @@ export default function Home() {
       distanceFromCenter: "64 km",
       lat: 31.5225,
       lng: 77.6245
+    },
+    {
+      name: "Kinnaur",
+      description: "Known as the 'Apple Orchard of Himachal Pradesh', Kinnaur is famous for its stunning mountain landscapes, apple orchards, traditional villages, and adventure activities. A paradise for nature lovers and photographers.",
+      image: "/manus-storage/hY7lhztXLUcd_aeb09e8e.jpg",
+      altitude: "2000-5000m",
+      visitTime: "2-3 days",
+      route: "/attraction/kinnaur",
+      category: "Nature",
+      distanceFromCenter: "120 km",
+      lat: 31.5041,
+      lng: 78.2453
     },
     {
       name: "Lahaul and Spiti",

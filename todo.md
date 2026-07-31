@@ -70,6 +70,7 @@
 - [x] Contact/inquiry form for custom itineraries
 - [x] Newsletter subscription
 - [x] Narkanda attraction update with enhanced image and description
+- [x] Kinnaur, Himachal Pradesh added to must-visit attractions
 - [ ] Review and rating system for attractions
 - [ ] Weather and seasonal information
 - [ ] Payment integration for tour bookings (PhonePe/Stripe)
