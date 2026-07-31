@@ -71,6 +71,7 @@
 - [x] Newsletter subscription
 - [x] Narkanda attraction update with enhanced image and description
 - [x] Kinnaur, Himachal Pradesh added to must-visit attractions
+- [x] Kinnaur details page with comprehensive information
 - [ ] Review and rating system for attractions
 - [ ] Weather and seasonal information
 - [ ] Payment integration for tour bookings (PhonePe/Stripe)
