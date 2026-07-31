@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapView } from "@/components/Map";
 import SaveToFavoritesButton from "@/components/SaveToFavoritesButton";
+import ImageGallery from "@/components/ImageGallery";
+import type { GalleryImage } from "@/components/ImageGallery";
 
 export default function LahaulSpitiDetails() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -38,6 +40,44 @@ export default function LahaulSpitiDetails() {
     // Map is ready for use
     console.log("Map initialized for Lahaul and Spiti");
   };
+
+  const galleryImages: GalleryImage[] = [
+    {
+      id: 'chandratal-lake',
+      title: 'Chandratal Lake - Moon Lake',
+      description: 'The stunning turquoise Chandratal Lake surrounded by snow-capped mountains.',
+      image: '/manus-storage/gI0OtCU3cIfA_d3fcbbaa.jpg',
+      category: 'Lakes'
+    },
+    {
+      id: 'tso-moriri',
+      title: 'Tso Moriri Lake',
+      description: 'A majestic high-altitude oasis with pristine blue waters surrounded by barren mountains.',
+      image: '/manus-storage/mUIHUTk75LXq_0d5fa649.jpg',
+      category: 'Lakes'
+    },
+    {
+      id: 'chandratal-landscape',
+      title: 'Chandratal Valley Landscape',
+      description: 'Expansive views of the Chandratal valley with distinctive turquoise waters and alpine meadows.',
+      image: '/manus-storage/d8BPxf9Ufmkh_4db393bd.jpg',
+      category: 'Landscapes'
+    },
+    {
+      id: 'kaza-town',
+      title: 'Kaza - Gateway to Spiti',
+      description: 'The charming town of Kaza nestled in the Spiti valley, serving as the main hub for exploration.',
+      image: '/manus-storage/3OpeWDnSrdV9_2e4c1660.jpg',
+      category: 'Towns'
+    },
+    {
+      id: 'spiti-valley',
+      title: 'Spiti Valley Mountain Views',
+      description: 'Breathtaking panoramic views of the Spiti valley with dramatic mountain ranges and monasteries.',
+      image: '/manus-storage/J1I5Bv1gINAC_99528be9.jpg',
+      category: 'Mountain Views'
+    }
+  ];
 
   // SEO Meta Tags - using Helmet or meta tags in document head
   // Note: In React SPA, meta tags should be set via useEffect or a meta tag library
@@ -120,6 +160,11 @@ export default function LahaulSpitiDetails() {
                 The region is home to unique Buddhist culture, traditional villages, and stunning lakes like Tso Moriri and Tso Kar. Despite its remote location, Lahaul and Spiti has become increasingly popular among adventure travelers and photographers seeking authentic Himalayan experiences.
               </p>
             </Card>
+
+            {/* Image Gallery */}
+            <div>
+              <ImageGallery images={galleryImages} title="Gallery - Top Attractions" />
+            </div>
 
             {/* Highlights */}
             <Card className="p-6">

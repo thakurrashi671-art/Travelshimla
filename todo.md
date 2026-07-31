@@ -73,6 +73,7 @@
 - [x] Kinnaur, Himachal Pradesh added to must-visit attractions
 - [x] Kinnaur details page with comprehensive information
 - [x] Interactive image gallery for Kinnaur attractions
+- [x] Interactive image gallery for Lahaul Spiti Valley
 - [ ] Review and rating system for attractions
 - [ ] Weather and seasonal information
 - [ ] Payment integration for tour bookings (PhonePe/Stripe)
