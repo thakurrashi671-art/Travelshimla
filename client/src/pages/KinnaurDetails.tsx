@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { MapPin, Clock, AlertCircle, Heart, Share2, Camera, Mountain, Utensils, Activity, Info } from 'lucide-react';
 import { MapView } from '@/components/Map';
 import { SEO } from '@/components/SEO';
+import ImageGallery from '@/components/ImageGallery';
+import type { GalleryImage } from '@/components/ImageGallery';
 
 export default function KinnaurDetails() {
   const [isFavorite, setIsFavorite] = useState(false);
@@ -154,6 +156,44 @@ export default function KinnaurDetails() {
     { name: 'Fishing', icon: '🎣', description: 'River fishing in Sutlej and Spiti rivers' }
   ];
 
+  const galleryImages: GalleryImage[] = [
+    {
+      id: 'kalpa-kinner',
+      title: 'Kalpa - Kinner Kailash Peak',
+      description: 'Stunning panoramic view of the sacred Kinner Kailash mountain from Kalpa village.',
+      image: '/manus-storage/fDH8bs9BtNLR_c1eaae70.jpg',
+      category: 'Mountain Views'
+    },
+    {
+      id: 'chitkul-valley',
+      title: 'Chitkul - Last Inhabited Village',
+      description: 'The picturesque Chitkul village nestled in the valley on the Indo-Tibetan border.',
+      image: '/manus-storage/vr7MjPqqMMab_11cc239d.jpg',
+      category: 'Villages'
+    },
+    {
+      id: 'nako-monastery',
+      title: 'Nako Monastery & Lake',
+      description: 'Ancient Buddhist monastery overlooking the serene Nako Lake.',
+      image: '/manus-storage/CMiln4ChCnzi_c64a9386.jpg',
+      category: 'Spiritual Sites'
+    },
+    {
+      id: 'chitkul-landscape',
+      title: 'Chitkul Valley Landscape',
+      description: 'Expansive views of the Chitkul valley with terraced fields and traditional architecture.',
+      image: '/manus-storage/EXp4tvWKWbs6_17803bc1.jpg',
+      category: 'Landscapes'
+    },
+    {
+      id: 'nako-lake',
+      title: 'Nako Lake - Turquoise Waters',
+      description: 'The stunning turquoise waters of Nako Lake surrounded by mountains.',
+      image: '/manus-storage/SmJEpMFwW5ye_687d035c.jpg',
+      category: 'Lakes'
+    }
+  ];
+
   return (
     <>
       <SEO
@@ -269,6 +309,11 @@ export default function KinnaurDetails() {
                     <p className="text-slate-600">{highlight.description}</p>
                   </div>
                 ))}
+              </div>
+
+              {/* Image Gallery Section */}
+              <div>
+                <ImageGallery images={galleryImages} title="Gallery - Top Attractions" />
               </div>
 
               {/* Map Section */}
