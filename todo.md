@@ -75,6 +75,7 @@
 - [x] Interactive image gallery for Kinnaur attractions
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
+- [x] Weather alerts feature for specific attractions
 - [ ] Review and rating system for attractions
 - [ ] Weather and seasonal information
 - [ ] Payment integration for tour bookings (PhonePe/Stripe)

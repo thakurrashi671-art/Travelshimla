@@ -535,3 +535,44 @@ export const newsletterSubscribers = mysqlTable("newsletterSubscribers", {
 
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
 export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
+
+
+// Weather alerts table for user notifications about weather conditions
+export const weatherAlerts = mysqlTable("weatherAlerts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  attractionId: varchar("attractionId", { length: 100 }).notNull(),
+  attractionName: varchar("attractionName", { length: 255 }).notNull(),
+  alertType: mysqlEnum("alertType", ["temperature", "rain", "wind", "visibility", "all"]).notNull(),
+  condition: varchar("condition", { length: 100 }).notNull(), // e.g., "below_10", "above_30", "heavy_rain", "strong_wind"
+  threshold: decimal("threshold", { precision: 5, scale: 2 }), // Temperature threshold or wind speed threshold
+  isActive: boolean("isActive").default(true).notNull(),
+  notificationMethod: mysqlEnum("notificationMethod", ["email", "push", "both"]).default("both").notNull(),
+  lastAlertSent: timestamp("lastAlertSent"),
+  alertCount: int("alertCount").default(0).notNull(), // Number of alerts sent
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type WeatherAlert = typeof weatherAlerts.$inferSelect;
+export type InsertWeatherAlert = typeof weatherAlerts.$inferInsert;
+
+// Weather alert logs table for tracking sent alerts
+export const weatherAlertLogs = mysqlTable("weatherAlertLogs", {
+  id: int("id").autoincrement().primaryKey(),
+  alertId: int("alertId").notNull(),
+  userId: int("userId").notNull(),
+  attractionId: varchar("attractionId", { length: 100 }).notNull(),
+  attractionName: varchar("attractionName", { length: 255 }).notNull(),
+  alertType: varchar("alertType", { length: 50 }).notNull(),
+  condition: varchar("condition", { length: 100 }).notNull(),
+  currentValue: decimal("currentValue", { precision: 5, scale: 2 }), // Current temperature/wind speed
+  threshold: decimal("threshold", { precision: 5, scale: 2 }),
+  notificationSent: boolean("notificationSent").default(false).notNull(),
+  notificationMethod: varchar("notificationMethod", { length: 50 }),
+  message: text("message"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type WeatherAlertLog = typeof weatherAlertLogs.$inferSelect;
+export type InsertWeatherAlertLog = typeof weatherAlertLogs.$inferInsert;
