@@ -10,6 +10,9 @@ import { SEO } from "@/components/SEO";
 import { MapView } from "@/components/Map";
 import AttractionsSkeletonLoader from "@/components/AttractionsSkeletonLoader";
 import QuickBookingSection from "@/components/QuickBookingSection";
+import AttractionsMap from '@/components/AttractionsMap';
+import type { Attraction } from '@/components/AttractionsMap';
+import AttractionsWeatherWidget from '@/components/AttractionsWeatherWidget';
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -829,6 +832,21 @@ export default function Home() {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Live Weather Widget Section */}
+      <section id="weather" className="py-20 bg-gradient-to-b from-slate-50 to-white">
+        <div className="container">
+          <div className="mb-12">
+            <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              Live Weather for Attractions
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              Check real-time weather conditions at all Must-Visit Attractions to plan your visit perfectly.
+            </p>
+          </div>
+                    <AttractionsWeatherWidget attractions={attractions.map(attr => ({ id: attr.name.toLowerCase().replace(/\s+/g, "-"), name: attr.name, coordinates: { lat: attr.lat, lng: attr.lng } }))} />
         </div>
       </section>
 

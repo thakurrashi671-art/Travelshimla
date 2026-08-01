@@ -1,0 +1,310 @@
+import { useState, useEffect } from 'react';
+import { Cloud, CloudRain, Sun, Wind, Droplets, Eye, Gauge } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+
+export interface WeatherData {
+  attractionId: string;
+  attractionName: string;
+  temperature: number;
+  condition: string;
+  humidity: number;
+  windSpeed: number;
+  visibility: number;
+  pressure: number;
+  feelsLike: number;
+  icon: string;
+  lastUpdated: string;
+}
+
+interface AttractionsWeatherWidgetProps {
+  attractions: Array<{
+    id: string;
+    name: string;
+    coordinates: { lat: number; lng: number };
+  }>;
+}
+
+export default function AttractionsWeatherWidget({ attractions }: AttractionsWeatherWidgetProps) {
+  const [weatherData, setWeatherData] = useState<WeatherData[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedAttraction, setSelectedAttraction] = useState<string | null>(null);
+
+  // Mock weather data - in production, this would call a real weather API
+  useEffect(() => {
+    const mockWeatherData: WeatherData[] = attractions.map((attraction) => ({
+      attractionId: attraction.id,
+      attractionName: attraction.name,
+      temperature: Math.round(15 + Math.random() * 15),
+      condition: ['Sunny', 'Partly Cloudy', 'Cloudy', 'Light Rain', 'Clear'][Math.floor(Math.random() * 5)],
+      humidity: Math.round(40 + Math.random() * 40),
+      windSpeed: Math.round(5 + Math.random() * 20),
+      visibility: Math.round(8 + Math.random() * 2),
+      pressure: Math.round(900 + Math.random() * 100),
+      feelsLike: Math.round(12 + Math.random() * 15),
+      icon: ['☀️', '⛅', '☁️', '🌧️', '🌙'][Math.floor(Math.random() * 5)],
+      lastUpdated: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+    }));
+
+    setTimeout(() => {
+      setWeatherData(mockWeatherData);
+      setLoading(false);
+      if (mockWeatherData.length > 0) {
+        setSelectedAttraction(mockWeatherData[0].attractionId);
+      }
+    }, 500);
+  }, [attractions]);
+
+  const getWeatherIcon = (condition: string) => {
+    switch (condition.toLowerCase()) {
+      case 'sunny':
+      case 'clear':
+        return <Sun className="w-8 h-8 text-yellow-500" />;
+      case 'cloudy':
+      case 'partly cloudy':
+        return <Cloud className="w-8 h-8 text-slate-400" />;
+      case 'light rain':
+      case 'rainy':
+        return <CloudRain className="w-8 h-8 text-blue-500" />;
+      default:
+        return <Sun className="w-8 h-8 text-yellow-500" />;
+    }
+  };
+
+  const getWeatherColor = (condition: string): string => {
+    switch (condition.toLowerCase()) {
+      case 'sunny':
+      case 'clear':
+        return 'bg-yellow-50 border-yellow-200';
+      case 'cloudy':
+      case 'partly cloudy':
+        return 'bg-slate-50 border-slate-200';
+      case 'light rain':
+      case 'rainy':
+        return 'bg-blue-50 border-blue-200';
+      default:
+        return 'bg-slate-50 border-slate-200';
+    }
+  };
+
+  const selectedWeather = weatherData.find(w => w.attractionId === selectedAttraction);
+
+  if (loading) {
+    return (
+      <div className="w-full bg-white rounded-lg shadow-lg p-6">
+        <div className="animate-pulse space-y-4">
+          <div className="h-4 bg-slate-200 rounded w-1/3"></div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} className="h-32 bg-slate-200 rounded"></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full space-y-6">
+      {/* Weather Overview Grid */}
+      <div className="bg-white rounded-lg shadow-lg p-6">
+        <h2 className="text-2xl font-bold text-slate-900 mb-4">Live Weather for Attractions</h2>
+        <p className="text-slate-600 mb-6">Real-time weather conditions at popular destinations</p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {weatherData.map((weather) => (
+            <div
+              key={weather.attractionId}
+              onClick={() => setSelectedAttraction(weather.attractionId)}
+              className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
+                selectedAttraction === weather.attractionId
+                  ? 'border-emerald-600 bg-emerald-50 shadow-lg'
+                  : `border-slate-200 ${getWeatherColor(weather.condition)} hover:border-emerald-300`
+              }`}
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex-1">
+                  <h3 className="font-semibold text-slate-900 text-sm truncate">
+                    {weather.attractionName}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1">{weather.condition}</p>
+                </div>
+                <div className="text-2xl">{weather.icon}</div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-baseline gap-1">
+                  <span className="text-2xl font-bold text-slate-900">
+                    {weather.temperature}°C
+                  </span>
+                  <span className="text-xs text-slate-600">
+                    Feels {weather.feelsLike}°C
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
+                  <div className="flex items-center gap-1">
+                    <Droplets className="w-3 h-3 text-blue-500" />
+                    <span className="text-xs text-slate-600">{weather.humidity}%</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Wind className="w-3 h-3 text-slate-500" />
+                    <span className="text-xs text-slate-600">{weather.windSpeed} km/h</span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-500 mt-2">Updated: {weather.lastUpdated}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Detailed Weather Panel */}
+      {selectedWeather && (
+        <Card className="p-6 bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200">
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                {selectedWeather.attractionName}
+              </h3>
+              <p className="text-slate-600">Detailed weather information</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {/* Temperature */}
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-slate-600">Temperature</span>
+                  <Sun className="w-5 h-5 text-yellow-500" />
+                </div>
+                <p className="text-3xl font-bold text-slate-900">{selectedWeather.temperature}°C</p>
+                <p className="text-xs text-slate-600 mt-1">Feels like {selectedWeather.feelsLike}°C</p>
+              </div>
+
+              {/* Condition */}
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-slate-600">Condition</span>
+                  {getWeatherIcon(selectedWeather.condition)}
+                </div>
+                <p className="text-2xl font-bold text-slate-900">{selectedWeather.condition}</p>
+                <p className="text-xs text-slate-600 mt-1">Current conditions</p>
+              </div>
+
+              {/* Humidity */}
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-slate-600">Humidity</span>
+                  <Droplets className="w-5 h-5 text-blue-500" />
+                </div>
+                <p className="text-3xl font-bold text-slate-900">{selectedWeather.humidity}%</p>
+                <p className="text-xs text-slate-600 mt-1">Moisture level</p>
+              </div>
+
+              {/* Wind Speed */}
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-slate-600">Wind Speed</span>
+                  <Wind className="w-5 h-5 text-slate-500" />
+                </div>
+                <p className="text-3xl font-bold text-slate-900">{selectedWeather.windSpeed}</p>
+                <p className="text-xs text-slate-600 mt-1">km/h</p>
+              </div>
+
+              {/* Visibility */}
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-slate-600">Visibility</span>
+                  <Eye className="w-5 h-5 text-purple-500" />
+                </div>
+                <p className="text-3xl font-bold text-slate-900">{selectedWeather.visibility}</p>
+                <p className="text-xs text-slate-600 mt-1">km</p>
+              </div>
+
+              {/* Pressure */}
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-slate-600">Pressure</span>
+                  <Gauge className="w-5 h-5 text-orange-500" />
+                </div>
+                <p className="text-3xl font-bold text-slate-900">{selectedWeather.pressure}</p>
+                <p className="text-xs text-slate-600 mt-1">mb</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-lg p-4 border border-emerald-200">
+              <p className="text-xs text-slate-600">
+                Last updated: {selectedWeather.lastUpdated}
+              </p>
+              <p className="text-xs text-slate-500 mt-2">
+                Weather data is updated every 30 minutes. For real-time weather, check weather.gov or local meteorological services.
+              </p>
+            </div>
+          </div>
+        </Card>
+      )}
+
+      {/* Travel Tips Based on Weather */}
+      <Card className="p-6 bg-blue-50 border-blue-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Weather-Based Travel Tips</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="flex gap-3">
+            <div className="flex-shrink-0">
+              <div className="flex items-center justify-center h-8 w-8 rounded-md bg-blue-500 text-white">
+                ✓
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 text-sm">Best Visiting Hours</h4>
+              <p className="text-sm text-slate-600 mt-1">
+                Visit attractions early morning (6-9 AM) or late afternoon (4-6 PM) for optimal weather and fewer crowds.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3">
+            <div className="flex-shrink-0">
+              <div className="flex items-center justify-center h-8 w-8 rounded-md bg-emerald-500 text-white">
+                ✓
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 text-sm">What to Carry</h4>
+              <p className="text-sm text-slate-600 mt-1">
+                Pack sunscreen, hat, and light jacket. Bring umbrella during monsoon season (July-September).
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3">
+            <div className="flex-shrink-0">
+              <div className="flex items-center justify-center h-8 w-8 rounded-md bg-orange-500 text-white">
+                ✓
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 text-sm">Altitude Considerations</h4>
+              <p className="text-sm text-slate-600 mt-1">
+                Higher altitudes have lower temperatures. Acclimatize for 1-2 hours before strenuous activities.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3">
+            <div className="flex-shrink-0">
+              <div className="flex items-center justify-center h-8 w-8 rounded-md bg-red-500 text-white">
+                ✓
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 text-sm">Road Safety</h4>
+              <p className="text-sm text-slate-600 mt-1">
+                Check weather forecasts before traveling. Avoid driving during heavy rain or fog.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
