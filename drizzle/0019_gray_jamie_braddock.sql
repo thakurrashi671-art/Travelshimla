@@ -1,0 +1,1 @@
+ALTER TABLE `bookingReminders` ADD `scheduleCronTaskUid` varchar(65);

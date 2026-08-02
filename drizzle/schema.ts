@@ -592,6 +592,7 @@ export const bookingReminders = mysqlTable("bookingReminders", {
   isActive: boolean("isActive").default(true).notNull(),
   remindersSent: int("remindersSent").default(0).notNull(),
   lastReminderSent: timestamp("lastReminderSent"),
+  scheduleCronTaskUid: varchar("scheduleCronTaskUid", { length: 65 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
