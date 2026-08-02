@@ -127,6 +127,13 @@
       "when": 1785574684973,
       "tag": "0017_little_hedge_knight",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "5",
+      "when": 1785575136404,
+      "tag": "0018_illegal_anthem",
+      "breakpoints": true
     }
   ]
 }

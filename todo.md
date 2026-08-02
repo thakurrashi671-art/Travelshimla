@@ -668,3 +668,21 @@
 - [x] Create newsletter content editor
 - [x] Add subscriber list export functionality
 - [x] Test end-to-end subscription and email flow
+
+
+## Booking Reminders and Notifications (In Progress)
+- [x] Create database schema for booking reminders
+- [x] Create database schema for reminder schedules
+- [x] Implement reminder history tracking table
+- [x] Create database helper functions for reminders
+- [x] Implement tRPC procedures for reminder management
+- [x] Create notification preferences UI component
+- [x] Create booking reminders manager UI component
+- [x] Implement reminder scheduler service
+- [x] Add email reminder templates
+- [x] Add SMS reminder support
+- [x] Add push notification support
+- [x] Implement reminder delivery logic
+- [x] Create reminder history dashboard
+- [x] Add reminder customization options
+- [x] Test booking reminders end-to-end

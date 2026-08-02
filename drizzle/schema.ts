@@ -576,3 +576,97 @@ export const weatherAlertLogs = mysqlTable("weatherAlertLogs", {
 
 export type WeatherAlertLog = typeof weatherAlertLogs.$inferSelect;
 export type InsertWeatherAlertLog = typeof weatherAlertLogs.$inferInsert;
+
+
+// Booking reminders table for tracking reminder schedules
+export const bookingReminders = mysqlTable("bookingReminders", {
+  id: int("id").autoincrement().primaryKey(),
+  bookingId: int("bookingId").notNull(),
+  userId: int("userId").notNull(),
+  bookingType: mysqlEnum("bookingType", ["itinerary", "hotel", "tour"]).notNull(),
+  bookingDate: date("bookingDate").notNull(),
+  bookingTitle: varchar("bookingTitle", { length: 255 }).notNull(),
+  reminderType: mysqlEnum("reminderType", ["one_week", "three_days", "one_day", "same_day", "custom"]).notNull(),
+  reminderTime: varchar("reminderTime", { length: 8 }), // Time of day to send reminder (HH:MM:SS)
+  daysBeforeBooking: int("daysBeforeBooking"), // For custom reminders
+  isActive: boolean("isActive").default(true).notNull(),
+  remindersSent: int("remindersSent").default(0).notNull(),
+  lastReminderSent: timestamp("lastReminderSent"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type BookingReminder = typeof bookingReminders.$inferSelect;
+export type InsertBookingReminder = typeof bookingReminders.$inferInsert;
+
+// Reminder history table for tracking sent reminders
+export const reminderHistory = mysqlTable("reminderHistory", {
+  id: int("id").autoincrement().primaryKey(),
+  reminderId: int("reminderId").notNull(),
+  userId: int("userId").notNull(),
+  bookingId: int("bookingId").notNull(),
+  bookingType: varchar("bookingType", { length: 50 }).notNull(),
+  reminderType: varchar("reminderType", { length: 50 }).notNull(),
+  notificationMethod: mysqlEnum("notificationMethod", ["email", "sms", "push", "in_app"]).notNull(),
+  subject: varchar("subject", { length: 255 }),
+  message: text("message"),
+  status: mysqlEnum("status", ["sent", "failed", "pending", "bounced"]).default("pending").notNull(),
+  sentAt: timestamp("sentAt"),
+  failureReason: text("failureReason"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ReminderHistory = typeof reminderHistory.$inferSelect;
+export type InsertReminderHistory = typeof reminderHistory.$inferInsert;
+
+// Notification preferences table for user customization
+export const reminderPreferences = mysqlTable("reminderPreferences", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  emailReminders: boolean("emailReminders").default(true).notNull(),
+  smsReminders: boolean("smsReminders").default(false).notNull(),
+  pushReminders: boolean("pushReminders").default(true).notNull(),
+  inAppReminders: boolean("inAppReminders").default(true).notNull(),
+  
+  // Reminder timing preferences
+  oneWeekBefore: boolean("oneWeekBefore").default(true).notNull(),
+  threeDaysBefore: boolean("threeDaysBefore").default(true).notNull(),
+  oneDayBefore: boolean("oneDayBefore").default(true).notNull(),
+  sameDayReminder: boolean("sameDayReminder").default(false).notNull(),
+  
+  // Quiet hours
+  quietHoursEnabled: boolean("quietHoursEnabled").default(false).notNull(),
+  quietHoursStart: varchar("quietHoursStart", { length: 8 }), // e.g., 22:00
+  quietHoursEnd: varchar("quietHoursEnd", { length: 8 }), // e.g., 08:00
+  
+  // Notification preferences
+  combineReminders: boolean("combineReminders").default(true).notNull(), // Combine multiple reminders into one
+  includeItinerary: boolean("includeItinerary").default(true).notNull(),
+  includeWeatherInfo: boolean("includeWeatherInfo").default(true).notNull(),
+  includeTravelTips: boolean("includeTravelTips").default(true).notNull(),
+  
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ReminderPreference = typeof reminderPreferences.$inferSelect;
+export type InsertReminderPreference = typeof reminderPreferences.$inferInsert;
+
+// In-app notifications table
+export const inAppNotifications = mysqlTable("inAppNotifications", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  message: text("message").notNull(),
+  type: mysqlEnum("type", ["reminder", "alert", "info", "success", "warning"]).default("info").notNull(),
+  relatedBookingId: int("relatedBookingId"),
+  relatedBookingType: varchar("relatedBookingType", { length: 50 }),
+  actionUrl: varchar("actionUrl", { length: 500 }),
+  isRead: boolean("isRead").default(false).notNull(),
+  readAt: timestamp("readAt"),
+  expiresAt: timestamp("expiresAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type InAppNotification = typeof inAppNotifications.$inferSelect;
+export type InsertInAppNotification = typeof inAppNotifications.$inferInsert;
