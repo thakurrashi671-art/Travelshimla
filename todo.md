@@ -80,7 +80,7 @@
 - [ ] Weather and seasonal information
 - [ ] Payment integration for tour bookings (PhonePe/Stripe)
 - [ ] Booking cancellation and rescheduling
-- [ ] Booking reminders and notifications
+- [x] Booking reminders and notifications
 
 ## Recently Completed
 - [x] Add login/auth system with email, password, and phone number with real session creation
