@@ -9,6 +9,7 @@ import { requestPasswordReset } from "./password-reset";
 import { galleryRouter, contactRouter, newsletterRouter } from "./routers-features";
 import { weatherAlertsRouter } from "./routers-weather-alerts";
 import { remindersRouter } from "./routers-reminders";
+import { finalFeaturesRouter } from "./routers-final-features";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -865,5 +866,6 @@ export const appRouter = router({
   newsletter: newsletterRouter,
   weatherAlerts: weatherAlertsRouter,
   reminders: remindersRouter,
+  features: finalFeaturesRouter,
 });
 export type AppRouter = typeof appRouter;

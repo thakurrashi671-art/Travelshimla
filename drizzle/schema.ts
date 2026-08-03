@@ -671,3 +671,102 @@ export const inAppNotifications = mysqlTable("inAppNotifications", {
 
 export type InAppNotification = typeof inAppNotifications.$inferSelect;
 export type InsertInAppNotification = typeof inAppNotifications.$inferInsert;
+
+
+// Reviews and Ratings table
+export const attractionReviews = mysqlTable("attractionReviews", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  attractionId: varchar("attractionId", { length: 100 }).notNull(),
+  attractionName: varchar("attractionName", { length: 255 }).notNull(),
+  rating: int("rating").notNull(), // 1-5 stars
+  title: varchar("title", { length: 255 }).notNull(),
+  review: text("review").notNull(),
+  visitDate: date("visitDate"),
+  helpful: int("helpful").default(0 as any).notNull(),
+  unhelpful: int("unhelpful").default(0 as any).notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  moderatedBy: int("moderatedBy"),
+  moderationNotes: text("moderationNotes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type AttractionReview = typeof attractionReviews.$inferSelect;
+export type InsertAttractionReview = typeof attractionReviews.$inferInsert;
+
+// Seasonal Information table
+export const seasonalInformation = mysqlTable("seasonalInformation", {
+  id: int("id").autoincrement().primaryKey(),
+  attractionId: varchar("attractionId", { length: 100 }).notNull().unique(),
+  attractionName: varchar("attractionName", { length: 255 }).notNull(),
+  season: mysqlEnum("season", ["spring", "summer", "autumn", "winter"]).notNull(),
+  temperature: varchar("temperature", { length: 50 }), // e.g., "15-25°C"
+  rainfall: varchar("rainfall", { length: 50 }), // e.g., "100-200mm"
+  bestActivities: text("bestActivities"), // JSON array of activities
+  weatherDescription: text("weatherDescription"),
+  clothingRecommendations: text("clothingRecommendations"),
+  crowdLevel: mysqlEnum("crowdLevel", ["low", "moderate", "high", "very_high"]).notNull(),
+  priceLevel: mysqlEnum("priceLevel", ["budget", "moderate", "premium"]).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type SeasonalInformation = typeof seasonalInformation.$inferSelect;
+export type InsertSeasonalInformation = typeof seasonalInformation.$inferInsert;
+
+// Booking Cancellations table
+export const bookingCancellations = mysqlTable("bookingCancellations", {
+  id: int("id").autoincrement().primaryKey(),
+  bookingId: int("bookingId").notNull(),
+  userId: int("userId").notNull(),
+  cancellationReason: text("cancellationReason"),
+  cancellationPolicy: varchar("cancellationPolicy", { length: 50 }).notNull(), // e.g., "full_refund", "50_percent", "no_refund"
+  refundAmount: decimal("refundAmount", { precision: 10, scale: 2 }).notNull(),
+  refundStatus: mysqlEnum("refundStatus", ["pending", "processed", "failed"]).default("pending").notNull(),
+  refundDate: timestamp("refundDate"),
+  cancellationDate: timestamp("cancellationDate").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type BookingCancellation = typeof bookingCancellations.$inferSelect;
+export type InsertBookingCancellation = typeof bookingCancellations.$inferInsert;
+
+// Booking Rescheduling table
+export const bookingReschedulings = mysqlTable("bookingReschedulings", {
+  id: int("id").autoincrement().primaryKey(),
+  bookingId: int("bookingId").notNull(),
+  userId: int("userId").notNull(),
+  originalStartDate: date("originalStartDate").notNull(),
+  originalEndDate: date("originalEndDate").notNull(),
+  newStartDate: date("newStartDate").notNull(),
+  newEndDate: date("newEndDate").notNull(),
+  rescheduleReason: text("rescheduleReason"),
+  rescheduleFee: decimal("rescheduleFee", { precision: 10, scale: 2 }).default("0").notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  approvedBy: int("approvedBy"),
+  approvalNotes: text("approvalNotes"),
+  rescheduleDate: timestamp("rescheduleDate").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type BookingRescheduling = typeof bookingReschedulings.$inferSelect;
+export type InsertBookingRescheduling = typeof bookingReschedulings.$inferInsert;
+
+// Payment Transactions table
+export const paymentTransactions = mysqlTable("paymentTransactions", {
+  id: int("id").autoincrement().primaryKey(),
+  bookingId: int("bookingId").notNull(),
+  userId: int("userId").notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 3 }).default("INR").notNull(),
+  paymentMethod: mysqlEnum("paymentMethod", ["stripe", "phonepe", "upi", "card", "wallet"]).notNull(),
+  transactionId: varchar("transactionId", { length: 255 }).notNull().unique(),
+  status: mysqlEnum("status", ["pending", "success", "failed", "refunded"]).default("pending").notNull(),
+  receiptUrl: varchar("receiptUrl", { length: 500 }),
+  refundedAmount: decimal("refundedAmount", { precision: 10, scale: 2 }).default("0").notNull(),
+  refundDate: timestamp("refundDate"),
+  paymentDate: timestamp("paymentDate").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type PaymentTransaction = typeof paymentTransactions.$inferSelect;
+export type InsertPaymentTransaction = typeof paymentTransactions.$inferInsert;

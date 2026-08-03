@@ -702,3 +702,44 @@
 - [x] Create comprehensive test suite (23 tests)
 - [x] Add route to App.tsx (/preferences)
 - [x] All 116 tests passing
+
+
+## Review and Rating System for Attractions (To Implement)
+- [ ] Create database schema for reviews and ratings
+- [ ] Implement review submission tRPC procedures
+- [ ] Create review display component
+- [ ] Add rating calculation and aggregation
+- [ ] Implement review moderation system
+- [ ] Create admin review management dashboard
+- [ ] Add review filtering and sorting
+- [ ] Test review system end-to-end
+
+## Weather and Seasonal Information (To Implement)
+- [ ] Create database schema for seasonal data
+- [ ] Implement weather API integration
+- [ ] Create seasonal information display component
+- [ ] Add best time to visit recommendations
+- [ ] Implement weather forecast display
+- [ ] Create seasonal activity suggestions
+- [ ] Add weather-based travel tips
+- [ ] Test weather information display
+
+## Payment Integration for Tour Bookings (To Implement)
+- [ ] Set up Stripe/PhonePe payment gateway
+- [ ] Create payment processing tRPC procedures
+- [ ] Implement checkout flow with payment
+- [ ] Add payment confirmation and receipts
+- [ ] Create payment history tracking
+- [ ] Implement refund processing
+- [ ] Add payment security and validation
+- [ ] Test payment integration end-to-end
+
+## Booking Cancellation and Rescheduling (To Implement)
+- [ ] Create database schema for cancellations
+- [ ] Implement cancellation tRPC procedures
+- [ ] Create rescheduling tRPC procedures
+- [ ] Add cancellation policy enforcement
+- [ ] Implement refund calculation logic
+- [ ] Create cancellation confirmation UI
+- [ ] Add rescheduling calendar interface
+- [ ] Test cancellation/rescheduling flow
