@@ -34,6 +34,7 @@ import PaymentSuccessPage from "./pages/PaymentSuccessPage";
 import { GalleryPage } from "./pages/GalleryPage";
 import { ContactPage } from "./pages/ContactPage";
 import UserPreferences from "./pages/UserPreferences";
+import BookingDashboard from "./pages/BookingDashboard";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -69,6 +70,7 @@ function Router() {
       <Route path={"/gallery"} component={GalleryPage} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/preferences" component={UserPreferences} />
+      <Route path="/bookings" component={BookingDashboard} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

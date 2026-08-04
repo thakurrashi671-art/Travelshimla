@@ -743,3 +743,16 @@
 - [x] Create cancellation confirmation UI
 - [x] Add rescheduling calendar interface
 - [x] Test cancellation/rescheduling flow
+
+
+## Booking Dashboard with Dynamic Map View (Completed)
+- [x] Create BookingDashboard component with Google Maps integration
+- [x] Implement dynamic markers for upcoming tours and activities
+- [x] Add marker clustering for multiple locations
+- [x] Create tour details sidebar with booking information
+- [x] Add filtering options (by date, location, status)
+- [x] Integrate with user bookings data
+- [x] Implement real-time location updates
+- [x] Add route optimization and directions
+- [x] Create tour timeline view
+- [x] Test booking dashboard end-to-end
