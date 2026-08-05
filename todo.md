@@ -76,10 +76,10 @@
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
 - [x] Weather alerts feature for specific attractions
-- [ ] Review and rating system for attractions
-- [ ] Weather and seasonal information
-- [ ] Payment integration for tour bookings (PhonePe/Stripe)
-- [ ] Booking cancellation and rescheduling
+- [x] Review and rating system for attractions
+- [x] Weather and seasonal information
+- [x] Payment integration for tour bookings (PhonePe/Stripe)
+- [x] Booking cancellation and rescheduling
 - [x] Booking reminders and notifications
 
 ## Recently Completed
@@ -713,6 +713,9 @@
 - [x] Create admin review management dashboard
 - [x] Add review filtering and sorting
 - [x] Test review system end-to-end
+- [x] Connect ReviewsPage to real tRPC backend queries
+- [x] Update ReviewsList component to use database schema
+- [x] Create ReviewsPage route and integrate into App.tsx
 
 ## Weather and Seasonal Information (Completed)
 - [x] Create database schema for seasonal data
