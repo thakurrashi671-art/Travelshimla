@@ -8,6 +8,7 @@ import { Toaster } from "sonner";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import { getLoginUrl } from "./const";
+import { DarkModeProvider } from "./contexts/DarkModeContext";
 import "./index.css";
 
 const queryClient = new QueryClient();
@@ -61,11 +62,13 @@ const trpcClient = trpc.createClient({
 
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
-    <trpc.Provider client={trpcClient} queryClient={queryClient}>
-      <QueryClientProvider client={queryClient}>
-        <App />
-        <Toaster position="bottom-right" richColors closeButton />
-      </QueryClientProvider>
-    </trpc.Provider>
+    <DarkModeProvider>
+      <trpc.Provider client={trpcClient} queryClient={queryClient}>
+        <QueryClientProvider client={queryClient}>
+          <App />
+          <Toaster position="bottom-right" richColors closeButton />
+        </QueryClientProvider>
+      </trpc.Provider>
+    </DarkModeProvider>
   </HelmetProvider>
 );

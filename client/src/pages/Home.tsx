@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera, Search, X, Sparkles, Loader } from "lucide-react";
+import DarkModeToggle from "@/components/DarkModeToggle";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
@@ -402,6 +403,7 @@ export default function Home() {
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
           <div className="flex items-center gap-4">
+            <DarkModeToggle />
             {isAuthenticated ? (
               <>
                 <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>

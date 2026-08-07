@@ -402,3 +402,109 @@
 [style*="animation-delay"] {
   animation-delay: inherit;
 }
+
+
+/* Dark Mode Smooth Transitions */
+html {
+  color-scheme: light dark;
+  transition: background-color 300ms cubic-bezier(0.23, 1, 0.32, 1), color 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Smooth transitions for all elements when switching themes */
+* {
+  @apply transition-colors duration-300;
+}
+
+/* Specific smooth transitions for different element types */
+body {
+  @apply transition-colors duration-300;
+}
+
+a {
+  @apply transition-colors duration-200;
+}
+
+button {
+  @apply transition-colors duration-200;
+}
+
+input, textarea, select {
+  @apply transition-colors duration-200;
+}
+
+/* Card transitions */
+.card {
+  @apply transition-colors duration-300;
+}
+
+/* Border transitions */
+[class*="border"] {
+  @apply transition-colors duration-300;
+}
+
+/* Background transitions */
+[class*="bg-"] {
+  @apply transition-colors duration-300;
+}
+
+/* Text color transitions */
+[class*="text-"] {
+  @apply transition-colors duration-300;
+}
+
+/* Shadow transitions for dark mode */
+[class*="shadow"] {
+  @apply transition-shadow duration-300;
+}
+
+/* Disable transitions for animations */
+.animate-fade-in,
+.animate-fade-in-up,
+.animate-fade-in-down,
+.animate-fade-in-left,
+.animate-fade-in-right,
+.animate-scale-in,
+.animate-slide-in-up,
+.animate-slide-in-down,
+.animate-slide-in-left,
+.animate-slide-in-right,
+.animate-bounce-in,
+.animate-glow,
+.animate-pulse-ring,
+.animate-flip,
+.animate-wiggle,
+.animate-float,
+.animate-shimmer-loading,
+.animate-gradient-shift {
+  @apply transition-none;
+}
+
+/* Smooth theme transition for images */
+img {
+  @apply transition-opacity duration-300;
+}
+
+/* Smooth transitions for form elements */
+.input-group {
+  @apply transition-colors duration-300;
+}
+
+/* Smooth transitions for badges and labels */
+.badge, label {
+  @apply transition-colors duration-300;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    @apply transition-none;
+  }
+  
+  html {
+    @apply transition-none;
+  }
+}
