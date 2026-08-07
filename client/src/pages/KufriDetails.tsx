@@ -249,7 +249,7 @@ export default function KufriDetails() {
         }}
       />
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
+      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm animate-fade-in-down">
         <div className="container py-4">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
@@ -287,7 +287,7 @@ export default function KufriDetails() {
 
       {/* Hero Section */}
       <section className="pt-24 pb-12 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 animate-fade-in">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/kufri-shimla-eXMr8qbhnNwRjFUBeWfHBQ.webp"
             alt="Kufri adventure hub near Shimla with snow-capped Himalayan peaks, yaks and horses on snowy slopes"
@@ -297,7 +297,7 @@ export default function KufriDetails() {
         </div>
 
         <div className="container relative z-10">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl animate-fade-in-up">
             <h1 className="text-5xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
               Kufri
             </h1>
@@ -324,9 +324,9 @@ export default function KufriDetails() {
       </section>
 
       {/* Quick Info */}
-      <section className="py-8 bg-secondary/10 border-b border-border">
+      <section className="py-8 bg-secondary/10 border-b border-border animate-fade-in">
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 [&>*]:animate-fade-in-up">
             <div className="text-center">
               <div className="text-2xl font-bold text-primary mb-1">2,622m</div>
               <p className="text-sm text-muted-foreground">Altitude</p>
@@ -344,9 +344,9 @@ export default function KufriDetails() {
       </section>
 
       {/* About Section */}
-      <section className="py-16">
+      <section className="py-16 animate-fade-in">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="text-4xl font-bold text-foreground mb-8 animate-fade-in-left" style={{ fontFamily: "Georgia, serif" }}>
             About Kufri
           </h2>
           <div className="max-w-3xl">

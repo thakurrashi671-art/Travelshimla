@@ -77,7 +77,7 @@ export default function JakhooTempleDetails() {
         }}
       />
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
+      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm animate-fade-in-down">
         <div className="container py-4">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
@@ -115,7 +115,7 @@ export default function JakhooTempleDetails() {
 
       {/* Hero Section */}
       <section className="pt-20 pb-12 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 animate-fade-in">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp"
             alt="Jakhoo Temple Shimla - ancient Hindu temple with 108-foot Hanuman statue at the highest point in Shimla"
@@ -125,7 +125,7 @@ export default function JakhooTempleDetails() {
         </div>
 
         <div className="container relative z-10 flex flex-col items-start justify-center min-h-[400px]">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl animate-fade-in-up">
             <h1 className="text-5xl md:text-6xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
               Jakhoo Temple
             </h1>
@@ -139,9 +139,9 @@ export default function JakhooTempleDetails() {
       </section>
 
       {/* Quick Info */}
-      <section className="py-12 bg-secondary/10 border-b border-border">
+      <section className="py-12 bg-secondary/10 border-b border-border animate-fade-in">
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 [&>*]:animate-fade-in-up">
             <div className="text-center">
               <div className="text-3xl font-bold text-primary mb-2">2,438m</div>
               <p className="text-sm text-muted-foreground">Altitude</p>
@@ -163,11 +163,11 @@ export default function JakhooTempleDetails() {
       </section>
 
       {/* Overview Section */}
-      <section className="py-20">
+      <section className="py-20 animate-fade-in">
         <div className="container">
           <div className="grid md:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-4xl font-bold text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+              <h2 className="text-4xl font-bold text-foreground mb-6 animate-fade-in-left" style={{ fontFamily: "Georgia, serif" }}>
                 About Jakhoo Temple
               </h2>
               <p className="text-lg text-muted-foreground mb-4">

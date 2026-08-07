@@ -164,7 +164,7 @@ export default function ChristChurchDetails() {
         }}
       />
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
+      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm animate-fade-in-down">
         <div className="container flex items-center justify-between py-4">
           <button
             onClick={() => navigate("/")}
@@ -182,7 +182,7 @@ export default function ChristChurchDetails() {
 
       {/* Hero Section */}
       <section className="pt-24 pb-12 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 animate-fade-in">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-attractions-banner-dMwj6irVuGAoEYXgyi82Fx.webp"
             alt="Christ Church Shimla - stunning neo-Gothic church built in 1857 with stained glass windows and Victorian architecture"
@@ -192,7 +192,7 @@ export default function ChristChurchDetails() {
         </div>
 
         <div className="container relative z-10">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl animate-fade-in-up">
             <h1 className="text-5xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
               Christ Church
             </h1>
@@ -219,9 +219,9 @@ export default function ChristChurchDetails() {
       </section>
 
       {/* Quick Info */}
-      <section className="py-8 bg-secondary/10 border-b border-border">
+      <section className="py-8 bg-secondary/10 border-b border-border animate-fade-in">
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 [&>*]:animate-fade-in-up">
             <div className="text-center">
               <div className="text-2xl font-bold text-primary mb-1">1857</div>
               <p className="text-sm text-muted-foreground">Year Built</p>
@@ -239,9 +239,9 @@ export default function ChristChurchDetails() {
       </section>
 
       {/* About Section */}
-      <section className="py-16">
+      <section className="py-16 animate-fade-in">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="text-4xl font-bold text-foreground mb-8 animate-fade-in-left" style={{ fontFamily: "Georgia, serif" }}>
             About Christ Church
           </h2>
           <div className="max-w-3xl">
