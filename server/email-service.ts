@@ -1,4 +1,6 @@
 import nodemailer from "nodemailer";
+import { generatePaymentConfirmationEmail, PaymentConfirmationData } from './email-templates/payment-confirmation';
+import { generateHotelBookingConfirmationEmail, HotelBookingConfirmationData } from './email-templates/hotel-booking-confirmation';
 
 const transporter = nodemailer.createTransport({
   service: "gmail",
@@ -192,6 +194,54 @@ For help, contact: support@travelshimla.com
     return false;
   }
 }
+
+/**
+ * Send payment confirmation email
+ */
+export const sendPaymentConfirmationEmail = async (data: PaymentConfirmationData) => {
+  try {
+    const { htmlContent, textContent } = generatePaymentConfirmationEmail(data);
+
+    const mailOptions = {
+      from: process.env.GMAIL_USER,
+      to: data.customerEmail,
+      subject: `Payment Confirmation - Booking #${data.bookingId}`,
+      html: htmlContent,
+      text: textContent,
+    };
+
+    const result = await transporter.sendMail(mailOptions);
+    console.log(`[Email Service] Payment confirmation email sent to ${data.customerEmail}`, result.messageId);
+    return { success: true, messageId: result.messageId };
+  } catch (error) {
+    console.error('[Email Service] Error sending payment confirmation email:', error);
+    return { success: false, error: (error as Error).message };
+  }
+};
+
+/**
+ * Send hotel booking confirmation email
+ */
+export const sendHotelBookingConfirmationEmail = async (data: HotelBookingConfirmationData) => {
+  try {
+    const { htmlContent, textContent } = generateHotelBookingConfirmationEmail(data);
+
+    const mailOptions = {
+      from: process.env.GMAIL_USER,
+      to: data.guestEmail,
+      subject: `Hotel Booking Confirmation - ${data.confirmationNumber}`,
+      html: htmlContent,
+      text: textContent,
+    };
+
+    const result = await transporter.sendMail(mailOptions);
+    console.log(`[Email Service] Hotel booking confirmation email sent to ${data.guestEmail}`, result.messageId);
+    return { success: true, messageId: result.messageId };
+  } catch (error) {
+    console.error('[Email Service] Error sending hotel booking confirmation email:', error);
+    return { success: false, error: (error as Error).message };
+  }
+};
 
 export async function verifyEmailService(): Promise<boolean> {
   try {
