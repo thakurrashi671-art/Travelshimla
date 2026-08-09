@@ -98,7 +98,7 @@
 - [x] Order management and history pages
 - [x] Checkout success page with order confirmation
 - [ ] Payment confirmation and email notifications (future)
-- [ ] Product reviews and ratings (future)
+- [ ] Product reviews and ratings (schema defined, tRPC procedures created, UI components built, database table migration pending)
 - [ ] Inventory management (future)
 
 
