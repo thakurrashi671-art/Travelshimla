@@ -770,3 +770,25 @@ export const paymentTransactions = mysqlTable("paymentTransactions", {
 });
 export type PaymentTransaction = typeof paymentTransactions.$inferSelect;
 export type InsertPaymentTransaction = typeof paymentTransactions.$inferInsert;
+
+// Product/Service Reviews table (hotels, tours, restaurants, guides, etc.)
+export const productReviews = mysqlTable("productReviews", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  productId: varchar("productId", { length: 100 }).notNull(),
+  productType: mysqlEnum("productType", ["hotel", "tour", "restaurant", "guide", "transport", "activity"]).notNull(),
+  rating: int("rating").notNull(), // 1-5 stars
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description").notNull(),
+  verified: boolean("verified").default(false).notNull(), // Whether user has actually purchased/used the service
+  helpful: int("helpful").default(0 as any).notNull(),
+  unhelpful: int("unhelpful").default(0 as any).notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  moderatedBy: int("moderatedBy"),
+  moderationNotes: text("moderationNotes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ProductReview = typeof productReviews.$inferSelect;
+export type InsertProductReview = typeof productReviews.$inferInsert;
