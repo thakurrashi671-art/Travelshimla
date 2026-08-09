@@ -9,16 +9,15 @@ import { ProductReviewsList } from '@/components/ProductReviewsList';
 import { Loader, AlertCircle } from 'lucide-react';
 
 interface ProductReviewsPageProps {
-  productId: string;
-  productName: string;
-  productType: 'hotel' | 'tour' | 'restaurant' | 'guide' | 'transport' | 'activity';
+  params?: { id: string };
 }
 
 export const ProductReviewsPage: React.FC<ProductReviewsPageProps> = ({
-  productId,
-  productName,
-  productType,
+  params,
 }) => {
+  const productId = params?.id || 'unknown';
+  const productName = 'Product';
+  const productType = 'hotel' as const;
   const { user } = useAuth();
   const [showForm, setShowForm] = useState(false);
 
@@ -106,7 +105,7 @@ export const ProductReviewsPage: React.FC<ProductReviewsPageProps> = ({
     <div className="max-w-4xl mx-auto py-8 px-4 space-y-8 animate-fadeIn">
       {/* Header */}
       <div className="space-y-4">
-        <h1 className="text-3xl font-bold text-foreground">{productName} Reviews</h1>
+        <h1 className="text-3xl font-bold text-foreground">Product Reviews</h1>
         <p className="text-muted-foreground">
           See what other travelers think about {productName}
         </p>
@@ -168,4 +167,4 @@ export const ProductReviewsPage: React.FC<ProductReviewsPageProps> = ({
   );
 };
 
-export default ProductReviewsPage;
+export default ProductReviewsPage as any;

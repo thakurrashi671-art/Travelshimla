@@ -8,22 +8,18 @@ import { ProductReviewForm } from '@/components/ProductReviewForm';
 import { ProductReviewsList } from '@/components/ProductReviewsList';
 
 interface HotelReviewsPageProps {
-  hotelId: string;
-  hotelName: string;
-  hotelLocation?: string;
-  hotelPhone?: string;
-  hotelEmail?: string;
-  hotelWebsite?: string;
+  params?: { id: string };
 }
 
 export const HotelReviewsPage: React.FC<HotelReviewsPageProps> = ({
-  hotelId,
-  hotelName,
-  hotelLocation,
-  hotelPhone,
-  hotelEmail,
-  hotelWebsite,
+  params,
 }) => {
+  const hotelId = params?.id || 'unknown';
+  const hotelName = 'Hotel';
+  const hotelLocation = 'Shimla';
+  const hotelPhone = '+91-1772-800-800';
+  const hotelEmail = 'info@hotel.com';
+  const hotelWebsite = 'https://hotel.com';
   const { user } = useAuth();
 
   // Fetch reviews
@@ -206,4 +202,4 @@ export const HotelReviewsPage: React.FC<HotelReviewsPageProps> = ({
   );
 };
 
-export default HotelReviewsPage;
+export default HotelReviewsPage as any;

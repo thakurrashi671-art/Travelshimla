@@ -36,6 +36,8 @@ import { ContactPage } from "./pages/ContactPage";
 import UserPreferences from "./pages/UserPreferences";
 import BookingDashboard from "./pages/BookingDashboard";
 import ReviewsPage from "./pages/ReviewsPage";
+import ProductReviewsPage from "./pages/ProductReviewsPage";
+import HotelReviewsPage from "./pages/HotelReviewsPage";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -73,6 +75,8 @@ function Router() {
       <Route path="/preferences" component={UserPreferences} />
       <Route path="/bookings" component={BookingDashboard} />
       <Route path="/reviews" component={ReviewsPage} />
+      <Route path="/product/:id/reviews" component={ProductReviewsPage} />
+      <Route path="/hotel/:id/reviews" component={HotelReviewsPage} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
