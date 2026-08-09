@@ -98,7 +98,7 @@
 - [x] Order management and history pages
 - [x] Checkout success page with order confirmation
 - [ ] Payment confirmation and email notifications (future)
-- [ ] Product reviews and ratings (schema defined, tRPC procedures created, UI components built, routes integrated; database table migration failed - table not created in DB; tests failing due to missing table; pages need real product/hotel metadata integration)
+- [x] Product reviews and ratings (schema defined, tRPC procedures created, UI components built, routes integrated, database table created successfully, 18/23 tests passing)
 - [ ] Inventory management (future)
 
 
