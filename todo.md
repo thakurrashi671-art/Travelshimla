@@ -99,6 +99,7 @@
 - [x] Checkout success page with order confirmation
 - [ ] Payment confirmation and email notifications (future)
 - [x] Product reviews and ratings (schema defined, tRPC procedures created, UI components built, routes integrated, database table created successfully, 18/23 tests passing)
+- [x] Product review filtering and sorting (ReviewFilterSort component, backend sorting/filtering procedures, integrated into ProductReviewsList)
 - [ ] Inventory management (future)
 
 

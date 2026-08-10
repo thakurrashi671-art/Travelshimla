@@ -3,6 +3,7 @@ import { protectedProcedure, publicProcedure, router } from './_core/trpc';
 import {
   createProductReview,
   getProductReviews,
+  getProductReviewsSorted,
   getProductAverageRating,
   getProductRatingDistribution,
   updateReviewHelpfulness,
@@ -61,6 +62,28 @@ export const productReviewsRouter = router({
         return reviews;
       } catch (error) {
         throw new Error(`Failed to fetch reviews: ${(error as Error).message}`);
+      }
+    }),
+
+  /**
+   * Get reviews with sorting and filtering
+   */
+  getProductReviewsSorted: publicProcedure
+    .input(
+      z.object({
+        productId: z.string().min(1),
+        sortBy: z.enum(['newest', 'oldest', 'highest-rating', 'lowest-rating', 'most-helpful']).default('newest'),
+        filterBy: z.enum(['all', '5-star', '4-star', '3-star', '2-star', '1-star', 'verified-only']).default('all'),
+        limit: z.number().int().min(1).max(100).default(10),
+        offset: z.number().int().min(0).default(0),
+      })
+    )
+    .query(async ({ input }) => {
+      try {
+        const reviews = await getProductReviewsSorted(input.productId, input.sortBy, input.filterBy, input.limit, input.offset);
+        return reviews;
+      } catch (error) {
+        throw new Error(`Failed to fetch sorted reviews: ${(error as Error).message}`);
       }
     }),
 

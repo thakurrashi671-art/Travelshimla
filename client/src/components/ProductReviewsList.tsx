@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Star, ThumbsUp, ThumbsDown, User } from 'lucide-react';
+import { ReviewFilterSort, type SortOption, type FilterOption } from './ReviewFilterSort';
 
 interface Review {
   id: number;
@@ -25,6 +26,8 @@ interface ProductReviewsListProps {
   ratingDistribution?: Record<number, number>;
   onHelpful?: (reviewId: number) => void;
   onUnhelpful?: (reviewId: number) => void;
+  onSortChange?: (sort: SortOption) => void;
+  onFilterChange?: (filter: FilterOption) => void;
 }
 
 export const ProductReviewsList: React.FC<ProductReviewsListProps> = ({
@@ -34,16 +37,44 @@ export const ProductReviewsList: React.FC<ProductReviewsListProps> = ({
   ratingDistribution = {},
   onHelpful,
   onUnhelpful,
+  onSortChange,
+  onFilterChange,
 }) => {
-  const [sortBy, setSortBy] = useState<'recent' | 'helpful' | 'rating'>('recent');
+  const [sortBy, setSortBy] = useState<SortOption>('newest');
+  const [filterBy, setFilterBy] = useState<FilterOption>('all');
 
-  const sortedReviews = [...reviews].sort((a, b) => {
+  const handleSortChange = (sort: SortOption) => {
+    setSortBy(sort);
+    onSortChange?.(sort);
+  };
+
+  const handleFilterChange = (filter: FilterOption) => {
+    setFilterBy(filter);
+    onFilterChange?.(filter);
+  };
+
+  // Filter reviews based on selected filter
+  const filteredReviews = reviews.filter((review) => {
+    if (filterBy === 'all') return true;
+    if (filterBy === 'verified-only') return review.verified;
+    if (filterBy.endsWith('-star')) {
+      const rating = parseInt(filterBy.split('-')[0]);
+      return review.rating === rating;
+    }
+    return true;
+  });
+
+  const sortedReviews = [...filteredReviews].sort((a, b) => {
     switch (sortBy) {
-      case 'helpful':
+      case 'most-helpful':
         return b.helpful - a.helpful;
-      case 'rating':
+      case 'highest-rating':
         return b.rating - a.rating;
-      case 'recent':
+      case 'lowest-rating':
+        return a.rating - b.rating;
+      case 'oldest':
+        return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+      case 'newest':
       default:
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     }
@@ -106,23 +137,14 @@ export const ProductReviewsList: React.FC<ProductReviewsListProps> = ({
         </div>
       </Card>
 
-      {/* Sort Options */}
-      <div className="flex gap-2 flex-wrap">
-        <span className="text-sm font-semibold text-foreground py-2">Sort by:</span>
-        {(['recent', 'helpful', 'rating'] as const).map((option) => (
-          <Button
-            key={option}
-            onClick={() => setSortBy(option)}
-            variant={sortBy === option ? 'default' : 'outline'}
-            size="sm"
-            className="capitalize"
-          >
-            {option === 'recent' && 'Most Recent'}
-            {option === 'helpful' && 'Most Helpful'}
-            {option === 'rating' && 'Highest Rated'}
-          </Button>
-        ))}
-      </div>
+      {/* Filter and Sort */}
+      <ReviewFilterSort
+        sortBy={sortBy}
+        filterBy={filterBy}
+        onSortChange={handleSortChange}
+        onFilterChange={handleFilterChange}
+        totalReviews={totalReviews}
+      />
 
       {/* Reviews List */}
       <div className="space-y-4">

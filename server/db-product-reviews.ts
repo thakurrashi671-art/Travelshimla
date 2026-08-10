@@ -1,5 +1,5 @@
 import { getDb } from './db';
-import { eq, and, desc, avg } from 'drizzle-orm';
+import { eq, and, desc, asc, avg } from 'drizzle-orm';
 import { productReviews as productReviewsTable } from '../drizzle/schema';
 
 /**
@@ -31,6 +31,65 @@ export const createProductReview = async (data: {
     return result;
   } catch (error) {
     console.error('Error creating product review:', error);
+    throw error;
+  }
+};
+
+/**
+ * Get reviews for a specific product with sorting and filtering
+ */
+export const getProductReviewsSorted = async (
+  productId: string,
+  sortBy: 'newest' | 'oldest' | 'highest-rating' | 'lowest-rating' | 'most-helpful' = 'newest',
+  filterBy: 'all' | '5-star' | '4-star' | '3-star' | '2-star' | '1-star' | 'verified-only' = 'all',
+  limit = 10,
+  offset = 0
+) => {
+  try {
+    const db = await getDb();
+    if (!db) throw new Error('Database not available');
+
+    // Build where conditions
+    const whereConditions: any[] = [eq(productReviewsTable.productId, productId)];
+    
+    if (filterBy === 'verified-only') {
+      whereConditions.push(eq(productReviewsTable.verified, true));
+    } else if (filterBy.endsWith('-star')) {
+      const rating = parseInt(filterBy.split('-')[0]);
+      whereConditions.push(eq(productReviewsTable.rating, rating));
+    }
+
+    let baseQuery = db
+      .select()
+      .from(productReviewsTable)
+      .where(and(...whereConditions));
+
+    // Apply sorting
+    let query;
+    switch (sortBy) {
+      case 'newest':
+        query = baseQuery.orderBy(desc(productReviewsTable.createdAt));
+        break;
+      case 'oldest':
+        query = baseQuery.orderBy(asc(productReviewsTable.createdAt));
+        break;
+      case 'highest-rating':
+        query = baseQuery.orderBy(desc(productReviewsTable.rating));
+        break;
+      case 'lowest-rating':
+        query = baseQuery.orderBy(asc(productReviewsTable.rating));
+        break;
+      case 'most-helpful':
+        query = baseQuery.orderBy(desc(productReviewsTable.helpful));
+        break;
+      default:
+        query = baseQuery.orderBy(desc(productReviewsTable.createdAt));
+    }
+
+    const reviews = await query.limit(limit).offset(offset);
+    return reviews;
+  } catch (error) {
+    console.error('Error fetching sorted product reviews:', error);
     throw error;
   }
 };
