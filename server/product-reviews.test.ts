@@ -98,7 +98,7 @@ describe('Product Reviews System', () => {
 
   describe('getProductAverageRating', () => {
     it('should calculate average rating', async () => {
-      const productId = 'avg-rating-test';
+      const productId = `avg-rating-test-${Date.now()}`;
 
       // Create reviews with different ratings
       await createProductReview({
@@ -128,7 +128,7 @@ describe('Product Reviews System', () => {
     });
 
     it('should return 0 for product with no reviews', async () => {
-      const result = await getProductAverageRating('no-reviews-product');
+      const result = await getProductAverageRating(`no-reviews-product-${Date.now()}`);
       expect(result.averageRating).toBe(0);
       expect(result.totalReviews).toBe(0);
     });
@@ -136,12 +136,12 @@ describe('Product Reviews System', () => {
 
   describe('getProductRatingDistribution', () => {
     it('should calculate rating distribution', async () => {
-      const productId = 'distribution-test';
+      const productId = `distribution-test-${Date.now()}`;
 
       // Create reviews with different ratings
       for (let i = 1; i <= 5; i++) {
         await createProductReview({
-          userId: `user-${i}`,
+          userId: `${100 + i}`,
           productId,
           productType: 'hotel',
           rating: i,
@@ -191,7 +191,7 @@ describe('Product Reviews System', () => {
 
   describe('getUserReviews', () => {
     it('should retrieve all reviews by a user', async () => {
-      const userId = 'user-all-reviews';
+      const userId = `${200 + Math.floor(Math.random() * 1000)}`;
 
       // Create multiple reviews
       for (let i = 0; i < 3; i++) {
@@ -245,10 +245,10 @@ describe('Product Reviews System', () => {
 
   describe('deleteProductReview', () => {
     it('should delete a review by owner', async () => {
-      const userId = 'delete-test-user';
+      const userId = `${201 + Math.floor(Math.random() * 1000)}`;
       const review = await createProductReview({
         userId,
-        productId: 'delete-test-product',
+        productId: `delete-test-product-${Date.now()}`,
         productType: 'hotel',
         rating: 4,
         title: 'To Be Deleted',
@@ -260,7 +260,7 @@ describe('Product Reviews System', () => {
     });
 
     it('should prevent deletion by non-owner', async () => {
-      const userId = 'owner-user';
+      const userId = '123';
       const review = await createProductReview({
         userId,
         productId: 'unauthorized-delete-test',
@@ -277,7 +277,7 @@ describe('Product Reviews System', () => {
 
   describe('updateProductReview', () => {
     it('should update review rating', async () => {
-      const userId = '997';
+      const userId = '998';
       const review = await createProductReview({
         userId,
         productId: 'update-test-product',

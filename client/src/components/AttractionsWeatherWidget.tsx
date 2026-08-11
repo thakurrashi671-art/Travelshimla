@@ -31,17 +31,25 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
 
   // Mock weather data - in production, this would call a real weather API
   useEffect(() => {
+    const conditions = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Light Rain', 'Clear'];
+    const conditionIcons: Record<string, string> = {
+      'Sunny': '☀️',
+      'Partly Cloudy': '⛅',
+      'Cloudy': '☁️',
+      'Light Rain': '🌧️',
+      'Clear': '🌤️',
+    };
     const mockWeatherData: WeatherData[] = attractions.map((attraction) => ({
       attractionId: attraction.id,
       attractionName: attraction.name,
       temperature: Math.round(15 + Math.random() * 15),
-      condition: ['Sunny', 'Partly Cloudy', 'Cloudy', 'Light Rain', 'Clear'][Math.floor(Math.random() * 5)],
+      condition: (() => conditions[Math.floor(Math.random() * conditions.length)])(),
       humidity: Math.round(40 + Math.random() * 40),
       windSpeed: Math.round(5 + Math.random() * 20),
       visibility: Math.round(8 + Math.random() * 2),
       pressure: Math.round(900 + Math.random() * 100),
       feelsLike: Math.round(12 + Math.random() * 15),
-      icon: ['☀️', '⛅', '☁️', '🌧️', '🌙'][Math.floor(Math.random() * 5)],
+      icon: conditionIcons[conditions[Math.floor(Math.random() * conditions.length)]] || '☀️',
       lastUpdated: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
     }));
 
@@ -104,11 +112,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   }
 
   return (
-    <div className="w-full space-y-6">
+      <div className="w-full space-y-6">
       {/* Weather Overview Grid */}
       <div className="bg-white rounded-lg shadow-lg p-6">
-        <h2 className="text-2xl font-bold text-slate-900 mb-4">Live Weather for Attractions</h2>
-        <p className="text-slate-600 mb-6">Real-time weather conditions at popular destinations</p>
+        <h3 className="text-xl font-semibold text-slate-700 mb-4">Real-time weather conditions at popular destinations</h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {weatherData.map((weather) => (

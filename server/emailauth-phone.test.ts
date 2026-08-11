@@ -2,20 +2,16 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, verifyPassword } from "./db";
 
 describe("Email Authentication with Phone Number", () => {
-  const testEmail = `test-${Date.now()}@example.com`;
-  const testPhone = `${9876543210 + Date.now() % 1000}`;
+  // Generate unique test data for each test run to avoid conflicts
+  const timestamp = Date.now();
+  const randomSuffix = Math.floor(Math.random() * 100000);
+  const testEmail = `test-${timestamp}-${randomSuffix}@example.com`;
+  const testPhone = `98765${String(timestamp).slice(-4)}${String(randomSuffix).slice(-2)}`;
   const testPassword = "TestPassword123";
 
   beforeAll(async () => {
-    // Clean up any existing test data
-    try {
-      const existing = await getAuthCredentialByEmail(testEmail);
-      if (existing) {
-        console.log("Test data already exists, skipping cleanup");
-      }
-    } catch (error) {
-      console.log("No existing test data to clean up");
-    }
+    // No cleanup needed - using unique test data for each run
+    console.log(`Running tests with email: ${testEmail}, phone: ${testPhone}`);
   });
 
   it("should create auth credential with email, phone, and password", async () => {
