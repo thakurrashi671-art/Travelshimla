@@ -386,21 +386,6 @@ export async function getProductsByCategory(category: string) {
   return result;
 }
 
-export async function updateProductStock(productId: number, stock: number) {
-  if (!Number.isInteger(stock) || stock < 0) {
-    throw new Error("Stock must be a non-negative whole number");
-  }
-
-  const db = await getDb();
-  if (!db) throw new Error("Database not available");
-  return await db.update(products).set({ stock, updatedAt: new Date() }).where(eq(products.id, productId));
-}
-
-export async function getLowStockProducts(threshold = 5) {
-  const allProducts = await getAllProducts(100, 0);
-  return allProducts.filter((product) => product.stock <= threshold);
-}
-
 // Cart functions
 export async function addToCart(userId: number, productId: number, quantity: number) {
   const db = await getDb();

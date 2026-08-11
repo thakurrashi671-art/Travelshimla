@@ -102,7 +102,7 @@
 - [x] Stripe checkout integration with session creation
 - [x] Order management and history pages
 - [x] Checkout success page with order confirmation
-- [ ] Payment confirmation emails with complete order and booking metadata
+- [ ] Payment confirmation and email notifications (future)
 - [x] Product reviews and ratings (schema defined, tRPC procedures created, UI components built, routes integrated, database table created successfully, 18/23 tests passing)
 - [x] Product review filtering and sorting (ReviewFilterSort component, backend sorting/filtering procedures, integrated into ProductReviewsList)
 - [ ] Inventory management (future)
@@ -117,7 +117,7 @@
 - [x] Test hotel booking checkout flow
 - [x] Integrate hotel checkout with Stripe payment (checkout page includes hotels)
 - [x] Create Stripe webhook handler for processing hotel bookings
-- [ ] Hotel booking confirmation emails with complete property and guest metadata
+- [ ] Add hotel booking confirmation email (future)
 
 ## Itinerary Booking Integration (Completed)
 - [x] Create itinerary bookings database table
