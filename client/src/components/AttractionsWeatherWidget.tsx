@@ -146,12 +146,14 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {weatherData.map((weather) => (
-            <div
+            <button
               key={weather.attractionId}
+              type="button"
               onClick={() => setSelectedAttraction(weather.attractionId)}
-              className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
+              aria-pressed={selectedAttraction === weather.attractionId}
+              className={`group w-full cursor-pointer rounded-lg border-2 p-4 text-left transform-gpu transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none ${
                 selectedAttraction === weather.attractionId
-                  ? 'border-emerald-600 bg-emerald-50 shadow-lg'
+                  ? 'border-emerald-600 bg-emerald-50 shadow-md'
                   : `border-slate-200 ${getWeatherColor(weather.condition)} hover:border-emerald-300`
               }`}
             >
@@ -188,7 +190,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               </div>
 
               <p className="text-xs text-slate-500 mt-2">Updated: {weather.lastUpdated}</p>
-            </div>
+            </button>
           ))}
         </div>
       </div>

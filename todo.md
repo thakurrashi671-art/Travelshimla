@@ -76,6 +76,7 @@
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
 - [x] Add accessible animated loading skeleton for weather widget data fetching
+- [x] Add subtle hover animation and focus feedback to weather widget cards
 - [x] Weather alerts feature for specific attractions
 - [x] Review and rating system for attractions
 - [x] Weather and seasonal information
