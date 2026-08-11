@@ -24,10 +24,31 @@ interface AttractionsWeatherWidgetProps {
   }>;
 }
 
+type TemperatureUnit = 'celsius' | 'fahrenheit';
+
+const TEMPERATURE_UNIT_STORAGE_KEY = 'travel-shimla-temperature-unit';
+
 export default function AttractionsWeatherWidget({ attractions }: AttractionsWeatherWidgetProps) {
   const [weatherData, setWeatherData] = useState<WeatherData[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedAttraction, setSelectedAttraction] = useState<string | null>(null);
+  const [temperatureUnit, setTemperatureUnit] = useState<TemperatureUnit>(() => {
+    if (typeof window === 'undefined') return 'celsius';
+    return window.localStorage.getItem(TEMPERATURE_UNIT_STORAGE_KEY) === 'fahrenheit'
+      ? 'fahrenheit'
+      : 'celsius';
+  });
+
+  useEffect(() => {
+    window.localStorage.setItem(TEMPERATURE_UNIT_STORAGE_KEY, temperatureUnit);
+  }, [temperatureUnit]);
+
+  const formatTemperature = (celsius: number) => {
+    const value = temperatureUnit === 'fahrenheit'
+      ? Math.round((celsius * 9) / 5 + 32)
+      : celsius;
+    return `${value}°${temperatureUnit === 'fahrenheit' ? 'F' : 'C'}`;
+  };
 
   // Mock weather data - in production, this would call a real weather API
   useEffect(() => {
@@ -39,19 +60,23 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       'Light Rain': '🌧️',
       'Clear': '🌤️',
     };
-    const mockWeatherData: WeatherData[] = attractions.map((attraction) => ({
-      attractionId: attraction.id,
-      attractionName: attraction.name,
-      temperature: Math.round(15 + Math.random() * 15),
-      condition: (() => conditions[Math.floor(Math.random() * conditions.length)])(),
-      humidity: Math.round(40 + Math.random() * 40),
-      windSpeed: Math.round(5 + Math.random() * 20),
-      visibility: Math.round(8 + Math.random() * 2),
-      pressure: Math.round(900 + Math.random() * 100),
-      feelsLike: Math.round(12 + Math.random() * 15),
-      icon: conditionIcons[conditions[Math.floor(Math.random() * conditions.length)]] || '☀️',
-      lastUpdated: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-    }));
+    const mockWeatherData: WeatherData[] = attractions.map((attraction) => {
+      const condition = conditions[Math.floor(Math.random() * conditions.length)];
+
+      return {
+        attractionId: attraction.id,
+        attractionName: attraction.name,
+        temperature: Math.round(15 + Math.random() * 15),
+        condition,
+        humidity: Math.round(40 + Math.random() * 40),
+        windSpeed: Math.round(5 + Math.random() * 20),
+        visibility: Math.round(8 + Math.random() * 2),
+        pressure: Math.round(900 + Math.random() * 100),
+        feelsLike: Math.round(12 + Math.random() * 15),
+        icon: conditionIcons[condition] || '☀️',
+        lastUpdated: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+      };
+    });
 
     setTimeout(() => {
       setWeatherData(mockWeatherData);
@@ -142,7 +167,39 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       <div className="w-full space-y-6">
       {/* Weather Overview Grid */}
       <div className="bg-white rounded-lg shadow-lg p-6">
-        <h3 className="text-xl font-semibold text-slate-700 mb-4">Real-time weather conditions at popular destinations</h3>
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="text-xl font-semibold text-slate-700">Real-time weather conditions at popular destinations</h3>
+          <div
+            className="inline-flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-1"
+            role="group"
+            aria-label="Temperature unit"
+          >
+            <button
+              type="button"
+              onClick={() => setTemperatureUnit('celsius')}
+              aria-pressed={temperatureUnit === 'celsius'}
+              className={`rounded-md px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
+                temperatureUnit === 'celsius'
+                  ? 'bg-emerald-700 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-white hover:text-slate-900'
+              }`}
+            >
+              °C
+            </button>
+            <button
+              type="button"
+              onClick={() => setTemperatureUnit('fahrenheit')}
+              aria-pressed={temperatureUnit === 'fahrenheit'}
+              className={`rounded-md px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
+                temperatureUnit === 'fahrenheit'
+                  ? 'bg-emerald-700 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-white hover:text-slate-900'
+              }`}
+            >
+              °F
+            </button>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {weatherData.map((weather) => (
@@ -170,10 +227,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               <div className="space-y-2">
                 <div className="flex items-baseline gap-1">
                   <span className="text-2xl font-bold text-slate-900">
-                    {weather.temperature}°C
+                    {formatTemperature(weather.temperature)}
                   </span>
                   <span className="text-xs text-slate-600">
-                    Feels {weather.feelsLike}°C
+                    Feels {formatTemperature(weather.feelsLike)}
                   </span>
                 </div>
 
@@ -213,8 +270,8 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   <span className="text-sm font-semibold text-slate-600">Temperature</span>
                   <Sun className="w-5 h-5 text-yellow-500" />
                 </div>
-                <p className="text-3xl font-bold text-slate-900">{selectedWeather.temperature}°C</p>
-                <p className="text-xs text-slate-600 mt-1">Feels like {selectedWeather.feelsLike}°C</p>
+                <p className="text-3xl font-bold text-slate-900">{formatTemperature(selectedWeather.temperature)}</p>
+                <p className="text-xs text-slate-600 mt-1">Feels like {formatTemperature(selectedWeather.feelsLike)}</p>
               </div>
 
               {/* Condition */}
