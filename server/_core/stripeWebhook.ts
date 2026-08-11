@@ -1,6 +1,16 @@
 import express, { Express } from "express";
 import Stripe from "stripe";
 import { updateOrderStatus, addOrderItems, clearCart, deleteHotelBooking, deleteItineraryBooking, clearUserItineraryBookings } from "../db";
+import { sendHotelBookingConfirmationEmail, sendPaymentConfirmationEmail } from "../email-service";
+
+export function parseMetadataIds(rawIds?: string): number[] {
+  if (!rawIds) return [];
+
+  return rawIds
+    .split(",")
+    .map((id) => Number.parseInt(id, 10))
+    .filter((id) => Number.isSafeInteger(id) && id > 0);
+}
 
 export function registerStripeWebhook(app: Express) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -51,8 +61,19 @@ export function registerStripeWebhook(app: Express) {
             price: number;
             quantity: number;
           }> = [];
-          const hotelBookingIds: number[] = [];
-          const itineraryBookingIds: number[] = [];
+          const hotelBookingIds = parseMetadataIds(session.metadata?.hotelBookingIds);
+          const itineraryBookingIds = parseMetadataIds(session.metadata?.itineraryBookingIds);
+          const hotelBookingsToConfirm: Array<any> = [];
+
+          if (hotelBookingIds.length > 0) {
+            const { getHotelBookingById } = await import("../db");
+            for (const bookingId of hotelBookingIds) {
+              const booking = await getHotelBookingById(bookingId);
+              if (booking && booking.userId === userId) {
+                hotelBookingsToConfirm.push(booking);
+              }
+            }
+          }
 
           for (const item of lineItems.data) {
             const productName = item.description || item.price?.product?.toString() || "Product";
@@ -108,6 +129,69 @@ export function registerStripeWebhook(app: Express) {
 
             // Update order status to completed
             await updateOrderStatus(orderResult, "completed", session.id);
+
+            const customerEmail = session.customer_details?.email || session.customer_email;
+            const customerName = session.metadata?.customerName || session.customer_details?.name || "Guest";
+            const paymentDate = new Date().toLocaleString("en-IN", {
+              dateStyle: "medium",
+              timeStyle: "short",
+            });
+
+            const confirmationDeliveries: Promise<unknown>[] = [];
+            if (customerEmail) {
+              confirmationDeliveries.push(
+                sendPaymentConfirmationEmail({
+                  customerName,
+                  customerEmail,
+                  bookingId: String(orderResult),
+                  amount: (session.amount_total || 0) / 100,
+                  currency: (session.currency || "inr").toUpperCase(),
+                  paymentMethod: "Stripe Checkout",
+                  bookingDetails: {
+                    attraction: lineItems.data.map((item) => item.description || "Travel Shimla booking").join(", "),
+                    date: paymentDate,
+                    timeSlot: "Online checkout",
+                    guests: Math.max(itemCount, 1),
+                  },
+                  transactionId: session.payment_intent?.toString() || session.id,
+                  paymentDate,
+                })
+              );
+
+              for (const booking of hotelBookingsToConfirm) {
+                confirmationDeliveries.push(
+                  sendHotelBookingConfirmationEmail({
+                    guestName: customerName,
+                    guestEmail: customerEmail,
+                    hotelName: booking.hotelName,
+                    confirmationNumber: `TSH-${orderResult}-${booking.id}`,
+                    checkInDate: booking.checkInDate?.toLocaleDateString("en-IN") || "To be confirmed",
+                    checkOutDate: booking.checkOutDate?.toLocaleDateString("en-IN") || "To be confirmed",
+                    numberOfNights: booking.nights,
+                    roomType: `${booking.itineraryType} itinerary stay`,
+                    numberOfRooms: 1,
+                    totalGuests: 1,
+                    totalPrice: booking.totalPrice,
+                    currency: "INR",
+                    pricePerNight: booking.pricePerNight,
+                    hotelAddress: "Provided by the hotel after confirmation",
+                    hotelPhone: "Contact Travel Shimla support for assistance",
+                    hotelEmail: "support@travelshimla.com",
+                    checkInTime: "To be confirmed",
+                    checkOutTime: "To be confirmed",
+                    amenities: [],
+                  })
+                );
+              }
+            }
+
+            if (confirmationDeliveries.length > 0) {
+              const deliveryResults = await Promise.allSettled(confirmationDeliveries);
+              const failedDeliveries = deliveryResults.filter((result) => result.status === "rejected");
+              if (failedDeliveries.length > 0) {
+                console.error(`[Webhook] ${failedDeliveries.length} confirmation email delivery attempt(s) failed for order ${orderResult}`);
+              }
+            }
 
             console.log(`[Webhook] Order ${orderResult} completed for user ${userId}`);
           }

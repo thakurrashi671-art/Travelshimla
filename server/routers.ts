@@ -2,7 +2,7 @@ import z from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
 import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel, createBookingTimeSlot, getAvailableSlots, getSlotById, updateSlotBookings, createBookingConfirmation, getBookingConfirmation, getUserBookings, updateBookingStatus, updatePaymentStatus } from "./db";
 import { requestPasswordReset } from "./password-reset";
@@ -349,6 +349,29 @@ export const appRouter = router({
       }),
   }),
 
+  inventory: router({
+    list: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Admin access is required");
+      const { getAllProducts } = await import("./db");
+      return await getAllProducts(100, 0);
+    }),
+    lowStock: protectedProcedure
+      .input(z.object({ threshold: z.number().int().min(0).max(1000).default(5) }))
+      .query(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Admin access is required");
+        const { getLowStockProducts } = await import("./db");
+        return await getLowStockProducts(input.threshold);
+      }),
+    updateStock: protectedProcedure
+      .input(z.object({ productId: z.number().int().positive(), stock: z.number().int().min(0) }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Admin access is required");
+        const { updateProductStock } = await import("./db");
+        await updateProductStock(input.productId, input.stock);
+        return { success: true };
+      }),
+  }),
+
   cart: router({
     getItems: publicProcedure.query(async ({ ctx }) => {
       if (!ctx.user) throw new Error("Not authenticated");
@@ -497,6 +520,8 @@ export const appRouter = router({
               userId: ctx.user.id.toString(),
               customerName: ctx.user.name || "Guest",
               shippingAddress: input.shippingAddress || "",
+              hotelBookingIds: (input.hotelBookingIds || []).join(","),
+              itineraryBookingIds: (input.itineraryBookingIds || []).join(","),
             },
           });
 
