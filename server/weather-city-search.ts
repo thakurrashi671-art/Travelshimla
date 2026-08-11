@@ -1,0 +1,97 @@
+import { makeRequest, type GeocodingResult } from "./_core/map";
+
+export type CityWeather = {
+  city: string;
+  latitude: number;
+  longitude: number;
+  temperature: number;
+  feelsLike: number;
+  humidity: number;
+  windSpeed: number;
+  condition: string;
+  icon: string;
+  lastUpdated: string;
+};
+
+type OpenMeteoResponse = {
+  current?: {
+    temperature_2m?: number;
+    apparent_temperature?: number;
+    relative_humidity_2m?: number;
+    weather_code?: number;
+    wind_speed_10m?: number;
+    time?: string;
+  };
+};
+
+export function weatherCodeDetails(code: number) {
+  if (code === 0) return { condition: "Clear", icon: "🌤️" };
+  if ([1, 2].includes(code)) return { condition: "Partly Cloudy", icon: "⛅" };
+  if (code === 3) return { condition: "Cloudy", icon: "☁️" };
+  if ([45, 48].includes(code)) return { condition: "Fog", icon: "🌫️" };
+  if ([51, 53, 55, 56, 57].includes(code)) return { condition: "Drizzle", icon: "🌦️" };
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { condition: "Rain", icon: "🌧️" };
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return { condition: "Snow", icon: "🌨️" };
+  if ([95, 96, 99].includes(code)) return { condition: "Thunderstorm", icon: "⛈️" };
+  return { condition: "Weather unavailable", icon: "🌡️" };
+}
+
+export async function getCurrentWeatherByCoordinates(latitude: number, longitude: number) {
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.searchParams.set("latitude", latitude.toString());
+  url.searchParams.set("longitude", longitude.toString());
+  url.searchParams.set(
+    "current",
+    "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m"
+  );
+  url.searchParams.set("timezone", "auto");
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Weather service is temporarily unavailable");
+  }
+
+  const payload = (await response.json()) as OpenMeteoResponse;
+  const current = payload.current;
+  if (
+    !current ||
+    typeof current.temperature_2m !== "number" ||
+    typeof current.apparent_temperature !== "number" ||
+    typeof current.relative_humidity_2m !== "number" ||
+    typeof current.weather_code !== "number" ||
+    typeof current.wind_speed_10m !== "number"
+  ) {
+    throw new Error("Weather data was unavailable for this location");
+  }
+
+  return {
+    temperature: Math.round(current.temperature_2m),
+    feelsLike: Math.round(current.apparent_temperature),
+    humidity: Math.round(current.relative_humidity_2m),
+    windSpeed: Math.round(current.wind_speed_10m),
+    ...weatherCodeDetails(current.weather_code),
+    lastUpdated: current.time || new Date().toISOString(),
+  };
+}
+
+export async function getCityWeather(cityQuery: string): Promise<CityWeather> {
+  const geocoding = await makeRequest<GeocodingResult>("/maps/api/geocode/json", {
+    address: cityQuery,
+    language: "en",
+  });
+  const location = geocoding.results[0];
+
+  if (!location) {
+    throw new Error("We could not find that city. Please try a different name.");
+  }
+
+  const { lat: latitude, lng: longitude } = location.geometry.location;
+  const weather = await getCurrentWeatherByCoordinates(latitude, longitude);
+
+  return {
+    city: location.formatted_address,
+    latitude,
+    longitude,
+    ...weather,
+  };
+}

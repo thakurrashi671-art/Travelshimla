@@ -78,6 +78,7 @@
 - [x] Add accessible animated loading skeleton for weather widget data fetching
 - [x] Add subtle hover animation and focus feedback to weather widget cards
 - [x] Add Celsius/Fahrenheit weather unit toggle with local preference persistence
+- [x] Add location search for city weather lookup within the weather widget
 - [x] Weather alerts feature for specific attractions
 - [x] Review and rating system for attractions
 - [x] Weather and seasonal information

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Cloud, CloudRain, Sun, Wind, Droplets, Eye, Gauge } from 'lucide-react';
+import { Cloud, CloudRain, Sun, Wind, Droplets, Eye, Gauge, MapPin, Search, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { trpc } from '@/lib/trpc';
 
 export interface WeatherData {
   attractionId: string;
@@ -32,6 +33,8 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   const [weatherData, setWeatherData] = useState<WeatherData[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedAttraction, setSelectedAttraction] = useState<string | null>(null);
+  const [cityInput, setCityInput] = useState('');
+  const [citySearchTerm, setCitySearchTerm] = useState<string | null>(null);
   const [temperatureUnit, setTemperatureUnit] = useState<TemperatureUnit>(() => {
     if (typeof window === 'undefined') return 'celsius';
     return window.localStorage.getItem(TEMPERATURE_UNIT_STORAGE_KEY) === 'fahrenheit'
@@ -48,6 +51,23 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       ? Math.round((celsius * 9) / 5 + 32)
       : celsius;
     return `${value}°${temperatureUnit === 'fahrenheit' ? 'F' : 'C'}`;
+  };
+
+  const cityWeatherQuery = trpc.features.weather.searchCity.useQuery(
+    { city: citySearchTerm ?? '' },
+    {
+      enabled: Boolean(citySearchTerm),
+      retry: false,
+      refetchOnWindowFocus: false,
+    }
+  );
+
+  const handleCitySearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const city = cityInput.trim();
+    if (city.length >= 2) {
+      setCitySearchTerm(city);
+    }
   };
 
   // Mock weather data - in production, this would call a real weather API
@@ -200,6 +220,83 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
             </button>
           </div>
         </div>
+
+        <form onSubmit={handleCitySearch} className="mb-6 flex flex-col gap-2 sm:flex-row">
+          <label htmlFor="weather-city-search" className="sr-only">Search weather by city</label>
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+            <input
+              id="weather-city-search"
+              type="search"
+              value={cityInput}
+              onChange={(event) => setCityInput(event.target.value)}
+              placeholder="Search weather in a city, e.g. Delhi"
+              minLength={2}
+              required
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white py-2 pl-10 pr-3 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={cityInput.trim().length < 2 || cityWeatherQuery.isFetching}
+            className="h-10 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {cityWeatherQuery.isFetching ? 'Searching…' : 'Search'}
+          </button>
+        </form>
+
+        {citySearchTerm && (
+          <div aria-live="polite" className="mb-6">
+            {cityWeatherQuery.isFetching && (
+              <div className="animate-pulse rounded-lg border border-emerald-100 bg-emerald-50 p-4">
+                <div className="h-4 w-40 rounded bg-emerald-100" />
+                <div className="mt-3 h-8 w-24 rounded bg-emerald-100" />
+              </div>
+            )}
+            {cityWeatherQuery.error && !cityWeatherQuery.isFetching && (
+              <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                {cityWeatherQuery.error.message || 'Unable to load weather for that city. Please try again.'}
+              </div>
+            )}
+            {cityWeatherQuery.data && !cityWeatherQuery.isFetching && (
+              <div className="rounded-lg border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl" aria-hidden="true">{cityWeatherQuery.data.icon}</span>
+                    <div>
+                      <p className="flex items-center gap-1 text-sm font-semibold text-slate-900">
+                        <MapPin className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                        {cityWeatherQuery.data.city}
+                      </p>
+                      <p className="mt-1 text-sm text-slate-600">{cityWeatherQuery.data.condition}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="text-right">
+                      <p className="text-2xl font-bold text-slate-900">{formatTemperature(cityWeatherQuery.data.temperature)}</p>
+                      <p className="text-xs text-slate-600">Feels like {formatTemperature(cityWeatherQuery.data.feelsLike)}</p>
+                    </div>
+                    <div className="border-l border-emerald-200 pl-4 text-xs text-slate-600">
+                      <p>Humidity {cityWeatherQuery.data.humidity}%</p>
+                      <p className="mt-1">Wind {cityWeatherQuery.data.windSpeed} km/h</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCityInput('');
+                        setCitySearchTerm(null);
+                      }}
+                      className="rounded-md p-2 text-slate-500 transition-colors hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                      aria-label="Clear city weather result"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {weatherData.map((weather) => (

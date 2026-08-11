@@ -1,7 +1,7 @@
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import { getDb } from "./db";
-
+import { getCityWeather } from "./weather-city-search";
 const ensureDb = getDb;
 import { 
   attractionReviews, 
@@ -13,6 +13,12 @@ import {
 import { eq, and, desc } from "drizzle-orm";
 
 export const finalFeaturesRouter = router({
+  weather: router({
+    searchCity: publicProcedure
+      .input(z.object({ city: z.string().trim().min(2).max(120) }))
+      .query(async ({ input }) => getCityWeather(input.city)),
+  }),
+
   // Review and Rating System
   reviews: router({
     submitReview: protectedProcedure
