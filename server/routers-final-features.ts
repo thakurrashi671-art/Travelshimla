@@ -1,7 +1,7 @@
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import { getDb } from "./db";
-import { getCityWeather } from "./weather-city-search";
+import { getCityWeather, getCurrentWeatherByCoordinates } from "./weather-city-search";
 const ensureDb = getDb;
 import { 
   attractionReviews, 
@@ -17,6 +17,17 @@ export const finalFeaturesRouter = router({
     searchCity: publicProcedure
       .input(z.object({ city: z.string().trim().min(2).max(120) }))
       .query(async ({ input }) => getCityWeather(input.city)),
+    getByCoordinates: publicProcedure
+      .input(z.object({
+        latitude: z.number().min(-90).max(90),
+        longitude: z.number().min(-180).max(180),
+      }))
+      .query(async ({ input }) => ({
+        city: "Your current location",
+        latitude: input.latitude,
+        longitude: input.longitude,
+        ...(await getCurrentWeatherByCoordinates(input.latitude, input.longitude)),
+      })),
   }),
 
   // Review and Rating System

@@ -35,6 +35,9 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   const [selectedAttraction, setSelectedAttraction] = useState<string | null>(null);
   const [cityInput, setCityInput] = useState('');
   const [citySearchTerm, setCitySearchTerm] = useState<string | null>(null);
+  const [locationCoordinates, setLocationCoordinates] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [isRequestingLocation, setIsRequestingLocation] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
   const [temperatureUnit, setTemperatureUnit] = useState<TemperatureUnit>(() => {
     if (typeof window === 'undefined') return 'celsius';
     return window.localStorage.getItem(TEMPERATURE_UNIT_STORAGE_KEY) === 'fahrenheit'
@@ -62,12 +65,52 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     }
   );
 
+  const localWeatherQuery = trpc.features.weather.getByCoordinates.useQuery(
+    {
+      latitude: locationCoordinates?.latitude ?? 0,
+      longitude: locationCoordinates?.longitude ?? 0,
+    },
+    {
+      enabled: Boolean(locationCoordinates),
+      retry: false,
+      refetchOnWindowFocus: false,
+    }
+  );
+
   const handleCitySearch = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const city = cityInput.trim();
     if (city.length >= 2) {
       setCitySearchTerm(city);
     }
+  };
+
+  const handleUseMyLocation = () => {
+    if (!navigator.geolocation) {
+      setLocationError('Location services are not supported by this browser. Search for a city instead.');
+      return;
+    }
+
+    setLocationError(null);
+    setLocationCoordinates(null);
+    setIsRequestingLocation(true);
+
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setLocationCoordinates({ latitude: coords.latitude, longitude: coords.longitude });
+        setIsRequestingLocation(false);
+      },
+      (error) => {
+        const messages: Record<number, string> = {
+          1: 'Location permission was denied. You can search for a city instead.',
+          2: 'Your location could not be determined. Please try again or search for a city.',
+          3: 'Location request timed out. Please try again or search for a city.',
+        };
+        setLocationError(messages[error.code] || 'Unable to access your location. Search for a city instead.');
+        setIsRequestingLocation(false);
+      },
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 }
+    );
   };
 
   // Mock weather data - in production, this would call a real weather API
@@ -243,7 +286,74 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
           >
             {cityWeatherQuery.isFetching ? 'Searching…' : 'Search'}
           </button>
+          <button
+            type="button"
+            onClick={handleUseMyLocation}
+            disabled={isRequestingLocation || localWeatherQuery.isFetching}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-emerald-700 bg-white px-4 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <MapPin className="h-4 w-4" aria-hidden="true" />
+            {isRequestingLocation || localWeatherQuery.isFetching ? 'Locating…' : 'Use My Location'}
+          </button>
         </form>
+
+        {(isRequestingLocation || locationError || locationCoordinates) && (
+          <div aria-live="polite" className="mb-6">
+            {(isRequestingLocation || localWeatherQuery.isFetching) && (
+              <div className="animate-pulse rounded-lg border border-emerald-100 bg-emerald-50 p-4">
+                <div className="h-4 w-44 rounded bg-emerald-100" />
+                <div className="mt-3 h-8 w-28 rounded bg-emerald-100" />
+              </div>
+            )}
+            {locationError && !isRequestingLocation && (
+              <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                {locationError}
+              </div>
+            )}
+            {localWeatherQuery.error && !localWeatherQuery.isFetching && !locationError && (
+              <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                {localWeatherQuery.error.message || 'Unable to load weather for your location. Please try again.'}
+              </div>
+            )}
+            {localWeatherQuery.data && !localWeatherQuery.isFetching && (
+              <div className="rounded-lg border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl" aria-hidden="true">{localWeatherQuery.data.icon}</span>
+                    <div>
+                      <p className="flex items-center gap-1 text-sm font-semibold text-slate-900">
+                        <MapPin className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                        Your current location
+                      </p>
+                      <p className="mt-1 text-sm text-slate-600">{localWeatherQuery.data.condition}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="text-right">
+                      <p className="text-2xl font-bold text-slate-900">{formatTemperature(localWeatherQuery.data.temperature)}</p>
+                      <p className="text-xs text-slate-600">Feels like {formatTemperature(localWeatherQuery.data.feelsLike)}</p>
+                    </div>
+                    <div className="border-l border-emerald-200 pl-4 text-xs text-slate-600">
+                      <p>Humidity {localWeatherQuery.data.humidity}%</p>
+                      <p className="mt-1">Wind {localWeatherQuery.data.windSpeed} km/h</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLocationCoordinates(null);
+                        setLocationError(null);
+                      }}
+                      className="rounded-md p-2 text-slate-500 transition-colors hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                      aria-label="Clear local weather result"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {citySearchTerm && (
           <div aria-live="polite" className="mb-6">
