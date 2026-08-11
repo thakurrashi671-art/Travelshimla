@@ -98,16 +98,43 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
 
   if (loading) {
     return (
-      <div className="w-full bg-white rounded-lg shadow-lg p-6">
-        <div className="animate-pulse space-y-4">
-          <div className="h-4 bg-slate-200 rounded w-1/3"></div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map(i => (
-              <div key={i} className="h-32 bg-slate-200 rounded"></div>
-            ))}
-          </div>
+      <section
+        className="w-full rounded-lg bg-white p-6 shadow-lg"
+        aria-busy="true"
+        aria-live="polite"
+        aria-label="Loading current weather conditions"
+      >
+        <span className="sr-only">Loading weather conditions for attractions.</span>
+        <div className="mb-6 space-y-2">
+          <div className="h-6 w-72 max-w-full animate-pulse rounded-md bg-slate-200" />
+          <div className="h-4 w-48 animate-pulse rounded-md bg-slate-100" />
         </div>
-      </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }, (_, index) => (
+            <div
+              key={index}
+              className="rounded-lg border-2 border-slate-100 bg-slate-50 p-4"
+              style={{ animationDelay: `${index * 100}ms` }}
+            >
+              <div className="mb-4 flex items-start justify-between">
+                <div className="space-y-2">
+                  <div className="h-4 w-24 animate-pulse rounded bg-slate-200" />
+                  <div className="h-3 w-16 animate-pulse rounded bg-slate-100" />
+                </div>
+                <div className="h-9 w-9 animate-pulse rounded-full bg-slate-200" />
+              </div>
+              <div className="space-y-3">
+                <div className="h-8 w-28 animate-pulse rounded bg-slate-200" />
+                <div className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
+                  <div className="h-3 animate-pulse rounded bg-slate-100" />
+                  <div className="h-3 animate-pulse rounded bg-slate-100" />
+                </div>
+                <div className="h-3 w-20 animate-pulse rounded bg-slate-100" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     );
   }
 
