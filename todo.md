@@ -80,6 +80,7 @@
 - [x] Add Celsius/Fahrenheit weather unit toggle with local preference persistence
 - [x] Add location search for city weather lookup within the weather widget
 - [x] Add browser location weather lookup with permission handling
+- [x] Add condition-responsive backgrounds to weather widget cards
 - [x] Weather alerts feature for specific attractions
 - [x] Review and rating system for attractions
 - [x] Weather and seasonal information

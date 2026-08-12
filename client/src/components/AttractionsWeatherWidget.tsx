@@ -170,15 +170,15 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     switch (condition.toLowerCase()) {
       case 'sunny':
       case 'clear':
-        return 'bg-yellow-50 border-yellow-200';
+        return 'bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-100 border-amber-200';
       case 'cloudy':
       case 'partly cloudy':
-        return 'bg-slate-50 border-slate-200';
+        return 'bg-gradient-to-br from-slate-50 via-slate-100 to-sky-100 border-slate-200';
       case 'light rain':
       case 'rainy':
-        return 'bg-blue-50 border-blue-200';
+        return 'bg-gradient-to-br from-blue-50 via-sky-100 to-cyan-100 border-sky-200';
       default:
-        return 'bg-slate-50 border-slate-200';
+        return 'bg-gradient-to-br from-slate-50 via-slate-100 to-sky-50 border-slate-200';
     }
   };
 
@@ -415,10 +415,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               type="button"
               onClick={() => setSelectedAttraction(weather.attractionId)}
               aria-pressed={selectedAttraction === weather.attractionId}
-              className={`group w-full cursor-pointer rounded-lg border-2 p-4 text-left transform-gpu transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none ${
+              className={`group w-full cursor-pointer rounded-lg border-2 p-4 text-left transform-gpu transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none ${getWeatherColor(weather.condition)} ${
                 selectedAttraction === weather.attractionId
-                  ? 'border-emerald-600 bg-emerald-50 shadow-md'
-                  : `border-slate-200 ${getWeatherColor(weather.condition)} hover:border-emerald-300`
+                  ? 'border-emerald-600 shadow-md'
+                  : 'hover:border-emerald-300'
               }`}
             >
               <div className="flex items-start justify-between mb-3">
