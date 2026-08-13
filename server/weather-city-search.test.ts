@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getCurrentWeatherByCoordinates, weatherCodeDetails } from "./weather-city-search";
+import { getCurrentWeatherByCoordinates, getFiveDayForecastByCoordinates, weatherCodeDetails } from "./weather-city-search";
 
 describe("city weather search helpers", () => {
   afterEach(() => {
@@ -45,5 +45,27 @@ describe("city weather search helpers", () => {
     await expect(getCurrentWeatherByCoordinates(31.1048, 77.1734)).rejects.toThrow(
       "Weather service is temporarily unavailable"
     );
+  });
+
+  it("normalizes a five-day forecast from Open-Meteo", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        daily: {
+          time: ["2026-08-13", "2026-08-14", "2026-08-15", "2026-08-16", "2026-08-17"],
+          weather_code: [0, 2, 3, 63, 71],
+          temperature_2m_max: [24.4, 23.5, 21.2, 19.8, 17.6],
+          temperature_2m_min: [13.2, 12.5, 11.7, 10.3, 8.9],
+        },
+      }),
+    }));
+
+    await expect(getFiveDayForecastByCoordinates(31.1048, 77.1734)).resolves.toEqual([
+      { date: "2026-08-13", high: 24, low: 13, condition: "Clear", icon: "🌤️" },
+      { date: "2026-08-14", high: 24, low: 13, condition: "Partly Cloudy", icon: "⛅" },
+      { date: "2026-08-15", high: 21, low: 12, condition: "Cloudy", icon: "☁️" },
+      { date: "2026-08-16", high: 20, low: 10, condition: "Rain", icon: "🌧️" },
+      { date: "2026-08-17", high: 18, low: 9, condition: "Snow", icon: "🌨️" },
+    ]);
   });
 });

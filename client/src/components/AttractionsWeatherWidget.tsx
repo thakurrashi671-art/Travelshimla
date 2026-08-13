@@ -77,6 +77,19 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     }
   );
 
+  const selectedCoordinates = attractions.find((attraction) => attraction.id === selectedAttraction)?.coordinates;
+  const fiveDayForecastQuery = trpc.features.weather.getFiveDayForecast.useQuery(
+    {
+      latitude: selectedCoordinates?.lat ?? 0,
+      longitude: selectedCoordinates?.lng ?? 0,
+    },
+    {
+      enabled: Boolean(selectedCoordinates),
+      retry: false,
+      refetchOnWindowFocus: false,
+    }
+  );
+
   const handleCitySearch = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const city = cityInput.trim();
@@ -549,6 +562,38 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               </p>
             </div>
           </div>
+        </Card>
+      )}
+
+      {selectedWeather && (
+        <Card className="border-slate-200 bg-white p-6">
+          <div className="mb-5 flex items-baseline justify-between gap-4">
+            <div>
+              <h3 className="text-xl font-bold text-slate-900">Five-day outlook</h3>
+              <p className="mt-1 text-sm text-slate-600">Upcoming weather trend for {selectedWeather.attractionName}</p>
+            </div>
+          </div>
+          {fiveDayForecastQuery.isFetching && (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5" aria-label="Loading five-day forecast" aria-busy="true">
+              {Array.from({ length: 5 }, (_, index) => <div key={index} className="h-32 animate-pulse rounded-lg bg-slate-100" />)}
+            </div>
+          )}
+          {fiveDayForecastQuery.error && !fiveDayForecastQuery.isFetching && (
+            <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">The five-day forecast is temporarily unavailable.</p>
+          )}
+          {fiveDayForecastQuery.data && !fiveDayForecastQuery.isFetching && (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {fiveDayForecastQuery.data.map((day) => (
+                <div key={day.date} className={`rounded-lg border p-3 text-center ${getWeatherColor(day.condition)}`}>
+                  <p className="text-xs font-semibold text-slate-700">{new Date(`${day.date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short' })}</p>
+                  <div className="my-3 flex justify-center">{getWeatherIcon(day.condition, true)}</div>
+                  <p className="text-xs text-slate-600">{day.condition}</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">{formatTemperature(day.high)}</p>
+                  <p className="text-xs text-slate-600">Low {formatTemperature(day.low)}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </Card>
       )}
 

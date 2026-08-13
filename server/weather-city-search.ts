@@ -22,6 +22,20 @@ type OpenMeteoResponse = {
     wind_speed_10m?: number;
     time?: string;
   };
+  daily?: {
+    time?: string[];
+    weather_code?: number[];
+    temperature_2m_max?: number[];
+    temperature_2m_min?: number[];
+  };
+};
+
+export type ForecastDay = {
+  date: string;
+  high: number;
+  low: number;
+  condition: string;
+  icon: string;
 };
 
 export function weatherCodeDetails(code: number) {
@@ -72,6 +86,35 @@ export async function getCurrentWeatherByCoordinates(latitude: number, longitude
     ...weatherCodeDetails(current.weather_code),
     lastUpdated: current.time || new Date().toISOString(),
   };
+}
+
+export async function getFiveDayForecastByCoordinates(latitude: number, longitude: number): Promise<ForecastDay[]> {
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.searchParams.set("latitude", latitude.toString());
+  url.searchParams.set("longitude", longitude.toString());
+  url.searchParams.set("daily", "weather_code,temperature_2m_max,temperature_2m_min");
+  url.searchParams.set("forecast_days", "5");
+  url.searchParams.set("timezone", "auto");
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Forecast service is temporarily unavailable");
+
+  const daily = ((await response.json()) as OpenMeteoResponse).daily;
+  const dates = daily?.time ?? [];
+  const codes = daily?.weather_code ?? [];
+  const highs = daily?.temperature_2m_max ?? [];
+  const lows = daily?.temperature_2m_min ?? [];
+
+  if (dates.length < 5 || codes.length < 5 || highs.length < 5 || lows.length < 5) {
+    throw new Error("Five-day forecast data was unavailable for this location");
+  }
+
+  return dates.slice(0, 5).map((date, index) => ({
+    date,
+    high: Math.round(highs[index]),
+    low: Math.round(lows[index]),
+    ...weatherCodeDetails(codes[index]),
+  }));
 }
 
 export async function getCityWeather(cityQuery: string): Promise<CityWeather> {
