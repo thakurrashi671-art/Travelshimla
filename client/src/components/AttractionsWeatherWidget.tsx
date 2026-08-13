@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Cloud, CloudRain, Sun, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
+import { Cloud, CloudRain, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { trpc } from '@/lib/trpc';
 
@@ -56,6 +56,13 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     return `${value}°${temperatureUnit === 'fahrenheit' ? 'F' : 'C'}`;
   };
 
+  const formatDaylightTime = (value: string) => {
+    const [hours, minutes] = value.slice(11, 16).split(':').map(Number);
+    return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(
+      new Date(2000, 0, 1, hours, minutes)
+    );
+  };
+
   const cityWeatherQuery = trpc.features.weather.searchCity.useQuery(
     { city: citySearchTerm ?? '' },
     {
@@ -79,6 +86,17 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
 
   const selectedCoordinates = attractions.find((attraction) => attraction.id === selectedAttraction)?.coordinates;
   const fiveDayForecastQuery = trpc.features.weather.getFiveDayForecast.useQuery(
+    {
+      latitude: selectedCoordinates?.lat ?? 0,
+      longitude: selectedCoordinates?.lng ?? 0,
+    },
+    {
+      enabled: Boolean(selectedCoordinates),
+      retry: false,
+      refetchOnWindowFocus: false,
+    }
+  );
+  const daylightQuery = trpc.features.weather.getDaylightTimes.useQuery(
     {
       latitude: selectedCoordinates?.lat ?? 0,
       longitude: selectedCoordinates?.lng ?? 0,
@@ -530,6 +548,22 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                 </div>
                 <p className="text-3xl font-bold text-slate-900">{selectedWeather.humidity}%</p>
                 <p className="text-xs text-slate-600 mt-1">Moisture level</p>
+              </div>
+
+              {/* Daylight */}
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-slate-600">Daylight</span>
+                  <Sunrise className="w-5 h-5 text-amber-500" aria-hidden="true" />
+                </div>
+                {daylightQuery.isFetching && <div className="h-8 w-28 animate-pulse rounded bg-slate-100" aria-label="Loading daylight times" />}
+                {daylightQuery.data && !daylightQuery.isFetching && (
+                  <div className="space-y-1 text-sm">
+                    <p className="flex items-center justify-between gap-2 font-semibold text-slate-900"><span className="inline-flex items-center gap-1"><Sunrise className="h-4 w-4 text-amber-500" aria-hidden="true" /> Sunrise</span>{formatDaylightTime(daylightQuery.data.sunrise)}</p>
+                    <p className="flex items-center justify-between gap-2 font-semibold text-slate-900"><span className="inline-flex items-center gap-1"><Sunset className="h-4 w-4 text-orange-500" aria-hidden="true" /> Sunset</span>{formatDaylightTime(daylightQuery.data.sunset)}</p>
+                  </div>
+                )}
+                {daylightQuery.error && !daylightQuery.isFetching && <p className="text-xs text-slate-600">Daylight times unavailable</p>}
               </div>
 
               {/* Wind Speed */}

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getCurrentWeatherByCoordinates, getFiveDayForecastByCoordinates, weatherCodeDetails } from "./weather-city-search";
+import { getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, weatherCodeDetails } from "./weather-city-search";
 
 describe("city weather search helpers", () => {
   afterEach(() => {
@@ -67,5 +67,17 @@ describe("city weather search helpers", () => {
       { date: "2026-08-16", high: 20, low: 10, condition: "Rain", icon: "🌧️" },
       { date: "2026-08-17", high: 18, low: 9, condition: "Snow", icon: "🌨️" },
     ]);
+  });
+
+  it("returns local sunrise and sunset timestamps for a coordinate", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ daily: { sunrise: ["2026-08-13T05:44"], sunset: ["2026-08-13T18:56"] } }),
+    }));
+
+    await expect(getDaylightTimesByCoordinates(31.1048, 77.1734)).resolves.toEqual({
+      sunrise: "2026-08-13T05:44",
+      sunset: "2026-08-13T18:56",
+    });
   });
 });

@@ -27,6 +27,8 @@ type OpenMeteoResponse = {
     weather_code?: number[];
     temperature_2m_max?: number[];
     temperature_2m_min?: number[];
+    sunrise?: string[];
+    sunset?: string[];
   };
 };
 
@@ -115,6 +117,25 @@ export async function getFiveDayForecastByCoordinates(latitude: number, longitud
     low: Math.round(lows[index]),
     ...weatherCodeDetails(codes[index]),
   }));
+}
+
+export async function getDaylightTimesByCoordinates(latitude: number, longitude: number) {
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.searchParams.set("latitude", latitude.toString());
+  url.searchParams.set("longitude", longitude.toString());
+  url.searchParams.set("daily", "sunrise,sunset");
+  url.searchParams.set("forecast_days", "1");
+  url.searchParams.set("timezone", "auto");
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Daylight service is temporarily unavailable");
+
+  const daily = ((await response.json()) as OpenMeteoResponse).daily;
+  const sunrise = daily?.sunrise?.[0];
+  const sunset = daily?.sunset?.[0];
+  if (!sunrise || !sunset) throw new Error("Sunrise and sunset data was unavailable for this location");
+
+  return { sunrise, sunset };
 }
 
 export async function getCityWeather(cityQuery: string): Promise<CityWeather> {
