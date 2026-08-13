@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Cloud, CloudRain, Sun, Wind, Droplets, Eye, Gauge, MapPin, Search, X } from 'lucide-react';
+import { Cloud, CloudRain, Sun, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { trpc } from '@/lib/trpc';
 
@@ -491,7 +491,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               <p className="text-slate-600">Detailed weather information</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
               {/* Temperature */}
               <div className="bg-white rounded-lg p-4 border border-emerald-200">
                 <div className="flex items-center justify-between mb-2">
@@ -499,7 +499,17 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   {getWeatherIcon(selectedWeather.condition, true)}
                 </div>
                 <p className="text-3xl font-bold text-slate-900">{formatTemperature(selectedWeather.temperature)}</p>
-                <p className="text-xs text-slate-600 mt-1">Feels like {formatTemperature(selectedWeather.feelsLike)}</p>
+                <p className="text-xs text-slate-600 mt-1">Measured temperature</p>
+              </div>
+
+              {/* Feels Like */}
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-slate-600">Feels like</span>
+                  <Thermometer className="w-5 h-5 text-rose-500" aria-hidden="true" />
+                </div>
+                <p className="text-3xl font-bold text-slate-900">{formatTemperature(selectedWeather.feelsLike)}</p>
+                <p className="text-xs text-slate-600 mt-1">Perceived outdoor temperature</p>
               </div>
 
               {/* Condition */}

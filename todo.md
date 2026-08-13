@@ -83,6 +83,7 @@
 - [x] Add condition-responsive backgrounds to weather widget cards
 - [x] Add condition-matched weather icons beside temperature displays
 - [x] Add five-day weather forecast beneath current weather details
+- [x] Add feels-like temperature and humidity to current weather details
 - [x] Weather alerts feature for specific attractions
 - [x] Review and rating system for attractions
 - [x] Weather and seasonal information
