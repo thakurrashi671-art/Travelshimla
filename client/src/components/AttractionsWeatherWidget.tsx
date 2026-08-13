@@ -150,19 +150,20 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     }, 500);
   }, [attractions]);
 
-  const getWeatherIcon = (condition: string) => {
+  const getWeatherIcon = (condition: string, compact = false) => {
+    const size = compact ? 'h-5 w-5' : 'h-8 w-8';
     switch (condition.toLowerCase()) {
       case 'sunny':
       case 'clear':
-        return <Sun className="w-8 h-8 text-yellow-500" />;
+        return <Sun className={`${size} text-yellow-500`} aria-hidden="true" />;
       case 'cloudy':
       case 'partly cloudy':
-        return <Cloud className="w-8 h-8 text-slate-400" />;
+        return <Cloud className={`${size} text-slate-500`} aria-hidden="true" />;
       case 'light rain':
       case 'rainy':
-        return <CloudRain className="w-8 h-8 text-blue-500" />;
+        return <CloudRain className={`${size} text-blue-600`} aria-hidden="true" />;
       default:
-        return <Sun className="w-8 h-8 text-yellow-500" />;
+        return <Sun className={`${size} text-yellow-500`} aria-hidden="true" />;
     }
   };
 
@@ -330,7 +331,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <p className="text-2xl font-bold text-slate-900">{formatTemperature(localWeatherQuery.data.temperature)}</p>
+                      <div className="flex items-center justify-end gap-2">
+                        {getWeatherIcon(localWeatherQuery.data.condition, true)}
+                        <p className="text-2xl font-bold text-slate-900">{formatTemperature(localWeatherQuery.data.temperature)}</p>
+                      </div>
                       <p className="text-xs text-slate-600">Feels like {formatTemperature(localWeatherQuery.data.feelsLike)}</p>
                     </div>
                     <div className="border-l border-emerald-200 pl-4 text-xs text-slate-600">
@@ -383,7 +387,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <p className="text-2xl font-bold text-slate-900">{formatTemperature(cityWeatherQuery.data.temperature)}</p>
+                      <div className="flex items-center justify-end gap-2">
+                        {getWeatherIcon(cityWeatherQuery.data.condition, true)}
+                        <p className="text-2xl font-bold text-slate-900">{formatTemperature(cityWeatherQuery.data.temperature)}</p>
+                      </div>
                       <p className="text-xs text-slate-600">Feels like {formatTemperature(cityWeatherQuery.data.feelsLike)}</p>
                     </div>
                     <div className="border-l border-emerald-200 pl-4 text-xs text-slate-600">
@@ -432,7 +439,8 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-baseline gap-1">
+                <div className="flex items-center gap-1">
+                  {getWeatherIcon(weather.condition, true)}
                   <span className="text-2xl font-bold text-slate-900">
                     {formatTemperature(weather.temperature)}
                   </span>
@@ -475,7 +483,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               <div className="bg-white rounded-lg p-4 border border-emerald-200">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-semibold text-slate-600">Temperature</span>
-                  <Sun className="w-5 h-5 text-yellow-500" />
+                  {getWeatherIcon(selectedWeather.condition, true)}
                 </div>
                 <p className="text-3xl font-bold text-slate-900">{formatTemperature(selectedWeather.temperature)}</p>
                 <p className="text-xs text-slate-600 mt-1">Feels like {formatTemperature(selectedWeather.feelsLike)}</p>
