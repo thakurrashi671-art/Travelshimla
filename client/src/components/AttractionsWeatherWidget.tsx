@@ -63,6 +63,22 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     );
   };
 
+  const getDaylightProgress = (sunrise: string, sunset: string) => {
+    const toMinutes = (value: string) => {
+      const [hours, minutes] = value.slice(11, 16).split(':').map(Number);
+      return hours * 60 + minutes;
+    };
+    const sunriseMinutes = toMinutes(sunrise);
+    const sunsetMinutes = toMinutes(sunset);
+    const now = new Date();
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    const isDaylight = currentMinutes >= sunriseMinutes && currentMinutes <= sunsetMinutes;
+    const progress = isDaylight
+      ? Math.round(((currentMinutes - sunriseMinutes) / (sunsetMinutes - sunriseMinutes)) * 100)
+      : 0;
+    return { isDaylight, progress: Math.max(0, Math.min(100, progress)) };
+  };
+
   const cityWeatherQuery = trpc.features.weather.searchCity.useQuery(
     { city: citySearchTerm ?? '' },
     {
@@ -557,12 +573,28 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   <Sunrise className="w-5 h-5 text-amber-500" aria-hidden="true" />
                 </div>
                 {daylightQuery.isFetching && <div className="h-8 w-28 animate-pulse rounded bg-slate-100" aria-label="Loading daylight times" />}
-                {daylightQuery.data && !daylightQuery.isFetching && (
-                  <div className="space-y-1 text-sm">
-                    <p className="flex items-center justify-between gap-2 font-semibold text-slate-900"><span className="inline-flex items-center gap-1"><Sunrise className="h-4 w-4 text-amber-500" aria-hidden="true" /> Sunrise</span>{formatDaylightTime(daylightQuery.data.sunrise)}</p>
-                    <p className="flex items-center justify-between gap-2 font-semibold text-slate-900"><span className="inline-flex items-center gap-1"><Sunset className="h-4 w-4 text-orange-500" aria-hidden="true" /> Sunset</span>{formatDaylightTime(daylightQuery.data.sunset)}</p>
-                  </div>
-                )}
+                {daylightQuery.data && !daylightQuery.isFetching && (() => {
+                  const daylight = getDaylightProgress(daylightQuery.data.sunrise, daylightQuery.data.sunset);
+                  return (
+                    <div className="flex items-center gap-3">
+                      <div
+                        role="img"
+                        aria-label={daylight.isDaylight ? `${daylight.progress}% of daylight has elapsed` : "It is currently outside daylight hours"}
+                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full"
+                        style={{ background: `conic-gradient(${daylight.isDaylight ? '#f59e0b' : '#94a3b8'} ${daylight.progress * 3.6}deg, #e2e8f0 0deg)` }}
+                      >
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
+                          <Sun className={`h-5 w-5 ${daylight.isDaylight ? 'text-amber-500' : 'text-slate-500'}`} aria-hidden="true" />
+                        </div>
+                      </div>
+                      <div className="min-w-0 space-y-1 text-sm">
+                        <p className="flex items-center justify-between gap-2 font-semibold text-slate-900"><span className="inline-flex items-center gap-1"><Sunrise className="h-4 w-4 text-amber-500" aria-hidden="true" /> Sunrise</span>{formatDaylightTime(daylightQuery.data.sunrise)}</p>
+                        <p className="flex items-center justify-between gap-2 font-semibold text-slate-900"><span className="inline-flex items-center gap-1"><Sunset className="h-4 w-4 text-orange-500" aria-hidden="true" /> Sunset</span>{formatDaylightTime(daylightQuery.data.sunset)}</p>
+                        <p className="text-xs text-slate-600">{daylight.isDaylight ? `${daylight.progress}% of daylight elapsed` : 'Night-time'}</p>
+                      </div>
+                    </div>
+                  );
+                })()}
                 {daylightQuery.error && !daylightQuery.isFetching && <p className="text-xs text-slate-600">Daylight times unavailable</p>}
               </div>
 

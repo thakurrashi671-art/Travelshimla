@@ -85,6 +85,7 @@
 - [x] Add five-day weather forecast beneath current weather details
 - [x] Add feels-like temperature and humidity to current weather details
 - [x] Add real sunrise and sunset times to current weather details
+- [x] Add current-time progress arc between sunrise and sunset
 - [x] Weather alerts feature for specific attractions
 - [x] Review and rating system for attractions
 - [x] Weather and seasonal information
