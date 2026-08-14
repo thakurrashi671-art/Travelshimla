@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from "vitest";
-import { createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, verifyPassword } from "./db";
+import { createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByNormalizedPhone, getAuthCredentialByPhone, verifyPassword } from "./db";
 
 describe("Email Authentication with Phone Number", () => {
   // Generate unique test data for each test run to avoid conflicts
@@ -7,6 +7,7 @@ describe("Email Authentication with Phone Number", () => {
   const randomSuffix = Math.floor(Math.random() * 100000);
   const testEmail = `test-${timestamp}-${randomSuffix}@example.com`;
   const testPhone = `98765${String(timestamp).slice(-4)}${String(randomSuffix).slice(-2)}`;
+  const formattedLookupPhone = `98${String(timestamp).slice(-8)}`;
   const testPassword = "TestPassword123";
 
   beforeAll(async () => {
@@ -39,6 +40,18 @@ describe("Email Authentication with Phone Number", () => {
 
     expect(credential).toBeDefined();
     expect(credential?.phone).toBe(testPhone);
+  });
+
+  it("should find a locally stored mobile credential from a formatted +91 OTP input", async () => {
+    await createAuthCredential({
+      userId: 1,
+      email: `otp-${timestamp}-${randomSuffix}@example.com`,
+      phone: formattedLookupPhone,
+      passwordHash: "",
+    });
+
+    const credential = await getAuthCredentialByNormalizedPhone(`+91 ${formattedLookupPhone.slice(0, 5)} ${formattedLookupPhone.slice(5)}`);
+    expect(credential?.phone).toBe(formattedLookupPhone);
   });
 
   it("should verify password correctly", async () => {

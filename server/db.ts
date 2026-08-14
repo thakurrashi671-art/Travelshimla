@@ -3,6 +3,7 @@ import { createHash } from "crypto";
 import { and, eq, desc } from "drizzle-orm";
 import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference, favoriteItineraries, InsertFavoriteItinerary, FavoriteItinerary, favoriteHotels, InsertFavoriteHotel, FavoriteHotel, chatMessages, InsertChatMessage, ChatMessage, bookingTimeSlots, InsertBookingTimeSlot, BookingTimeSlot, bookingConfirmations, InsertBookingConfirmation, BookingConfirmation } from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { otpPhoneLookupVariants } from "./phone-otp";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -117,6 +118,17 @@ export async function getUserByOpenId(openId: string) {
 
   const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
 
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getUserById(id: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get user: database not available");
+    return undefined;
+  }
+
+  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
   return result.length > 0 ? result[0] : undefined;
 }
 
@@ -341,6 +353,14 @@ export async function getAuthCredentialByPhone(phone: string) {
     console.error("[Database] Failed to get auth credential:", error);
     return undefined;
   }
+}
+
+export async function getAuthCredentialByNormalizedPhone(phone: string) {
+  for (const candidate of otpPhoneLookupVariants(phone)) {
+    const credential = await getAuthCredentialByPhone(candidate);
+    if (credential) return credential;
+  }
+  return undefined;
 }
 
 // ============ E-Commerce Functions ============
