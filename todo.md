@@ -79,8 +79,10 @@
 - [ ] Refine remaining detail-page responsive layouts and shared action areas
 - [ ] Add rendered component-level responsive coverage for critical layouts
 - [ ] Verify mobile wrapping and overflow across headers, weather result panels, cart and checkout summaries
+- [ ] Verify the authenticated homepage hero panel no longer has a blank state
 - [x] Add rendered responsive coverage for the homepage sign-in panel
-- [ ] Verify homepage hero and sign-in card balance at mobile and desktop widths
+- [ ] Validate homepage hero and sign-in panel at mobile viewport widths
+- [ ] Add signed-in and signed-out hero layout coverage across responsive breakpoints
 - [ ] Refine the homepage sign-in card layout so it does not overpower mobile or desktop hero content
 - [x] Set supplied Travel Adventure logo as browser favicon
 - [x] Add standard favicon and manifest assets for browser URL display

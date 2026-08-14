@@ -456,7 +456,7 @@ export default function Home() {
             </div>
 
             {/* Right: Auth Form */}
-            <HeroAuthPanel>
+            <HeroAuthPanel surface={!isAuthenticated}>
               {isAuthenticated ? (
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-5 text-center backdrop-blur-sm sm:p-8">
                   <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">

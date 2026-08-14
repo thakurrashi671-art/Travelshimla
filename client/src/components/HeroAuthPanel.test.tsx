@@ -16,4 +16,10 @@ describe("HeroAuthPanel", () => {
     expect(panel?.firstElementChild?.className).toContain("p-4");
     expect(panel?.firstElementChild?.className).toContain("lg:p-8");
   });
+
+  it("does not add a white surface around the signed-in hero state", () => {
+    render(<HeroAuthPanel surface={false}><p>Welcome back</p></HeroAuthPanel>);
+
+    expect(document.getElementById("auth-section")?.firstElementChild?.className).toBe("w-full");
+  });
 });
