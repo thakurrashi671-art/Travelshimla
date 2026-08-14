@@ -76,6 +76,7 @@
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
 - [x] Set supplied Travel Adventure logo as browser favicon
+- [x] Add standard favicon and manifest assets for browser URL display
 - [x] Add accessible animated loading skeleton for weather widget data fetching
 - [x] Add subtle hover animation and focus feedback to weather widget cards
 - [x] Add Celsius/Fahrenheit weather unit toggle with local preference persistence
