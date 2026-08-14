@@ -35,7 +35,7 @@ export default function OrdersPage() {
     <div className="min-h-screen bg-white pt-20 pb-12">
       <div className="container">
         <h1
-          className="text-4xl font-bold text-foreground mb-12"
+          className="mb-8 text-3xl font-bold text-foreground sm:mb-12 sm:text-4xl"
           style={{ fontFamily: "Georgia, serif" }}
         >
           My Orders
@@ -58,10 +58,10 @@ export default function OrdersPage() {
             {orders.map((order) => (
               <Card
                 key={order.id}
-                className="p-6 border-border hover:shadow-md transition-shadow cursor-pointer"
+                className="cursor-pointer border-border p-4 transition-shadow hover:shadow-md sm:p-6"
                 onClick={() => setLocation(`/order/${order.id}`)}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-4 mb-3">
                       <div>
@@ -78,7 +78,7 @@ export default function OrdersPage() {
                       </div>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-4 text-sm">
+                    <div className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
                       <div>
                         <p className="text-muted-foreground">Total Amount</p>
                         <p className="font-bold text-foreground">
@@ -100,7 +100,10 @@ export default function OrdersPage() {
                     </div>
                   </div>
 
-                  <ChevronRight className="w-6 h-6 text-muted-foreground" />
+                  <div className="flex items-center gap-2 self-end text-sm font-medium text-primary sm:self-auto">
+                    <span>View order</span>
+                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                  </div>
                 </div>
               </Card>
             ))}

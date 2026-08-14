@@ -81,19 +81,19 @@ export default function OrderDetailPage() {
         </div>
 
         <h1
-          className="text-4xl font-bold text-foreground mb-12"
+          className="mb-8 text-3xl font-bold text-foreground sm:mb-12 sm:text-4xl"
           style={{ fontFamily: "Georgia, serif" }}
         >
           Order #{order.id}
         </h1>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid gap-6 md:grid-cols-3 md:gap-8">
           {/* Order Items */}
           <div className="md:col-span-2 space-y-6">
             {/* Order Status */}
-            <Card className="p-6 border-border bg-blue-50">
+            <Card className="border-border bg-blue-50 p-4 sm:p-6">
               <h2 className="text-lg font-bold text-blue-900 mb-4">Order Status</h2>
-              <div className="flex items-center justify-between">
+              <div className="grid gap-4 sm:grid-cols-2 sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm text-blue-800">Current Status</p>
                   <p className="font-bold text-blue-900 capitalize">
@@ -114,13 +114,13 @@ export default function OrderDetailPage() {
             </Card>
 
             {/* Order Items */}
-            <Card className="p-6 border-border">
+            <Card className="border-border p-4 sm:p-6">
               <h2 className="text-lg font-bold text-foreground mb-4">Items</h2>
               <div className="space-y-4">
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex justify-between items-center pb-4 border-b border-border last:border-b-0"
+                    className="flex items-start justify-between gap-4 border-b border-border pb-4 last:border-b-0 sm:items-center"
                   >
                     <div>
                       <p className="font-semibold text-foreground">
@@ -145,7 +145,7 @@ export default function OrderDetailPage() {
 
             {/* Shipping Address */}
             {order.shippingAddress && (
-              <Card className="p-6 border-border">
+            <Card className="border-border p-4 sm:p-6">
                 <h2 className="text-lg font-bold text-foreground mb-4">
                   Shipping Address
                 </h2>
@@ -158,7 +158,7 @@ export default function OrderDetailPage() {
 
           {/* Order Summary */}
           <div className="md:col-span-1">
-            <Card className="p-6 border-border sticky top-24">
+            <Card className="border-border p-4 sm:p-6 md:sticky md:top-24">
               <h2 className="text-lg font-bold text-foreground mb-6">
                 Order Summary
               </h2>

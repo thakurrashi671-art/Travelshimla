@@ -76,6 +76,8 @@
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
 - [ ] Audit remaining attraction, product, order, review, and dashboard layouts for responsive refinements
+- [ ] Refine the orders list card layout and action affordance for mobile widths
+- [ ] Refine order-detail status, item, and summary cards for mobile widths
 - [ ] Refine remaining detail-page responsive layouts and shared action areas
 - [ ] Add rendered component-level responsive coverage for critical layouts
 - [ ] Verify mobile wrapping and overflow across headers, weather result panels, cart and checkout summaries
