@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -107,6 +107,7 @@ export function ShoppingCart() {
                     <Button
                       variant="outline"
                       size="sm"
+                      className="min-h-10 min-w-10"
                       onClick={() =>
                         handleUpdateQuantity(item.id, item.quantity - 1)
                       }
@@ -120,6 +121,7 @@ export function ShoppingCart() {
                     <Button
                       variant="outline"
                       size="sm"
+                      className="min-h-10 min-w-10"
                       onClick={() =>
                         handleUpdateQuantity(item.id, item.quantity + 1)
                       }
@@ -141,7 +143,7 @@ export function ShoppingCart() {
                       size="sm"
                       onClick={() => handleRemoveItem(item.id)}
                       disabled={removeItemMutation.isPending}
-                      className="text-destructive hover:bg-destructive/10"
+                      className="min-h-10 min-w-10 text-destructive hover:bg-destructive/10"
                     >
                       <Trash2 className="w-4 h-4" />
                     </Button>
