@@ -75,6 +75,13 @@
 - [x] Interactive image gallery for Kinnaur attractions
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
+- [ ] Audit remaining attraction, product, order, review, and dashboard layouts for responsive refinements
+- [ ] Refine remaining detail-page responsive layouts and shared action areas
+- [ ] Add rendered component-level responsive coverage for critical layouts
+- [ ] Verify mobile wrapping and overflow across headers, weather result panels, cart and checkout summaries
+- [ ] Add rendered responsive coverage for the homepage sign-in panel
+- [ ] Verify homepage hero and sign-in card balance at mobile and desktop widths
+- [ ] Refine the homepage sign-in card layout so it does not overpower mobile or desktop hero content
 - [x] Set supplied Travel Adventure logo as browser favicon
 - [x] Add standard favicon and manifest assets for browser URL display
 - [x] Add header Install App control for supported browsers

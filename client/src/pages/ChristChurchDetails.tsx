@@ -181,7 +181,7 @@ export default function ChristChurchDetails() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-24 pb-12 relative overflow-hidden">
+      <section className="relative overflow-hidden pb-8 pt-20 sm:pb-12 sm:pt-24">
         <div className="absolute inset-0 z-0 animate-fade-in">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-attractions-banner-dMwj6irVuGAoEYXgyi82Fx.webp"
@@ -193,13 +193,13 @@ export default function ChristChurchDetails() {
 
         <div className="container relative z-10">
           <div className="max-w-2xl animate-fade-in-up">
-            <h1 className="text-5xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            <h1 className="mb-3 text-4xl font-bold text-white sm:mb-4 sm:text-5xl" style={{ fontFamily: "Georgia, serif" }}>
               Christ Church
             </h1>
-            <p className="text-xl text-white/90 mb-6">
+            <p className="mb-5 text-base text-white/90 sm:mb-6 sm:text-xl">
               A stunning neo-Gothic architectural masterpiece and one of Shimla's most iconic landmarks, built in 1857
             </p>
-            <div className="flex gap-4 flex-wrap">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4">
               <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-lg">
                 <MapPin className="w-5 h-5 text-white" />
                 <span className="text-white">City Center</span>
@@ -221,7 +221,7 @@ export default function ChristChurchDetails() {
       {/* Quick Info */}
       <section className="py-8 bg-secondary/10 border-b border-border animate-fade-in">
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 [&>*]:animate-fade-in-up">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 sm:gap-6 [&>*]:animate-fade-in-up">
             <div className="text-center">
               <div className="text-2xl font-bold text-primary mb-1">1857</div>
               <p className="text-sm text-muted-foreground">Year Built</p>
@@ -239,9 +239,9 @@ export default function ChristChurchDetails() {
       </section>
 
       {/* About Section */}
-      <section className="py-16 animate-fade-in">
+      <section className="animate-fade-in py-10 sm:py-16">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-8 animate-fade-in-left" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="mb-6 text-3xl font-bold text-foreground sm:mb-8 sm:text-4xl animate-fade-in-left" style={{ fontFamily: "Georgia, serif" }}>
             About Christ Church
           </h2>
           <div className="max-w-3xl">
@@ -259,17 +259,17 @@ export default function ChristChurchDetails() {
       </section>
 
       {/* Image Gallery */}
-      <section className="py-16 bg-white">
+      <section className="bg-white py-10 sm:py-16">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>Seasonal Views</h2>
-          <div className="grid lg:grid-cols-3 gap-8">
+          <h2 className="mb-8 text-3xl font-bold text-foreground sm:mb-12 sm:text-4xl" style={{ fontFamily: "Georgia, serif" }}>Seasonal Views</h2>
+          <div className="grid gap-5 lg:grid-cols-3 sm:gap-8">
             {/* Main Image Display */}
             <div className="lg:col-span-2">
               <div className="relative overflow-hidden rounded-lg shadow-lg">
                 <img
                   src={galleryImages[selectedImageIndex].src}
                   alt={galleryImages[selectedImageIndex].alt}
-                  className="w-full h-96 object-cover"
+                  className="h-64 w-full object-cover sm:h-80 lg:h-96"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
                   <div className="p-6 text-white">
@@ -279,7 +279,7 @@ export default function ChristChurchDetails() {
                 </div>
               </div>
               {/* Navigation Buttons */}
-              <div className="flex justify-between items-center mt-6">
+              <div className="mt-5 flex items-center justify-between gap-2 sm:mt-6 sm:gap-4">
                 <button
                   onClick={handlePrevious}
                   className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"

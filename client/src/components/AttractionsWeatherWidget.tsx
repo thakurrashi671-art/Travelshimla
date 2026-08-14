@@ -308,9 +308,9 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   return (
       <div className="w-full space-y-6">
       {/* Weather Overview Grid */}
-      <div className="bg-white rounded-lg shadow-lg p-6">
+      <div className="rounded-lg bg-white p-4 shadow-lg sm:p-6">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="text-xl font-semibold text-slate-700">Real-time weather conditions at popular destinations</h3>
+          <h3 className="text-lg font-semibold text-slate-700 sm:text-xl">Real-time weather conditions at popular destinations</h3>
           <div
             className="inline-flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-1"
             role="group"
@@ -361,7 +361,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
           <button
             type="submit"
             disabled={cityInput.trim().length < 2 || cityWeatherQuery.isFetching}
-            className="h-10 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="h-10 w-full rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {cityWeatherQuery.isFetching ? 'Searching…' : 'Search'}
           </button>
@@ -369,7 +369,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
             type="button"
             onClick={handleUseMyLocation}
             disabled={isRequestingLocation || localWeatherQuery.isFetching}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-emerald-700 bg-white px-4 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-emerald-700 bg-white px-4 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />
             {isRequestingLocation || localWeatherQuery.isFetching ? 'Locating…' : 'Use My Location'}
@@ -493,7 +493,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {weatherData.map((weather) => (
             <button
               key={weather.attractionId}
@@ -547,7 +547,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
 
       {/* Detailed Weather Panel */}
       {selectedWeather && (
-        <Card className="p-6 bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200">
+        <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4 sm:p-6">
           <div className="space-y-6">
             <div>
               <h3 className="text-2xl font-bold text-slate-900 mb-2">
@@ -556,7 +556,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               <p className="text-slate-600">Detailed weather information</p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {/* Temperature */}
               <div className="bg-white rounded-lg p-4 border border-emerald-200">
                 <div className="flex items-center justify-between mb-2">

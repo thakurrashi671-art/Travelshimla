@@ -127,13 +127,13 @@ export default function Checkout() {
     <div className="min-h-screen bg-white pt-20 pb-12">
       <div className="container">
         <h1
-          className="text-4xl font-bold text-foreground mb-12"
+          className="mb-8 text-3xl font-bold text-foreground sm:mb-12 sm:text-4xl"
           style={{ fontFamily: "Georgia, serif" }}
         >
           Checkout
         </h1>
 
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="grid gap-8 lg:grid-cols-3 lg:gap-12">
           {/* Checkout Form */}
           <div className="md:col-span-2 space-y-6">
             {/* Shipping Address */}

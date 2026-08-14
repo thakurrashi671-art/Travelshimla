@@ -140,8 +140,8 @@ export default function ItineraryDetails() {
       />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
-        <div className="container flex items-center justify-between py-4">
-          <div className="flex items-center gap-4">
+        <div className="container flex min-h-16 items-center justify-between gap-3 py-3 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
             <button
               onClick={() => setLocation("/")}
               className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
@@ -149,7 +149,7 @@ export default function ItineraryDetails() {
               <ChevronLeft className="w-5 h-5" />
               <span>Back</span>
             </button>
-            <h1 className="text-xl font-bold text-foreground" style={{ fontFamily: "Georgia, serif" }}>
+            <h1 className="truncate text-base font-bold text-foreground sm:text-xl" style={{ fontFamily: "Georgia, serif" }}>
               {itinerary.title}
             </h1>
           </div>
@@ -157,18 +157,18 @@ export default function ItineraryDetails() {
       </nav>
 
       {/* Main Content */}
-      <main className="pt-24 pb-12">
+      <main className="pb-10 pt-20 sm:pb-12 sm:pt-24">
         {/* Header Section */}
-        <section className="bg-gradient-to-b from-primary/10 to-transparent py-12">
+        <section className="bg-gradient-to-b from-primary/10 to-transparent py-8 sm:py-12">
           <div className="container">
             <div className="max-w-3xl">
-              <h1 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              <h1 className="mb-3 text-3xl font-bold text-foreground sm:mb-4 sm:text-4xl" style={{ fontFamily: "Georgia, serif" }}>
                 {itinerary.title}
               </h1>
-              <p className="text-lg text-muted-foreground mb-6">
+              <p className="mb-5 text-base text-muted-foreground sm:mb-6 sm:text-lg">
                 {itinerary.description}
               </p>
-              <div className="flex flex-wrap gap-6 mb-8">
+              <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:flex-wrap sm:gap-6">
                 <div className="flex items-center gap-2">
                   <Clock className="w-5 h-5 text-primary" />
                   <span className="text-foreground font-semibold">{itinerary.duration}</span>
@@ -178,7 +178,7 @@ export default function ItineraryDetails() {
                   <span className="text-foreground font-semibold">{itinerary.price}</span>
                 </div>
               </div>
-              <div className="flex gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <BookNowWithHotelButton
                   itineraryType="3-day-classic"
                   itineraryName="3-Day Classic Shimla"
@@ -272,7 +272,7 @@ export default function ItineraryDetails() {
             <h2 className="text-3xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
               Hotel Options
             </h2>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
               {itinerary.hotels.map((hotel, idx) => (
                 <Card key={idx} className="p-6 border-border hover:shadow-lg transition-shadow overflow-hidden">
                   <div className="text-4xl mb-4">{hotel.image}</div>

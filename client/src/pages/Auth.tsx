@@ -160,13 +160,13 @@ export default function Auth() {
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
-        <div className="container flex items-center justify-between py-4">
+        <div className="container flex min-h-16 items-center justify-between gap-3 py-3 sm:py-4">
           <button
             onClick={() => setLocation("/")}
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+            className="flex min-w-0 items-center gap-1.5 transition-opacity hover:opacity-80 sm:gap-2"
           >
-            <Mountain className="w-8 h-8 text-primary" />
-            <span className="text-xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>
+            <Mountain className="h-6 w-6 shrink-0 text-primary sm:h-8 sm:w-8" />
+            <span className="truncate text-base font-bold text-primary sm:text-xl" style={{ fontFamily: "Georgia, serif" }}>
               Travel Shimla
             </span>
           </button>
@@ -174,7 +174,7 @@ export default function Auth() {
             <Button
               variant="ghost"
               onClick={() => setLocation("/")}
-              className="text-foreground hover:text-primary"
+              className="h-9 px-2 text-sm text-foreground hover:text-primary sm:px-4"
             >
               Back to Home
             </Button>
@@ -183,12 +183,12 @@ export default function Auth() {
       </nav>
 
       {/* Auth Section */}
-      <section className="pt-24 pb-16 min-h-screen flex items-center justify-center">
+      <section className="flex min-h-screen items-center justify-center pb-10 pt-20 sm:pb-16 sm:pt-24">
         <div className="container max-w-md">
-          <Card className="p-8 border-border shadow-lg">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="text-center mb-6">
-                <h2 className="text-3xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+          <Card className="border-border p-5 shadow-lg sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+              <div className="mb-5 text-center sm:mb-6">
+                <h2 className="mb-2 text-2xl font-bold text-foreground sm:text-3xl" style={{ fontFamily: "Georgia, serif" }}>
                   {isSignUp ? "Create Account" : "Welcome Back"}
                 </h2>
                 <p className="text-sm text-muted-foreground">

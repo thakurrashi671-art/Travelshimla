@@ -57,13 +57,13 @@ export default function CartPage() {
     <div className="min-h-screen bg-white pt-20 pb-12">
       <div className="container">
         <h1
-          className="text-4xl font-bold text-foreground mb-12"
+          className="mb-8 text-3xl font-bold text-foreground sm:mb-12 sm:text-4xl"
           style={{ fontFamily: "Georgia, serif" }}
         >
           Shopping Cart
         </h1>
 
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="grid gap-8 lg:grid-cols-3 lg:gap-12">
           <div className="md:col-span-2">
             {/* Itinerary Bookings Section */}
             {itineraryBookings.length > 0 && (
@@ -141,7 +141,7 @@ export default function CartPage() {
 
           {/* Sidebar - Additional Info */}
           <div className="md:col-span-1">
-            <div className="sticky top-24 space-y-6">
+            <div className="space-y-4 lg:sticky lg:top-24 lg:space-y-6">
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <h3 className="font-bold text-blue-900 mb-2">Free Shipping</h3>
                 <p className="text-sm text-blue-800">

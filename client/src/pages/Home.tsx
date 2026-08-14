@@ -393,22 +393,22 @@ export default function Home() {
       />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
-        <div className="container flex items-center justify-between py-4">
-          <div className="flex items-center gap-2">
-            <Mountain className="w-8 h-8 text-primary" />
-            <span className="text-xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>Travel Shimla</span>
+        <div className="container flex min-h-16 items-center justify-between gap-3 py-3 sm:py-4">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Mountain className="h-6 w-6 text-primary sm:h-8 sm:w-8" />
+            <span className="max-w-32 truncate text-base font-bold text-primary sm:max-w-none sm:text-xl" style={{ fontFamily: "Georgia, serif" }}>Travel Shimla</span>
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#attractions" className="text-foreground hover:text-primary transition-colors">Attractions</a>
             <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <InstallAppButton />
             <DarkModeToggle />
             {isAuthenticated ? (
               <>
-                <span className="text-sm text-muted-foreground">Welcome, {user?.name}</span>
+                <span className="hidden text-sm text-muted-foreground lg:inline">Welcome, {user?.name}</span>
                 <NotificationCenter />
                 <Button variant="outline" onClick={logout} size="sm">Logout</Button>
               </>
@@ -420,7 +420,7 @@ export default function Home() {
       </nav>
 
       {/* Hero + Auth Section */}
-      <section className="pt-20 relative overflow-hidden">
+      <section className="relative min-h-[520px] overflow-hidden pt-16 sm:pt-20 md:min-h-[560px]">
         <div className="absolute inset-0 z-0">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-NicZ3tb6fG7jcPYgRrChMG.png"
@@ -430,17 +430,17 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/50"></div>
         </div>
 
-        <div className="container relative z-10 py-16 md:py-24">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="container relative z-10 py-12 sm:py-16 lg:py-24">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left: Hero Text */}
             <div>
-              <h1 className="text-5xl md:text-6xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              <h1 className="mb-3 text-4xl font-bold text-white sm:mb-4 sm:text-5xl lg:text-6xl" style={{ fontFamily: "Georgia, serif" }}>
                 Shimla
               </h1>
-              <p className="text-2xl text-white/90 mb-3" style={{ fontFamily: "Georgia, serif" }}>
+              <p className="mb-3 text-xl text-white/90 sm:text-2xl" style={{ fontFamily: "Georgia, serif" }}>
                 Queen of the Hills
               </p>
-              <p className="text-lg text-white/80 mb-8 max-w-xl">
+              <p className="mb-6 max-w-xl text-base leading-relaxed text-white/80 sm:mb-8 sm:text-lg">
                 Discover the charm of India's most enchanting hill station. Nestled in the Himalayas, Shimla offers breathtaking views, colonial heritage, and unforgettable adventures.
               </p>
               <Button
@@ -455,9 +455,9 @@ export default function Home() {
             </div>
 
             {/* Right: Auth Form */}
-            <div id="auth-section">
+            <div id="auth-section" className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end">
               {isAuthenticated ? (
-                <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8 text-center">
+                <div className="rounded-2xl border border-white/20 bg-white/10 p-5 text-center backdrop-blur-sm sm:p-8">
                   <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Mountain className="w-8 h-8 text-white" />
                   </div>
@@ -474,7 +474,7 @@ export default function Home() {
                   </Button>
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl shadow-2xl p-8">
+                <div className="rounded-2xl bg-white p-4 shadow-2xl sm:p-6 lg:p-8">
                   <AuthFormEnhanced onAuthSuccess={() => window.location.reload()} />
                 </div>
               )}
@@ -484,23 +484,23 @@ export default function Home() {
       </section>
 
       {/* Quick Facts */}
-      <section className="py-12 bg-secondary/10 border-b border-border">
+      <section className="border-b border-border bg-secondary/10 py-8 sm:py-12">
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4">
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">2,159m</div>
+              <div className="mb-1 text-2xl font-bold text-primary sm:mb-2 sm:text-3xl">2,159m</div>
               <p className="text-sm text-muted-foreground">Average Altitude</p>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">Jan-Dec</div>
+              <div className="mb-1 text-2xl font-bold text-primary sm:mb-2 sm:text-3xl">Jan-Dec</div>
               <p className="text-sm text-muted-foreground">Best Season</p>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">50+</div>
+              <div className="mb-1 text-2xl font-bold text-primary sm:mb-2 sm:text-3xl">50+</div>
               <p className="text-sm text-muted-foreground">Attractions</p>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">1850s</div>
+              <div className="mb-1 text-2xl font-bold text-primary sm:mb-2 sm:text-3xl">1850s</div>
               <p className="text-sm text-muted-foreground">Colonial Era</p>
             </div>
           </div>
@@ -508,24 +508,24 @@ export default function Home() {
       </section>
 
       {/* Attractions Section */}
-      <section id="attractions" className="py-20">
+      <section id="attractions" className="py-12 sm:py-16 lg:py-20">
         <div className="container">
-          <div className="mb-12">
-            <div className="flex items-center justify-between gap-4">
+          <div className="mb-8 sm:mb-12">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+                <h2 className="mb-3 text-3xl font-bold text-foreground sm:mb-4 sm:text-4xl" style={{ fontFamily: "Georgia, serif" }}>
                   Must-Visit Attractions
                 </h2>
                 <p className="text-lg text-muted-foreground max-w-2xl">
                   Explore Shimla's most iconic landmarks and natural wonders that make it a world-class destination.
                 </p>
               </div>
-              <div className="flex gap-3 flex-wrap justify-end items-center">
-                <div className="flex gap-2 items-center">
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end sm:items-center">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as 'default' | 'popularity' | 'distance' | 'bestTime')}
-                    className="px-3 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary text-sm font-semibold"
+                    className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary sm:w-auto"
                   >
                     <option value="default">Sort By: Default</option>
                     <option value="popularity">Sort By: Popularity</option>
@@ -778,10 +778,10 @@ export default function Home() {
       </section>
 
       {/* Itineraries Section */}
-      <section id="itineraries" className="py-20 bg-muted/30">
+      <section id="itineraries" className="bg-muted/30 py-12 sm:py-16 lg:py-20">
         <div className="container">
           <div className="mb-12">
-            <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="mb-3 text-3xl font-bold text-foreground sm:mb-4 sm:text-4xl" style={{ fontFamily: "Georgia, serif" }}>
               Suggested Itineraries
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl">
@@ -789,9 +789,9 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 lg:gap-8">
             {itineraries.map((itinerary, idx) => (
-              <Card key={idx} className="p-6 border-border hover:border-primary transition-colors duration-300">
+              <Card key={idx} className="border-border p-5 transition-colors duration-300 hover:border-primary sm:p-6">
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <h3 className="text-xl font-bold text-foreground mb-1" style={{ fontFamily: "Georgia, serif" }}>
@@ -840,10 +840,10 @@ export default function Home() {
       </section>
 
       {/* Live Weather Widget Section */}
-      <section id="weather" className="py-20 bg-gradient-to-b from-slate-50 to-white">
+      <section id="weather" className="bg-gradient-to-b from-slate-50 to-white py-12 sm:py-16 lg:py-20">
         <div className="container">
           <div className="mb-12">
-            <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="mb-3 text-3xl font-bold text-foreground sm:mb-4 sm:text-4xl" style={{ fontFamily: "Georgia, serif" }}>
               Live Weather for Attractions
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl">
@@ -858,10 +858,10 @@ export default function Home() {
       <QuickBookingSection />
 
       {/* Travel Tips Section */}
-      <section id="tips" className="py-20">
+      <section id="tips" className="py-12 sm:py-16 lg:py-20">
         <div className="container">
           <div className="mb-12">
-            <h2 className="text-4xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="mb-3 text-3xl font-bold text-foreground sm:mb-4 sm:text-4xl" style={{ fontFamily: "Georgia, serif" }}>
               Travel Tips & Essentials
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl">
@@ -869,9 +869,9 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid gap-5 md:grid-cols-2 sm:gap-6 lg:gap-8">
             {travelTips.map((tip, idx) => (
-              <Card key={idx} className="p-6 border-border hover:shadow-md transition-shadow duration-300">
+              <Card key={idx} className="border-border p-5 transition-shadow duration-300 hover:shadow-md sm:p-6">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
                     <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-secondary/10 text-secondary">
@@ -894,12 +894,12 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-primary text-white">
+      <section className="bg-primary py-12 text-white sm:py-16">
         <div className="container text-center">
-          <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="mb-3 text-3xl font-bold sm:mb-4 sm:text-4xl" style={{ fontFamily: "Georgia, serif" }}>
             Ready to Explore Shimla?
           </h2>
-          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+          <p className="mx-auto mb-6 max-w-2xl text-base text-white/90 sm:mb-8 sm:text-lg">
             Start planning your adventure to the Queen of the Hills today. Experience breathtaking views, rich heritage, and unforgettable memories.
           </p>
           <Button
@@ -914,9 +914,9 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-foreground text-white py-12">
+      <footer className="bg-foreground py-10 text-white sm:py-12">
         <div className="container">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div className="mb-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <h4 className="font-bold mb-4">About Shimla</h4>
               <p className="text-sm text-white/70">
