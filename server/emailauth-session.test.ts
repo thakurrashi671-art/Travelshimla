@@ -3,7 +3,7 @@ import { createEmailUser, createAuthCredential, getAuthCredentialByEmail, verify
 
 describe("Email Authentication with Session Creation", () => {
   const testEmail = `session-test-${Date.now()}@example.com`;
-  const testPhone = `${9876543211 + Date.now() % 10000}`;
+  const testPhone = `9${Date.now().toString().slice(-9)}`;
   const testPassword = "TestPassword123";
   let createdUser: any;
 

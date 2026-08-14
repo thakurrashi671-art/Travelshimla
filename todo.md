@@ -87,6 +87,10 @@
 - [x] Add real sunrise and sunset times to current weather details
 - [x] Add current-time progress arc between sunrise and sunset
 - [x] Add subtle condition-specific animations to weather icons
+- [x] Add live wind speed and compass direction to current weather details
+- [x] Connect selected-attraction current weather details to live backend weather data
+- [ ] Add real component coverage for selected-attraction live wind direction rendering
+- [ ] Add selected-attraction live weather loading and error state coverage
 - [x] Weather alerts feature for specific attractions
 - [x] Review and rating system for attractions
 - [x] Weather and seasonal information

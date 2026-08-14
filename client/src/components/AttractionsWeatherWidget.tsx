@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Cloud, CloudRain, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
+import { Cloud, CloudRain, Navigation, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { trpc } from '@/lib/trpc';
 
@@ -10,6 +10,7 @@ export interface WeatherData {
   condition: string;
   humidity: number;
   windSpeed: number;
+  windDirection: number;
   visibility: number;
   pressure: number;
   feelsLike: number;
@@ -79,6 +80,11 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     return { isDaylight, progress: Math.max(0, Math.min(100, progress)) };
   };
 
+  const getWindDirectionLabel = (degrees: number) => {
+    const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    return directions[Math.round((((degrees % 360) + 360) % 360) / 45) % 8];
+  };
+
   const cityWeatherQuery = trpc.features.weather.searchCity.useQuery(
     { city: citySearchTerm ?? '' },
     {
@@ -101,6 +107,17 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   );
 
   const selectedCoordinates = attractions.find((attraction) => attraction.id === selectedAttraction)?.coordinates;
+  const selectedWeatherQuery = trpc.features.weather.getByCoordinates.useQuery(
+    {
+      latitude: selectedCoordinates?.lat ?? 0,
+      longitude: selectedCoordinates?.lng ?? 0,
+    },
+    {
+      enabled: Boolean(selectedCoordinates),
+      retry: false,
+      refetchOnWindowFocus: false,
+    }
+  );
   const fiveDayForecastQuery = trpc.features.weather.getFiveDayForecast.useQuery(
     {
       latitude: selectedCoordinates?.lat ?? 0,
@@ -180,6 +197,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
         condition,
         humidity: Math.round(40 + Math.random() * 40),
         windSpeed: Math.round(5 + Math.random() * 20),
+        windDirection: Math.round(Math.random() * 359),
         visibility: Math.round(8 + Math.random() * 2),
         pressure: Math.round(900 + Math.random() * 100),
         feelsLike: Math.round(12 + Math.random() * 15),
@@ -230,7 +248,20 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     }
   };
 
-  const selectedWeather = weatherData.find(w => w.attractionId === selectedAttraction);
+  const selectedWeatherFallback = weatherData.find(w => w.attractionId === selectedAttraction);
+  const selectedWeather = selectedWeatherFallback && selectedWeatherQuery.data
+    ? {
+        ...selectedWeatherFallback,
+        temperature: selectedWeatherQuery.data.temperature,
+        feelsLike: selectedWeatherQuery.data.feelsLike,
+        humidity: selectedWeatherQuery.data.humidity,
+        windSpeed: selectedWeatherQuery.data.windSpeed,
+        windDirection: selectedWeatherQuery.data.windDirection,
+        condition: selectedWeatherQuery.data.condition,
+        icon: selectedWeatherQuery.data.icon,
+        lastUpdated: new Date(selectedWeatherQuery.data.lastUpdated).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }),
+      }
+    : selectedWeatherFallback;
 
   if (loading) {
     return (
@@ -605,7 +636,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   <Wind className="w-5 h-5 text-slate-500" />
                 </div>
                 <p className="text-3xl font-bold text-slate-900">{selectedWeather.windSpeed}</p>
-                <p className="text-xs text-slate-600 mt-1">km/h</p>
+                <p className="mt-1 flex items-center gap-1 text-xs text-slate-600">
+                  <Navigation className="h-3.5 w-3.5 text-slate-500" style={{ transform: `rotate(${selectedWeather.windDirection}deg)` }} aria-hidden="true" />
+                  {getWindDirectionLabel(selectedWeather.windDirection)} ({selectedWeather.windDirection}°) · km/h
+                </p>
               </div>
 
               {/* Visibility */}

@@ -8,6 +8,7 @@ export type CityWeather = {
   feelsLike: number;
   humidity: number;
   windSpeed: number;
+  windDirection: number;
   condition: string;
   icon: string;
   lastUpdated: string;
@@ -20,6 +21,7 @@ type OpenMeteoResponse = {
     relative_humidity_2m?: number;
     weather_code?: number;
     wind_speed_10m?: number;
+    wind_direction_10m?: number;
     time?: string;
   };
   daily?: {
@@ -58,7 +60,7 @@ export async function getCurrentWeatherByCoordinates(latitude: number, longitude
   url.searchParams.set("longitude", longitude.toString());
   url.searchParams.set(
     "current",
-    "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m"
+    "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m"
   );
   url.searchParams.set("timezone", "auto");
 
@@ -85,6 +87,7 @@ export async function getCurrentWeatherByCoordinates(latitude: number, longitude
     feelsLike: Math.round(current.apparent_temperature),
     humidity: Math.round(current.relative_humidity_2m),
     windSpeed: Math.round(current.wind_speed_10m),
+    windDirection: Math.round(current.wind_direction_10m ?? 0),
     ...weatherCodeDetails(current.weather_code),
     lastUpdated: current.time || new Date().toISOString(),
   };
