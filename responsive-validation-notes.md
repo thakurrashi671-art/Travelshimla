@@ -14,6 +14,25 @@
 ## Automated responsive audit — August 2026
 
 - The homepage hero was checked in signed-out and signed-in preview states at **390px**, **768px**, and **1280px**. Each state retained its expected controls, had no horizontal overflow, and did not overlap the floating chat launcher.
-- The 390px route audit verified no horizontal overflow on the homepage weather experience, cart, checkout, booking dashboard, all three itineraries, products, product/order routes, attraction reviews, product/hotel reviews, and all registered attraction detail pages.
+- The 390px route audit verified no horizontal overflow or out-of-viewport visible controls on the homepage weather experience, cart, checkout, booking dashboard, all three itineraries, products, product/order routes, attraction reviews, product/hotel reviews, and all registered attraction detail pages.
 - Cart booking cards now stack metadata and pricing on narrow screens; checkout item rows wrap names before pricing and only make the total panel sticky at desktop widths.
 - Product reviews, the shared itinerary detail page, and the booking dashboard have dedicated responsive contract or rendered-component coverage. The full suite passed with **270 tests**, and the production build completed successfully.
+- Kinnaur’s six detail tabs are intentionally contained in a touch-scrollable row on mobile, preventing the tab labels from widening the page while retaining access to every section.
+
+| Audited area | 390px verification | Responsive safeguard |
+|---|---|---|
+| Homepage, weather, and auth states | No horizontal overflow or out-of-viewport visible controls | Hero checks cover signed-out and signed-in states at 390px, 768px, and 1280px |
+| Cart and checkout | No horizontal overflow; summary rows retain in-bounds text and controls | Booking metadata stacks, summary rows wrap, total panel sticks only on desktop |
+| Products, orders, and reviews | No horizontal overflow or out-of-viewport visible controls | Mobile-first cards, filters, actions, and compact review controls |
+| Itineraries and attraction details | No horizontal overflow or out-of-viewport visible controls | Stacked CTAs, responsive grids, and intentional scroll containment for Kinnaur tabs |
+| Booking dashboard | No horizontal overflow or out-of-viewport visible controls | Compact filters, responsive map height, and stacked detail actions |
+
+## Route-level mobile audit record
+
+| Route group | Pages checked at 390px | Result |
+|---|---|---|
+| Core purchase flow | Home, Cart, Checkout, Products, Product detail, Orders, Order detail | Every checked page reported `scrollWidth = 390` and no visible text or controls outside the viewport. |
+| Review flow | Attraction reviews, Product reviews, Hotel reviews | Every checked page reported `scrollWidth = 390` and no visible text or controls outside the viewport. |
+| Itineraries | 3-Day Classic, 5-Day Adventure, 7-Day Heritage | Every checked page reported `scrollWidth = 390` and no visible text or controls outside the viewport. |
+| Attractions | Christ Church, Jakhoo Temple, The Ridge, Kufri, Narkanda, Kinnaur, Lahaul Spiti, Chajohli/Bhutti | Every checked page reported `scrollWidth = 390` and no visible text or controls outside the viewport. Kinnaur’s additional tabs are contained by an intentional horizontal scroller. |
+| Booking management | Booking dashboard | The map, filters, tour cards, and selected-tour actions remain inside the viewport at 390px. |
