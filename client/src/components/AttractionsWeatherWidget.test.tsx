@@ -74,6 +74,17 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByText("14")).toBeTruthy();
   });
 
+  it("renders the selected-attraction forecast panel after mobile weather content loads", () => {
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    expect(screen.getByText("Five-day outlook")).toBeTruthy();
+  });
+
   it("announces when selected-attraction live weather falls back to the latest card conditions", () => {
     weatherQueryState.error = { message: "Weather provider unavailable" };
     vi.useFakeTimers();

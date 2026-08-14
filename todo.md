@@ -76,6 +76,7 @@
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
 - [ ] Audit remaining attraction, product, order, review, and dashboard layouts for responsive refinements
+- [x] Diagnose and fix the reported website text editor error
 - [x] Refine booking dashboard filters, map, tour cards, and selected-tour actions for mobile widths
 - [x] Refine the orders list card layout and action affordance for mobile widths
 - [x] Refine order-detail status, item, and summary cards for mobile widths
