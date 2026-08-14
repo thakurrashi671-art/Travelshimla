@@ -14,6 +14,7 @@ import QuickBookingSection from "@/components/QuickBookingSection";
 import AttractionsMap from '@/components/AttractionsMap';
 import type { Attraction } from '@/components/AttractionsMap';
 import AttractionsWeatherWidget from '@/components/AttractionsWeatherWidget';
+import InstallAppButton from "@/components/InstallAppButton";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -403,6 +404,7 @@ export default function Home() {
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
           <div className="flex items-center gap-4">
+            <InstallAppButton />
             <DarkModeToggle />
             {isAuthenticated ? (
               <>

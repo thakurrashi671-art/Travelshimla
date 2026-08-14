@@ -11,6 +11,14 @@ import { getLoginUrl } from "./const";
 import { DarkModeProvider } from "./contexts/DarkModeContext";
 import "./index.css";
 
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((error) => {
+      console.warn("[PWA] Service worker registration failed", error);
+    });
+  });
+}
+
 const queryClient = new QueryClient();
 
 const redirectToLoginIfUnauthorized = (error: unknown, procedurePath?: string) => {

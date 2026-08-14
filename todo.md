@@ -77,6 +77,10 @@
 - [x] Live weather widget for all Must-Visit Attractions
 - [x] Set supplied Travel Adventure logo as browser favicon
 - [x] Add standard favicon and manifest assets for browser URL display
+- [x] Add header Install App control for supported browsers
+- [x] Add service worker and complete manifest metadata for PWA installability
+- [x] Add focused installation state coverage for the Install App control
+- [x] Cover dismissed native install prompt and manual install fallback states
 - [x] Add accessible animated loading skeleton for weather widget data fetching
 - [x] Add subtle hover animation and focus feedback to weather widget cards
 - [x] Add Celsius/Fahrenheit weather unit toggle with local preference persistence
