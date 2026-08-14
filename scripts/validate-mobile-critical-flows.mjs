@@ -57,9 +57,9 @@ try {
   });
 
   const flows = [
-    { name: "weather homepage", path: "/" },
-    { name: "cart", path: "/cart" },
-    { name: "checkout", path: "/checkout" },
+    { name: "weather homepage", path: "/", selectors: ["#weather-city-search"] },
+    { name: "cart", path: "/cart", selectors: ["h1"] },
+    { name: "checkout", path: "/checkout", selectors: ["h1"] },
     { name: "booking dashboard", path: "/bookings" },
     { name: "itinerary details", path: "/itinerary/3-day-classic" },
     { name: "adventure itinerary details", path: "/itinerary/5-day-adventure" },
@@ -101,7 +101,15 @@ try {
           })
           .slice(0, 5)
           .map((element) => ({ tag: element.tagName.toLowerCase(), text: element.textContent?.trim().slice(0, 60) || element.getAttribute('aria-label') || element.getAttribute('placeholder') }));
-        return JSON.stringify({ width, scrollWidth: document.documentElement.scrollWidth, title: document.title, outOfBounds });
+        const requiredSelectors = ${JSON.stringify(flow.selectors ?? [])};
+        const missingTargets = requiredSelectors.filter((selector) => !document.querySelector(selector));
+        const targetOutOfBounds = requiredSelectors.flatMap((selector) => [...document.querySelectorAll(selector)])
+          .filter((element) => {
+            const rect = element.getBoundingClientRect();
+            return rect.left < -1 || rect.right > width + 1;
+          })
+          .map((element) => ({ selector: element.id ? '#' + element.id : element.tagName.toLowerCase() }));
+        return JSON.stringify({ width, scrollWidth: document.documentElement.scrollWidth, title: document.title, outOfBounds, missingTargets, targetOutOfBounds });
       })()`,
       returnByValue: true,
     });
@@ -111,6 +119,9 @@ try {
     }
     if (layout.outOfBounds.length) {
       throw new Error(`Visible content falls outside the 390px viewport in ${flow.name}: ${JSON.stringify(layout.outOfBounds)}`);
+    }
+    if (layout.missingTargets.length || layout.targetOutOfBounds.length) {
+      throw new Error(`Required mobile targets failed in ${flow.name}: ${JSON.stringify({ missingTargets: layout.missingTargets, targetOutOfBounds: layout.targetOutOfBounds })}`);
     }
     results.push({ ...flow, ...layout });
   }

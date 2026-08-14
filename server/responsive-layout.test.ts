@@ -15,6 +15,7 @@ const bookingDashboardPage = readFileSync(resolve(process.cwd(), "client/src/pag
 const heroValidationScript = readFileSync(resolve(process.cwd(), "scripts/validate-mobile-hero-chat.mjs"), "utf8");
 const kinnaurDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/KinnaurDetails.tsx"), "utf8");
 const shoppingCart = readFileSync(resolve(process.cwd(), "client/src/components/ShoppingCart.tsx"), "utf8");
+const criticalFlowValidationScript = readFileSync(resolve(process.cwd(), "scripts/validate-mobile-critical-flows.mjs"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -33,6 +34,13 @@ describe("homepage responsive layout contract", () => {
     expect(heroValidationScript).toContain("for (const width of [390, 768, 1280])");
     expect(heroValidationScript).toContain('for (const requestedState of ["signed-out", "signed-in"])');
     expect(heroValidationScript).toContain("Chat launcher overlaps ${requestedState} homepage controls at ${width}px");
+  });
+
+  it("retains targeted 390px checks for weather search and cart or checkout page content", () => {
+    expect(criticalFlowValidationScript).toContain('name: "weather homepage", path: "/", selectors: ["#weather-city-search"]');
+    expect(criticalFlowValidationScript).toContain('name: "cart", path: "/cart", selectors: ["h1"]');
+    expect(criticalFlowValidationScript).toContain('name: "checkout", path: "/checkout", selectors: ["h1"]');
+    expect(criticalFlowValidationScript).toContain("targetOutOfBounds");
   });
 
   it("keeps quick facts and attraction controls responsive on narrow screens", () => {
