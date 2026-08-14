@@ -9,7 +9,6 @@ import { validateEmailRealTime, validatePhoneRealTime, ValidationResult } from "
 import { ValidationIndicator, FieldValidationIcon } from "./ValidationIndicator";
 
 import { ForgotPasswordModal } from "./ForgotPasswordModal";
-import { PhoneOtpLogin } from "./PhoneOtpLogin";
 
 interface AuthFormProps {
   onAuthSuccess?: () => void;
@@ -42,7 +41,6 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
   const [attemptCount, setAttemptCount] = useState(0);
   const [fieldFocused, setFieldFocused] = useState<string | null>(null);
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
-  const [showOtpLogin, setShowOtpLogin] = useState(false);
 
   // Real-time validation states
   const [emailValidation, setEmailValidation] = useState<ValidationResult>({
@@ -539,20 +537,6 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
             ? "Create Account"
             : "Sign In"}
         </Button>
-
-        {!isSignUp && !showSuccess && (
-          <div className="border-t border-border pt-4">
-            <Button
-              type="button"
-              variant="ghost"
-              className="min-h-11 w-full text-primary hover:text-primary/80"
-              onClick={() => setShowOtpLogin((visible) => !visible)}
-            >
-              {showOtpLogin ? "Hide mobile OTP sign in" : "Use mobile OTP instead"}
-            </Button>
-            {showOtpLogin && <PhoneOtpLogin onSuccess={onAuthSuccess} />}
-          </div>
-        )}
 
         {/* Error Recovery Info */}
         {lastErrorType && !showSuccess && (

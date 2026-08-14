@@ -4,9 +4,8 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
-import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByNormalizedPhone, getAuthCredentialByPhone, createEmailUser, getUserById, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel, createBookingTimeSlot, getAvailableSlots, getSlotById, updateSlotBookings, createBookingConfirmation, getBookingConfirmation, getUserBookings, updateBookingStatus, updatePaymentStatus } from "./db";
+import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel, createBookingTimeSlot, getAvailableSlots, getSlotById, updateSlotBookings, createBookingConfirmation, getBookingConfirmation, getUserBookings, updateBookingStatus, updatePaymentStatus } from "./db";
 import { requestPasswordReset } from "./password-reset";
-import { requestPhoneOtp, verifyPhoneOtp } from "./phone-otp";
 import { galleryRouter, contactRouter, newsletterRouter } from "./routers-features";
 import { weatherAlertsRouter } from "./routers-weather-alerts";
 import { remindersRouter } from "./routers-reminders";
@@ -38,29 +37,6 @@ export const appRouter = router({
           throw new Error("Failed to process password reset request");
         }
       }),
-    phoneOtp: router({
-      request: publicProcedure
-        .input(z.object({ phone: z.string().min(10).max(24) }))
-        .mutation(async ({ input }) => {
-          const result = await requestPhoneOtp(input.phone);
-          return { success: true, ...result };
-        }),
-      verify: publicProcedure
-        .input(z.object({ phone: z.string().min(10).max(24), otp: z.string().regex(/^\d{6}$/, "Enter a 6-digit OTP") }))
-        .mutation(async ({ ctx, input }) => {
-          const verified = await verifyPhoneOtp(input.phone, input.otp);
-          if (!verified) throw new Error("Invalid or expired verification code");
-
-          const credential = await getAuthCredentialByNormalizedPhone(input.phone);
-          if (!credential) throw new Error("No account is registered with this mobile number");
-          const user = await getUserById(credential.userId);
-          if (!user) throw new Error("Account could not be found");
-
-          const sessionToken = await sdk.createSessionToken(user.openId);
-          ctx.res.cookie(COOKIE_NAME, sessionToken, getSessionCookieOptions(ctx.req));
-          return { success: true, message: "Mobile number verified. You are now signed in.", data: { userId: user.id } };
-        }),
-    }),
   }),
 
   signup: router({
