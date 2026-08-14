@@ -16,6 +16,10 @@ const heroValidationScript = readFileSync(resolve(process.cwd(), "scripts/valida
 const kinnaurDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/KinnaurDetails.tsx"), "utf8");
 const shoppingCart = readFileSync(resolve(process.cwd(), "client/src/components/ShoppingCart.tsx"), "utf8");
 const criticalFlowValidationScript = readFileSync(resolve(process.cwd(), "scripts/validate-mobile-critical-flows.mjs"), "utf8");
+const ordersPage = readFileSync(resolve(process.cwd(), "client/src/pages/Orders.tsx"), "utf8");
+const orderDetailPage = readFileSync(resolve(process.cwd(), "client/src/pages/OrderDetail.tsx"), "utf8");
+const productReviewsPage = readFileSync(resolve(process.cwd(), "client/src/pages/ProductReviewsPage.tsx"), "utf8");
+const hotelReviewsPage = readFileSync(resolve(process.cwd(), "client/src/pages/HotelReviewsPage.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -94,6 +98,17 @@ describe("critical flow responsive layout contract", () => {
     expect(productsPage).toContain("grid gap-6 lg:grid-cols-4 lg:gap-8");
     expect(productsPage).toContain("lg:sticky lg:top-24");
     expect(productsPage).toContain("grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6");
+  });
+
+  it("keeps order history, order details, and review controls mobile-first", () => {
+    expect(ordersPage).toContain("flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between");
+    expect(ordersPage).toContain("grid grid-cols-2 gap-4 text-sm sm:grid-cols-3");
+    expect(orderDetailPage).toContain("grid gap-6 md:grid-cols-3 md:gap-8");
+    expect(orderDetailPage).toContain("border-border p-4 sm:p-6 md:sticky md:top-24");
+    expect(productReviewsPage).toContain("grid h-auto w-full grid-cols-2 gap-1 p-1");
+    expect(productReviewsPage).toContain("min-h-11 w-full bg-primary hover:bg-primary/90 sm:w-auto");
+    expect(hotelReviewsPage).toContain("grid grid-cols-1 md:grid-cols-3 gap-6");
+    expect(hotelReviewsPage).toContain("grid grid-cols-1 lg:grid-cols-3 gap-8");
   });
 
   it("keeps the representative attraction detail hero and gallery compact on narrow screens", () => {

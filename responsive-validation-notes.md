@@ -48,3 +48,14 @@
 | Narkanda | `grid grid-cols-1 md:grid-cols-*` sections and a `flex flex-col sm:flex-row` action area | Cards and actions stack on narrow screens. |
 | Kinnaur | Explicit `grid grid-cols-1` layouts and `overflow-x-auto` tab containment | Tab overflow was corrected; content grids remain mobile-first. |
 | Lahaul Spiti and Chajohli/Bhutti | `grid grid-cols-1 lg:grid-cols-3` or `md:` layouts with full-width actions | Sidebar content follows the main content on small screens. |
+
+## Customer-flow class audit
+
+| Page | Responsive evidence reviewed | Outcome |
+|---|---|---|
+| Orders | `flex flex-col ... sm:flex-row` order header and `grid grid-cols-2 ... sm:grid-cols-3` metadata | Order actions and metadata avoid a fixed desktop row at mobile width. |
+| Order detail | `grid gap-6 md:grid-cols-3`, compact padding, and `md:sticky` order summary | The summary follows content on mobile and only sticks on larger screens. |
+| Product reviews | Full-width two-column tab list with `min-h-11` triggers and full-width mobile CTA | Review navigation and write action remain usable at narrow widths. |
+| Hotel reviews | `grid grid-cols-1` content layouts with full-width primary action | Review details and sidebar content collapse before wider layouts apply. |
+| Product detail | `grid ... md:grid-cols-2` and `flex flex-col ... sm:flex-row` purchase actions | Image and purchase controls stack before the desktop split layout. |
+| Booking dashboard | Mobile-first filters, map height, cards, stats grid, and stacked actions | Dashboard controls and booking actions remain touch-friendly inside the 390px audit. |
