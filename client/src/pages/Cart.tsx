@@ -71,15 +71,15 @@ export default function CartPage() {
                 <h2 className="text-2xl font-bold text-foreground mb-4">Itinerary Bookings</h2>
                 <div className="space-y-4">
                   {itineraryBookings.map((booking) => (
-                    <Card key={booking.id} className="p-4 border-border">
-                      <div className="flex justify-between items-start">
-                        <div className="flex-1">
+                    <Card key={booking.id} className="border-border p-4">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="min-w-0 flex-1">
                           <h3 className="font-bold text-foreground">{booking.itineraryName}</h3>
                           <p className="text-sm text-muted-foreground">{booking.itineraryType}</p>
                           <p className="text-sm text-muted-foreground">{booking.duration}</p>
                           {booking.description && <p className="text-sm text-muted-foreground mt-1">{booking.description}</p>}
                         </div>
-                        <div className="text-right">
+                        <div className="flex items-center justify-between gap-3 sm:block sm:text-right">
                           <p className="font-bold text-foreground">₹{booking.price.toLocaleString()}</p>
                           <button
                             onClick={() => {
@@ -105,14 +105,14 @@ export default function CartPage() {
                 <h2 className="text-2xl font-bold text-foreground mb-4">Hotel Bookings</h2>
                 <div className="space-y-4">
                   {hotelBookings.map((booking) => (
-                    <Card key={booking.id} className="p-4 border-border">
-                      <div className="flex justify-between items-start">
-                        <div className="flex-1">
+                    <Card key={booking.id} className="border-border p-4">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="min-w-0 flex-1">
                           <h3 className="font-bold text-foreground">{booking.hotelName}</h3>
                           <p className="text-sm text-muted-foreground">{booking.nights} night(s)</p>
                           <p className="text-sm text-muted-foreground">₹{booking.pricePerNight.toLocaleString()} per night</p>
                         </div>
-                        <div className="text-right">
+                        <div className="flex items-center justify-between gap-3 sm:block sm:text-right">
                           <p className="font-bold text-foreground">₹{booking.totalPrice.toLocaleString()}</p>
                           <button
                             onClick={() => {

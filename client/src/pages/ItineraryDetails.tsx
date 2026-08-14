@@ -192,7 +192,7 @@ export default function ItineraryDetails() {
                     amenities: h.amenities,
                   }))}
                   numberOfNights={2}
-                  className="flex-1"
+                  className="min-h-11 w-full sm:flex-1"
                 />
                 <SaveToFavoritesButton
                   type="itinerary"
@@ -209,9 +209,9 @@ export default function ItineraryDetails() {
         </section>
 
         {/* Highlights */}
-        <section className="py-12 border-b border-border">
+        <section className="border-b border-border py-8 sm:py-12">
           <div className="container">
-            <h2 className="text-3xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="mb-5 text-2xl font-bold text-foreground sm:mb-8 sm:text-3xl" style={{ fontFamily: "Georgia, serif" }}>
               Highlights
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
@@ -226,21 +226,21 @@ export default function ItineraryDetails() {
         </section>
 
         {/* Day-by-Day Itinerary */}
-        <section className="py-12 border-b border-border">
+        <section className="border-b border-border py-8 sm:py-12">
           <div className="container">
-            <h2 className="text-3xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="mb-5 text-2xl font-bold text-foreground sm:mb-8 sm:text-3xl" style={{ fontFamily: "Georgia, serif" }}>
               Day-by-Day Itinerary
             </h2>
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               {itinerary.itinerary.map((day, idx) => (
-                <Card key={idx} className="p-6 border-border hover:shadow-md transition-shadow">
-                  <div className="mb-4">
-                    <h3 className="text-2xl font-bold text-primary mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                <Card key={idx} className="border-border p-4 transition-shadow hover:shadow-md sm:p-6">
+                  <div className="mb-3 sm:mb-4">
+                    <h3 className="mb-2 text-xl font-bold text-primary sm:text-2xl" style={{ fontFamily: "Georgia, serif" }}>
                       {day.day}: {day.title}
                     </h3>
                     <p className="text-muted-foreground">{day.description}</p>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid gap-5 md:grid-cols-2 md:gap-6">
                     <div>
                       <h4 className="font-semibold text-foreground mb-3">Activities</h4>
                       <ul className="space-y-2">
@@ -267,14 +267,14 @@ export default function ItineraryDetails() {
         </section>
 
         {/* Hotel Options */}
-        <section className="py-12 border-b border-border">
+        <section className="border-b border-border py-8 sm:py-12">
           <div className="container">
-            <h2 className="text-3xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="mb-5 text-2xl font-bold text-foreground sm:mb-8 sm:text-3xl" style={{ fontFamily: "Georgia, serif" }}>
               Hotel Options
             </h2>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
               {itinerary.hotels.map((hotel, idx) => (
-                <Card key={idx} className="p-6 border-border hover:shadow-lg transition-shadow overflow-hidden">
+                <Card key={idx} className="overflow-hidden border-border p-4 transition-shadow hover:shadow-lg sm:p-6">
                   <div className="text-4xl mb-4">{hotel.image}</div>
                   <h3 className="text-xl font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
                     {hotel.name}
@@ -303,7 +303,7 @@ export default function ItineraryDetails() {
                     ))}
                   </div>
                   <Button
-                    className="w-full bg-primary hover:bg-primary/90"
+                    className="min-h-11 w-full bg-primary hover:bg-primary/90"
                     onClick={() => {
                       if (!isAuthenticated) {
                         toast.error("Please log in to book");
@@ -323,11 +323,11 @@ export default function ItineraryDetails() {
         </section>
 
         {/* What's Included */}
-        <section className="py-12">
+        <section className="py-8 sm:py-12">
           <div className="container">
-            <div className="grid md:grid-cols-2 gap-12">
+            <div className="grid gap-8 md:grid-cols-2 md:gap-12">
               <div>
-                <h3 className="text-2xl font-bold text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+                <h3 className="mb-4 text-xl font-bold text-foreground sm:mb-6 sm:text-2xl" style={{ fontFamily: "Georgia, serif" }}>
                   What's Included
                 </h3>
                 <ul className="space-y-3">
@@ -340,7 +340,7 @@ export default function ItineraryDetails() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+                <h3 className="mb-4 text-xl font-bold text-foreground sm:mb-6 sm:text-2xl" style={{ fontFamily: "Georgia, serif" }}>
                   What's Not Included
                 </h3>
                 <ul className="space-y-3">
@@ -357,18 +357,18 @@ export default function ItineraryDetails() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-12 bg-primary text-white mt-12">
+        <section className="mt-8 bg-primary py-8 text-white sm:mt-12 sm:py-12">
           <div className="container text-center">
-            <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="mb-3 text-2xl font-bold sm:mb-4 sm:text-3xl" style={{ fontFamily: "Georgia, serif" }}>
               Ready to Book Your Shimla Adventure?
             </h2>
-            <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+            <p className="mx-auto mb-6 max-w-2xl text-base text-white/90 sm:mb-8 sm:text-lg">
               Choose your preferred hotel and start your unforgettable journey to the Queen of the Hills.
             </p>
             <Button 
               size="lg" 
               variant="secondary" 
-              className="bg-white text-primary hover:bg-white/90"
+              className="min-h-11 w-full bg-white text-primary hover:bg-white/90 sm:w-auto"
               onClick={() => {
                 if (!isAuthenticated) {
                   toast.error("Please log in to book an itinerary");

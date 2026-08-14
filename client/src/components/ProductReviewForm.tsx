@@ -68,19 +68,19 @@ export const ProductReviewForm: React.FC<ProductReviewFormProps> = ({
   };
 
   return (
-    <Card className="p-6 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
-      <h3 className="text-xl font-bold text-foreground mb-4">Share Your Experience</h3>
-      <p className="text-sm text-muted-foreground mb-6">
+    <Card className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 dark:from-slate-900 dark:to-slate-800 sm:p-6">
+      <h3 className="mb-2 text-lg font-bold text-foreground sm:mb-4 sm:text-xl">Share Your Experience</h3>
+      <p className="mb-5 text-sm text-muted-foreground sm:mb-6">
         Help other travelers by sharing your review of {productName}
       </p>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
         {/* Rating Stars */}
         <div>
           <label className="block text-sm font-semibold text-foreground mb-3">
             How would you rate your experience?
           </label>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2" role="radiogroup" aria-label="Review rating">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
                 key={star}
@@ -88,10 +88,12 @@ export const ProductReviewForm: React.FC<ProductReviewFormProps> = ({
                 onClick={() => setRating(star)}
                 onMouseEnter={() => setHoverRating(star)}
                 onMouseLeave={() => setHoverRating(0)}
-                className="transition-transform hover:scale-110"
+                aria-label={`${star} star${star === 1 ? '' : 's'}`}
+                aria-checked={rating === star}
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-md transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <Star
-                  className={`w-8 h-8 ${
+                  className={`h-7 w-7 sm:h-8 sm:w-8 ${
                     star <= (hoverRating || rating)
                       ? 'fill-yellow-400 text-yellow-400'
                       : 'text-gray-300'
@@ -122,7 +124,7 @@ export const ProductReviewForm: React.FC<ProductReviewFormProps> = ({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Summarize your experience in a few words"
-            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground"
+            className="min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary sm:px-4 sm:text-base"
             maxLength={255}
           />
           <p className="text-xs text-muted-foreground mt-1">{title.length}/255</p>
@@ -138,7 +140,7 @@ export const ProductReviewForm: React.FC<ProductReviewFormProps> = ({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Share details about your experience, what you liked, what could be improved, etc."
-            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground resize-none"
+            className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary sm:px-4 sm:text-base"
             rows={5}
             maxLength={2000}
           />
@@ -163,7 +165,7 @@ export const ProductReviewForm: React.FC<ProductReviewFormProps> = ({
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-2 rounded-lg transition-all duration-200 flex items-center justify-center gap-2"
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 font-semibold text-white transition-all duration-200 hover:bg-primary/90"
         >
           {isSubmitting ? (
             <>

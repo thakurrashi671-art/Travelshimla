@@ -102,20 +102,20 @@ export const ProductReviewsPage: React.FC<ProductReviewsPageProps> = ({
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 space-y-8 animate-fadeIn">
+    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 animate-fadeIn sm:space-y-8 sm:py-8">
       {/* Header */}
-      <div className="space-y-4">
-        <h1 className="text-3xl font-bold text-foreground">Product Reviews</h1>
-        <p className="text-muted-foreground">
+      <div className="space-y-2 sm:space-y-3">
+        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">Product Reviews</h1>
+        <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
           See what other travelers think about {productName}
         </p>
       </div>
 
       {/* Tabs */}
       <Tabs defaultValue="reviews" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="reviews">All Reviews</TabsTrigger>
-          <TabsTrigger value="write">Write a Review</TabsTrigger>
+        <TabsList className="grid h-auto w-full grid-cols-2 gap-1 p-1">
+          <TabsTrigger value="reviews" className="min-h-11 px-2 text-xs sm:px-4 sm:text-sm">All Reviews</TabsTrigger>
+          <TabsTrigger value="write" className="min-h-11 px-2 text-xs sm:px-4 sm:text-sm">Write a Review</TabsTrigger>
         </TabsList>
 
         {/* Reviews Tab */}
@@ -130,12 +130,12 @@ export const ProductReviewsPage: React.FC<ProductReviewsPageProps> = ({
               onUnhelpful={handleMarkUnhelpful}
             />
           ) : (
-            <Card className="p-8 text-center">
+            <Card className="p-5 text-center sm:p-8">
               <AlertCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <p className="text-muted-foreground mb-4">No reviews yet</p>
               <Button
                 onClick={() => setShowForm(true)}
-                className="bg-primary hover:bg-primary/90"
+                className="min-h-11 w-full bg-primary hover:bg-primary/90 sm:w-auto"
               >
                 Be the first to review
               </Button>
@@ -153,10 +153,10 @@ export const ProductReviewsPage: React.FC<ProductReviewsPageProps> = ({
               onSubmit={handleSubmitReview}
             />
           ) : (
-            <Card className="p-8 text-center">
+            <Card className="p-5 text-center sm:p-8">
               <AlertCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <p className="text-muted-foreground mb-4">Please log in to write a review</p>
-              <Button className="bg-primary hover:bg-primary/90">
+              <Button className="min-h-11 w-full bg-primary hover:bg-primary/90 sm:w-auto">
                 Log In
               </Button>
             </Card>

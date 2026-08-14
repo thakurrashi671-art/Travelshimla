@@ -11,6 +11,8 @@ const checkoutPage = readFileSync(resolve(process.cwd(), "client/src/pages/Check
 const authPage = readFileSync(resolve(process.cwd(), "client/src/pages/Auth.tsx"), "utf8");
 const productsPage = readFileSync(resolve(process.cwd(), "client/src/pages/Products.tsx"), "utf8");
 const christChurchPage = readFileSync(resolve(process.cwd(), "client/src/pages/ChristChurchDetails.tsx"), "utf8");
+const bookingDashboardPage = readFileSync(resolve(process.cwd(), "client/src/pages/BookingDashboard.tsx"), "utf8");
+const heroValidationScript = readFileSync(resolve(process.cwd(), "scripts/validate-mobile-hero-chat.mjs"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -23,6 +25,12 @@ describe("homepage responsive layout contract", () => {
     expect(homePage).toContain("min-h-[520px] overflow-hidden pt-16 sm:pt-20 md:min-h-[560px]");
     expect(homePage).toContain("grid items-center gap-8 lg:grid-cols-2 lg:gap-12");
     expect(homePage).toContain("text-4xl font-bold text-white sm:mb-4 sm:text-5xl lg:text-6xl");
+  });
+
+  it("retains checked-in browser validation for both hero states at the main responsive breakpoints", () => {
+    expect(heroValidationScript).toContain("for (const width of [390, 768, 1280])");
+    expect(heroValidationScript).toContain('for (const requestedState of ["signed-out", "signed-in"])');
+    expect(heroValidationScript).toContain("Chat launcher overlaps ${requestedState} homepage controls at ${width}px");
   });
 
   it("keeps quick facts and attraction controls responsive on narrow screens", () => {
@@ -41,14 +49,25 @@ describe("critical flow responsive layout contract", () => {
 
   it("stacks itinerary booking actions before moving to desktop columns", () => {
     expect(itineraryPage).toContain("flex flex-col gap-3 sm:flex-row");
+    expect(itineraryPage).toContain("min-h-11 w-full sm:flex-1");
     expect(itineraryPage).toContain("grid gap-5 sm:grid-cols-2 lg:grid-cols-3");
     expect(itineraryPage).toContain("truncate text-base font-bold text-foreground sm:text-xl");
+  });
+
+  it("keeps itinerary cards and the booking call-to-action compact and touch-friendly on mobile", () => {
+    expect(itineraryPage).toContain("border-border p-4 transition-shadow hover:shadow-md sm:p-6");
+    expect(itineraryPage).toContain("min-h-11 w-full bg-primary hover:bg-primary/90");
+    expect(itineraryPage).toContain("min-h-11 w-full bg-white text-primary hover:bg-white/90 sm:w-auto");
   });
 
   it("keeps cart and checkout summaries single-column until large screens", () => {
     expect(cartPage).toContain("grid gap-8 lg:grid-cols-3 lg:gap-12");
     expect(cartPage).toContain("lg:sticky lg:top-24");
+    expect(cartPage).toContain("flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between");
+    expect(cartPage).toContain("flex items-center justify-between gap-3 sm:block sm:text-right");
     expect(checkoutPage).toContain("grid gap-8 lg:grid-cols-3 lg:gap-12");
+    expect(checkoutPage).toContain("flex flex-col gap-1 border-b border-border pb-3 text-sm text-muted-foreground min-[420px]:flex-row min-[420px]:items-start min-[420px]:justify-between");
+    expect(checkoutPage).toContain("border-border p-4 lg:sticky lg:top-24 sm:p-6");
   });
 
   it("uses a compact responsive authentication header and form shell", () => {
@@ -67,5 +86,12 @@ describe("critical flow responsive layout contract", () => {
     expect(christChurchPage).toContain("relative overflow-hidden pb-8 pt-20 sm:pb-12 sm:pt-24");
     expect(christChurchPage).toContain("flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4");
     expect(christChurchPage).toContain("h-64 w-full object-cover sm:h-80 lg:h-96");
+  });
+
+  it("keeps booking dashboard controls, map, details, and actions accessible on mobile", () => {
+    expect(bookingDashboardPage).toContain("h-64 w-full overflow-hidden rounded-lg sm:h-80 lg:h-[500px]");
+    expect(bookingDashboardPage).toContain("min-h-10 capitalize px-3 text-xs sm:min-h-11 sm:px-4 sm:text-sm");
+    expect(bookingDashboardPage).toContain("grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-4");
+    expect(bookingDashboardPage).toContain("flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3");
   });
 });

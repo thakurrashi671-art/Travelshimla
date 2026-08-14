@@ -29,6 +29,21 @@ import InstallAppButton from "@/components/InstallAppButton";
 export default function Home() {
   const [, setLocation] = useLocation();
   const { user, isAuthenticated, logout } = useAuth();
+  const responsiveAuthPreview = import.meta.env.DEV && typeof window !== "undefined"
+    ? new URLSearchParams(window.location.search).get("responsive-auth")
+    : null;
+  const usesResponsiveAuthPreview = responsiveAuthPreview === "signed-in" || responsiveAuthPreview === "signed-out";
+  const showAuthenticatedState = usesResponsiveAuthPreview
+    ? responsiveAuthPreview === "signed-in"
+    : isAuthenticated;
+  const displayUserName = user?.name || "Responsive Tester";
+  const handleLogout = () => {
+    if (usesResponsiveAuthPreview) {
+      window.location.search = "?responsive-auth=signed-out";
+      return;
+    }
+    logout();
+  };
   const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -407,11 +422,11 @@ export default function Home() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <InstallAppButton />
             <DarkModeToggle />
-            {isAuthenticated ? (
+            {showAuthenticatedState ? (
               <>
-                <span className="hidden text-sm text-muted-foreground lg:inline">Welcome, {user?.name}</span>
+                <span className="hidden text-sm text-muted-foreground lg:inline">Welcome, {displayUserName}</span>
                 <NotificationCenter />
-                <Button variant="outline" onClick={logout} size="sm">Logout</Button>
+                <Button variant="outline" onClick={handleLogout} size="sm">Logout</Button>
               </>
             ) : (
               <Button size="sm" onClick={() => setLocation("/auth")}>Login</Button>
@@ -456,20 +471,20 @@ export default function Home() {
             </div>
 
             {/* Right: Auth Form */}
-            <HeroAuthPanel surface={!isAuthenticated}>
-              {isAuthenticated ? (
+            <HeroAuthPanel surface={!showAuthenticatedState}>
+              {showAuthenticatedState ? (
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-5 text-center backdrop-blur-sm sm:p-8">
                   <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Mountain className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "Georgia, serif" }}>
-                    Welcome back, {user?.name?.split(' ')[0]}!
+                    Welcome back, {displayUserName.split(' ')[0]}!
                   </h3>
                   <p className="text-white/80 mb-6">You're signed in and ready to explore Shimla.</p>
                   <Button
                     variant="outline"
                     className="border-white text-white hover:bg-white hover:text-primary"
-                    onClick={logout}
+                    onClick={handleLogout}
                   >
                     Sign Out
                   </Button>

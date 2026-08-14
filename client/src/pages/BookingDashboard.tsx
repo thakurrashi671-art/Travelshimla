@@ -116,7 +116,7 @@ export default function BookingDashboard() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 px-4 py-8">
         <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle>Booking Dashboard</CardTitle>
@@ -131,22 +131,22 @@ export default function BookingDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 px-4 py-6 sm:p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">My Tours & Activities</h1>
-          <p className="text-gray-600">Track your upcoming adventures and explore tour locations on the map</p>
+        <div className="mb-6 sm:mb-8">
+          <h1 className="mb-2 text-2xl font-bold text-gray-900 sm:text-4xl">My Tours & Activities</h1>
+          <p className="text-sm text-gray-600 sm:text-base">Track your upcoming adventures and explore tour locations on the map</p>
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex gap-3 mb-6 flex-wrap">
+        <div className="mb-6 flex flex-wrap gap-2 sm:gap-3">
           {(['all', 'upcoming', 'ongoing', 'completed'] as const).map(status => (
             <Button
               key={status}
               variant={filterStatus === status ? 'default' : 'outline'}
               onClick={() => setFilterStatus(status)}
-              className="capitalize"
+              className="min-h-10 capitalize px-3 text-xs sm:min-h-11 sm:px-4 sm:text-sm"
             >
               {status === 'all' ? 'All Tours' : getStatusLabel(status)}
             </Button>
@@ -154,7 +154,7 @@ export default function BookingDashboard() {
         </div>
 
         {/* Main Content - Map and Tours */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3">
           {/* Map View */}
           <div className="lg:col-span-2">
             <Card className="h-full">
@@ -162,7 +162,7 @@ export default function BookingDashboard() {
                 <CardTitle>Tour Locations Map</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                <div className="w-full h-96 lg:h-[500px] rounded-lg overflow-hidden">
+                <div className="h-64 w-full overflow-hidden rounded-lg sm:h-80 lg:h-[500px]">
                   <MapView
                     onMapReady={(map) => {
                       // Initialize map with markers
@@ -197,23 +197,23 @@ export default function BookingDashboard() {
                   {filteredTours.length} {filteredTours.length === 1 ? 'Tour' : 'Tours'}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 max-h-[500px] overflow-y-auto">
+              <CardContent className="max-h-[500px] space-y-3 overflow-y-auto">
                 {filteredTours.length === 0 ? (
                   <p className="text-gray-500 text-sm">No tours found for this filter.</p>
                 ) : (
                   filteredTours.map(tour => (
                     <div
                       key={tour.id}
-                      className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
+                      className={`cursor-pointer rounded-lg border-2 p-3 transition-all sm:p-4 ${
                         selectedTour?.id === tour.id
                           ? 'border-blue-500 bg-blue-50'
                           : 'border-gray-200 hover:border-gray-300 bg-white'
                       }`}
                       onClick={() => setSelectedTour(tour)}
                     >
-                      <div className="flex items-start justify-between mb-2">
-                        <h3 className="font-semibold text-sm text-gray-900 flex-1">{tour.title}</h3>
-                        <Badge className={`text-xs ${getStatusColor(tour.status)}`}>
+                      <div className="mb-2 flex items-start gap-2">
+                        <h3 className="min-w-0 flex-1 text-sm font-semibold text-gray-900">{tour.title}</h3>
+                        <Badge className={`shrink-0 text-xs ${getStatusColor(tour.status)}`}>
                           {getStatusLabel(tour.status)}
                         </Badge>
                       </div>
@@ -240,7 +240,7 @@ export default function BookingDashboard() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="w-full text-xs"
+                        className="min-h-10 w-full text-xs"
                         onClick={() => setExpandedTour(expandedTour === tour.id ? null : tour.id)}
                       >
                         {expandedTour === tour.id ? (
@@ -264,7 +264,7 @@ export default function BookingDashboard() {
                             <p className="text-gray-500">Itinerary Type</p>
                             <p className="font-medium text-gray-900">{tour.itineraryType}</p>
                           </div>
-                          <Button variant="default" size="sm" className="w-full mt-2">
+                          <Button variant="default" size="sm" className="mt-2 min-h-10 w-full">
                             View Details
                           </Button>
                         </div>
@@ -282,20 +282,20 @@ export default function BookingDashboard() {
           <div className="mt-6">
             <Card>
               <CardHeader>
-                <div className="flex items-start justify-between">
-                  <div>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0">
                     <CardTitle>{selectedTour.title}</CardTitle>
                     <p className="text-sm text-gray-600 mt-1">
                       {format(selectedTour.startDate, 'EEEE, MMMM dd, yyyy')} - {format(selectedTour.endDate, 'EEEE, MMMM dd, yyyy')}
                     </p>
                   </div>
-                  <Badge className={`${getStatusColor(selectedTour.status)}`}>
+                  <Badge className={`w-fit ${getStatusColor(selectedTour.status)} sm:shrink-0`}>
                     {getStatusLabel(selectedTour.status)}
                   </Badge>
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-4">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Location</p>
                     <p className="font-semibold text-gray-900">{selectedTour.location}</p>
@@ -313,11 +313,11 @@ export default function BookingDashboard() {
                     <p className="font-semibold text-gray-900">₹{selectedTour.price.toLocaleString()}</p>
                   </div>
                 </div>
-                <div className="mt-6 flex gap-3">
-                  <Button variant="default">View Full Itinerary</Button>
-                  <Button variant="outline">Modify Booking</Button>
+                <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
+                  <Button variant="default" className="min-h-11 w-full sm:w-auto">View Full Itinerary</Button>
+                  <Button variant="outline" className="min-h-11 w-full sm:w-auto">Modify Booking</Button>
                   {selectedTour.status === 'upcoming' && (
-                    <Button variant="outline" className="text-red-600 hover:text-red-700">
+                    <Button variant="outline" className="min-h-11 w-full text-red-600 hover:text-red-700 sm:w-auto">
                       Cancel Booking
                     </Button>
                   )}

@@ -22,6 +22,11 @@ describe("HeroAuthPanel", () => {
   it("does not add a white surface around the signed-in hero state", () => {
     render(<HeroAuthPanel surface={false}><p>Welcome back</p></HeroAuthPanel>);
 
-    expect(document.getElementById("auth-section")?.firstElementChild?.className).toBe("w-full");
+    const panel = document.getElementById("auth-section");
+    expect(panel?.className).toContain("max-w-md");
+    expect(panel?.className).toContain("pb-20");
+    expect(panel?.className).toContain("sm:pb-0");
+    expect(panel?.firstElementChild?.className).toBe("w-full");
+    expect(screen.getByText("Welcome back")).toBeTruthy();
   });
 });

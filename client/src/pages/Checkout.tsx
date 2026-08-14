@@ -159,12 +159,12 @@ export default function Checkout() {
                 {cartItems.map((item) => (
                   <div
                     key={item.id}
-                    className="flex justify-between text-muted-foreground pb-3 border-b border-border"
+                    className="flex flex-col gap-1 border-b border-border pb-3 text-sm text-muted-foreground min-[420px]:flex-row min-[420px]:items-start min-[420px]:justify-between"
                   >
-                    <span>
+                    <span className="min-w-0 break-words">
                       {item.product?.name} x {item.quantity}
                     </span>
-                    <span>
+                    <span className="shrink-0 font-medium">
                       ₹
                       {(
                         ((item.product?.price || 0) * item.quantity) /
@@ -176,12 +176,12 @@ export default function Checkout() {
                 {hotelBookings.map((booking) => (
                   <div
                     key={booking.id}
-                    className="flex justify-between text-muted-foreground pb-3 border-b border-border"
+                    className="flex flex-col gap-1 border-b border-border pb-3 text-sm text-muted-foreground min-[420px]:flex-row min-[420px]:items-start min-[420px]:justify-between"
                   >
-                    <span>
+                    <span className="min-w-0 break-words">
                       {booking.hotelName} ({booking.nights} night(s))
                     </span>
-                    <span>
+                    <span className="shrink-0 font-medium">
                       ₹{(booking.totalPrice / 100).toFixed(2)}
                     </span>
                   </div>
@@ -189,12 +189,12 @@ export default function Checkout() {
                 {itineraryBookings.map((booking) => (
                   <div
                     key={booking.id}
-                    className="flex justify-between text-muted-foreground pb-3 border-b border-border"
+                    className="flex flex-col gap-1 border-b border-border pb-3 text-sm text-muted-foreground min-[420px]:flex-row min-[420px]:items-start min-[420px]:justify-between"
                   >
-                    <span>
+                    <span className="min-w-0 break-words">
                       {booking.itineraryName} ({booking.duration})
                     </span>
-                    <span>
+                    <span className="shrink-0 font-medium">
                       ₹{(booking.price / 100).toFixed(2)}
                     </span>
                   </div>
@@ -222,7 +222,7 @@ export default function Checkout() {
 
           {/* Order Total */}
           <div className="md:col-span-1">
-            <Card className="p-6 border-border sticky top-24">
+            <Card className="border-border p-4 lg:sticky lg:top-24 sm:p-6">
               <h2 className="text-xl font-bold text-foreground mb-6">
                 Order Total
               </h2>

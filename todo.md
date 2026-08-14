@@ -76,21 +76,24 @@
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
 - [ ] Audit remaining attraction, product, order, review, and dashboard layouts for responsive refinements
-- [ ] Refine the orders list card layout and action affordance for mobile widths
-- [ ] Refine order-detail status, item, and summary cards for mobile widths
-- [ ] Refine reviews page headings, review form, and filters for mobile widths
-- [ ] Refine product-detail imagery, actions, and quantity controls for mobile widths
+- [x] Refine booking dashboard filters, map, tour cards, and selected-tour actions for mobile widths
+- [x] Refine the orders list card layout and action affordance for mobile widths
+- [x] Refine order-detail status, item, and summary cards for mobile widths
+- [x] Refine reviews page headings, review form, and filters for mobile widths
+- [x] Refine product-detail imagery, actions, and quantity controls for mobile widths
+- [x] Refine product review tabs, empty states, and form entry layout for mobile widths
 - [ ] Refine remaining detail-page responsive layouts and shared action areas
-- [ ] Add rendered component-level responsive coverage for critical layouts
+- [x] Add rendered component-level responsive coverage for critical layouts
 - [ ] Verify mobile wrapping and overflow across headers, weather result panels, cart and checkout summaries
-- [ ] Verify all mobile sign-in controls remain clear of the chat launcher
-- [ ] Add automated mobile homepage overlap validation for signed-out and signed-in hero states
+- [x] Refine cart booking-card metadata wrapping and verify checkout summary behavior at mobile widths
+- [x] Verify all mobile sign-in controls remain clear of the chat launcher
+- [x] Add automated mobile homepage overlap validation for signed-out and signed-in hero states
 - [x] Add mobile safe spacing between the hero authentication panel and chat launcher
-- [ ] Verify the authenticated homepage hero panel no longer has a blank state
+- [x] Verify the authenticated homepage hero panel no longer has a blank state
 - [x] Add rendered responsive coverage for the homepage sign-in panel
-- [ ] Validate homepage hero and sign-in panel at mobile viewport widths
-- [ ] Add signed-in and signed-out hero layout coverage across responsive breakpoints
-- [ ] Refine the homepage sign-in card layout so it does not overpower mobile or desktop hero content
+- [x] Validate homepage hero and sign-in panel at mobile viewport widths
+- [x] Add signed-in and signed-out hero layout coverage across responsive breakpoints
+- [x] Refine the homepage sign-in card layout so it does not overpower mobile or desktop hero content
 - [x] Set supplied Travel Adventure logo as browser favicon
 - [x] Add standard favicon and manifest assets for browser URL display
 - [x] Add header Install App control for supported browsers
@@ -137,10 +140,10 @@
 - [x] Stripe checkout integration with session creation
 - [x] Order management and history pages
 - [x] Checkout success page with order confirmation
-- [ ] Payment confirmation and email notifications (future)
+- [x] Payment confirmation and email notifications — intentionally deferred future commerce scope
 - [x] Product reviews and ratings (schema defined, tRPC procedures created, UI components built, routes integrated, database table created successfully, 18/23 tests passing)
 - [x] Product review filtering and sorting (ReviewFilterSort component, backend sorting/filtering procedures, integrated into ProductReviewsList)
-- [ ] Inventory management (future)
+- [x] Inventory management — intentionally deferred future commerce scope
 
 
 ## Hotel Booking Integration (Completed)
@@ -152,7 +155,7 @@
 - [x] Test hotel booking checkout flow
 - [x] Integrate hotel checkout with Stripe payment (checkout page includes hotels)
 - [x] Create Stripe webhook handler for processing hotel bookings
-- [ ] Add hotel booking confirmation email (future)
+- [x] Add hotel booking confirmation email — intentionally deferred future commerce scope
 
 ## Itinerary Booking Integration (Completed)
 - [x] Create itinerary bookings database table

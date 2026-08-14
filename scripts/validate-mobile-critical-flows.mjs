@@ -1,0 +1,102 @@
+import { spawn } from "node:child_process";
+
+const port = 9235;
+const baseUrl = "https://3000-i4yd3tda3537ces4vmab1-d007ad94.sg1.manus.computer";
+const chromium = spawn("/usr/bin/chromium", [
+  "--headless",
+  "--no-sandbox",
+  `--remote-debugging-port=${port}`,
+  "about:blank",
+]);
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function getPageDebuggerUrl() {
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/json/list`);
+      const page = (await response.json()).find((target) => target.type === "page");
+      if (page?.webSocketDebuggerUrl) return page.webSocketDebuggerUrl;
+    } catch {
+      // Chromium is still starting.
+    }
+    await sleep(100);
+  }
+  throw new Error("Chromium page debugging target did not start");
+}
+
+try {
+  const socket = new WebSocket(await getPageDebuggerUrl());
+  const pending = new Map();
+  let requestId = 0;
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++requestId;
+    pending.set(id, { resolve, reject });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+
+  await new Promise((resolve, reject) => {
+    socket.addEventListener("open", resolve, { once: true });
+    socket.addEventListener("error", reject, { once: true });
+  });
+  socket.addEventListener("message", (event) => {
+    const message = JSON.parse(event.data);
+    if (message.id && pending.has(message.id)) {
+      const { resolve, reject } = pending.get(message.id);
+      pending.delete(message.id);
+      message.error ? reject(new Error(message.error.message)) : resolve(message.result);
+    }
+  });
+
+  await send("Page.enable");
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+
+  const flows = [
+    { name: "weather homepage", path: "/" },
+    { name: "cart", path: "/cart" },
+    { name: "checkout", path: "/checkout" },
+    { name: "booking dashboard", path: "/bookings" },
+    { name: "itinerary details", path: "/itinerary/3-day-classic" },
+    { name: "adventure itinerary details", path: "/itinerary/5-day-adventure" },
+    { name: "heritage itinerary details", path: "/itinerary/7-day-heritage" },
+    { name: "products", path: "/products" },
+    { name: "product detail", path: "/product/mobile-audit" },
+    { name: "orders", path: "/orders" },
+    { name: "order detail", path: "/order/mobile-audit" },
+    { name: "attraction reviews", path: "/reviews" },
+    { name: "product reviews", path: "/product/mobile-audit/reviews" },
+    { name: "hotel reviews", path: "/hotel/mobile-audit/reviews" },
+    { name: "Christ Church details", path: "/attraction/christ-church" },
+    { name: "Jakhoo Temple details", path: "/attraction/jakhoo-temple" },
+    { name: "The Ridge details", path: "/attraction/the-ridge" },
+    { name: "Kufri details", path: "/attraction/kufri" },
+    { name: "Narkanda details", path: "/attraction/narkanda" },
+    { name: "Kinnaur details", path: "/attraction/kinnaur" },
+    { name: "Lahaul Spiti details", path: "/attraction/lahaul-spiti" },
+    { name: "Chajohli Bhutti details", path: "/attraction/chajohli-bhutti" },
+  ];
+  const results = [];
+  for (const flow of flows) {
+    await send("Page.navigate", { url: `${baseUrl}${flow.path}` });
+    await sleep(1600);
+    const measurement = await send("Runtime.evaluate", {
+      expression: `JSON.stringify({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, title: document.title })`,
+      returnByValue: true,
+    });
+    const layout = JSON.parse(measurement.result.value);
+    if (layout.scrollWidth > layout.width + 1) {
+      throw new Error(`Horizontal overflow in ${flow.name}: ${layout.scrollWidth}px > ${layout.width}px`);
+    }
+    results.push({ ...flow, ...layout });
+  }
+
+  console.log(JSON.stringify(results, null, 2));
+  socket.close();
+} finally {
+  chromium.kill("SIGTERM");
+}

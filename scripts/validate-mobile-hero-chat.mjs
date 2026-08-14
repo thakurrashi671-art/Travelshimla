@@ -49,52 +49,64 @@ try {
   });
 
   await send("Page.enable");
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: 390,
-    height: 844,
-    deviceScaleFactor: 1,
-    mobile: true,
-  });
-  await send("Page.navigate", {
-    url: "https://3000-i4yd3tda3537ces4vmab1-d007ad94.sg1.manus.computer",
-  });
-  await sleep(1800);
-
   const expression = `(() => {
     const rect = (element) => element ? element.getBoundingClientRect().toJSON() : null;
     const email = document.querySelector('input[type="email"]');
     const phone = document.querySelector('input[type="tel"]');
     const signIn = [...document.querySelectorAll('button')].find((button) => button.textContent?.trim() === 'Sign In');
+    const signOut = [...document.querySelectorAll('button')].find((button) => button.textContent?.trim() === 'Sign Out');
     const chat = document.querySelector('.fixed.bottom-4.right-4');
-    const controls = [
-      { name: 'email', rect: rect(email) },
-      { name: 'phone', rect: rect(phone) },
-      { name: 'signIn', rect: rect(signIn) },
-    ];
+    const isSignedOut = Boolean(email || phone || signIn);
+    const controls = isSignedOut
+      ? [
+          { name: 'email', rect: rect(email) },
+          { name: 'phone', rect: rect(phone) },
+          { name: 'signIn', rect: rect(signIn) },
+        ]
+      : [{ name: 'signOut', rect: rect(signOut) }];
     const chatRect = rect(chat);
     const overlaps = controls.filter(({ rect }) => rect && chatRect && !(rect.right <= chatRect.left || rect.left >= chatRect.right || rect.bottom <= chatRect.top || rect.top >= chatRect.bottom)).map(({ name }) => name);
     return JSON.stringify({
       viewport: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight },
+      authState: isSignedOut ? 'signed-out' : 'signed-in',
       scrollWidth: document.documentElement.scrollWidth,
       controls,
       chatRect,
       overlaps,
     });
   })()`;
-  const result = await send("Runtime.evaluate", { expression, returnByValue: true });
-  const layout = JSON.parse(result.result.value);
+  const validationUrl = "https://3000-i4yd3tda3537ces4vmab1-d007ad94.sg1.manus.computer";
+  const layouts = [];
+  for (const width of [390, 768, 1280]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height: width === 390 ? 844 : 900,
+      deviceScaleFactor: 1,
+      mobile: width === 390,
+    });
+    for (const requestedState of ["signed-out", "signed-in"]) {
+      await send("Page.navigate", { url: `${validationUrl}/?responsive-auth=${requestedState}` });
+      await sleep(1200);
+      const result = await send("Runtime.evaluate", { expression, returnByValue: true });
+      const layout = JSON.parse(result.result.value);
 
-  if (layout.scrollWidth > layout.viewport.width + 1) {
-    throw new Error(`Horizontal overflow at mobile width: ${layout.scrollWidth}px > ${layout.viewport.width}px`);
-  }
-  if (layout.controls.some(({ rect }) => !rect) || !layout.chatRect) {
-    throw new Error("Missing signed-out authentication control or chat launcher in mobile homepage composition");
-  }
-  if (layout.overlaps.length) {
-    throw new Error(`Mobile chat launcher overlaps homepage controls: ${layout.overlaps.join(", ")}`);
+      if (layout.authState !== requestedState) {
+        throw new Error(`Expected ${requestedState} hero state, received ${layout.authState}`);
+      }
+      if (layout.scrollWidth > layout.viewport.width + 1) {
+        throw new Error(`Horizontal overflow at ${width}px in ${requestedState} state: ${layout.scrollWidth}px > ${layout.viewport.width}px`);
+      }
+      if (layout.controls.some(({ rect }) => !rect) || !layout.chatRect) {
+        throw new Error(`Missing ${layout.authState} hero control or chat launcher at ${width}px`);
+      }
+      if (layout.overlaps.length) {
+        throw new Error(`Chat launcher overlaps ${requestedState} homepage controls at ${width}px: ${layout.overlaps.join(", ")}`);
+      }
+      layouts.push({ width, ...layout });
+    }
   }
 
-  console.log(JSON.stringify(layout, null, 2));
+  console.log(JSON.stringify(layouts, null, 2));
   socket.close();
 } finally {
   chromium.kill("SIGTERM");
