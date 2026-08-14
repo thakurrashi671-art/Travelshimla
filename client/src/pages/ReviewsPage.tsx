@@ -176,12 +176,12 @@ export default function ReviewsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Attraction Reviews</h1>
-          <p className="text-gray-600">
+          <h1 className="mb-2 text-3xl font-bold text-gray-900 sm:text-4xl">Attraction Reviews</h1>
+          <p className="max-w-2xl text-sm text-gray-600 sm:text-base">
             Read and share reviews from travelers who have visited this amazing destination
           </p>
         </div>

@@ -87,12 +87,12 @@ export default function ProductDetail() {
           Back to Products
         </Button>
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-12">
           {/* Product Image */}
           <div>
             {product.image && (
               <Card className="overflow-hidden border-border">
-                <div className="relative h-96 bg-muted">
+                <div className="relative h-64 bg-muted sm:h-80 lg:h-96">
                   <img
                     src={product.image}
                     alt={product.name}
@@ -120,7 +120,7 @@ export default function ProductDetail() {
                 </p>
               )}
               <h1
-                className="text-4xl font-bold text-foreground mb-4"
+                className="mb-4 text-3xl font-bold text-foreground sm:text-4xl"
                 style={{ fontFamily: "Georgia, serif" }}
               >
                 {product.name}
@@ -149,9 +149,9 @@ export default function ProductDetail() {
             </div>
 
             {/* Price and Stock */}
-            <Card className="p-6 border-border mb-6 bg-muted/30">
+            <Card className="mb-6 border-border bg-muted/30 p-4 sm:p-6">
               <div className="flex items-baseline gap-4 mb-4">
-                <p className="text-4xl font-bold text-primary">
+                <p className="text-3xl font-bold text-primary sm:text-4xl">
                   ₹{(product.price / 100).toFixed(2)}
                 </p>
               </div>
@@ -176,7 +176,7 @@ export default function ProductDetail() {
             {product.stock > 0 && (
               <div className="mb-8">
                 <h3 className="font-bold text-foreground mb-3">Quantity</h3>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3 sm:gap-4">
                   <Button
                     variant="outline"
                     size="sm"
@@ -201,7 +201,7 @@ export default function ProductDetail() {
             )}
 
             {/* Add to Cart Button */}
-            <div className="flex gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Button
                 size="lg"
                 disabled={product.stock === 0 || addToCartMutation.isPending}
