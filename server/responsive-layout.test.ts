@@ -55,6 +55,8 @@ describe("critical flow responsive layout contract", () => {
     expect(weatherWidget).toContain("h-10 w-full rounded-lg bg-emerald-700");
     expect(weatherWidget).toContain("sm:w-auto");
     expect(weatherWidget).toContain("grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4");
+    expect(weatherWidget).toContain("grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4");
+    expect(weatherWidget).toContain("Five-day outlook");
   });
 
   it("stacks itinerary booking actions before moving to desktop columns", () => {
