@@ -202,15 +202,15 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     switch (condition.toLowerCase()) {
       case 'sunny':
       case 'clear':
-        return <Sun className={`${size} text-yellow-500`} aria-hidden="true" />;
+        return <Sun className={`${size} text-yellow-500 weather-icon-sun`} aria-hidden="true" />;
       case 'cloudy':
       case 'partly cloudy':
-        return <Cloud className={`${size} text-slate-500`} aria-hidden="true" />;
+        return <Cloud className={`${size} text-slate-500 weather-icon-cloud`} aria-hidden="true" />;
       case 'light rain':
       case 'rainy':
-        return <CloudRain className={`${size} text-blue-600`} aria-hidden="true" />;
+        return <CloudRain className={`${size} text-blue-600 weather-icon-rain`} aria-hidden="true" />;
       default:
-        return <Sun className={`${size} text-yellow-500`} aria-hidden="true" />;
+        return <Sun className={`${size} text-yellow-500 weather-icon-sun`} aria-hidden="true" />;
     }
   };
 

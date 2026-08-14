@@ -360,6 +360,27 @@
   animation: fadeInRight 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
+@keyframes weatherSunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes weatherCloudDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes weatherRainFall {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .weather-icon-sun { animation: weatherSunSpin 12s linear infinite; }
+  .weather-icon-cloud { animation: weatherCloudDrift 4.5s ease-in-out infinite; }
+  .weather-icon-rain { animation: weatherRainFall 1.6s ease-in-out infinite; }
+}
+
 .animate-scale-in {
   animation: scaleIn 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
