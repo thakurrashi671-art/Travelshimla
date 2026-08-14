@@ -9,6 +9,8 @@ const itineraryPage = readFileSync(resolve(process.cwd(), "client/src/pages/Itin
 const cartPage = readFileSync(resolve(process.cwd(), "client/src/pages/Cart.tsx"), "utf8");
 const checkoutPage = readFileSync(resolve(process.cwd(), "client/src/pages/Checkout.tsx"), "utf8");
 const authPage = readFileSync(resolve(process.cwd(), "client/src/pages/Auth.tsx"), "utf8");
+const productsPage = readFileSync(resolve(process.cwd(), "client/src/pages/Products.tsx"), "utf8");
+const christChurchPage = readFileSync(resolve(process.cwd(), "client/src/pages/ChristChurchDetails.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -53,5 +55,17 @@ describe("critical flow responsive layout contract", () => {
     expect(authPage).toContain("min-h-16 items-center justify-between gap-3 py-3 sm:py-4");
     expect(authPage).toContain("flex min-h-screen items-center justify-center pb-10 pt-20 sm:pb-16 sm:pt-24");
     expect(authPage).toContain("border-border p-5 shadow-lg sm:p-8");
+  });
+
+  it("moves product filters and product cards through mobile-first column counts", () => {
+    expect(productsPage).toContain("grid gap-6 lg:grid-cols-4 lg:gap-8");
+    expect(productsPage).toContain("lg:sticky lg:top-24");
+    expect(productsPage).toContain("grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6");
+  });
+
+  it("keeps the representative attraction detail hero and gallery compact on narrow screens", () => {
+    expect(christChurchPage).toContain("relative overflow-hidden pb-8 pt-20 sm:pb-12 sm:pt-24");
+    expect(christChurchPage).toContain("flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4");
+    expect(christChurchPage).toContain("h-64 w-full object-cover sm:h-80 lg:h-96");
   });
 });

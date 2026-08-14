@@ -63,23 +63,23 @@ export default function Products() {
     <div className="min-h-screen bg-white pt-20 pb-12">
       <div className="container">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-12">
           <h1
-            className="text-4xl font-bold text-foreground mb-4"
+            className="mb-3 text-3xl font-bold text-foreground sm:mb-4 sm:text-4xl"
             style={{ fontFamily: "Georgia, serif" }}
           >
             Travel Packages & Products
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl">
+          <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
             Discover our curated collection of travel packages, accommodations,
             and experiences for your Shimla adventure.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid gap-6 lg:grid-cols-4 lg:gap-8">
           {/* Sidebar Filters */}
           <div className="md:col-span-1">
-            <div className="sticky top-24">
+            <div className="lg:sticky lg:top-24">
               <div className="flex items-center justify-between mb-6 md:hidden">
                 <h3 className="font-bold text-foreground">Filters</h3>
                 <Button
@@ -92,7 +92,7 @@ export default function Products() {
               </div>
 
               {(showFilters || window.innerWidth >= 768) && (
-                <Card className="p-6 border-border">
+                <Card className="border-border p-4 sm:p-6">
                   <h3 className="font-bold text-foreground mb-4">Categories</h3>
                   <div className="space-y-2">
                     <Button
@@ -123,7 +123,7 @@ export default function Products() {
           {/* Products Grid */}
           <div className="md:col-span-3">
             {filteredProducts && filteredProducts.length > 0 ? (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
                 {filteredProducts.map((product) => (
                   <Card
                     key={product.id}
