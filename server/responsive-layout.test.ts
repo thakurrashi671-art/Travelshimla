@@ -14,6 +14,7 @@ const christChurchPage = readFileSync(resolve(process.cwd(), "client/src/pages/C
 const bookingDashboardPage = readFileSync(resolve(process.cwd(), "client/src/pages/BookingDashboard.tsx"), "utf8");
 const heroValidationScript = readFileSync(resolve(process.cwd(), "scripts/validate-mobile-hero-chat.mjs"), "utf8");
 const kinnaurDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/KinnaurDetails.tsx"), "utf8");
+const shoppingCart = readFileSync(resolve(process.cwd(), "client/src/components/ShoppingCart.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -66,6 +67,8 @@ describe("critical flow responsive layout contract", () => {
     expect(cartPage).toContain("lg:sticky lg:top-24");
     expect(cartPage).toContain("flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between");
     expect(cartPage).toContain("flex items-center justify-between gap-3 sm:block sm:text-right");
+    expect(shoppingCart).toContain("grid grid-cols-1 items-center gap-4 md:grid-cols-4");
+    expect(shoppingCart).toContain("border-border bg-muted/30 p-4 sm:p-6");
     expect(checkoutPage).toContain("grid gap-8 lg:grid-cols-3 lg:gap-12");
     expect(checkoutPage).toContain("flex flex-col gap-1 border-b border-border pb-3 text-sm text-muted-foreground min-[420px]:flex-row min-[420px]:items-start min-[420px]:justify-between");
     expect(checkoutPage).toContain("border-border p-4 lg:sticky lg:top-24 sm:p-6");

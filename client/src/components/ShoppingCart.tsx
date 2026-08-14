@@ -79,8 +79,8 @@ export function ShoppingCart() {
         <>
           <div className="space-y-4">
             {cartItems.map((item) => (
-              <Card key={item.id} className="p-4 border-border">
-                <div className="grid md:grid-cols-4 gap-4 items-center">
+              <Card key={item.id} className="border-border p-4">
+                <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-4">
                   {/* Product Image */}
                   {item.product?.image && (
                     <div className="h-24 bg-muted rounded overflow-hidden">
@@ -93,7 +93,7 @@ export function ShoppingCart() {
                   )}
 
                   {/* Product Info */}
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-bold text-foreground mb-1">
                       {item.product?.name}
                     </h3>
@@ -152,7 +152,7 @@ export function ShoppingCart() {
           </div>
 
           {/* Cart Summary */}
-          <Card className="p-6 border-border bg-muted/30">
+          <Card className="border-border bg-muted/30 p-4 sm:p-6">
             <div className="space-y-3 mb-6">
               <div className="flex justify-between text-muted-foreground">
                 <span>Subtotal</span>
