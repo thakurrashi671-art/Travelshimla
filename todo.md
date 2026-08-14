@@ -79,7 +79,7 @@
 - [ ] Refine remaining detail-page responsive layouts and shared action areas
 - [ ] Add rendered component-level responsive coverage for critical layouts
 - [ ] Verify mobile wrapping and overflow across headers, weather result panels, cart and checkout summaries
-- [ ] Add rendered responsive coverage for the homepage sign-in panel
+- [x] Add rendered responsive coverage for the homepage sign-in panel
 - [ ] Verify homepage hero and sign-in card balance at mobile and desktop widths
 - [ ] Refine the homepage sign-in card layout so it does not overpower mobile or desktop hero content
 - [x] Set supplied Travel Adventure logo as browser favicon
@@ -102,7 +102,7 @@
 - [x] Add subtle condition-specific animations to weather icons
 - [x] Add live wind speed and compass direction to current weather details
 - [x] Connect selected-attraction current weather details to live backend weather data
-- [ ] Add real component coverage for selected-attraction live wind direction rendering
+- [x] Add real component coverage for selected-attraction live wind direction rendering
 - [ ] Add selected-attraction live weather loading and error state coverage
 - [x] Weather alerts feature for specific attractions
 - [x] Review and rating system for attractions

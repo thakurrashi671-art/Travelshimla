@@ -381,7 +381,7 @@ describe('AuthForm - Enhanced UI Features', () => {
     it('should require both email and phone', () => {
       const email = '';
       const phone = '';
-      const isValid = email && phone;
+      const isValid = Boolean(email && phone);
       
       expect(isValid).toBe(false);
     });
@@ -389,7 +389,7 @@ describe('AuthForm - Enhanced UI Features', () => {
     it('should require name for signup', () => {
       const isSignUp = true;
       const name = '';
-      const isValid = !isSignUp || name;
+      const isValid = Boolean(!isSignUp || name);
       
       expect(isValid).toBe(false);
     });

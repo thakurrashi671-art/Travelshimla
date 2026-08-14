@@ -14,7 +14,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["server/**/*.test.ts", "server/**/*.spec.ts", "client/src/components/InstallAppButton.test.tsx"],
-    environmentMatchGlobs: [["client/src/components/InstallAppButton.test.tsx", "jsdom"]],
+    include: ["server/**/*.test.ts", "server/**/*.spec.ts", "client/src/components/*.test.tsx"],
+    environmentMatchGlobs: [["client/src/components/*.test.tsx", "jsdom"]],
   },
 });

@@ -7,6 +7,7 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationCenter from "@/components/NotificationCenter";
 import AuthFormEnhanced from "@/components/AuthFormEnhanced";
+import { HeroAuthPanel } from "@/components/HeroAuthPanel";
 import { SEO } from "@/components/SEO";
 import { MapView } from "@/components/Map";
 import AttractionsSkeletonLoader from "@/components/AttractionsSkeletonLoader";
@@ -455,7 +456,7 @@ export default function Home() {
             </div>
 
             {/* Right: Auth Form */}
-            <div id="auth-section" className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end">
+            <HeroAuthPanel>
               {isAuthenticated ? (
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-5 text-center backdrop-blur-sm sm:p-8">
                   <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -474,11 +475,9 @@ export default function Home() {
                   </Button>
                 </div>
               ) : (
-                <div className="rounded-2xl bg-white p-4 shadow-2xl sm:p-6 lg:p-8">
-                  <AuthFormEnhanced onAuthSuccess={() => window.location.reload()} />
-                </div>
+                <AuthFormEnhanced onAuthSuccess={() => window.location.reload()} />
               )}
-            </div>
+            </HeroAuthPanel>
           </div>
         </div>
       </section>
