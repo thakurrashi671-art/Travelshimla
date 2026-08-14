@@ -103,7 +103,9 @@
 - [x] Add live wind speed and compass direction to current weather details
 - [x] Connect selected-attraction current weather details to live backend weather data
 - [x] Add real component coverage for selected-attraction live wind direction rendering
-- [ ] Add selected-attraction live weather loading and error state coverage
+- [x] Add selected-attraction live weather loading and error state coverage
+- [x] Display explicit selected-attraction live weather loading state
+- [x] Add rendered coverage for selected-attraction live weather loading state
 - [x] Weather alerts feature for specific attractions
 - [x] Review and rating system for attractions
 - [x] Weather and seasonal information

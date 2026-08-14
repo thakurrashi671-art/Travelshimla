@@ -549,6 +549,17 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       {selectedWeather && (
         <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4 sm:p-6">
           <div className="space-y-6">
+            {selectedWeatherQuery.isFetching && (
+              <div role="status" aria-live="polite" className="flex items-center gap-3 rounded-lg border border-emerald-200 bg-white/80 p-3 text-sm text-emerald-900">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-700 border-t-transparent" aria-hidden="true" />
+                Refreshing live weather details for {selectedWeather.attractionName}…
+              </div>
+            )}
+            {selectedWeatherQuery.error && !selectedWeatherQuery.isFetching && (
+              <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                Live weather details are temporarily unavailable. Showing the latest attraction conditions instead.
+              </div>
+            )}
             <div>
               <h3 className="text-2xl font-bold text-slate-900 mb-2">
                 {selectedWeather.attractionName}

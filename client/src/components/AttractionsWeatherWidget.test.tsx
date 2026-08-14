@@ -2,6 +2,11 @@ import React from "react";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+const weatherQueryState = vi.hoisted(() => ({
+  error: null as { message: string } | null,
+  isFetching: false,
+}));
+
 const liveWeather = {
   temperature: 18,
   feelsLike: 16,
@@ -20,7 +25,14 @@ vi.mock("@/lib/trpc", () => ({
     features: {
       weather: {
         searchCity: { useQuery: () => ({ data: undefined, isLoading: false, error: null }) },
-        getByCoordinates: { useQuery: () => ({ data: liveWeather, isLoading: false, error: null }) },
+        getByCoordinates: {
+          useQuery: () => ({
+            data: weatherQueryState.error ? undefined : liveWeather,
+            isLoading: weatherQueryState.isFetching,
+            isFetching: weatherQueryState.isFetching,
+            error: weatherQueryState.error,
+          }),
+        },
         getFiveDayForecast: { useQuery: () => ({ data: [], isLoading: false, error: null }) },
         getDaylightTimes: {
           useQuery: () => ({
@@ -39,6 +51,8 @@ import AttractionsWeatherWidget from "./AttractionsWeatherWidget";
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  weatherQueryState.error = null;
+  weatherQueryState.isFetching = false;
 });
 
 describe("AttractionsWeatherWidget", () => {
@@ -58,5 +72,29 @@ describe("AttractionsWeatherWidget", () => {
 
     expect(screen.getByText(/SW \(225°\)/)).toBeTruthy();
     expect(screen.getByText("14")).toBeTruthy();
+  });
+
+  it("announces when selected-attraction live weather falls back to the latest card conditions", () => {
+    weatherQueryState.error = { message: "Weather provider unavailable" };
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    expect(screen.getByRole("alert").textContent).toMatch(/Live weather details are temporarily unavailable/i);
+  });
+
+  it("shows an explicit loading state while selected-attraction live weather refreshes", () => {
+    weatherQueryState.isFetching = true;
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    expect(screen.getByRole("status").textContent).toMatch(/Refreshing live weather details for The Ridge/i);
   });
 });
