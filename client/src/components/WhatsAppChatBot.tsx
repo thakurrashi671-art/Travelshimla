@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
 
 interface UserInfo {
@@ -214,10 +215,10 @@ export default function WhatsAppChatBot() {
   return (
     <>
       {/* Chat Floating Button */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
         {/* Chat Window */}
         {isOpen && (
-          <div className="absolute bottom-20 right-0 w-96 bg-white rounded-2xl shadow-2xl border border-border overflow-hidden animate-in slide-in-from-bottom-4 duration-300 flex flex-col max-h-[600px]">
+          <div className="absolute bottom-16 right-0 flex w-[calc(100vw-2rem)] max-h-[calc(100vh-7rem)] flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-2xl animate-in slide-in-from-bottom-4 duration-300 sm:bottom-20 sm:w-96 sm:max-h-[600px]">
             {/* Header */}
             <div className="bg-gradient-to-r from-green-500 to-green-600 text-white p-4 flex items-center justify-between flex-shrink-0">
               <div className="flex items-center gap-3">
@@ -408,7 +409,7 @@ export default function WhatsAppChatBot() {
         {/* Floating Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center group relative"
+          className="group relative flex items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-green-600 p-3 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:from-green-600 hover:to-green-700 hover:shadow-xl sm:p-4"
         >
           <MessageCircle className="w-6 h-6" />
           

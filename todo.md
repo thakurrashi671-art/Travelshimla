@@ -79,6 +79,9 @@
 - [ ] Refine remaining detail-page responsive layouts and shared action areas
 - [ ] Add rendered component-level responsive coverage for critical layouts
 - [ ] Verify mobile wrapping and overflow across headers, weather result panels, cart and checkout summaries
+- [ ] Verify all mobile sign-in controls remain clear of the chat launcher
+- [ ] Add automated mobile homepage overlap validation for signed-out and signed-in hero states
+- [x] Add mobile safe spacing between the hero authentication panel and chat launcher
 - [ ] Verify the authenticated homepage hero panel no longer has a blank state
 - [x] Add rendered responsive coverage for the homepage sign-in panel
 - [ ] Validate homepage hero and sign-in panel at mobile viewport widths

@@ -11,7 +11,9 @@ describe("HeroAuthPanel", () => {
 
     expect(screen.getByText("Sign in to continue")).toBeTruthy();
     const panel = document.getElementById("auth-section");
-    expect(panel?.className).toContain("w-full max-w-md");
+    expect(panel?.className).toContain("max-w-md");
+    expect(panel?.className).toContain("pb-20");
+    expect(panel?.className).toContain("sm:pb-0");
     expect(panel?.className).toContain("lg:justify-self-end");
     expect(panel?.firstElementChild?.className).toContain("p-4");
     expect(panel?.firstElementChild?.className).toContain("lg:p-8");
