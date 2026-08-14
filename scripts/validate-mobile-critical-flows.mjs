@@ -85,12 +85,32 @@ try {
     await send("Page.navigate", { url: `${baseUrl}${flow.path}` });
     await sleep(1600);
     const measurement = await send("Runtime.evaluate", {
-      expression: `JSON.stringify({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, title: document.title })`,
+      expression: `(() => {
+        const width = document.documentElement.clientWidth;
+        const visibleTextAndControls = [...document.querySelectorAll('button, input, textarea, select, h1, h2, h3, p')]
+          .filter((element) => {
+            const style = getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+          });
+        const outOfBounds = visibleTextAndControls
+          .filter((element) => {
+            const rect = element.getBoundingClientRect();
+            const horizontalScrollContainer = element.parentElement?.closest('[class*="overflow-x-auto"]');
+            return !horizontalScrollContainer && (rect.left < -1 || rect.right > width + 1);
+          })
+          .slice(0, 5)
+          .map((element) => ({ tag: element.tagName.toLowerCase(), text: element.textContent?.trim().slice(0, 60) || element.getAttribute('aria-label') || element.getAttribute('placeholder') }));
+        return JSON.stringify({ width, scrollWidth: document.documentElement.scrollWidth, title: document.title, outOfBounds });
+      })()`,
       returnByValue: true,
     });
     const layout = JSON.parse(measurement.result.value);
     if (layout.scrollWidth > layout.width + 1) {
       throw new Error(`Horizontal overflow in ${flow.name}: ${layout.scrollWidth}px > ${layout.width}px`);
+    }
+    if (layout.outOfBounds.length) {
+      throw new Error(`Visible content falls outside the 390px viewport in ${flow.name}: ${JSON.stringify(layout.outOfBounds)}`);
     }
     results.push({ ...flow, ...layout });
   }

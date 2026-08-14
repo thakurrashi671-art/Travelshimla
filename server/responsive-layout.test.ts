@@ -13,6 +13,7 @@ const productsPage = readFileSync(resolve(process.cwd(), "client/src/pages/Produ
 const christChurchPage = readFileSync(resolve(process.cwd(), "client/src/pages/ChristChurchDetails.tsx"), "utf8");
 const bookingDashboardPage = readFileSync(resolve(process.cwd(), "client/src/pages/BookingDashboard.tsx"), "utf8");
 const heroValidationScript = readFileSync(resolve(process.cwd(), "scripts/validate-mobile-hero-chat.mjs"), "utf8");
+const kinnaurDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/KinnaurDetails.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -86,6 +87,11 @@ describe("critical flow responsive layout contract", () => {
     expect(christChurchPage).toContain("relative overflow-hidden pb-8 pt-20 sm:pb-12 sm:pt-24");
     expect(christChurchPage).toContain("flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4");
     expect(christChurchPage).toContain("h-64 w-full object-cover sm:h-80 lg:h-96");
+  });
+
+  it("keeps Kinnaur detail navigation inside a dedicated horizontal scroller on mobile", () => {
+    expect(kinnaurDetailsPage).toContain("flex max-w-full gap-3 overflow-x-auto overscroll-x-contain sm:gap-6");
+    expect(kinnaurDetailsPage).toContain("min-h-11 shrink-0 border-b-2 px-2 py-3 text-sm font-medium whitespace-nowrap");
   });
 
   it("keeps booking dashboard controls, map, details, and actions accessible on mobile", () => {

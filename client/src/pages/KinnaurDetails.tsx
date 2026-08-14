@@ -268,12 +268,12 @@ export default function KinnaurDetails() {
         {/* Navigation Tabs */}
         <div className="bg-white border-b">
           <div className="max-w-6xl mx-auto px-4">
-            <div className="flex gap-8 overflow-x-auto">
+            <div className="flex max-w-full gap-3 overflow-x-auto overscroll-x-contain sm:gap-6">
               {['overview', 'attractions', 'activities', 'bestTime', 'howToReach', 'info'].map(tab => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`py-4 px-2 font-medium border-b-2 transition-colors whitespace-nowrap ${
+                  className={`min-h-11 shrink-0 border-b-2 px-2 py-3 text-sm font-medium whitespace-nowrap transition-colors sm:px-3 sm:py-4 sm:text-base ${
                     activeTab === tab
                       ? 'border-emerald-600 text-emerald-600'
                       : 'border-transparent text-slate-600 hover:text-slate-900'

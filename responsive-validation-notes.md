@@ -10,3 +10,10 @@
 - Hero copy keeps a readable line length, and the primary action remains fully visible.
 - The sign-in panel stacks beneath the hero copy and remains constrained to the narrow viewport.
 - The chat launcher was reduced and moved closer to the viewport edge on mobile; it remains visible without horizontal overflow.
+
+## Automated responsive audit — August 2026
+
+- The homepage hero was checked in signed-out and signed-in preview states at **390px**, **768px**, and **1280px**. Each state retained its expected controls, had no horizontal overflow, and did not overlap the floating chat launcher.
+- The 390px route audit verified no horizontal overflow on the homepage weather experience, cart, checkout, booking dashboard, all three itineraries, products, product/order routes, attraction reviews, product/hotel reviews, and all registered attraction detail pages.
+- Cart booking cards now stack metadata and pricing on narrow screens; checkout item rows wrap names before pricing and only make the total panel sticky at desktop widths.
+- Product reviews, the shared itinerary detail page, and the booking dashboard have dedicated responsive contract or rendered-component coverage. The full suite passed with **270 tests**, and the production build completed successfully.
