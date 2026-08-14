@@ -36,3 +36,15 @@
 | Itineraries | 3-Day Classic, 5-Day Adventure, 7-Day Heritage | Every checked page reported `scrollWidth = 390` and no visible text or controls outside the viewport. |
 | Attractions | Christ Church, Jakhoo Temple, The Ridge, Kufri, Narkanda, Kinnaur, Lahaul Spiti, Chajohli/Bhutti | Every checked page reported `scrollWidth = 390` and no visible text or controls outside the viewport. Kinnaur’s additional tabs are contained by an intentional horizontal scroller. |
 | Booking management | Booking dashboard | The map, filters, tour cards, and selected-tour actions remain inside the viewport at 390px. |
+
+## Detail-page class audit
+
+| Detail page | Responsive evidence reviewed | Outcome |
+|---|---|---|
+| 3-Day Classic itinerary | `flex flex-col gap-3 sm:flex-row`, `grid gap-5 sm:grid-cols-2 lg:grid-cols-3`, full-width mobile CTAs | Booking actions stack before wider layouts apply. |
+| 5-Day Adventure and 7-Day Heritage | Mobile-first content grids with `md:` breakpoints and full-width booking actions | Content and calls to action retain a single-column mobile path. |
+| Christ Church | Mobile hero/gallery classes and wrapping action row are covered in the responsive contract | No additional adjustment required in the audited state. |
+| Jakhoo, Kufri, and The Ridge | `grid md:grid-cols-2` and `grid md:grid-cols-2 lg:grid-cols-4` content grids; `w-full` media | Detail grids reduce to one column below the breakpoint. |
+| Narkanda | `grid grid-cols-1 md:grid-cols-*` sections and a `flex flex-col sm:flex-row` action area | Cards and actions stack on narrow screens. |
+| Kinnaur | Explicit `grid grid-cols-1` layouts and `overflow-x-auto` tab containment | Tab overflow was corrected; content grids remain mobile-first. |
+| Lahaul Spiti and Chajohli/Bhutti | `grid grid-cols-1 lg:grid-cols-3` or `md:` layouts with full-width actions | Sidebar content follows the main content on small screens. |
