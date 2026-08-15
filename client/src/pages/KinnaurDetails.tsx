@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MapPin, Clock, AlertCircle, Heart, Share2, Camera, Mountain, Utensils, Activity, Info } from 'lucide-react';
+import { ArrowLeft, MapPin, Clock, AlertCircle, Heart, Share2, Camera, Mountain, Utensils, Activity, Info } from 'lucide-react';
 import { MapView } from '@/components/Map';
 import { SEO } from '@/components/SEO';
 import ImageGallery from '@/components/ImageGallery';
@@ -226,7 +226,14 @@ export default function KinnaurDetails() {
           backgroundAttachment: 'fixed'
         }}>
           <div className="absolute inset-0 bg-black/40"></div>
-          <div className="relative h-full flex flex-col justify-end p-8">
+          <div className="relative h-full flex flex-col justify-end p-5 sm:p-8">
+            <a
+              href="/#attractions"
+              className="absolute left-5 top-5 inline-flex min-h-11 items-center gap-2 rounded-md bg-white/95 px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 sm:left-8 sm:top-8"
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Back to Attractions
+            </a>
             <h1 className="text-5xl font-bold text-white mb-2">{kinnaur.name}</h1>
             <p className="text-xl text-white/90">{kinnaur.title}</p>
           </div>

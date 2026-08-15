@@ -14,6 +14,7 @@ const christChurchPage = readFileSync(resolve(process.cwd(), "client/src/pages/C
 const bookingDashboardPage = readFileSync(resolve(process.cwd(), "client/src/pages/BookingDashboard.tsx"), "utf8");
 const heroValidationScript = readFileSync(resolve(process.cwd(), "scripts/validate-mobile-hero-chat.mjs"), "utf8");
 const kinnaurDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/KinnaurDetails.tsx"), "utf8");
+const lahaulSpitiDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/LahaulSpitiDetails.tsx"), "utf8");
 const shoppingCart = readFileSync(resolve(process.cwd(), "client/src/components/ShoppingCart.tsx"), "utf8");
 const criticalFlowValidationScript = readFileSync(resolve(process.cwd(), "scripts/validate-mobile-critical-flows.mjs"), "utf8");
 const ordersPage = readFileSync(resolve(process.cwd(), "client/src/pages/Orders.tsx"), "utf8");
@@ -120,6 +121,15 @@ describe("critical flow responsive layout contract", () => {
   it("keeps Kinnaur detail navigation inside a dedicated horizontal scroller on mobile", () => {
     expect(kinnaurDetailsPage).toContain("flex max-w-full gap-3 overflow-x-auto overscroll-x-contain sm:gap-6");
     expect(kinnaurDetailsPage).toContain("min-h-11 shrink-0 border-b-2 px-2 py-3 text-sm font-medium whitespace-nowrap");
+  });
+
+  it("provides responsive Back to Attractions controls on the Kinnaur and Lahaul–Spiti detail pages", () => {
+    expect(kinnaurDetailsPage).toContain('href="/#attractions"');
+    expect(kinnaurDetailsPage).toContain("Back to Attractions");
+    expect(kinnaurDetailsPage).toContain("absolute left-5 top-5 inline-flex min-h-11");
+    expect(lahaulSpitiDetailsPage).toContain('href="/#attractions"');
+    expect(lahaulSpitiDetailsPage).toContain("Back to Attractions");
+    expect(lahaulSpitiDetailsPage).toContain("mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between");
   });
 
   it("keeps booking dashboard controls, map, details, and actions accessible on mobile", () => {

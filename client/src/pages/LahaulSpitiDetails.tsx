@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MapPin, Clock, AlertCircle, Heart, Share2, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, MapPin, Clock, AlertCircle, Heart, Share2, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapView } from "@/components/Map";
@@ -129,8 +129,15 @@ export default function LahaulSpitiDetails() {
 
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header Section */}
-        <div className="flex justify-between items-start mb-8">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
+            <a
+              href="/#attractions"
+              className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Back to Attractions
+            </a>
             <h1 className="text-4xl font-bold text-slate-900 mb-2">Lahaul and Spiti</h1>
             <div className="flex items-center gap-2 text-slate-600">
               <MapPin className="w-5 h-5" />
