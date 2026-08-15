@@ -37,6 +37,8 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   const [cityInput, setCityInput] = useState('');
   const [citySearchTerm, setCitySearchTerm] = useState<string | null>(null);
   const [locationCoordinates, setLocationCoordinates] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [locationAccuracy, setLocationAccuracy] = useState<number | null>(null);
+  const [locationUpdatedAt, setLocationUpdatedAt] = useState<Date | null>(null);
   const [isRequestingLocation, setIsRequestingLocation] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [temperatureUnit, setTemperatureUnit] = useState<TemperatureUnit>(() => {
@@ -157,11 +159,15 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
 
     setLocationError(null);
     setLocationCoordinates(null);
+    setLocationAccuracy(null);
+    setLocationUpdatedAt(null);
     setIsRequestingLocation(true);
 
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         setLocationCoordinates({ latitude: coords.latitude, longitude: coords.longitude });
+        setLocationAccuracy(Math.round(coords.accuracy));
+        setLocationUpdatedAt(new Date());
         setIsRequestingLocation(false);
       },
       (error) => {
@@ -173,7 +179,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
         setLocationError(messages[error.code] || 'Unable to access your location. Search for a city instead.');
         setIsRequestingLocation(false);
       },
-      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 }
+      { enableHighAccuracy: true, timeout: 15_000, maximumAge: 0 }
     );
   };
 
@@ -372,7 +378,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
             className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-emerald-700 bg-white px-4 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />
-            {isRequestingLocation || localWeatherQuery.isFetching ? 'Locating…' : 'Use My Location'}
+            {isRequestingLocation || localWeatherQuery.isFetching ? 'Getting live location…' : 'Use My Location'}
           </button>
         </form>
 
@@ -405,6 +411,12 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                         Your current location
                       </p>
                       <p className="mt-1 text-sm text-slate-600">{localWeatherQuery.data.condition}</p>
+                      {locationUpdatedAt && (
+                        <p className="mt-1 text-xs text-slate-500">
+                          Live location updated {locationUpdatedAt.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
+                          {locationAccuracy !== null ? ` · accurate to about ${locationAccuracy} m` : ''}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -423,6 +435,8 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                       type="button"
                       onClick={() => {
                         setLocationCoordinates(null);
+                        setLocationAccuracy(null);
+                        setLocationUpdatedAt(null);
                         setLocationError(null);
                       }}
                       className="rounded-md p-2 text-slate-500 transition-colors hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"

@@ -1,5 +1,5 @@
 import React from "react";
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const weatherQueryState = vi.hoisted(() => ({
@@ -48,11 +48,18 @@ vi.mock("@/lib/trpc", () => ({
 
 import AttractionsWeatherWidget from "./AttractionsWeatherWidget";
 
+const originalGeolocation = Object.getOwnPropertyDescriptor(navigator, "geolocation");
+
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
   weatherQueryState.error = null;
   weatherQueryState.isFetching = false;
+  if (originalGeolocation) {
+    Object.defineProperty(navigator, "geolocation", originalGeolocation);
+  } else {
+    delete (navigator as { geolocation?: Geolocation }).geolocation;
+  }
 });
 
 describe("AttractionsWeatherWidget", () => {
@@ -107,5 +114,33 @@ describe("AttractionsWeatherWidget", () => {
     });
 
     expect(screen.getByRole("status").textContent).toMatch(/Refreshing live weather details for The Ridge/i);
+  });
+
+  it("requests a fresh, high-accuracy current location before loading local weather", () => {
+    const getCurrentPosition = vi.fn((success: PositionCallback) => {
+      success({
+        coords: { latitude: 31.1048, longitude: 77.1734, accuracy: 18 },
+      } as GeolocationPosition);
+    });
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: { getCurrentPosition },
+    });
+
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Use My Location/i }));
+
+    expect(getCurrentPosition).toHaveBeenCalledWith(
+      expect.any(Function),
+      expect.any(Function),
+      { enableHighAccuracy: true, timeout: 15_000, maximumAge: 0 }
+    );
+    expect(screen.getByText(/Live location updated/i)).toBeTruthy();
+    expect(screen.getByText(/accurate to about 18 m/i)).toBeTruthy();
   });
 });

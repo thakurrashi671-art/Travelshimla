@@ -80,6 +80,7 @@
 - [x] Add Back to Attractions controls to the Kinnaur and Lahaul–Spiti detail pages
 - [x] Set the supplied Travel Adventure image as the browser URL/tab icon
 - [x] Refresh the Travel Adventure favicon metadata to bypass browser cache
+- [x] Make the weather widget Use My Location action retrieve real-time device coordinates
 - [x] Refine booking dashboard filters, map, tour cards, and selected-tour actions for mobile widths
 - [x] Refine the orders list card layout and action affordance for mobile widths
 - [x] Refine order-detail status, item, and summary cards for mobile widths
