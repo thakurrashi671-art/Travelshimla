@@ -1,7 +1,7 @@
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import { getDb } from "./db";
-import { getCityWeather, getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates } from "./weather-city-search";
+import { getCityWeather, getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, getReverseGeocodedLocationName } from "./weather-city-search";
 const ensureDb = getDb;
 import { 
   attractionReviews, 
@@ -22,12 +22,18 @@ export const finalFeaturesRouter = router({
         latitude: z.number().min(-90).max(90),
         longitude: z.number().min(-180).max(180),
       }))
-      .query(async ({ input }) => ({
-        city: "Your current location",
-        latitude: input.latitude,
-        longitude: input.longitude,
-        ...(await getCurrentWeatherByCoordinates(input.latitude, input.longitude)),
-      })),
+      .query(async ({ input }) => {
+        const [weather, city] = await Promise.all([
+          getCurrentWeatherByCoordinates(input.latitude, input.longitude),
+          getReverseGeocodedLocationName(input.latitude, input.longitude),
+        ]);
+        return {
+          city,
+          latitude: input.latitude,
+          longitude: input.longitude,
+          ...weather,
+        };
+      }),
     getFiveDayForecast: publicProcedure
       .input(z.object({
         latitude: z.number().min(-90).max(90),

@@ -408,7 +408,9 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                     <div>
                       <p className="flex items-center gap-1 text-sm font-semibold text-slate-900">
                         <MapPin className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                        Your current location
+                        {localWeatherQuery.data.city && localWeatherQuery.data.city !== 'Your current location'
+                          ? `Your current location · ${localWeatherQuery.data.city}`
+                          : 'Your current location'}
                       </p>
                       <p className="mt-1 text-sm text-slate-600">{localWeatherQuery.data.condition}</p>
                       {locationUpdatedAt && (

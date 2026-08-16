@@ -8,6 +8,7 @@ const weatherQueryState = vi.hoisted(() => ({
 }));
 
 const liveWeather = {
+  city: "Shimla, Himachal Pradesh",
   temperature: 18,
   feelsLike: 16,
   humidity: 62,
@@ -142,5 +143,6 @@ describe("AttractionsWeatherWidget", () => {
     );
     expect(screen.getByText(/Live location updated/i)).toBeTruthy();
     expect(screen.getByText(/accurate to about 18 m/i)).toBeTruthy();
+    expect(screen.getByText(/Your current location · Shimla, Himachal Pradesh/i)).toBeTruthy();
   });
 });

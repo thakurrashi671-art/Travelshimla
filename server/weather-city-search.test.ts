@@ -1,15 +1,37 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, weatherCodeDetails } from "./weather-city-search";
+import { getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, getReverseGeocodedLocationName, weatherCodeDetails } from "./weather-city-search";
+import { makeRequest } from "./_core/map";
+
+vi.mock("./_core/map", () => ({ makeRequest: vi.fn() }));
 
 describe("city weather search helpers", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.clearAllMocks();
   });
 
   it("maps weather codes to readable conditions and matching icons", () => {
     expect(weatherCodeDetails(0)).toEqual({ condition: "Clear", icon: "🌤️" });
     expect(weatherCodeDetails(63)).toEqual({ condition: "Rain", icon: "🌧️" });
     expect(weatherCodeDetails(75)).toEqual({ condition: "Snow", icon: "🌨️" });
+  });
+
+  it("returns a city and region from a coordinate reverse-geocoding result", async () => {
+    vi.mocked(makeRequest).mockResolvedValueOnce({
+      results: [{
+        formatted_address: "Mall Road, Shimla, Himachal Pradesh, India",
+        address_components: [
+          { long_name: "Shimla", short_name: "Shimla", types: ["locality", "political"] },
+          { long_name: "Himachal Pradesh", short_name: "HP", types: ["administrative_area_level_1", "political"] },
+        ],
+      }],
+    } as never);
+
+    await expect(getReverseGeocodedLocationName(31.1048, 77.1734)).resolves.toBe("Shimla, Himachal Pradesh");
+    expect(makeRequest).toHaveBeenCalledWith("/maps/api/geocode/json", {
+      latlng: "31.1048,77.1734",
+      language: "en",
+    });
   });
 
   it("requests and normalizes current weather for a city coordinate", async () => {

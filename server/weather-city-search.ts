@@ -14,6 +14,27 @@ export type CityWeather = {
   lastUpdated: string;
 };
 
+export async function getReverseGeocodedLocationName(latitude: number, longitude: number) {
+  try {
+    const geocoding = await makeRequest<GeocodingResult>("/maps/api/geocode/json", {
+      latlng: `${latitude},${longitude}`,
+      language: "en",
+    });
+    const result = geocoding.results[0];
+    if (!result) return "Your current location";
+
+    const component = (type: string) =>
+      result.address_components.find((address) => address.types.includes(type))?.long_name;
+    const city = component("locality") || component("postal_town") || component("administrative_area_level_2");
+    const region = component("administrative_area_level_1");
+    const locality = [city, region].filter(Boolean).join(", ");
+
+    return locality || result.formatted_address || "Your current location";
+  } catch {
+    return "Your current location";
+  }
+}
+
 type OpenMeteoResponse = {
   current?: {
     temperature_2m?: number;
