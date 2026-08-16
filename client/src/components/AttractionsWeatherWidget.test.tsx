@@ -7,6 +7,12 @@ const weatherQueryState = vi.hoisted(() => ({
   isFetching: false,
 }));
 
+const cityWeatherState = vi.hoisted(() => ({
+  data: undefined as typeof liveWeather | undefined,
+  isFetching: false,
+  error: null as { message: string } | null,
+}));
+
 const liveWeather = {
   city: "Shimla, Himachal Pradesh",
   temperature: 18,
@@ -25,7 +31,14 @@ vi.mock("@/lib/trpc", () => ({
   trpc: {
     features: {
       weather: {
-        searchCity: { useQuery: () => ({ data: undefined, isLoading: false, error: null }) },
+        searchCity: {
+          useQuery: () => ({
+            data: cityWeatherState.data,
+            isLoading: cityWeatherState.isFetching,
+            isFetching: cityWeatherState.isFetching,
+            error: cityWeatherState.error,
+          }),
+        },
         getByCoordinates: {
           useQuery: () => ({
             data: weatherQueryState.error ? undefined : liveWeather,
@@ -56,6 +69,9 @@ afterEach(() => {
   vi.useRealTimers();
   weatherQueryState.error = null;
   weatherQueryState.isFetching = false;
+  cityWeatherState.data = undefined;
+  cityWeatherState.isFetching = false;
+  cityWeatherState.error = null;
   if (originalGeolocation) {
     Object.defineProperty(navigator, "geolocation", originalGeolocation);
   } else {
@@ -144,5 +160,19 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByText(/Live location updated/i)).toBeTruthy();
     expect(screen.getByText(/accurate to about 18 m/i)).toBeTruthy();
     expect(screen.getByText(/Your current location · Shimla, Himachal Pradesh/i)).toBeTruthy();
+  });
+
+  it("makes a searched city the active weather display", () => {
+    cityWeatherState.data = { ...liveWeather, city: "Manali, Himachal Pradesh" };
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    fireEvent.change(screen.getByLabelText("Search weather by city"), { target: { value: "Manali" } });
+    fireEvent.submit(screen.getByRole("button", { name: "Search" }).closest("form")!);
+
+    expect(screen.getByText("Weather for Manali, Himachal Pradesh")).toBeTruthy();
   });
 });

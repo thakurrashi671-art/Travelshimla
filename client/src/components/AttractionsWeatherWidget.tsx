@@ -27,6 +27,7 @@ interface AttractionsWeatherWidgetProps {
 }
 
 type TemperatureUnit = 'celsius' | 'fahrenheit';
+type ActiveWeatherLocationSource = 'device' | 'manual' | null;
 
 const TEMPERATURE_UNIT_STORAGE_KEY = 'travel-shimla-temperature-unit';
 
@@ -36,6 +37,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   const [selectedAttraction, setSelectedAttraction] = useState<string | null>(null);
   const [cityInput, setCityInput] = useState('');
   const [citySearchTerm, setCitySearchTerm] = useState<string | null>(null);
+  const [activeWeatherLocationSource, setActiveWeatherLocationSource] = useState<ActiveWeatherLocationSource>(null);
   const [locationCoordinates, setLocationCoordinates] = useState<{ latitude: number; longitude: number } | null>(null);
   const [locationAccuracy, setLocationAccuracy] = useState<number | null>(null);
   const [locationUpdatedAt, setLocationUpdatedAt] = useState<Date | null>(null);
@@ -147,6 +149,11 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     event.preventDefault();
     const city = cityInput.trim();
     if (city.length >= 2) {
+      setActiveWeatherLocationSource('manual');
+      setLocationCoordinates(null);
+      setLocationAccuracy(null);
+      setLocationUpdatedAt(null);
+      setLocationError(null);
       setCitySearchTerm(city);
     }
   };
@@ -158,6 +165,8 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     }
 
     setLocationError(null);
+    setActiveWeatherLocationSource('device');
+    setCitySearchTerm(null);
     setLocationCoordinates(null);
     setLocationAccuracy(null);
     setLocationUpdatedAt(null);
@@ -382,7 +391,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
           </button>
         </form>
 
-        {(isRequestingLocation || locationError || locationCoordinates) && (
+        {activeWeatherLocationSource === 'device' && (isRequestingLocation || locationError || locationCoordinates) && (
           <div aria-live="polite" className="mb-6">
             {(isRequestingLocation || localWeatherQuery.isFetching) && (
               <div className="animate-pulse rounded-lg border border-emerald-100 bg-emerald-50 p-4">
@@ -453,7 +462,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
           </div>
         )}
 
-        {citySearchTerm && (
+        {activeWeatherLocationSource === 'manual' && citySearchTerm && (
           <div aria-live="polite" className="mb-6">
             {cityWeatherQuery.isFetching && (
               <div className="animate-pulse rounded-lg border border-emerald-100 bg-emerald-50 p-4">
@@ -474,7 +483,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                     <div>
                       <p className="flex items-center gap-1 text-sm font-semibold text-slate-900">
                         <MapPin className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                        {cityWeatherQuery.data.city}
+                        Weather for {cityWeatherQuery.data.city}
                       </p>
                       <p className="mt-1 text-sm text-slate-600">{cityWeatherQuery.data.condition}</p>
                     </div>
@@ -496,6 +505,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                       onClick={() => {
                         setCityInput('');
                         setCitySearchTerm(null);
+                        setActiveWeatherLocationSource(null);
                       }}
                       className="rounded-md p-2 text-slate-500 transition-colors hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                       aria-label="Clear city weather result"
