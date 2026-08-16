@@ -21,12 +21,21 @@ const ordersPage = readFileSync(resolve(process.cwd(), "client/src/pages/Orders.
 const orderDetailPage = readFileSync(resolve(process.cwd(), "client/src/pages/OrderDetail.tsx"), "utf8");
 const productReviewsPage = readFileSync(resolve(process.cwd(), "client/src/pages/ProductReviewsPage.tsx"), "utf8");
 const hotelReviewsPage = readFileSync(resolve(process.cwd(), "client/src/pages/HotelReviewsPage.tsx"), "utf8");
+const quickBookingSection = readFileSync(resolve(process.cwd(), "client/src/components/QuickBookingSection.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
     expect(homePage).toContain("min-h-16 items-center justify-between gap-3 py-3 sm:py-4");
     expect(homePage).toContain("hidden md:flex items-center gap-8");
     expect(homePage).toContain("hidden text-sm text-muted-foreground lg:inline");
+  });
+
+  it("links the responsive header booking action to the quick booking system", () => {
+    expect(homePage).toContain('href="#quick-booking"');
+    expect(homePage).toContain("Quick Book Now");
+    expect(homePage).toContain('<span className="sm:hidden">Book</span>');
+    expect(quickBookingSection).toContain('id="quick-booking"');
+    expect(quickBookingSection).toContain("scroll-mt-24");
   });
 
   it("uses mobile-first hero spacing, typography, and a desktop two-column layout", () => {

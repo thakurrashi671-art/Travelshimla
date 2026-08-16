@@ -113,7 +113,7 @@ export default function QuickBookingSection() {
   const [showBookingModal, setShowBookingModal] = useState(false);
 
   return (
-    <section className="py-16 px-4 bg-gradient-to-br from-teal-50 to-blue-50">
+    <section id="quick-booking" className="scroll-mt-24 bg-gradient-to-br from-teal-50 to-blue-50 px-4 py-16">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">

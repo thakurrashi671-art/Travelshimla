@@ -420,6 +420,13 @@ export default function Home() {
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <a
+              href="#quick-booking"
+              className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-3 sm:text-sm"
+            >
+              <span className="sm:hidden">Book</span>
+              <span className="hidden sm:inline">Quick Book Now</span>
+            </a>
             <InstallAppButton />
             <DarkModeToggle />
             {showAuthenticatedState ? (
