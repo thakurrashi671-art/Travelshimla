@@ -67,6 +67,7 @@ const originalGeolocation = Object.getOwnPropertyDescriptor(navigator, "geolocat
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  window.localStorage.clear();
   weatherQueryState.error = null;
   weatherQueryState.isFetching = false;
   cityWeatherState.data = undefined;
@@ -174,5 +175,24 @@ describe("AttractionsWeatherWidget", () => {
     fireEvent.submit(screen.getByRole("button", { name: "Search" }).closest("form")!);
 
     expect(screen.getByText("Weather for Manali, Himachal Pradesh")).toBeTruthy();
+  });
+
+  it("saves, selects, and removes a favorite searched weather location", () => {
+    cityWeatherState.data = { ...liveWeather, city: "Manali, Himachal Pradesh" };
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    fireEvent.change(screen.getByLabelText("Search weather by city"), { target: { value: "Manali" } });
+    fireEvent.submit(screen.getByRole("button", { name: "Search" }).closest("form")!);
+    fireEvent.click(screen.getByRole("button", { name: "Save location" }));
+
+    expect(screen.getByLabelText("Saved weather locations")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Manali, Himachal Pradesh" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove Manali, Himachal Pradesh from saved locations" }));
+    expect(screen.queryByLabelText("Saved weather locations")).toBeNull();
   });
 });
