@@ -408,7 +408,7 @@ export default function Home() {
         }}
       />
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">
+      <nav className="sticky top-0 z-50 w-full border-b border-border bg-white shadow-sm">
         <div className="container flex min-h-16 items-center justify-between gap-3 py-3 sm:py-4">
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Mountain className="h-6 w-6 text-primary sm:h-8 sm:w-8" />
@@ -443,7 +443,7 @@ export default function Home() {
       </nav>
 
       {/* Hero + Auth Section */}
-      <section className="relative min-h-[520px] overflow-hidden pt-16 sm:pt-20 md:min-h-[560px]">
+      <section className="relative min-h-[520px] overflow-hidden md:min-h-[560px]">
         <div className="absolute inset-0 z-0">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/shimla-hero-main-NicZ3tb6fG7jcPYgRrChMG.png"

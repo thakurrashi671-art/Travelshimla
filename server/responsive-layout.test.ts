@@ -25,6 +25,7 @@ const quickBookingSection = readFileSync(resolve(process.cwd(), "client/src/comp
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
+    expect(homePage).toContain("sticky top-0 z-50 w-full");
     expect(homePage).toContain("min-h-16 items-center justify-between gap-3 py-3 sm:py-4");
     expect(homePage).toContain("hidden md:flex items-center gap-8");
     expect(homePage).toContain("hidden text-sm text-muted-foreground lg:inline");
@@ -39,7 +40,7 @@ describe("homepage responsive layout contract", () => {
   });
 
   it("uses mobile-first hero spacing, typography, and a desktop two-column layout", () => {
-    expect(homePage).toContain("min-h-[520px] overflow-hidden pt-16 sm:pt-20 md:min-h-[560px]");
+    expect(homePage).toContain("min-h-[520px] overflow-hidden md:min-h-[560px]");
     expect(homePage).toContain("grid items-center gap-8 lg:grid-cols-2 lg:gap-12");
     expect(homePage).toContain("text-4xl font-bold text-white sm:mb-4 sm:text-5xl lg:text-6xl");
   });

@@ -86,6 +86,7 @@
 - [x] Let users save, select, and remove favorite searched weather locations
 - [x] Add a Clear All control for saved favorite weather locations
 - [x] Add a Quick Book Now action to the responsive website header
+- [x] Keep the Quick Book Now header visible while visitors scroll
 - [x] Refine booking dashboard filters, map, tour cards, and selected-tour actions for mobile widths
 - [x] Refine the orders list card layout and action affordance for mobile widths
 - [x] Refine order-detail status, item, and summary cards for mobile widths
