@@ -52,8 +52,6 @@ export default function InstallAppButton() {
     return <span className="hidden sm:flex items-center gap-1 text-xs font-medium text-primary" aria-live="polite"><Check className="h-4 w-4" /> Installed</span>;
   }
 
-  if (!installPrompt && !supportsManualInstall) return null;
-
   return (
     <div className="relative flex items-center">
       <Button type="button" variant="outline" size="sm" onClick={installApp} className="gap-1.5" aria-describedby={status === "help" ? "install-app-help" : undefined}>
@@ -63,7 +61,9 @@ export default function InstallAppButton() {
       </Button>
       {status === "help" && (
         <span id="install-app-help" role="status" className="absolute right-0 top-full mt-2 w-56 rounded-md bg-popover p-2 text-xs text-popover-foreground shadow-lg">
-          Use your browser menu and choose “Add to Home Screen” to install Travel Shimla.
+          {supportsManualInstall
+            ? 'Use your browser menu and choose “Add to Home Screen” to install Travel Shimla.'
+            : 'Use your browser menu to install Travel Shimla when installation is available.'}
         </span>
       )}
     </div>

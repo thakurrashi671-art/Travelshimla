@@ -22,9 +22,9 @@ afterEach(() => {
 });
 
 describe("InstallAppButton", () => {
-  it("stays hidden when neither a native install prompt nor an iOS fallback is available", () => {
+  it("remains visible when a native install prompt is not yet available", () => {
     render(<InstallAppButton />);
-    expect(screen.queryByRole("button", { name: /install/i })).toBeNull();
+    expect(screen.getByRole("button", { name: /install app/i })).toBeTruthy();
   });
 
   it("opens the browser installation prompt when it becomes available", async () => {
