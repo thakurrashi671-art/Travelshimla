@@ -84,6 +84,7 @@
 - [x] Display reverse-geocoded city or region names for live location weather
 - [x] Let users search for and actively switch the weather location manually
 - [x] Let users save, select, and remove favorite searched weather locations
+- [x] Add a Clear All control for saved favorite weather locations
 - [x] Refine booking dashboard filters, map, tour cards, and selected-tour actions for mobile widths
 - [x] Refine the orders list card layout and action affordance for mobile widths
 - [x] Refine order-detail status, item, and summary cards for mobile widths

@@ -233,6 +233,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     setSavedWeatherLocations((locations) => locations.filter((location) => location.id !== id));
   };
 
+  const handleClearSavedWeatherLocations = () => {
+    setSavedWeatherLocations([]);
+  };
+
   // Mock weather data - in production, this would call a real weather API
   useEffect(() => {
     const conditions = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Light Rain', 'Clear'];
@@ -434,7 +438,16 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
 
         {savedWeatherLocations.length > 0 && (
           <div className="mb-6 border-t border-slate-100 pt-4" aria-label="Saved weather locations">
-            <p className="mb-2 text-sm font-semibold text-slate-700">Saved locations</p>
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-slate-700">Saved locations</p>
+              <button
+                type="button"
+                onClick={handleClearSavedWeatherLocations}
+                className="rounded-md px-2 py-1 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-1"
+              >
+                Clear All
+              </button>
+            </div>
             <div className="flex flex-wrap gap-2">
               {savedWeatherLocations.map((location) => (
                 <div key={location.id} className="inline-flex max-w-full items-center rounded-full border border-emerald-200 bg-emerald-50">

@@ -195,4 +195,22 @@ describe("AttractionsWeatherWidget", () => {
     fireEvent.click(screen.getByRole("button", { name: "Remove Manali, Himachal Pradesh from saved locations" }));
     expect(screen.queryByLabelText("Saved weather locations")).toBeNull();
   });
+
+  it("clears all saved weather locations at once", () => {
+    window.localStorage.setItem("travel-shimla-saved-weather-locations", JSON.stringify([
+      { id: "manali", city: "Manali, Himachal Pradesh", query: "Manali" },
+      { id: "delhi", city: "Delhi, India", query: "Delhi" },
+    ]));
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    expect(screen.getByLabelText("Saved weather locations")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Clear All" }));
+
+    expect(screen.queryByLabelText("Saved weather locations")).toBeNull();
+    expect(window.localStorage.getItem("travel-shimla-saved-weather-locations")).toBe("[]");
+  });
 });
