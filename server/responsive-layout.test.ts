@@ -31,12 +31,19 @@ describe("homepage responsive layout contract", () => {
     expect(homePage).toContain("hidden text-sm text-muted-foreground lg:inline");
   });
 
-  it("links the responsive header booking action to the quick booking system", () => {
-    expect(homePage).toContain('href="#quick-booking"');
+  it("provides a responsive Quick Book Now menu for flights, hotels, and tours", () => {
+    expect(homePage).toContain("<DropdownMenu>");
+    expect(homePage).toContain('aria-label="Open quick booking menu"');
     expect(homePage).toContain("Quick Book Now");
     expect(homePage).toContain('<span className="sm:hidden">Book</span>');
+    expect(homePage).toContain("Flights");
+    expect(homePage).toContain("Hotels");
+    expect(homePage).toContain("Tours");
+    expect(homePage).toContain('scrollToBooking("quick-booking-hotels")');
+    expect(homePage).toContain('scrollToBooking("quick-booking")');
     expect(quickBookingSection).toContain('id="quick-booking"');
     expect(quickBookingSection).toContain("scroll-mt-24");
+    expect(quickBookingSection).toContain('id="quick-booking-hotels"');
   });
 
   it("uses mobile-first hero spacing, typography, and a desktop two-column layout", () => {

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useState, useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, ChevronRight, Compass, Mountain, Camera, Search, X, Sparkles, Loader } from "lucide-react";
+import { MapPin, Clock, ChevronDown, ChevronRight, Compass, Mountain, Camera, Search, X, Sparkles, Loader, Plane, BedDouble } from "lucide-react";
 import DarkModeToggle from "@/components/DarkModeToggle";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -16,6 +16,15 @@ import AttractionsMap from '@/components/AttractionsMap';
 import type { Attraction } from '@/components/AttractionsMap';
 import AttractionsWeatherWidget from '@/components/AttractionsWeatherWidget';
 import InstallAppButton from "@/components/InstallAppButton";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { toast } from "sonner";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -56,6 +65,10 @@ export default function Home() {
   const [sortBy, setSortBy] = useState<'default' | 'popularity' | 'distance' | 'bestTime'>('default');
   const [isLoadingAttractions, setIsLoadingAttractions] = useState(true);
   const categories = ['Nature', 'Historical', 'Adventure'];
+
+  const scrollToBooking = (sectionId: "quick-booking" | "quick-booking-hotels") => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   // Simulate loading attractions data
   useEffect(() => {
@@ -420,13 +433,35 @@ export default function Home() {
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <a
-              href="#quick-booking"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-3 sm:text-sm"
-            >
-              <span className="sm:hidden">Book</span>
-              <span className="hidden sm:inline">Quick Book Now</span>
-            </a>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  size="sm"
+                  className="h-9 gap-1.5 px-2.5 text-xs sm:px-3 sm:text-sm"
+                  aria-label="Open quick booking menu"
+                >
+                  <span className="sm:hidden">Book</span>
+                  <span className="hidden sm:inline">Quick Book Now</span>
+                  <ChevronDown className="size-3.5" aria-hidden="true" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>Book your Shimla trip</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => toast.info("Flight booking is coming soon. Explore hotels and tours today.")}>
+                  <Plane className="text-primary" aria-hidden="true" />
+                  <span>Flights</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => scrollToBooking("quick-booking-hotels")}>
+                  <BedDouble className="text-primary" aria-hidden="true" />
+                  <span>Hotels</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => scrollToBooking("quick-booking")}>
+                  <Compass className="text-primary" aria-hidden="true" />
+                  <span>Tours</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <InstallAppButton />
             <DarkModeToggle />
             {showAuthenticatedState ? (

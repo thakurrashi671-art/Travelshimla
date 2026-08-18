@@ -180,7 +180,7 @@ export default function QuickBookingSection() {
           </div>
 
           {/* Hotels Preview */}
-          <div className="mb-8">
+          <div id="quick-booking-hotels" className="mb-8 scroll-mt-28">
             <h3 className="text-lg font-bold text-foreground mb-4">Available Hotels</h3>
             <div className="grid md:grid-cols-3 gap-4">
               {selectedItinerary.hotels.map((hotel) => (
