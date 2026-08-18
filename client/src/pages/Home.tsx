@@ -425,7 +425,7 @@ export default function Home() {
         <div className="container flex min-h-16 items-center justify-between gap-3 py-3 sm:py-4">
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Mountain className="h-6 w-6 text-primary sm:h-8 sm:w-8" />
-            <span className="max-w-32 truncate text-base font-bold text-primary sm:max-w-none sm:text-xl" style={{ fontFamily: "Georgia, serif" }}>Travel Shimla</span>
+            <span className="max-w-32 truncate text-base font-bold text-primary max-[430px]:hidden sm:max-w-none sm:text-xl" style={{ fontFamily: "Georgia, serif" }}>Travel Shimla</span>
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#attractions" className="text-foreground hover:text-primary transition-colors">Attractions</a>

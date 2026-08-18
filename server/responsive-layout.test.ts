@@ -29,6 +29,7 @@ describe("homepage responsive layout contract", () => {
     expect(homePage).toContain("min-h-16 items-center justify-between gap-3 py-3 sm:py-4");
     expect(homePage).toContain("hidden md:flex items-center gap-8");
     expect(homePage).toContain("hidden text-sm text-muted-foreground lg:inline");
+    expect(homePage).toContain("max-[430px]:hidden");
   });
 
   it("provides a responsive Quick Book Now menu for flights, hotels, and tours", () => {

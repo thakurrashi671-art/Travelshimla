@@ -59,3 +59,9 @@
 | Hotel reviews | `grid grid-cols-1` content layouts with full-width primary action | Review details and sidebar content collapse before wider layouts apply. |
 | Product detail | `grid ... md:grid-cols-2` and `flex flex-col ... sm:flex-row` purchase actions | Image and purchase controls stack before the desktop split layout. |
 | Booking dashboard | Mobile-first filters, map height, cards, stats grid, and stacked actions | Dashboard controls and booking actions remain touch-friendly inside the 390px audit. |
+
+## Final mobile verification — August 2026
+
+- The reproducible 390px cross-route validator now defaults to the local development server and checks viewport width, document scroll width, visible controls, required targets, and unexpected overflowing elements.
+- The sticky homepage header was refined so the text logo yields to the mountain mark below 430px, keeping the booking menu, Install App control, theme toggle, and authentication action inside the viewport.
+- All audited routes completed with `scrollWidth = 390`, no out-of-bounds controls, no missing required targets, and no unexpected overflowing elements. Kinnaur's touch-scrollable tab strip remains an intentional, contained exception.

@@ -75,7 +75,7 @@
 - [x] Interactive image gallery for Kinnaur attractions
 - [x] Interactive image gallery for Lahaul Spiti Valley
 - [x] Live weather widget for all Must-Visit Attractions
-- [ ] Audit remaining attraction, product, order, review, and dashboard layouts for responsive refinements
+- [x] Audit remaining attraction, product, order, review, and dashboard layouts for responsive refinements
 - [x] Diagnose and fix the reported website text editor error
 - [x] Add Back to Attractions controls to the Kinnaur and Lahaul–Spiti detail pages
 - [x] Set the supplied Travel Adventure image as the browser URL/tab icon
@@ -95,9 +95,9 @@
 - [x] Refine reviews page headings, review form, and filters for mobile widths
 - [x] Refine product-detail imagery, actions, and quantity controls for mobile widths
 - [x] Refine product review tabs, empty states, and form entry layout for mobile widths
-- [ ] Refine remaining detail-page responsive layouts and shared action areas
+- [x] Refine remaining detail-page responsive layouts and shared action areas
 - [x] Add rendered component-level responsive coverage for critical layouts
-- [ ] Verify mobile wrapping and overflow across headers, weather result panels, cart and checkout summaries
+- [x] Verify mobile wrapping and overflow across headers, weather result panels, cart and checkout summaries
 - [x] Refine cart booking-card metadata wrapping and verify checkout summary behavior at mobile widths
 - [x] Verify all mobile sign-in controls remain clear of the chat launcher
 - [x] Add automated mobile homepage overlap validation for signed-out and signed-in hero states

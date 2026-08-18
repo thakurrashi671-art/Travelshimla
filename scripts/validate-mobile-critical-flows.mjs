@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 
 const port = 9235;
-const baseUrl = "https://3000-i4yd3tda3537ces4vmab1-d007ad94.sg1.manus.computer";
+const baseUrl = process.env.MANUS_TEST_BASE_URL ?? "http://localhost:3000";
 const chromium = spawn("/usr/bin/chromium", [
   "--headless",
   "--no-sandbox",
@@ -101,6 +101,15 @@ try {
           })
           .slice(0, 5)
           .map((element) => ({ tag: element.tagName.toLowerCase(), text: element.textContent?.trim().slice(0, 60) || element.getAttribute('aria-label') || element.getAttribute('placeholder') }));
+        const overflowingElements = [...document.querySelectorAll('*')]
+          .filter((element) => {
+            const rect = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            const horizontalScrollContainer = element.closest('[class*="overflow-x-auto"]');
+            return !horizontalScrollContainer && style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && (rect.left < -1 || rect.right > width + 1);
+          })
+          .slice(0, 8)
+          .map((element) => ({ tag: element.tagName.toLowerCase(), id: element.id || undefined, className: typeof element.className === 'string' ? element.className.slice(0, 120) : undefined, left: Math.round(element.getBoundingClientRect().left), right: Math.round(element.getBoundingClientRect().right) }));
         const requiredSelectors = ${JSON.stringify(flow.selectors ?? [])};
         const missingTargets = requiredSelectors.filter((selector) => !document.querySelector(selector));
         const targetOutOfBounds = requiredSelectors.flatMap((selector) => [...document.querySelectorAll(selector)])
@@ -109,13 +118,13 @@ try {
             return rect.left < -1 || rect.right > width + 1;
           })
           .map((element) => ({ selector: element.id ? '#' + element.id : element.tagName.toLowerCase() }));
-        return JSON.stringify({ width, scrollWidth: document.documentElement.scrollWidth, title: document.title, outOfBounds, missingTargets, targetOutOfBounds });
+        return JSON.stringify({ width, scrollWidth: document.documentElement.scrollWidth, title: document.title, outOfBounds, overflowingElements, missingTargets, targetOutOfBounds });
       })()`,
       returnByValue: true,
     });
     const layout = JSON.parse(measurement.result.value);
     if (layout.scrollWidth > layout.width + 1) {
-      throw new Error(`Horizontal overflow in ${flow.name}: ${layout.scrollWidth}px > ${layout.width}px`);
+      throw new Error(`Horizontal overflow in ${flow.name}: ${layout.scrollWidth}px > ${layout.width}px. ${JSON.stringify(layout.overflowingElements)}`);
     }
     if (layout.outOfBounds.length) {
       throw new Error(`Visible content falls outside the 390px viewport in ${flow.name}: ${JSON.stringify(layout.outOfBounds)}`);
