@@ -90,6 +90,8 @@
 - [x] Ensure the PWA Install App control is clearly accessible in the sticky header
 - [x] Add a Quick Book Now dropdown with flights, hotels, and tours options
 - [x] Fix the unexpected error shown when creating a new account
+- [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available
+- [x] Improve available on-page SEO metadata and search discovery signals
 - [x] Add router-level regression coverage for normalized account creation and session cookies
 - [x] Cover long-email account creation so generated user identifiers stay within schema limits
 - [x] Exercise and document the resolved emailAuth signup API path before finalizing the fix

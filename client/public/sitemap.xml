@@ -5,49 +5,23 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url>
-    <loc>https://shimlaguide.click/attractions/kufri</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://shimlaguide.click/attractions/the-ridge</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://shimlaguide.click/attractions/jakhoo-temple</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://shimlaguide.click/attractions/christ-church</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://shimlaguide.click/itineraries/adventure-explorer</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shimlaguide.click/itineraries/heritage-nature</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shimlaguide.click/itineraries/shimla-explorer</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+  <url><loc>https://shimlaguide.click/attraction/christ-church</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimlaguide.click/attraction/jakhoo-temple</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimlaguide.click/attraction/the-ridge</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimlaguide.click/attraction/kufri</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimlaguide.click/attraction/narkanda</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimlaguide.click/attraction/kinnaur</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimlaguide.click/attraction/lahaul-spiti</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimlaguide.click/attraction/chajohli-bhutti</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimlaguide.click/itinerary/3-day-classic</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shimlaguide.click/itinerary/5-day-adventure</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shimlaguide.click/itinerary/7-day-heritage</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://shimlaguide.click/products</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://shimlaguide.click/favorites</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.5</priority>
-  </url>
+  <url><loc>https://shimlaguide.click/gallery</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shimlaguide.click/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shimlaguide.click/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>

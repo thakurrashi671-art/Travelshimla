@@ -4,6 +4,18 @@ Allow: /
 Disallow: /api/
 Disallow: /cart
 Disallow: /checkout
+Disallow: /checkout-success
+Disallow: /orders
+Disallow: /order/
+Disallow: /favorites
+Disallow: /preferences
+Disallow: /bookings
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /booking-confirmation
+Disallow: /phonepe-checkout
+Disallow: /streamlined-checkout
+Disallow: /payment-success
 
 # Sitemap
 Sitemap: https://shimlaguide.click/sitemap.xml
