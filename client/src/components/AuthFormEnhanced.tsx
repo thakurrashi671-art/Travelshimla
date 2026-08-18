@@ -6,6 +6,7 @@ import { Mail, Phone, Loader2, CheckCircle, AlertCircle, Info, Check, X } from "
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 import { validateEmailRealTime, validatePhoneRealTime, ValidationResult } from "@/lib/validation";
+import { determineAuthErrorType, getAuthErrorMessage, type AuthErrorType } from "@/lib/auth-errors";
 import { ValidationIndicator, FieldValidationIcon } from "./ValidationIndicator";
 
 import { ForgotPasswordModal } from "./ForgotPasswordModal";
@@ -21,8 +22,6 @@ interface ErrorState {
   general: string;
 }
 
-type ErrorType = 'invalid_credentials' | 'network_error' | 'validation_error' | 'server_error' | 'unknown';
-
 export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -37,7 +36,7 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
     name: "",
     general: "",
   });
-  const [lastErrorType, setLastErrorType] = useState<ErrorType | null>(null);
+  const [lastErrorType, setLastErrorType] = useState<AuthErrorType | null>(null);
   const [attemptCount, setAttemptCount] = useState(0);
   const [fieldFocused, setFieldFocused] = useState<string | null>(null);
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
@@ -62,18 +61,6 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
 
   // Phone validation regex (10-15 digits)
   const phoneRegex = /^\d{10,15}$/;
-
-  // Map error messages based on error type
-  const getErrorMessage = (errorType: ErrorType, fieldName?: string): string => {
-    const messages: Record<ErrorType, string> = {
-      invalid_credentials: "Invalid email or phone number. Please check and try again.",
-      network_error: "Network connection error. Please check your internet and try again.",
-      validation_error: "Please fill in all required fields correctly.",
-      server_error: "Server error. Please try again later.",
-      unknown: "An unexpected error occurred. Please try again.",
-    };
-    return messages[errorType];
-  };
 
   // Clear errors for a specific field
   const clearFieldError = (field: keyof ErrorState) => {
@@ -176,22 +163,6 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
     }
   };
 
-  // Determine error type from error message
-  const determineErrorType = (error: unknown): ErrorType => {
-    const errorMessage = error instanceof Error ? error.message.toLowerCase() : "";
-    
-    if (errorMessage.includes('network') || errorMessage.includes('fetch')) {
-      return 'network_error';
-    } else if (errorMessage.includes('invalid') || errorMessage.includes('not found')) {
-      return 'invalid_credentials';
-    } else if (errorMessage.includes('validation') || errorMessage.includes('required')) {
-      return 'validation_error';
-    } else if (errorMessage.includes('server') || errorMessage.includes('500')) {
-      return 'server_error';
-    }
-    return 'unknown';
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -254,12 +225,16 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
     setAttemptCount(prev => prev + 1);
     
     try {
+      const normalizedEmail = email.trim().toLowerCase();
+      const normalizedPhone = phone.replace(/\D/g, "");
+      const normalizedName = name.trim();
+
       if (isSignUp) {
         const result = await signupMutation.mutateAsync({
-          email,
-          phone,
+          email: normalizedEmail,
+          phone: normalizedPhone,
           password: "", // Empty password for passwordless auth
-          name,
+          name: normalizedName,
         });
         setSuccessMessage(result.message);
         setShowSuccess(true);
@@ -273,11 +248,12 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
           setName("");
           setIsSignUp(false);
           setShowSuccess(false);
+          onAuthSuccess?.();
         }, 2000);
       } else {
         const result = await loginMutation.mutateAsync({
-          email,
-          phone,
+          email: normalizedEmail,
+          phone: normalizedPhone,
           password: "", // Empty password for passwordless auth
         });
         setSuccessMessage(result.message);
@@ -294,9 +270,9 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
         }, 2000);
       }
     } catch (error) {
-      const errorType = determineErrorType(error);
+      const errorType = determineAuthErrorType(error);
       setLastErrorType(errorType);
-      const errorMessage = getErrorMessage(errorType);
+      const errorMessage = getAuthErrorMessage(errorType);
       
       setErrors(prev => ({
         ...prev,
@@ -553,6 +529,12 @@ export default function AuthFormEnhanced({ onAuthSuccess }: AuthFormProps) {
                 <>
                   <p className="font-medium mb-1">Verification Failed</p>
                   <p>The email or phone number you entered doesn't match our records. Please double-check and try again.</p>
+                </>
+              )}
+              {lastErrorType === 'duplicate_account' && (
+                <>
+                  <p className="font-medium mb-1">Account Already Exists</p>
+                  <p>Use the Sign In option with these details, or create an account with a different email and phone number.</p>
                 </>
               )}
               {lastErrorType === 'server_error' && (

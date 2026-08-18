@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { sdk } from "./_core/sdk";
-import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel, createBookingTimeSlot, getAvailableSlots, getSlotById, updateSlotBookings, createBookingConfirmation, getBookingConfirmation, getUserBookings, updateBookingStatus, updatePaymentStatus } from "./db";
+import { createSignup, getAllSignups, createEmailLogin, getEmailLoginByEmail, verifyPassword, createNotification, getNotifications, markNotificationAsRead, deleteNotification, createAuthCredential, getAuthCredentialByEmail, getAuthCredentialByPhone, createEmailUser, getUserByOpenId, getNotificationById, getNotificationPreferences, createNotificationPreferences, updateNotificationPreferences, isNotificationTypeEnabled, addFavoriteItinerary, getFavoriteItineraries, removeFavoriteItinerary, isFavoriteItinerary, addFavoriteHotel, getFavoriteHotels, removeFavoriteHotel, isFavoriteHotel, createBookingTimeSlot, getAvailableSlots, getSlotById, updateSlotBookings, createBookingConfirmation, getBookingConfirmation, getUserBookings, updateBookingStatus, updatePaymentStatus, normalizeEmailAuthInput } from "./db";
 import { requestPasswordReset } from "./password-reset";
 import { galleryRouter, contactRouter, newsletterRouter } from "./routers-features";
 import { weatherAlertsRouter } from "./routers-weather-alerts";
@@ -196,14 +196,15 @@ export const appRouter = router({
   emailAuth: router({
     login: publicProcedure
       .input(z.object({
-        email: z.string().email("Valid email is required"),
+        email: z.string().trim().email("Valid email is required"),
         password: z.string().optional(),
         phone: z.string(),
       }))
       .mutation(async ({ ctx, input }) => {
         try {
+          const normalized = normalizeEmailAuthInput(input.email, input.phone);
           // Passwordless authentication using email + phone
-          const credential = await getAuthCredentialByEmail(input.email);
+          const credential = await getAuthCredentialByEmail(normalized.email);
           if (!credential) {
             throw new Error("Email not found. Please sign up first.");
           }
@@ -215,12 +216,12 @@ export const appRouter = router({
           }
 
           // Verify phone number matches
-          if (user.phone !== input.phone) {
+          if (user.phone !== normalized.phone) {
             throw new Error("Invalid email or phone number");
           }
 
           // Create session token
-          const sessionToken = await sdk.createSessionToken(user?.openId || "");
+          const sessionToken = await sdk.createSessionToken(user?.openId || "", { name: user.name || "Travel Shimla visitor" });
           const cookieOptions = getSessionCookieOptions(ctx.req);
           ctx.res.cookie(COOKIE_NAME, sessionToken, cookieOptions);
 
@@ -237,30 +238,32 @@ export const appRouter = router({
 
     signup: publicProcedure
       .input(z.object({
-        email: z.string().email("Valid email is required"),
+        email: z.string().trim().email("Valid email is required"),
         password: z.string().optional(),
         phone: z.string().min(10, "Phone number must be at least 10 digits"),
         name: z.string().min(1, "Name is required"),
       }))
       .mutation(async ({ ctx, input }) => {
         try {
+          const normalized = normalizeEmailAuthInput(input.email, input.phone);
+          const name = input.name.trim();
           // Check if email already exists
-          const existing = await getAuthCredentialByEmail(input.email);
+          const existing = await getAuthCredentialByEmail(normalized.email);
           if (existing) {
             throw new Error("Email already registered");
           }
 
           // Check if phone already exists
-          const phoneExists = await getAuthCredentialByPhone(input.phone);
+          const phoneExists = await getAuthCredentialByPhone(normalized.phone);
           if (phoneExists) {
             throw new Error("Phone number already registered");
           }
 
           // Create user first
           const user = await createEmailUser({
-            name: input.name,
-            email: input.email,
-            phone: input.phone,
+            name,
+            email: normalized.email,
+            phone: normalized.phone,
           });
 
           // Create auth credential
@@ -268,13 +271,13 @@ export const appRouter = router({
           // Passwordless authentication - use empty password hash
           await createAuthCredential({
             userId: user.id,
-            email: input.email,
-            phone: input.phone,
+            email: normalized.email,
+            phone: normalized.phone,
             passwordHash: "",
           });
 
           // Create session token
-          const sessionToken = await sdk.createSessionToken(user.openId || "");
+          const sessionToken = await sdk.createSessionToken(user.openId || "", { name: user.name || "Travel Shimla visitor" });
           const cookieOptions = getSessionCookieOptions(ctx.req);
           ctx.res.cookie(COOKIE_NAME, sessionToken, cookieOptions);
 

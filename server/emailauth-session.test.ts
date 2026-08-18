@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { createEmailUser, createAuthCredential, getAuthCredentialByEmail, verifyPassword, getUserByOpenId } from "./db";
+import { sdk } from "./_core/sdk";
 
 describe("Email Authentication with Session Creation", () => {
   const testEmail = `session-test-${Date.now()}@example.com`;
@@ -70,5 +71,21 @@ describe("Email Authentication with Session Creation", () => {
     const user = await getUserByOpenId(createdUser.openId);
     expect(user?.loginMethod).toBe("email");
     expect(user?.role).toBe("user");
+  });
+
+  it("creates a session that can be verified for the email-based user", async () => {
+    if (!createdUser) {
+      throw new Error("User not created");
+    }
+
+    const token = await sdk.createSessionToken(createdUser.openId, {
+      name: createdUser.name || "Travel Shimla visitor",
+    });
+    const session = await sdk.verifySession(token);
+
+    expect(session).toMatchObject({
+      openId: createdUser.openId,
+      name: createdUser.name || "Travel Shimla visitor",
+    });
   });
 });

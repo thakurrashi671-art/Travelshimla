@@ -1,5 +1,5 @@
 import { drizzle } from "drizzle-orm/mysql2";
-import { createHash } from "crypto";
+import { createHash, randomUUID } from "crypto";
 import { and, eq, desc } from "drizzle-orm";
 import { InsertUser, users, signups, InsertSignup, emailLogins, InsertEmailLogin, notifications, InsertNotification, authCredentials, InsertAuthCredential, products, cartItems, orders, orderItems, Product, CartItem, Order, OrderItem, hotelBookings, InsertHotelBooking, HotelBooking, itineraryBookings, InsertItineraryBooking, ItineraryBooking, notificationPreferences, InsertNotificationPreference, NotificationPreference, favoriteItineraries, InsertFavoriteItinerary, FavoriteItinerary, favoriteHotels, InsertFavoriteHotel, FavoriteHotel, chatMessages, InsertChatMessage, ChatMessage, bookingTimeSlots, InsertBookingTimeSlot, BookingTimeSlot, bookingConfirmations, InsertBookingConfirmation, BookingConfirmation } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -78,6 +78,20 @@ export async function upsertUser(user: InsertUser): Promise<void> {
   }
 }
 
+export function normalizeEmailAuthInput(email: string, phone: string) {
+  return {
+    email: email.trim().toLowerCase(),
+    phone: phone.replace(/\D/g, ""),
+  };
+}
+
+export function buildEmailOpenId(email: string) {
+  const digest = createHash("sha256")
+    .update(`${email}:${Date.now()}:${randomUUID()}`)
+    .digest("hex");
+  return `email_${digest.slice(0, 48)}`;
+}
+
 export async function createEmailUser(data: { email: string; phone: string; name?: string }) {
   const db = await getDb();
   if (!db) {
@@ -86,14 +100,14 @@ export async function createEmailUser(data: { email: string; phone: string; name
   }
 
   try {
-    // Generate a unique openId for email-based users
-    const openId = `email_${data.email.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}`;
+    const normalized = normalizeEmailAuthInput(data.email, data.phone);
+    const openId = buildEmailOpenId(normalized.email);
     
     const result = await db.insert(users).values({
       openId,
-      name: data.name || data.email.split('@')[0],
-      email: data.email,
-      phone: data.phone,
+      name: data.name?.trim() || normalized.email.split('@')[0],
+      email: normalized.email,
+      phone: normalized.phone,
       loginMethod: 'email',
       role: 'user',
       lastSignedIn: new Date(),

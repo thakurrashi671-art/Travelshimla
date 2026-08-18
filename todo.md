@@ -89,6 +89,12 @@
 - [x] Keep the Quick Book Now header visible while visitors scroll
 - [x] Ensure the PWA Install App control is clearly accessible in the sticky header
 - [x] Add a Quick Book Now dropdown with flights, hotels, and tours options
+- [x] Fix the unexpected error shown when creating a new account
+- [x] Add router-level regression coverage for normalized account creation and session cookies
+- [x] Cover long-email account creation so generated user identifiers stay within schema limits
+- [x] Exercise and document the resolved emailAuth signup API path before finalizing the fix
+- [x] Document the resolved signup failure and live API verification evidence
+- [x] Record a conclusive authenticated auth.me response using the signup session cookie
 - [x] Refine booking dashboard filters, map, tour cards, and selected-tour actions for mobile widths
 - [x] Refine the orders list card layout and action affordance for mobile widths
 - [x] Refine order-detail status, item, and summary cards for mobile widths

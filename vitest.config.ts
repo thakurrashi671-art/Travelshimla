@@ -14,7 +14,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["server/**/*.test.ts", "server/**/*.spec.ts", "client/src/components/*.test.tsx"],
-    environmentMatchGlobs: [["client/src/components/*.test.tsx", "jsdom"]],
+    include: ["server/**/*.test.ts", "server/**/*.spec.ts", "client/src/components/*.test.tsx", "client/src/lib/*.test.ts"],
+    environmentMatchGlobs: [["client/src/components/*.test.tsx", "jsdom"], ["client/src/lib/oauth-config.test.ts", "jsdom"]],
   },
 });
