@@ -86,6 +86,7 @@ export default function Home() {
     'the-ridge': 99,
     'kufri': 85,
     'narkanda': 70,
+    'thanadhar': 68,
     'kinnaur': 80,
     'lahaul-spiti': 60
   };
@@ -98,7 +99,8 @@ export default function Home() {
     'kufri': 4,
     'kinnaur': 5,
     'narkanda': 6,
-    'lahaul-spiti': 7
+    'thanadhar': 7,
+    'lahaul-spiti': 8
   };
 
   // Load favorites from localStorage on mount
@@ -107,7 +109,7 @@ export default function Home() {
     setFavorites(savedFavorites);
   }, []);
 
-  const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda', 'kinnaur', 'lahaul-spiti'];
+  const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda', 'thanadhar', 'kinnaur', 'lahaul-spiti'];
 
   // Function to highlight matching search terms
   const highlightText = (text: string, query: string) => {
@@ -264,6 +266,18 @@ export default function Home() {
       distanceFromCenter: "64 km",
       lat: 31.5225,
       lng: 77.6245
+    },
+    {
+      name: "Thanadhar",
+      description: "A peaceful apple-orchard retreat near Narkanda, known locally as Thanedar. Discover mountain walks, seasonal blossoms, and the tranquil Tani Jubbar Lake area.",
+      image: "/manus-storage/thanadhar-apple-orchards-spring_ea0d1721.jpg",
+      altitude: "2180m",
+      visitTime: "Half day",
+      route: "/attraction/thanadhar",
+      category: "Nature",
+      distanceFromCenter: "80 km",
+      lat: 31.32239,
+      lng: 77.490671
     },
     {
       name: "Kinnaur",

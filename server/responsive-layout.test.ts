@@ -22,6 +22,8 @@ const orderDetailPage = readFileSync(resolve(process.cwd(), "client/src/pages/Or
 const productReviewsPage = readFileSync(resolve(process.cwd(), "client/src/pages/ProductReviewsPage.tsx"), "utf8");
 const hotelReviewsPage = readFileSync(resolve(process.cwd(), "client/src/pages/HotelReviewsPage.tsx"), "utf8");
 const quickBookingSection = readFileSync(resolve(process.cwd(), "client/src/components/QuickBookingSection.tsx"), "utf8");
+const thanadharDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/ThanadharDetails.tsx"), "utf8");
+const appRoutes = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -70,6 +72,13 @@ describe("homepage responsive layout contract", () => {
     expect(homePage).toContain("grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4");
     expect(homePage).toContain("flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between");
     expect(homePage).toContain("flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap");
+  });
+
+  it("adds Thanadhar to the attraction collection with a discoverable detail route", () => {
+    expect(homePage).toContain('name: "Thanadhar"');
+    expect(homePage).toContain('route: "/attraction/thanadhar"');
+    expect(homePage).toContain("'thanadhar'");
+    expect(appRoutes).toContain('path={"/attraction/thanadhar"}');
   });
 });
 
@@ -148,6 +157,15 @@ describe("critical flow responsive layout contract", () => {
     expect(lahaulSpitiDetailsPage).toContain('href="/#attractions"');
     expect(lahaulSpitiDetailsPage).toContain("Back to Attractions");
     expect(lahaulSpitiDetailsPage).toContain("mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between");
+  });
+
+  it("keeps the Thanadhar detail route mobile-first with gallery, map, and clear return access", () => {
+    expect(thanadharDetailsPage).toContain('setLocation("/#attractions")');
+    expect(thanadharDetailsPage).toContain("Back to Attractions");
+    expect(thanadharDetailsPage).toContain("grid gap-4 sm:grid-cols-3");
+    expect(thanadharDetailsPage).toContain("grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]");
+    expect(thanadharDetailsPage).toContain("ImageGallery images={galleryImages}");
+    expect(thanadharDetailsPage).toContain("<MapView");
   });
 
   it("keeps booking dashboard controls, map, details, and actions accessible on mobile", () => {

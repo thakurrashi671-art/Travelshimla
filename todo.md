@@ -89,6 +89,7 @@
 - [x] Keep the Quick Book Now header visible while visitors scroll
 - [x] Ensure the PWA Install App control is clearly accessible in the sticky header
 - [x] Add a Quick Book Now dropdown with flights, hotels, and tours options
+- [x] Add Thanadhar, Himachal Pradesh to Must-Visit Attractions with a detail page
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available
 - [x] Improve available on-page SEO metadata and search discovery signals

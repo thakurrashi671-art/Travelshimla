@@ -11,6 +11,7 @@ const seoComponent = readFileSync(resolve(root, "client/src/components/SEO.tsx")
 describe("public SEO indexability", () => {
   it("uses real public canonical paths in the sitemap and does not index visitor-specific routes", () => {
     expect(sitemap).toContain("/attraction/christ-church");
+    expect(sitemap).toContain("/attraction/thanadhar");
     expect(sitemap).toContain("/itinerary/3-day-classic");
     expect(sitemap).toContain("/gallery");
     expect(sitemap).not.toContain("/attractions/");

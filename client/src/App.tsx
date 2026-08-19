@@ -14,6 +14,7 @@ import ChristChurchDetails from "./pages/ChristChurchDetails";
 import TheRidgeDetails from "./pages/TheRidgeDetails";
 import KufriDetails from "./pages/KufriDetails";
 import NarkandaDetails from "./pages/NarkandaDetails";
+import ThanadharDetails from "./pages/ThanadharDetails";
 import HeritageNatureDetails from "./pages/HeritageNatureDetails";
 import { ChajohliBhuttiDetails } from "./pages/ChajohliBhuttiDetails";
 import LahaulSpitiDetails from "./pages/LahaulSpitiDetails";
@@ -53,6 +54,7 @@ function Router() {
       <Route path={"/attraction/the-ridge"} component={TheRidgeDetails} />
       <Route path={"/attraction/kufri"} component={KufriDetails} />
       <Route path={"/attraction/narkanda"} component={NarkandaDetails} />
+      <Route path={"/attraction/thanadhar"} component={ThanadharDetails} />
       <Route path={"/attraction/chajohli-bhutti"} component={ChajohliBhuttiDetails} />
       <Route path={"/attraction/lahaul-spiti"} component={LahaulSpitiDetails} />
       <Route path={"/attraction/kinnaur"} component={KinnaurDetails} />
