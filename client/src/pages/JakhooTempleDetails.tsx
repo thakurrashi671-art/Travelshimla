@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import { ChevronLeft, ChevronRight, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 
 export default function JakhooTempleDetails() {
   const [, setLocation] = useLocation();
@@ -655,9 +656,9 @@ export default function JakhooTempleDetails() {
           <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
             Plan your visit to experience the spiritual and natural beauty of Shimla's highest point.
           </p>
-          <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
-            Plan Your Trip Now
-          </Button>
+          <div className="flex justify-center">
+            <OpenInGoogleMapsButton destination="Jakhoo Temple" latitude={31.8061} longitude={77.1675} />
+          </div>
         </div>
       </section>
 

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, Check, X, ArrowLeft, Snowflake, Zap, ChevronLeft, ChevronRight, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { useLocation } from "wouter";
+import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 
 export default function NarkandaDetails() {
   const [, setLocation] = useLocation();
@@ -441,12 +442,15 @@ export default function NarkandaDetails() {
         <div className="text-center">
           <h3 className="text-2xl font-serif font-bold text-[#1B4D3E] mb-4">Ready for Your Narkanda Adventure?</h3>
           <p className="text-gray-700 mb-6">Experience the thrill of skiing and the beauty of the Himalayas at Narkanda!</p>
-          <Button 
-            onClick={() => setLocation("/")}
-            className="bg-[#1B4D3E] hover:bg-[#0f2f26] text-white px-8 py-3"
-          >
-            Back to Home
-          </Button>
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <OpenInGoogleMapsButton destination="Narkanda" latitude={31.5225} longitude={77.6245} />
+            <Button 
+              onClick={() => setLocation("/")}
+              className="bg-[#1B4D3E] hover:bg-[#0f2f26] text-white px-8 py-3"
+            >
+              Back to Home
+            </Button>
+          </div>
         </div>
       </div>
     </div>

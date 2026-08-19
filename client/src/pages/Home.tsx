@@ -252,8 +252,8 @@ export default function Home() {
       route: "/attraction/kufri",
       category: "Adventure",
       distanceFromCenter: "16 km",
-      lat: 31.5975,
-      lng: 77.2495
+      lat: 31.097858,
+      lng: 77.267815
     },
     {
       name: "Narkanda",

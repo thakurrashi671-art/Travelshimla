@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import ImageGallery, { type GalleryImage } from "@/components/ImageGallery";
 import { MapView } from "@/components/Map";
 import { SEO } from "@/components/SEO";
+import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 
 const thanadhar = {
   name: "Thanadhar",
@@ -189,6 +190,7 @@ export default function ThanadharDetails() {
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">Location</p>
             <h2 className="mt-3 font-serif text-3xl font-bold">Find Thanadhar</h2>
             <p className="mt-4 leading-relaxed text-slate-700">Use the map as an orientation guide, and rely on current local information for final road, parking, and weather decisions.</p>
+            <OpenInGoogleMapsButton destination="Thanadhar" latitude={thanadhar.coordinates.lat} longitude={thanadhar.coordinates.lng} className="mt-5" />
           </div>
           <div className="h-80 overflow-hidden border border-emerald-900/10 bg-white sm:h-96">
             <MapView onMapReady={(map) => {

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Mountain, Zap, Trees, ChevronLeft, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 
 export default function KufriDetails() {
   const [, navigate] = useLocation();
@@ -245,7 +246,7 @@ export default function KufriDetails() {
           "name": "Kufri",
           "description": "Adventure hub near Shimla with horse riding, skiing, and Himalayan views",
           "address": { "@type": "PostalAddress", "addressLocality": "Kufri", "addressRegion": "Himachal Pradesh", "addressCountry": "IN" },
-          "geo": { "@type": "GeoCoordinates", "latitude": 31.1975, "longitude": 77.2500 }
+          "geo": { "@type": "GeoCoordinates", "latitude": 31.097858, "longitude": 77.267815 }
         }}
       />
       {/* Navigation */}
@@ -778,6 +779,7 @@ export default function KufriDetails() {
             Kufri offers unforgettable adventure experiences and natural beauty. Plan your visit today and create memories that will last a lifetime.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
+            <OpenInGoogleMapsButton destination="Kufri" latitude={31.097858} longitude={77.267815} />
             <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
               Book Adventure Activities
             </Button>

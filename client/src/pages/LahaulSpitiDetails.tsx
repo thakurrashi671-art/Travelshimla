@@ -6,6 +6,7 @@ import { MapView } from "@/components/Map";
 import SaveToFavoritesButton from "@/components/SaveToFavoritesButton";
 import ImageGallery from "@/components/ImageGallery";
 import type { GalleryImage } from "@/components/ImageGallery";
+import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 
 export default function LahaulSpitiDetails() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -322,6 +323,7 @@ export default function LahaulSpitiDetails() {
               <div className="mt-3 text-xs text-slate-600">
                 <p><strong>Coordinates:</strong> 32.7597° N, 77.5770° E</p>
               </div>
+              <OpenInGoogleMapsButton destination="Lahaul and Spiti" latitude={32.7597} longitude={77.5770} className="mt-4 w-full" />
             </Card>
 
             {/* Book Now */}

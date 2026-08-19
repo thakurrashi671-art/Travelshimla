@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, ShoppingBag, Utensils, ChevronLeft, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 
 export default function TheRidgeDetails() {
   const [, navigate] = useLocation();
@@ -716,6 +717,7 @@ export default function TheRidgeDetails() {
             The Ridge is an essential Shimla experience. Spend a day exploring this iconic landmark and immerse yourself in the vibrant culture of the city.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
+            <OpenInGoogleMapsButton destination="The Ridge, Shimla" latitude={31.7975} longitude={77.18} />
             <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
               Plan Your Visit
             </Button>

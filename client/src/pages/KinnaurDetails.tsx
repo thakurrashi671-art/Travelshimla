@@ -4,6 +4,7 @@ import { MapView } from '@/components/Map';
 import { SEO } from '@/components/SEO';
 import ImageGallery from '@/components/ImageGallery';
 import type { GalleryImage } from '@/components/ImageGallery';
+import { OpenInGoogleMapsButton } from '@/components/OpenInGoogleMapsButton';
 
 export default function KinnaurDetails() {
   const [isFavorite, setIsFavorite] = useState(false);
@@ -341,6 +342,7 @@ export default function KinnaurDetails() {
                 }}
               />
                 </div>
+                <OpenInGoogleMapsButton destination="Kinnaur" latitude={kinnaur.coordinates.lat} longitude={kinnaur.coordinates.lng} className="mt-4" />
               </div>
             </div>
           )}

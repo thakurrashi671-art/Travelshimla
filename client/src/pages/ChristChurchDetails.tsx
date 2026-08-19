@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, Info, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 
 export default function ChristChurchDetails() {
   const [, navigate] = useLocation();
@@ -557,9 +558,7 @@ export default function ChristChurchDetails() {
             Christ Church is a must-visit destination in Shimla. Experience the beauty of Victorian architecture and immerse yourself in history.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
-            <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
-              Get Directions
-            </Button>
+            <OpenInGoogleMapsButton destination="Christ Church, Shimla" latitude={31.7975} longitude={77.18} />
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
               Learn More History
             </Button>
