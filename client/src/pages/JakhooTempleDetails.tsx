@@ -5,6 +5,7 @@ import { useLocation } from "wouter";
 import { ChevronLeft, ChevronRight, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
+import { AttractionLocationMap } from "@/components/AttractionLocationMap";
 
 export default function JakhooTempleDetails() {
   const [, setLocation] = useLocation();
@@ -646,6 +647,10 @@ export default function JakhooTempleDetails() {
           </div>
         </div>
       </section>
+
+      <div className="container">
+        <AttractionLocationMap destination="Jakhoo Temple" latitude={31.8061} longitude={77.1675} zoom={15} />
+      </div>
 
       {/* CTA Section */}
       <section className="py-16 bg-primary text-white">

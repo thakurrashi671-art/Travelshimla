@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, Check, X, ArrowLeft, Snowflake, Zap, ChevronLeft, ChevronRight, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { useLocation } from "wouter";
 import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
+import { AttractionLocationMap } from "@/components/AttractionLocationMap";
 
 export default function NarkandaDetails() {
   const [, setLocation] = useLocation();
@@ -357,6 +358,8 @@ export default function NarkandaDetails() {
             </Card>
           </div>
         </section>
+
+        <AttractionLocationMap destination="Narkanda" latitude={31.5225} longitude={77.6245} zoom={12} />
 
         {/* Share Section */}
         <section className="py-12 bg-gray-50 rounded-lg border-2 border-[#1B4D3E]/10 mb-12">

@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Landmark, ShoppingBag, Utensils, ChevronLeft, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
+import { AttractionLocationMap } from "@/components/AttractionLocationMap";
 
 export default function TheRidgeDetails() {
   const [, navigate] = useLocation();
@@ -706,6 +707,10 @@ export default function TheRidgeDetails() {
           </div>
         </div>
       </section>
+
+      <div className="container">
+        <AttractionLocationMap destination="The Ridge, Shimla" latitude={31.7975} longitude={77.18} zoom={15} />
+      </div>
 
       {/* CTA Section */}
       <section className="py-16 bg-primary text-white">

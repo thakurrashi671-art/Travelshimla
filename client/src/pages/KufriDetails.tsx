@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Mountain, Zap, Trees, ChevronLeft, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
+import { AttractionLocationMap } from "@/components/AttractionLocationMap";
 
 export default function KufriDetails() {
   const [, navigate] = useLocation();
@@ -768,6 +769,10 @@ export default function KufriDetails() {
           </div>
         </div>
       </section>
+
+      <div className="container">
+        <AttractionLocationMap destination="Kufri" latitude={31.097858} longitude={77.267815} zoom={13} />
+      </div>
 
       {/* CTA Section */}
       <section className="py-16 bg-primary text-white">
