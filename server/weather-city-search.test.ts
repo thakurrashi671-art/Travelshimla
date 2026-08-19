@@ -64,11 +64,34 @@ describe("city weather search helpers", () => {
     expect(fetchMock.mock.calls[0][0].toString()).toContain("latitude=31.1048");
   });
 
-  it("reports an unavailable weather service", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+  it("retries a transient weather-service failure before reporting an unavailable service", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false });
+    vi.stubGlobal("fetch", fetchMock);
     await expect(getCurrentWeatherByCoordinates(31.1048, 77.1734)).rejects.toThrow(
       "Weather service is temporarily unavailable"
     );
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("shares one in-flight Open-Meteo request across current weather, forecast, and daylight data", async () => {
+    let resolveResponse!: (response: unknown) => void;
+    const fetchMock = vi.fn().mockReturnValue(new Promise((resolve) => { resolveResponse = resolve; }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const current = getCurrentWeatherByCoordinates(31.1048, 77.1734);
+    const forecast = getFiveDayForecastByCoordinates(31.1048, 77.1734);
+    const daylight = getDaylightTimesByCoordinates(31.1048, 77.1734);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    resolveResponse({
+      ok: true,
+      json: async () => ({
+        current: { temperature_2m: 18, apparent_temperature: 17, relative_humidity_2m: 58, weather_code: 2, wind_speed_10m: 11, wind_direction_10m: 225, time: "2026-08-13T10:00" },
+        daily: { time: ["2026-08-13", "2026-08-14", "2026-08-15", "2026-08-16", "2026-08-17"], weather_code: [0, 2, 3, 63, 71], temperature_2m_max: [24, 23, 21, 20, 18], temperature_2m_min: [13, 13, 12, 10, 9], sunrise: ["2026-08-13T05:44"], sunset: ["2026-08-13T18:56"] },
+      }),
+    });
+
+    await expect(Promise.all([current, forecast, daylight])).resolves.toHaveLength(3);
   });
 
   it("normalizes a five-day forecast from Open-Meteo", async () => {

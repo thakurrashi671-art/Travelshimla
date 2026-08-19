@@ -55,6 +55,54 @@ type OpenMeteoResponse = {
   };
 };
 
+const inFlightWeatherRequests = new Map<string, Promise<OpenMeteoResponse>>();
+
+function createOpenMeteoUrl(latitude: number, longitude: number) {
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.searchParams.set("latitude", latitude.toString());
+  url.searchParams.set("longitude", longitude.toString());
+  url.searchParams.set(
+    "current",
+    "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m"
+  );
+  url.searchParams.set("daily", "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset");
+  url.searchParams.set("forecast_days", "5");
+  url.searchParams.set("timezone", "auto");
+  return url;
+}
+
+async function requestOpenMeteoWeather(url: URL): Promise<OpenMeteoResponse> {
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) return (await response.json()) as OpenMeteoResponse;
+      lastError = new Error(`Weather service responded with ${response.status || "an unavailable status"}`);
+    } catch (error) {
+      lastError = error;
+    }
+
+    if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+
+  throw new Error("Weather service is temporarily unavailable. Please try again shortly.", { cause: lastError });
+}
+
+async function getOpenMeteoWeather(latitude: number, longitude: number): Promise<OpenMeteoResponse> {
+  const key = `${latitude.toFixed(4)},${longitude.toFixed(4)}`;
+  const existingRequest = inFlightWeatherRequests.get(key);
+  if (existingRequest) return existingRequest;
+
+  const request = requestOpenMeteoWeather(createOpenMeteoUrl(latitude, longitude));
+  inFlightWeatherRequests.set(key, request);
+  request.then(
+    () => inFlightWeatherRequests.delete(key),
+    () => inFlightWeatherRequests.delete(key)
+  );
+  return request;
+}
+
 export type ForecastDay = {
   date: string;
   high: number;
@@ -76,21 +124,7 @@ export function weatherCodeDetails(code: number) {
 }
 
 export async function getCurrentWeatherByCoordinates(latitude: number, longitude: number) {
-  const url = new URL("https://api.open-meteo.com/v1/forecast");
-  url.searchParams.set("latitude", latitude.toString());
-  url.searchParams.set("longitude", longitude.toString());
-  url.searchParams.set(
-    "current",
-    "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m"
-  );
-  url.searchParams.set("timezone", "auto");
-
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error("Weather service is temporarily unavailable");
-  }
-
-  const payload = (await response.json()) as OpenMeteoResponse;
+  const payload = await getOpenMeteoWeather(latitude, longitude);
   const current = payload.current;
   if (
     !current ||
@@ -115,17 +149,7 @@ export async function getCurrentWeatherByCoordinates(latitude: number, longitude
 }
 
 export async function getFiveDayForecastByCoordinates(latitude: number, longitude: number): Promise<ForecastDay[]> {
-  const url = new URL("https://api.open-meteo.com/v1/forecast");
-  url.searchParams.set("latitude", latitude.toString());
-  url.searchParams.set("longitude", longitude.toString());
-  url.searchParams.set("daily", "weather_code,temperature_2m_max,temperature_2m_min");
-  url.searchParams.set("forecast_days", "5");
-  url.searchParams.set("timezone", "auto");
-
-  const response = await fetch(url);
-  if (!response.ok) throw new Error("Forecast service is temporarily unavailable");
-
-  const daily = ((await response.json()) as OpenMeteoResponse).daily;
+  const daily = (await getOpenMeteoWeather(latitude, longitude)).daily;
   const dates = daily?.time ?? [];
   const codes = daily?.weather_code ?? [];
   const highs = daily?.temperature_2m_max ?? [];
@@ -144,17 +168,7 @@ export async function getFiveDayForecastByCoordinates(latitude: number, longitud
 }
 
 export async function getDaylightTimesByCoordinates(latitude: number, longitude: number) {
-  const url = new URL("https://api.open-meteo.com/v1/forecast");
-  url.searchParams.set("latitude", latitude.toString());
-  url.searchParams.set("longitude", longitude.toString());
-  url.searchParams.set("daily", "sunrise,sunset");
-  url.searchParams.set("forecast_days", "1");
-  url.searchParams.set("timezone", "auto");
-
-  const response = await fetch(url);
-  if (!response.ok) throw new Error("Daylight service is temporarily unavailable");
-
-  const daily = ((await response.json()) as OpenMeteoResponse).daily;
+  const daily = (await getOpenMeteoWeather(latitude, longitude)).daily;
   const sunrise = daily?.sunrise?.[0];
   const sunset = daily?.sunset?.[0];
   if (!sunrise || !sunset) throw new Error("Sunrise and sunset data was unavailable for this location");

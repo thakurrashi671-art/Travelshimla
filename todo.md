@@ -92,6 +92,7 @@
 - [x] Add Thanadhar, Himachal Pradesh to Must-Visit Attractions with a detail page
 - [x] Add Open in Google Maps destination links to requested attraction detail pages
 - [x] Add embedded location maps to the requested attraction detail pages
+- [x] Diagnose and fix the current website error reported by the user
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available
