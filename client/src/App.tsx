@@ -39,12 +39,14 @@ import BookingDashboard from "./pages/BookingDashboard";
 import ReviewsPage from "./pages/ReviewsPage";
 import ProductReviewsPage from "./pages/ProductReviewsPage";
 import HotelReviewsPage from "./pages/HotelReviewsPage";
+import SpinLottery from "./pages/SpinLottery";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/spin-lottery"} component={SpinLottery} />
       <Route path={"/auth"} component={Auth} />
 
       <Route path={"/itinerary/3-day-classic"} component={ItineraryDetails} />

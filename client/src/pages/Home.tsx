@@ -924,6 +924,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bg-[#0b2e34] py-12 text-white sm:py-16">
+        <div className="container grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-200">Complimentary travel game</p>
+            <h2 className="mt-2 font-serif text-3xl font-bold sm:text-4xl">Spin for a Shimla surprise</h2>
+            <p className="mt-3 max-w-2xl text-white/80">Take a free, non-monetary spin to reveal your next travel idea—from a scenic route to a local experience.</p>
+          </div>
+          <button type="button" onClick={() => setLocation('/spin-lottery')} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-amber-300 px-5 py-3 font-semibold text-slate-950 transition-transform duration-150 ease-out hover:bg-amber-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b2e34]">
+            <Sparkles className="h-4 w-4" aria-hidden="true" /> Play Spin Surprise
+          </button>
+        </div>
+      </section>
+
       {/* Quick Booking Section */}
       <QuickBookingSection />
 
