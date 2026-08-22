@@ -535,3 +535,39 @@ img {
     @apply transition-none;
   }
 }
+
+@keyframes spin-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) rotate(0deg) scale(0.85);
+  }
+  14% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-drift), 112px, 0) rotate(420deg) scale(0.8);
+  }
+}
+
+.spin-confetti-piece {
+  position: absolute;
+  left: var(--confetti-left);
+  top: 0;
+  width: 9px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0;
+  animation-duration: 1450ms;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-confetti-piece {
+    animation: none !important;
+    opacity: 0.64;
+    transform: translateY(12px) rotate(16deg);
+  }
+}

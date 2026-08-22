@@ -182,5 +182,7 @@ describe("critical flow responsive layout contract", () => {
     expect(spinLotteryPage).toContain("grid max-w-[520px] grid-cols-2 gap-2 text-xs sm:grid-cols-4");
     expect(spinLotteryPage).toContain("flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between");
     expect(spinLotteryPage).toContain("flex shrink-0 flex-col gap-3 sm:min-w-48");
+    expect(spinLotteryPage).toContain("flex flex-wrap items-center gap-4");
+    expect(spinLotteryPage).toContain("min-h-11 items-center gap-2");
   });
 });

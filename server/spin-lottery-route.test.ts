@@ -32,4 +32,21 @@ describe("spin-lottery route", () => {
     expect(canvas).toContain('role="img"');
     expect(canvas).toContain("isSpinning");
   });
+
+  it("adds a motion-safe celebration burst and an optional sound control to prize reveals", () => {
+    const page = readFileSync(resolve(root, "client/src/pages/SpinLottery.tsx"), "utf8");
+    const confetti = readFileSync(resolve(root, "client/src/components/PrizeConfetti.tsx"), "utf8");
+    const sound = readFileSync(resolve(root, "client/src/game/celebrationSound.ts"), "utf8");
+    const styles = readFileSync(resolve(root, "client/src/index.css"), "utf8");
+    expect(page).toContain("<PrizeConfetti");
+    expect(page).toContain("Celebration sound");
+    expect(page).toContain('aria-pressed={isSoundEnabled}');
+    expect(page).toContain("playPrizeCelebrationSound");
+    expect(page).toContain("isCelebrationPreview");
+    expect(page).toContain('has("celebrate")');
+    expect(confetti).toContain("spin-confetti-piece");
+    expect(sound).toContain("prepareCelebrationAudio");
+    expect(styles).toContain("@keyframes spin-confetti-fall");
+    expect(styles).toContain("prefers-reduced-motion: reduce");
+  });
 });

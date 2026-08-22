@@ -13,6 +13,7 @@ Create a dedicated `/spin-lottery` route for a **free-to-play, non-monetary prom
 - The game can be replayed and links visitors back to the travel guide.
 - `?demo` provides a deterministic Scenic Route result (or `?demo=<index>` for a named segment) for screenshot verification of the post-spin state.
 - The 390px critical-flow audit covers the deterministic post-spin state and its result heading.
+- `?demo=<index>&celebrate` keeps the confetti burst visible for deterministic result-state visual verification.
   - No browser console errors occur during a spin.
   - The route’s composition follows the generated reference: dark Himalayan backdrop, centered wheel, fixed pointer, and travel-ticket result panel.
 
