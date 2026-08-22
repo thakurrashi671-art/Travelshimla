@@ -25,21 +25,26 @@ const quickBookingSection = readFileSync(resolve(process.cwd(), "client/src/comp
 const thanadharDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/ThanadharDetails.tsx"), "utf8");
 const appRoutes = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
 const spinLotteryPage = readFileSync(resolve(process.cwd(), "client/src/pages/SpinLottery.tsx"), "utf8");
+const productReviewsList = readFileSync(resolve(process.cwd(), "client/src/components/ProductReviewsList.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
     expect(homePage).toContain("sticky top-0 z-50 w-full");
-    expect(homePage).toContain("min-h-16 items-center justify-between gap-3 py-3 sm:py-4");
-    expect(homePage).toContain("hidden md:flex items-center gap-8");
+    expect(homePage).toContain("min-h-16 items-center justify-between gap-2 py-3 sm:gap-3 sm:py-4");
+    expect(homePage).toContain("hidden lg:flex items-center gap-8");
     expect(homePage).toContain("hidden text-sm text-muted-foreground lg:inline");
     expect(homePage).toContain("max-[430px]:hidden");
+    expect(homePage).toContain("max-[360px]:w-9 max-[360px]:justify-center max-[360px]:px-0");
+    expect(homePage).toContain("<CalendarDays");
+    expect(homePage).toContain("max-[360px]:hidden sm:hidden");
+    expect(readFileSync(resolve(process.cwd(), "client/src/components/InstallAppButton.tsx"), "utf8")).toContain("aria-label=\"Install App\"");
   });
 
   it("provides a responsive Quick Book Now menu for flights, hotels, and tours", () => {
     expect(homePage).toContain("<DropdownMenu>");
     expect(homePage).toContain('aria-label="Open quick booking menu"');
     expect(homePage).toContain("Quick Book Now");
-    expect(homePage).toContain('<span className="sm:hidden">Book</span>');
+    expect(homePage).toContain('<span className="max-[360px]:hidden sm:hidden">Book</span>');
     expect(homePage).toContain("Flights");
     expect(homePage).toContain("Hotels");
     expect(homePage).toContain("Tours");
@@ -68,6 +73,10 @@ describe("homepage responsive layout contract", () => {
     expect(criticalFlowValidationScript).toContain('name: "checkout", path: "/checkout", selectors: ["h1"]');
     expect(criticalFlowValidationScript).toContain('name: "spin surprise", path: "/spin-lottery?demo=3", selectors: ["#spin-result-heading"]');
     expect(criticalFlowValidationScript).toContain("targetOutOfBounds");
+    expect(criticalFlowValidationScript).toContain('name: "compact mobile", width: 320');
+    expect(criticalFlowValidationScript).toContain('name: "tablet portrait", width: 768');
+    expect(criticalFlowValidationScript).toContain('name: "wide desktop", width: 1920');
+    expect(criticalFlowValidationScript).toContain("representativeRoutes");
   });
 
   it("keeps quick facts and attraction controls responsive on narrow screens", () => {
@@ -137,8 +146,13 @@ describe("critical flow responsive layout contract", () => {
     expect(orderDetailPage).toContain("border-border p-4 sm:p-6 md:sticky md:top-24");
     expect(productReviewsPage).toContain("grid h-auto w-full grid-cols-2 gap-1 p-1");
     expect(productReviewsPage).toContain("min-h-11 w-full bg-primary hover:bg-primary/90 sm:w-auto");
-    expect(hotelReviewsPage).toContain("grid grid-cols-1 md:grid-cols-3 gap-6");
-    expect(hotelReviewsPage).toContain("grid grid-cols-1 lg:grid-cols-3 gap-8");
+    expect(hotelReviewsPage).toContain("grid grid-cols-1 gap-6 md:grid-cols-3");
+    expect(hotelReviewsPage).toContain("grid grid-cols-1 gap-8 lg:grid-cols-3");
+    expect(hotelReviewsPage).toContain("lg:sticky lg:top-4");
+    expect(hotelReviewsPage).toContain("break-words text-3xl font-bold text-foreground sm:text-4xl");
+    expect(productReviewsList).toContain("mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between");
+    expect(productReviewsList).toContain("flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:gap-4");
+    expect(productReviewsList).toContain("flex flex-wrap items-center gap-2");
   });
 
   it("keeps the representative attraction detail hero and gallery compact on narrow screens", () => {

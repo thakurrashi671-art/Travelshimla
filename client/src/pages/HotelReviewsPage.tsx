@@ -102,15 +102,15 @@ export const HotelReviewsPage: React.FC<HotelReviewsPageProps> = ({
   }
 
   return (
-    <div className="max-w-6xl mx-auto py-8 px-4 space-y-8 animate-fadeIn">
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 animate-fadeIn sm:px-6">
       {/* Hotel Header */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <div className="md:col-span-2 space-y-4">
-          <h1 className="text-4xl font-bold text-foreground">{hotelName}</h1>
+          <h1 className="break-words text-3xl font-bold text-foreground sm:text-4xl">{hotelName}</h1>
           {hotelLocation && (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <MapPin className="w-5 h-5" />
-              <span>{hotelLocation}</span>
+            <div className="flex items-start gap-2 text-muted-foreground">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0" />
+              <span className="break-words">{hotelLocation}</span>
             </div>
           )}
           <p className="text-lg text-foreground">
@@ -149,7 +149,7 @@ export const HotelReviewsPage: React.FC<HotelReviewsPageProps> = ({
       </div>
 
       {/* Reviews Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Reviews List */}
         <div className="lg:col-span-2">
           <h2 className="text-2xl font-bold text-foreground mb-6">Guest Reviews</h2>
@@ -176,7 +176,7 @@ export const HotelReviewsPage: React.FC<HotelReviewsPageProps> = ({
 
         {/* Review Form Sidebar */}
         <div className="lg:col-span-1">
-          <div className="sticky top-4">
+          <div className="lg:sticky lg:top-4">
             {user ? (
               <ProductReviewForm
                 productId={hotelId}

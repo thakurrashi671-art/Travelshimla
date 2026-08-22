@@ -96,6 +96,7 @@
 - [x] Add a non-monetary promotional spin-lottery game with a dedicated play route
 - [x] Enhance the Spin Surprise game with clearer play feedback, post-spin actions, accessibility, and responsive visual polish
 - [x] Add motion-safe confetti and user-controlled celebratory sound effects to Spin Surprise prize reveals
+- [x] Audit and refine Travel Shimla layouts for compact mobile, tablet, laptop, desktop, and wide-screen displays
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available

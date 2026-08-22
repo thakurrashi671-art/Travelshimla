@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useState, useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
-import { MapPin, Clock, ChevronDown, ChevronRight, Compass, Mountain, Camera, Search, X, Sparkles, Loader, Plane, BedDouble } from "lucide-react";
+import { MapPin, Clock, ChevronDown, ChevronRight, Compass, Mountain, Camera, Search, X, Sparkles, Loader, Plane, BedDouble, CalendarDays } from "lucide-react";
 import DarkModeToggle from "@/components/DarkModeToggle";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -436,27 +436,28 @@ export default function Home() {
       />
       {/* Navigation */}
       <nav className="sticky top-0 z-50 w-full border-b border-border bg-white shadow-sm">
-        <div className="container flex min-h-16 items-center justify-between gap-3 py-3 sm:py-4">
+        <div className="container flex min-h-16 items-center justify-between gap-2 py-3 sm:gap-3 sm:py-4">
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Mountain className="h-6 w-6 text-primary sm:h-8 sm:w-8" />
             <span className="max-w-32 truncate text-base font-bold text-primary max-[430px]:hidden sm:max-w-none sm:text-xl" style={{ fontFamily: "Georgia, serif" }}>Travel Shimla</span>
           </div>
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             <a href="#attractions" className="text-foreground hover:text-primary transition-colors">Attractions</a>
             <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
             <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1 max-[360px]:gap-1 sm:gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   size="sm"
-                  className="h-9 gap-1.5 px-2.5 text-xs sm:px-3 sm:text-sm"
+                  className="h-9 gap-1.5 px-2.5 text-xs max-[360px]:w-9 max-[360px]:justify-center max-[360px]:px-0 sm:px-3 sm:text-sm"
                   aria-label="Open quick booking menu"
                 >
-                  <span className="sm:hidden">Book</span>
+                  <CalendarDays className="hidden size-4 max-[360px]:block" aria-hidden="true" />
+                  <span className="max-[360px]:hidden sm:hidden">Book</span>
                   <span className="hidden sm:inline">Quick Book Now</span>
-                  <ChevronDown className="size-3.5" aria-hidden="true" />
+                  <ChevronDown className="size-3.5 max-[360px]:hidden" aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">

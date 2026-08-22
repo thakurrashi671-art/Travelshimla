@@ -54,10 +54,10 @@ export default function InstallAppButton() {
 
   return (
     <div className="relative flex items-center">
-      <Button type="button" variant="outline" size="sm" onClick={installApp} className="gap-1.5" aria-describedby={status === "help" ? "install-app-help" : undefined}>
+      <Button type="button" variant="outline" size="sm" onClick={installApp} className="gap-1.5 max-[360px]:h-9 max-[360px]:w-9 max-[360px]:justify-center max-[360px]:px-0" aria-label="Install App" aria-describedby={status === "help" ? "install-app-help" : undefined}>
         <Download className="h-4 w-4" aria-hidden="true" />
         <span className="hidden sm:inline">Install App</span>
-        <span className="sm:hidden">Install</span>
+        <span className="max-[360px]:hidden sm:hidden">Install</span>
       </Button>
       {status === "help" && (
         <span id="install-app-help" role="status" className="absolute right-0 top-full mt-2 w-56 rounded-md bg-popover p-2 text-xs text-popover-foreground shadow-lg">

@@ -136,6 +136,63 @@ try {
     results.push({ ...flow, ...layout });
   }
 
+  const screenProfiles = [
+    { name: "compact mobile", width: 320, height: 740, mobile: true },
+    { name: "standard mobile", width: 390, height: 844, mobile: true },
+    { name: "tablet portrait", width: 768, height: 1024, mobile: false },
+    { name: "laptop", width: 1024, height: 768, mobile: false },
+    { name: "desktop", width: 1440, height: 900, mobile: false },
+    { name: "wide desktop", width: 1920, height: 1080, mobile: false },
+  ];
+  const representativeRoutes = [
+    { name: "homepage", path: "/" },
+    { name: "spin surprise", path: "/spin-lottery?demo=3&celebrate" },
+    { name: "itinerary details", path: "/itinerary/3-day-classic" },
+    { name: "Kinnaur details", path: "/attraction/kinnaur" },
+    { name: "attraction reviews", path: "/reviews" },
+    { name: "cart", path: "/cart" },
+  ];
+
+  for (const profile of screenProfiles) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: profile.width,
+      height: profile.height,
+      deviceScaleFactor: 1,
+      mobile: profile.mobile,
+    });
+
+    for (const route of representativeRoutes) {
+      await send("Page.navigate", { url: `${baseUrl}${route.path}` });
+      await sleep(650);
+      const measurement = await send("Runtime.evaluate", {
+        expression: `(() => {
+          const width = document.documentElement.clientWidth;
+          const visibleElements = [...document.querySelectorAll('button, input, textarea, select, h1, h2, h3, p, img')]
+            .filter((element) => {
+              const style = getComputedStyle(element);
+              const rect = element.getBoundingClientRect();
+              return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+            });
+          const outOfBounds = visibleElements
+            .filter((element) => {
+              const rect = element.getBoundingClientRect();
+              const horizontalScrollContainer = element.parentElement?.closest('[class*="overflow-x-auto"]');
+              return !horizontalScrollContainer && (rect.left < -1 || rect.right > width + 1);
+            })
+            .slice(0, 5)
+            .map((element) => ({ tag: element.tagName.toLowerCase(), text: element.textContent?.trim().slice(0, 60) || element.getAttribute('alt') || element.getAttribute('aria-label') }));
+          return JSON.stringify({ width, scrollWidth: document.documentElement.scrollWidth, outOfBounds });
+        })()`,
+        returnByValue: true,
+      });
+      const layout = JSON.parse(measurement.result.value);
+      if (layout.scrollWidth > layout.width + 1 || layout.outOfBounds.length) {
+        throw new Error(`Responsive layout failure for ${route.name} at ${profile.name} (${profile.width}px): ${JSON.stringify(layout)}`);
+      }
+      results.push({ profile: profile.name, ...route, ...layout });
+    }
+  }
+
   console.log(JSON.stringify(results, null, 2));
   socket.close();
 } finally {
