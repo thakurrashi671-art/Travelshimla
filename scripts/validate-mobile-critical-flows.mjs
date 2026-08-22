@@ -71,6 +71,7 @@ try {
     { name: "attraction reviews", path: "/reviews" },
     { name: "product reviews", path: "/product/mobile-audit/reviews" },
     { name: "hotel reviews", path: "/hotel/mobile-audit/reviews" },
+    { name: "spin surprise", path: "/spin-lottery?demo=3", selectors: ["#spin-result-heading"] },
     { name: "Christ Church details", path: "/attraction/christ-church" },
     { name: "Jakhoo Temple details", path: "/attraction/jakhoo-temple" },
     { name: "The Ridge details", path: "/attraction/the-ridge" },

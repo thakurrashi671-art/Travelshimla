@@ -17,4 +17,12 @@ describe("spin lottery game rules", () => {
     expect(finalRotation).toBeGreaterThan(47 + 4 * 360);
     expect(positionAtPointer).toBeCloseTo(0, 8);
   });
+
+  it("provides a destination-specific, non-monetary next step for every outcome", () => {
+    for (const prize of SPIN_PRIZES) {
+      expect(prize.nextStep.label).not.toHaveLength(0);
+      expect(prize.nextStep.helper).not.toHaveLength(0);
+      expect(prize.nextStep.path).toMatch(/^\/#(attractions|itineraries|tips|quick-booking-hotels)$/);
+    }
+  });
 });

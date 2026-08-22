@@ -19,4 +19,17 @@ describe("spin-lottery route", () => {
     expect(page).toContain("never a cash prize or booking guarantee");
     expect(page).toContain("Digital travel inspiration only");
   });
+
+  it("provides accessible spin status, replay, and outcome-specific next-step controls", () => {
+    const page = readFileSync(resolve(root, "client/src/pages/SpinLottery.tsx"), "utf8");
+    const canvas = readFileSync(resolve(root, "client/src/components/SpinLotteryCanvas.tsx"), "utf8");
+    expect(page).toContain('aria-live="polite"');
+    expect(page).toContain('id="spin-instructions"');
+    expect(page).toContain("Spin again");
+    expect(page).toContain("selectedPrize.nextStep.label");
+    expect(page).toContain("getDemoPrizeIndex");
+    expect(page).toContain('params.has("demo")');
+    expect(canvas).toContain('role="img"');
+    expect(canvas).toContain("isSpinning");
+  });
 });

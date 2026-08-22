@@ -14,6 +14,7 @@ import { SPIN_PRIZES } from "@/game/spinLottery";
 type SpinLotteryCanvasProps = {
   rotation: number;
   selectedIndex: number | null;
+  isSpinning: boolean;
 };
 
 const hexToColor = (hex: string) => Color3.FromHexString(hex);
@@ -43,7 +44,7 @@ function createSector(scene: Scene, start: number, end: number, color: string, p
   return { mesh, material };
 }
 
-export function SpinLotteryCanvas({ rotation, selectedIndex }: SpinLotteryCanvasProps) {
+export function SpinLotteryCanvas({ rotation, selectedIndex, isSpinning }: SpinLotteryCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const initializedRef = useRef(false);
   const wheelRef = useRef<TransformNode | null>(null);
@@ -88,5 +89,12 @@ export function SpinLotteryCanvas({ rotation, selectedIndex }: SpinLotteryCanvas
     });
   }, [rotation, selectedIndex]);
 
-  return <canvas ref={canvasRef} aria-label="Interactive promotional spin wheel" className="h-full w-full touch-none" />;
+  const selectedPrize = selectedIndex === null ? null : SPIN_PRIZES[selectedIndex];
+  const label = isSpinning
+    ? "Spin Surprise wheel in motion"
+    : selectedPrize
+      ? `Spin Surprise wheel stopped on ${selectedPrize.title}`
+      : "Spin Surprise promotional wheel ready to play";
+
+  return <canvas ref={canvasRef} role="img" aria-label={label} className="h-full w-full touch-none" />;
 }

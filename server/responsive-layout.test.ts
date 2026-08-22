@@ -24,6 +24,7 @@ const hotelReviewsPage = readFileSync(resolve(process.cwd(), "client/src/pages/H
 const quickBookingSection = readFileSync(resolve(process.cwd(), "client/src/components/QuickBookingSection.tsx"), "utf8");
 const thanadharDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pages/ThanadharDetails.tsx"), "utf8");
 const appRoutes = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
+const spinLotteryPage = readFileSync(resolve(process.cwd(), "client/src/pages/SpinLottery.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -65,6 +66,7 @@ describe("homepage responsive layout contract", () => {
     expect(criticalFlowValidationScript).toContain('name: "weather homepage", path: "/", selectors: ["#weather-city-search"]');
     expect(criticalFlowValidationScript).toContain('name: "cart", path: "/cart", selectors: ["h1"]');
     expect(criticalFlowValidationScript).toContain('name: "checkout", path: "/checkout", selectors: ["h1"]');
+    expect(criticalFlowValidationScript).toContain('name: "spin surprise", path: "/spin-lottery?demo=3", selectors: ["#spin-result-heading"]');
     expect(criticalFlowValidationScript).toContain("targetOutOfBounds");
   });
 
@@ -173,5 +175,12 @@ describe("critical flow responsive layout contract", () => {
     expect(bookingDashboardPage).toContain("min-h-10 capitalize px-3 text-xs sm:min-h-11 sm:px-4 sm:text-sm");
     expect(bookingDashboardPage).toContain("grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-4");
     expect(bookingDashboardPage).toContain("flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3");
+  });
+
+  it("keeps the Spin Surprise wheel, legend, and result actions mobile-first", () => {
+    expect(spinLotteryPage).toContain("w-full max-w-[520px]");
+    expect(spinLotteryPage).toContain("grid max-w-[520px] grid-cols-2 gap-2 text-xs sm:grid-cols-4");
+    expect(spinLotteryPage).toContain("flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between");
+    expect(spinLotteryPage).toContain("flex shrink-0 flex-col gap-3 sm:min-w-48");
   });
 });

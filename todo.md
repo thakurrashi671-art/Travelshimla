@@ -94,9 +94,11 @@
 - [x] Add embedded location maps to the requested attraction detail pages
 - [x] Diagnose and fix the current website error reported by the user
 - [x] Add a non-monetary promotional spin-lottery game with a dedicated play route
+- [x] Enhance the Spin Surprise game with clearer play feedback, post-spin actions, accessibility, and responsive visual polish
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available
+- [x] Defer managed publishing reminders unless the user explicitly reopens the request
 - [x] Improve available on-page SEO metadata and search discovery signals
 - [x] Add router-level regression coverage for normalized account creation and session cookies
 - [x] Cover long-email account creation so generated user identifiers stay within schema limits
