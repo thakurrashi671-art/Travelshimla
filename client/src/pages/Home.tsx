@@ -16,6 +16,7 @@ import AttractionsMap from '@/components/AttractionsMap';
 import type { Attraction } from '@/components/AttractionsMap';
 import AttractionsWeatherWidget from '@/components/AttractionsWeatherWidget';
 import InstallAppButton from "@/components/InstallAppButton";
+import CinematicSlideshow from "@/components/CinematicSlideshow";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -937,6 +938,8 @@ export default function Home() {
           </button>
         </div>
       </section>
+
+      <CinematicSlideshow />
 
       {/* Quick Booking Section */}
       <QuickBookingSection />

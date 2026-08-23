@@ -26,6 +26,7 @@ const thanadharDetailsPage = readFileSync(resolve(process.cwd(), "client/src/pag
 const appRoutes = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
 const spinLotteryPage = readFileSync(resolve(process.cwd(), "client/src/pages/SpinLottery.tsx"), "utf8");
 const productReviewsList = readFileSync(resolve(process.cwd(), "client/src/components/ProductReviewsList.tsx"), "utf8");
+const cinematicSlideshow = readFileSync(resolve(process.cwd(), "client/src/components/CinematicSlideshow.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -198,5 +199,15 @@ describe("critical flow responsive layout contract", () => {
     expect(spinLotteryPage).toContain("flex shrink-0 flex-col gap-3 sm:min-w-48");
     expect(spinLotteryPage).toContain("flex flex-wrap items-center gap-4");
     expect(spinLotteryPage).toContain("min-h-11 items-center gap-2");
+  });
+
+  it("keeps the homepage cinematic video responsive and accessible", () => {
+    expect(homePage).toContain("<CinematicSlideshow />");
+    expect(cinematicSlideshow).toContain("relative aspect-video");
+    expect(cinematicSlideshow).toContain("preload=\"metadata\"");
+    expect(cinematicSlideshow).toContain("playsInline");
+    expect(cinematicSlideshow).toContain("controls");
+    expect(cinematicSlideshow).toContain("Play film");
+    expect(cinematicSlideshow).toContain("Sound on");
   });
 });

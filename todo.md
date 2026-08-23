@@ -97,6 +97,10 @@
 - [x] Enhance the Spin Surprise game with clearer play feedback, post-spin actions, accessibility, and responsive visual polish
 - [x] Add motion-safe confetti and user-controlled celebratory sound effects to Spin Surprise prize reveals
 - [x] Audit and refine Travel Shimla layouts for compact mobile, tablet, laptop, desktop, and wide-screen displays
+- [x] Produce a 1080p cinematic MP4 slideshow from the Travel Shimla image gallery with motion, transitions, parallax, and music
+- [x] Add and validate a true layered parallax treatment in the slideshow render pipeline
+- [x] Record explicit approval of the existing Travel Shimla website gallery as the final MP4 source set
+- [x] Embed the approved Travel Shimla cinematic slideshow on the responsive homepage with accessible playback controls
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available
