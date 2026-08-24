@@ -27,4 +27,16 @@ describe("cookie consent integration contract", () => {
     expect(policySource).toContain("Cookie Policy");
     expect(stylesheetSource).toContain("prefers-reduced-motion: reduce");
   });
+
+  it("includes complete editable policy content for Travel Shimla", () => {
+    expect(policySource).toContain("Editable template notice");
+    expect(policySource).toContain("Information we collect");
+    expect(policySource).toContain("How we use information");
+    expect(policySource).toContain("How long we keep information");
+    expect(policySource).toContain("Your privacy rights and choices");
+    expect(policySource).toContain("What cookies and similar technologies are");
+    expect(policySource).toContain("Current Travel Shimla browser storage");
+    expect(policySource).toContain("Third-party technologies");
+    expect(policySource).toContain("[privacy-email@example.com]");
+  });
 });
