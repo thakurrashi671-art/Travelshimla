@@ -40,6 +40,8 @@ import ReviewsPage from "./pages/ReviewsPage";
 import ProductReviewsPage from "./pages/ProductReviewsPage";
 import HotelReviewsPage from "./pages/HotelReviewsPage";
 import SpinLottery from "./pages/SpinLottery";
+import { CookieConsent } from "./components/CookieConsent";
+import { CookiePolicyPage, PrivacyPolicyPage } from "./pages/PolicyPages";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -75,6 +77,8 @@ function Router() {
       <Route path={"/streamlined-checkout"} component={StreamlinedCheckout} />
       <Route path={"/payment-success"} component={PaymentSuccessPage} />
       <Route path={"/gallery"} component={GalleryPage} />
+      <Route path="/privacy-policy" component={PrivacyPolicyPage} />
+      <Route path="/cookie-policy" component={CookiePolicyPage} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/preferences" component={UserPreferences} />
       <Route path="/bookings" component={BookingDashboard} />
@@ -101,6 +105,7 @@ export default function App() {
         <TooltipProvider>
           <Router />
           <WhatsAppChatBot />
+          <CookieConsent />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

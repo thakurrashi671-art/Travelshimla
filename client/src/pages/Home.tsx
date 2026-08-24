@@ -17,6 +17,7 @@ import type { Attraction } from '@/components/AttractionsMap';
 import AttractionsWeatherWidget from '@/components/AttractionsWeatherWidget';
 import InstallAppButton from "@/components/InstallAppButton";
 import CinematicSlideshow from "@/components/CinematicSlideshow";
+import { openCookiePreferences } from "@/lib/cookieConsent";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -1034,6 +1035,11 @@ export default function Home() {
           </div>
           <div className="border-t border-white/20 pt-8 text-center text-sm text-white/70">
             <p>&copy; 2026 Travel Shimla. All rights reserved.</p>
+            <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2">
+              <a href="/privacy-policy" className="underline underline-offset-4 hover:text-white">Privacy Policy</a>
+              <a href="/cookie-policy" className="underline underline-offset-4 hover:text-white">Cookie Policy</a>
+              <button type="button" onClick={openCookiePreferences} className="underline underline-offset-4 hover:text-white">Cookie Preferences</button>
+            </div>
           </div>
         </div>
       </footer>

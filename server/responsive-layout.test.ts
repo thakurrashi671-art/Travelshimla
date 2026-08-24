@@ -28,6 +28,7 @@ const spinLotteryPage = readFileSync(resolve(process.cwd(), "client/src/pages/Sp
 const productReviewsList = readFileSync(resolve(process.cwd(), "client/src/components/ProductReviewsList.tsx"), "utf8");
 const cinematicSlideshow = readFileSync(resolve(process.cwd(), "client/src/components/CinematicSlideshow.tsx"), "utf8");
 const communitySlideshow = readFileSync(resolve(process.cwd(), "client/src/components/CommunitySlideshow.tsx"), "utf8");
+const cookieConsent = readFileSync(resolve(process.cwd(), "client/src/components/CookieConsent.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -217,5 +218,12 @@ describe("critical flow responsive layout contract", () => {
     expect(communitySlideshow).toContain("sm:aspect-video");
     expect(communitySlideshow).toContain("flex flex-wrap gap-2");
     expect(communitySlideshow).toContain("prefers-reduced-motion: reduce");
+  });
+
+  it("keeps cookie consent actions mobile-friendly and keyboard-accessible", () => {
+    expect(cookieConsent).toContain("fixed inset-x-3 bottom-3");
+    expect(cookieConsent).toContain("sm:grid-cols-3");
+    expect(cookieConsent).toContain("flex flex-col-reverse gap-2 sm:flex-row");
+    expect(cookieConsent).toContain('role="dialog"');
   });
 });
