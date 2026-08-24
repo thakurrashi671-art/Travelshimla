@@ -2,6 +2,7 @@ import { useAuth } from '@/_core/hooks/useAuth';
 import { GalleryGrid } from '@/components/GalleryGrid';
 import { ImageUpload } from '@/components/ImageUpload';
 import { CommunitySlideshow } from '@/components/CommunitySlideshow';
+import { CommentSection } from '@/components/CommentSection';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -43,6 +44,7 @@ export function GalleryPage() {
                     <GalleryGrid />
                   </CardContent>
                 </Card>
+                <CommentSection />
               </div>
             </TabsContent>
 
@@ -64,6 +66,7 @@ export function GalleryPage() {
                 <GalleryGrid />
               </CardContent>
             </Card>
+            <CommentSection />
 
             <Card className="bg-emerald-50 border-emerald-200">
               <CardHeader>

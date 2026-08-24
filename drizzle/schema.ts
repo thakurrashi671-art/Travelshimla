@@ -499,6 +499,24 @@ export const galleryImages = mysqlTable("galleryImages", {
 export type GalleryImage = typeof galleryImages.$inferSelect;
 export type InsertGalleryImage = typeof galleryImages.$inferInsert;
 
+// Community discussion comments for public pages such as the gallery.
+export const communityComments = mysqlTable("communityComments", {
+  id: int("id").autoincrement().primaryKey(),
+  threadKey: varchar("threadKey", { length: 100 }).notNull(),
+  parentId: int("parentId"),
+  authorName: varchar("authorName", { length: 80 }).notNull(),
+  // A browser-local author token permits guest authors to manage only their own comments.
+  authorToken: varchar("authorToken", { length: 128 }).notNull(),
+  body: text("body").notNull(),
+  likes: int("likes").default(0).notNull(),
+  deleted: boolean("deleted").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CommunityComment = typeof communityComments.$inferSelect;
+export type InsertCommunityComment = typeof communityComments.$inferInsert;
+
 // Contact inquiries table for custom itinerary requests
 export const contactInquiries = mysqlTable("contactInquiries", {
   id: int("id").autoincrement().primaryKey(),

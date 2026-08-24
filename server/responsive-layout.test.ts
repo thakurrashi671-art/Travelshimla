@@ -29,6 +29,7 @@ const productReviewsList = readFileSync(resolve(process.cwd(), "client/src/compo
 const cinematicSlideshow = readFileSync(resolve(process.cwd(), "client/src/components/CinematicSlideshow.tsx"), "utf8");
 const communitySlideshow = readFileSync(resolve(process.cwd(), "client/src/components/CommunitySlideshow.tsx"), "utf8");
 const cookieConsent = readFileSync(resolve(process.cwd(), "client/src/components/CookieConsent.tsx"), "utf8");
+const commentSection = readFileSync(resolve(process.cwd(), "client/src/components/CommentSection.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -220,6 +221,14 @@ describe("critical flow responsive layout contract", () => {
     expect(communitySlideshow).toContain("Like ${activeImage.title}");
     expect(communitySlideshow).toContain("views</span>");
     expect(communitySlideshow).toContain("prefers-reduced-motion: reduce");
+  });
+
+  it("keeps community comments cards, composer, and nested replies mobile-friendly", () => {
+    expect(commentSection).toContain("rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6");
+    expect(commentSection).toContain("grid gap-3 sm:grid-cols-[minmax(0,180px)_1fr]");
+    expect(commentSection).toContain("flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between");
+    expect(commentSection).toContain("flex flex-wrap items-center gap-1");
+    expect(commentSection).toContain("sm:ml-13");
   });
 
   it("keeps cookie consent actions mobile-friendly and keyboard-accessible", () => {

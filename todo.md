@@ -105,6 +105,8 @@
 - [x] Add an accessible cookie-consent system with persistent category preferences and linked Privacy and Cookie Policy pages
 - [x] Expand Travel Shimla Privacy and Cookie Policy pages with complete editable placeholder content
 - [x] Add per-photo likes and view counters to the approved community slideshow
+- [x] Add an accessible, responsive threaded comments section with author controls and instant interactions
+- [x] Add clearly identified Travel Shimla starter comments to demonstrate the threaded discussion
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available
