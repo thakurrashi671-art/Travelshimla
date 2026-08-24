@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import {
   addGalleryImage,
   getApprovedGalleryImages,
+  recordGalleryImageView,
   submitContactInquiry,
   subscribeToNewsletter,
   unsubscribeFromNewsletter,
@@ -24,6 +25,15 @@ describe('Gallery Features', () => {
   it('should get approved gallery images', async () => {
     const images = await getApprovedGalleryImages(10, 0);
     expect(Array.isArray(images)).toBe(true);
+  });
+
+  it('should only record a view for an approved gallery image', async () => {
+    const approvedImages = await getApprovedGalleryImages(1, 0);
+    if (approvedImages[0]) {
+      const result = await recordGalleryImageView(approvedImages[0].id);
+      expect(result?.id).toBe(approvedImages[0].id);
+      expect(result?.views).toBeGreaterThanOrEqual(approvedImages[0].views + 1);
+    }
   });
 });
 

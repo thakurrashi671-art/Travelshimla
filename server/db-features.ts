@@ -1,6 +1,6 @@
 import { getDb } from './db';
 import { galleryImages, contactInquiries, newsletterSubscribers } from '../drizzle/schema';
-import { eq, desc } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 
 let db: any = null;
 
@@ -68,19 +68,32 @@ export async function approveGalleryImage(imageId: number) {
 
 export async function likeGalleryImage(imageId: number) {
   const database = await ensureDb();
-  const image = await database
-    .select()
-    .from(galleryImages)
-    .where(eq(galleryImages.id, imageId))
-    .limit(1);
-
-  if (image.length === 0) return null;
-
-  const result = await database
+  await database
     .update(galleryImages)
-    .set({ likes: image[0].likes + 1 })
-    .where(eq(galleryImages.id, imageId));
-  return result;
+    .set({ likes: sql`${galleryImages.likes} + 1` })
+    .where(and(eq(galleryImages.id, imageId), eq(galleryImages.approved, true)));
+
+  const image = await database
+    .select({ id: galleryImages.id, likes: galleryImages.likes, views: galleryImages.views })
+    .from(galleryImages)
+    .where(and(eq(galleryImages.id, imageId), eq(galleryImages.approved, true)))
+    .limit(1);
+  return image[0] ?? null;
+}
+
+export async function recordGalleryImageView(imageId: number) {
+  const database = await ensureDb();
+  await database
+    .update(galleryImages)
+    .set({ views: sql`${galleryImages.views} + 1` })
+    .where(and(eq(galleryImages.id, imageId), eq(galleryImages.approved, true)));
+
+  const image = await database
+    .select({ id: galleryImages.id, likes: galleryImages.likes, views: galleryImages.views })
+    .from(galleryImages)
+    .where(and(eq(galleryImages.id, imageId), eq(galleryImages.approved, true)))
+    .limit(1);
+  return image[0] ?? null;
 }
 
 // Contact inquiry functions

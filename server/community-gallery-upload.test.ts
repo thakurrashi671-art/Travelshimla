@@ -21,4 +21,9 @@ describe('community gallery upload contract', () => {
     expect(uploadComponentSource).not.toContain('imageUrl: preview');
     expect(uploadComponentSource).toContain('JPG, PNG, or WebP');
   });
+
+  it('exposes an approved-photo-only view counter procedure for public slideshow visits', () => {
+    expect(galleryRouterSource).toContain('recordView: publicProcedure');
+    expect(galleryRouterSource).toContain('recordGalleryImageView(input.imageId)');
+  });
 });

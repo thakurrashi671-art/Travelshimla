@@ -10,6 +10,7 @@ import {
   getUserGalleryImages,
   approveGalleryImage,
   likeGalleryImage,
+  recordGalleryImageView,
   submitContactInquiry,
   getContactInquiries,
   updateInquiryStatus,
@@ -111,6 +112,12 @@ export const galleryRouter = router({
     .input(z.object({ imageId: z.number() }))
     .mutation(async ({ input }) => {
       return await likeGalleryImage(input.imageId);
+    }),
+
+  recordView: publicProcedure
+    .input(z.object({ imageId: z.number().int().positive() }))
+    .mutation(async ({ input }) => {
+      return await recordGalleryImageView(input.imageId);
     }),
 
   approve: adminProcedure

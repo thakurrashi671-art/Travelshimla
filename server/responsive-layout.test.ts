@@ -217,6 +217,8 @@ describe("critical flow responsive layout contract", () => {
     expect(communitySlideshow).toContain("aspect-[16/10] min-h-72");
     expect(communitySlideshow).toContain("sm:aspect-video");
     expect(communitySlideshow).toContain("flex flex-wrap gap-2");
+    expect(communitySlideshow).toContain("Like ${activeImage.title}");
+    expect(communitySlideshow).toContain("views</span>");
     expect(communitySlideshow).toContain("prefers-reduced-motion: reduce");
   });
 
