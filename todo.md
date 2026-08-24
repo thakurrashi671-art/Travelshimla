@@ -107,6 +107,7 @@
 - [x] Add per-photo likes and view counters to the approved community slideshow
 - [x] Add an accessible, responsive threaded comments section with author controls and instant interactions
 - [x] Add clearly identified Travel Shimla starter comments to demonstrate the threaded discussion
+- [x] Display the threaded community comments section prominently on the homepage
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available

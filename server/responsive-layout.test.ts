@@ -223,6 +223,12 @@ describe("critical flow responsive layout contract", () => {
     expect(communitySlideshow).toContain("prefers-reduced-motion: reduce");
   });
 
+  it("places the community discussion prominently on the homepage before the final call-to-action", () => {
+    expect(homePage).toContain('id="community-discussion"');
+    expect(homePage).toContain('<CommentSection />');
+    expect(homePage).toContain('import { CommentSection } from "@/components/CommentSection"');
+  });
+
   it("keeps community comments cards, composer, and nested replies mobile-friendly", () => {
     expect(commentSection).toContain("rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6");
     expect(commentSection).toContain("grid gap-3 sm:grid-cols-[minmax(0,180px)_1fr]");

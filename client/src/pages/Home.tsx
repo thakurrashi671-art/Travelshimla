@@ -17,6 +17,7 @@ import type { Attraction } from '@/components/AttractionsMap';
 import AttractionsWeatherWidget from '@/components/AttractionsWeatherWidget';
 import InstallAppButton from "@/components/InstallAppButton";
 import CinematicSlideshow from "@/components/CinematicSlideshow";
+import { CommentSection } from "@/components/CommentSection";
 import { openCookiePreferences } from "@/lib/cookieConsent";
 import {
   DropdownMenu,
@@ -978,6 +979,12 @@ export default function Home() {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="community-discussion" className="bg-emerald-50/50 py-12 sm:py-16 lg:py-20">
+        <div className="container max-w-5xl">
+          <CommentSection />
         </div>
       </section>
 
