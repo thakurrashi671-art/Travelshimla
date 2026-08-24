@@ -27,6 +27,7 @@ const appRoutes = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "ut
 const spinLotteryPage = readFileSync(resolve(process.cwd(), "client/src/pages/SpinLottery.tsx"), "utf8");
 const productReviewsList = readFileSync(resolve(process.cwd(), "client/src/components/ProductReviewsList.tsx"), "utf8");
 const cinematicSlideshow = readFileSync(resolve(process.cwd(), "client/src/components/CinematicSlideshow.tsx"), "utf8");
+const communitySlideshow = readFileSync(resolve(process.cwd(), "client/src/components/CommunitySlideshow.tsx"), "utf8");
 
 describe("homepage responsive layout contract", () => {
   it("uses compact mobile header sizing while preserving desktop navigation", () => {
@@ -209,5 +210,12 @@ describe("critical flow responsive layout contract", () => {
     expect(cinematicSlideshow).toContain("controls");
     expect(cinematicSlideshow).toContain("Play film");
     expect(cinematicSlideshow).toContain("Sound on");
+  });
+
+  it("keeps the community slideshow touch-friendly and mobile-first", () => {
+    expect(communitySlideshow).toContain("aspect-[16/10] min-h-72");
+    expect(communitySlideshow).toContain("sm:aspect-video");
+    expect(communitySlideshow).toContain("flex flex-wrap gap-2");
+    expect(communitySlideshow).toContain("prefers-reduced-motion: reduce");
   });
 });

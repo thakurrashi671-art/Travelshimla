@@ -101,6 +101,7 @@
 - [x] Add and validate a true layered parallax treatment in the slideshow render pipeline
 - [x] Record explicit approval of the existing Travel Shimla website gallery as the final MP4 source set
 - [x] Embed the approved Travel Shimla cinematic slideshow on the responsive homepage with accessible playback controls
+- [x] Add community travel-photo uploads with review-ready submissions and a responsive community slideshow section
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available

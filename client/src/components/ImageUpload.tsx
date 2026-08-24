@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,9 +20,9 @@ export function ImageUpload() {
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const uploadMutation = trpc.gallery.addImage.useMutation({
+  const uploadMutation = trpc.gallery.submitPhoto.useMutation({
     onSuccess: () => {
-      toast.success('Image uploaded successfully! It will appear after admin approval.');
+      toast.success('Photo submitted! It will appear in the community slideshow after review.');
       setPreview(null);
       setFile(null);
       setFormData({ title: '', description: '', location: '', season: '' });
@@ -36,9 +36,8 @@ export function ImageUpload() {
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
 
-    // Validate file type
-    if (!selectedFile.type.startsWith('image/')) {
-      toast.error('Please select a valid image file');
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(selectedFile.type)) {
+      toast.error('Please select a JPG, PNG, or WebP photo');
       return;
     }
 
@@ -87,15 +86,10 @@ export function ImageUpload() {
     setIsUploading(true);
 
     try {
-      // In a real implementation, you would upload the file to S3 first
-      // For now, we'll use the preview as the image URL
-      // TODO: Implement actual S3 upload using storagePut
-      
       await uploadMutation.mutateAsync({
         title: formData.title,
         description: formData.description || undefined,
-        imageUrl: preview, // This would be the S3 URL in production
-        imageKey: `gallery/${Date.now()}-${file.name}`,
+        dataUrl: preview,
         location: formData.location || undefined,
         season: formData.season as any,
       });
@@ -141,7 +135,7 @@ export function ImageUpload() {
                 >
                   <Upload className="w-12 h-12 mx-auto mb-2 text-gray-400" />
                   <p className="text-sm font-medium text-gray-700">Click to upload or drag and drop</p>
-                  <p className="text-xs text-gray-500">PNG, JPG, GIF up to 5MB</p>
+                  <p className="text-xs text-gray-500">JPG, PNG, or WebP up to 5MB</p>
                 </button>
               ) : (
                 <div className="relative">

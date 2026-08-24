@@ -1,6 +1,7 @@
 import { useAuth } from '@/_core/hooks/useAuth';
 import { GalleryGrid } from '@/components/GalleryGrid';
 import { ImageUpload } from '@/components/ImageUpload';
+import { CommunitySlideshow } from '@/components/CommunitySlideshow';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -30,6 +31,7 @@ export function GalleryPage() {
 
             <TabsContent value="gallery" className="mt-8">
               <div className="space-y-8">
+                <CommunitySlideshow />
                 <Card>
                   <CardHeader>
                     <CardTitle>Featured Photos</CardTitle>
@@ -50,6 +52,7 @@ export function GalleryPage() {
           </Tabs>
         ) : (
           <div className="space-y-8">
+            <CommunitySlideshow />
             <Card>
               <CardHeader>
                 <CardTitle>Featured Photos</CardTitle>
