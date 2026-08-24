@@ -229,6 +229,13 @@ describe("critical flow responsive layout contract", () => {
     expect(homePage).toContain('import { CommentSection } from "@/components/CommentSection"');
   });
 
+  it("keeps the community photo-upload feature visible on the homepage", () => {
+    expect(homePage).toContain('id="community-photo-upload"');
+    expect(homePage).toContain('<ImageUpload />');
+    expect(homePage).toContain("Sign in to upload");
+    expect(homePage).toContain('import { ImageUpload } from "@/components/ImageUpload"');
+  });
+
   it("keeps community comments cards, composer, and nested replies mobile-friendly", () => {
     expect(commentSection).toContain("rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6");
     expect(commentSection).toContain("grid gap-3 sm:grid-cols-[minmax(0,180px)_1fr]");

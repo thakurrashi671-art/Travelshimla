@@ -18,6 +18,7 @@ import AttractionsWeatherWidget from '@/components/AttractionsWeatherWidget';
 import InstallAppButton from "@/components/InstallAppButton";
 import CinematicSlideshow from "@/components/CinematicSlideshow";
 import { CommentSection } from "@/components/CommentSection";
+import { ImageUpload } from "@/components/ImageUpload";
 import { openCookiePreferences } from "@/lib/cookieConsent";
 import {
   DropdownMenu,
@@ -979,6 +980,26 @@ export default function Home() {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="community-photo-upload" className="bg-stone-50 py-12 sm:py-16 lg:py-20">
+        <div className="container max-w-5xl">
+          <div className="mb-7 max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">Share with the community</p>
+            <h2 className="mt-2 font-serif text-3xl font-bold text-foreground sm:text-4xl">Upload your Shimla photo</h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">Share a favorite Shimla moment directly from the homepage. JPG, PNG, and WebP photos up to 5 MB are reviewed before appearing in the community gallery.</p>
+          </div>
+          {isAuthenticated ? <ImageUpload /> : (
+            <Card className="max-w-2xl border-emerald-100 bg-white p-5 shadow-sm sm:p-7">
+              <h3 className="font-serif text-xl font-bold text-foreground">Ready to share a photo?</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">Sign in to upload your photo, add its location and season, and submit it for community review.</p>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <button type="button" onClick={() => setLocation('/auth')} className="inline-flex min-h-11 items-center justify-center rounded-md bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:bg-emerald-900 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2">Sign in to upload</button>
+                <button type="button" onClick={() => setLocation('/gallery')} className="inline-flex min-h-11 items-center justify-center rounded-md border border-emerald-800 px-5 py-3 text-sm font-semibold text-emerald-900 transition-colors duration-150 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2">Explore the gallery</button>
+              </div>
+            </Card>
+          )}
         </div>
       </section>
 
