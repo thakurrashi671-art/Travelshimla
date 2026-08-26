@@ -482,7 +482,8 @@ export type InsertBookingConfirmation = typeof bookingConfirmations.$inferInsert
 // Gallery images table for user-submitted photos
 export const galleryImages = mysqlTable("galleryImages", {
   id: int("id").autoincrement().primaryKey(),
-  userId: int("userId").notNull(),
+  // Null for moderated guest submissions; authenticated uploads retain their user ownership.
+  userId: int("userId"),
   title: varchar("title", { length: 255 }).notNull(),
   description: text("description"),
   imageUrl: varchar("imageUrl", { length: 500 }).notNull(),

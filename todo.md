@@ -114,6 +114,7 @@
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available
+- [ ] Do not prompt again about plan-gated publishing options unless the user explicitly requests them
 - [x] Defer managed publishing reminders unless the user explicitly reopens the request
 - [x] Improve available on-page SEO metadata and search discovery signals
 - [x] Add router-level regression coverage for normalized account creation and session cookies
@@ -876,7 +877,9 @@
 
 - [x] Audit and improve the highest-impact internal SEO and real-user experience foundations
 
-- [ ] Add browser push notifications with permission controls, preferences, segmentation, and scheduled delivery support
+- [x] Defer background browser push notifications until VAPID credentials are explicitly requested and supplied
 
 - [x] Add a custom in-app notification experience using the existing notification foundation
+
+- [x] Allow visitors to submit community photos without signing in while retaining moderation and upload validation
 

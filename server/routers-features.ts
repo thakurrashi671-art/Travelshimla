@@ -70,6 +70,45 @@ export const galleryRouter = router({
       return { success: true, status: 'pending' as const };
     }),
 
+  submitPhotoGuest: publicProcedure
+    .input(
+      z.object({
+        title: z.string().trim().min(2).max(255),
+        description: z.string().trim().max(1000).optional(),
+        dataUrl: z.string().min(32).max(7_100_000),
+        location: z.string().trim().max(255).optional(),
+        season: z.enum(['Summer', 'Monsoon', 'Winter', 'Autumn']).optional(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      const dataUrlMatch = input.dataUrl.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+      if (!dataUrlMatch) {
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Use a JPG, PNG, or WebP image file.' });
+      }
+
+      const mimeType = dataUrlMatch[1] as (typeof COMMUNITY_IMAGE_MIME_TYPES)[number];
+      const imageBuffer = Buffer.from(dataUrlMatch[2], 'base64');
+      if (imageBuffer.length === 0 || imageBuffer.length > COMMUNITY_IMAGE_MAX_BYTES || !isExpectedImageSignature(imageBuffer, mimeType)) {
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'The selected photo is invalid or exceeds the 5 MB limit.' });
+      }
+
+      const extension = mimeType === 'image/jpeg' ? 'jpg' : mimeType === 'image/png' ? 'png' : 'webp';
+      const imageKey = `community-gallery/guest/${Date.now()}-${randomUUID()}.${extension}`;
+      const storedImage = await storagePut(imageKey, imageBuffer, mimeType);
+
+      await addGalleryImage(
+        null,
+        input.title,
+        input.description || undefined,
+        storedImage.url,
+        storedImage.key,
+        input.location || undefined,
+        input.season,
+      );
+
+      return { success: true, status: 'pending' as const };
+    }),
+
   addImage: protectedProcedure
     .input(
       z.object({

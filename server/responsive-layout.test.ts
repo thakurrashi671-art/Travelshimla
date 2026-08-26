@@ -232,7 +232,7 @@ describe("critical flow responsive layout contract", () => {
   it("keeps the community photo-upload feature visible on the homepage", () => {
     expect(homePage).toContain('id="community-photo-upload"');
     expect(homePage).toContain('<ImageUpload />');
-    expect(homePage).toContain("Sign in to upload");
+    expect(homePage).toContain("You can upload without signing in");
     expect(homePage).toContain('import { ImageUpload } from "@/components/ImageUpload"');
   });
 

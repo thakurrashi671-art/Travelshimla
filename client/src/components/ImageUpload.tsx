@@ -20,9 +20,9 @@ export function ImageUpload() {
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const uploadMutation = trpc.gallery.submitPhoto.useMutation({
+  const uploadMutation = trpc.gallery.submitPhotoGuest.useMutation({
     onSuccess: () => {
-      toast.success('Photo submitted! It will appear in the community slideshow after review.');
+      toast.success('Photo submitted! It will appear in the community slideshow after review. No sign-in is required.');
       setPreview(null);
       setFile(null);
       setFormData({ title: '', description: '', location: '', season: '' });

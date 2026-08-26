@@ -13,7 +13,7 @@ async function ensureDb() {
 
 // Gallery image functions
 export async function addGalleryImage(
-  userId: number,
+  userId: number | null,
   title: string,
   description: string | undefined,
   imageUrl: string,
