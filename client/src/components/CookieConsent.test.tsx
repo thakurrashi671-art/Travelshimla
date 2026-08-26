@@ -12,7 +12,7 @@ describe("CookieConsent", () => {
     render(<CookieConsent />);
     const dialog = screen.getByRole("dialog", { name: /cookies at travel shimla/i });
     expect(dialog).toBeTruthy();
-    expect(dialog.className).toContain("max-h-[min(34rem,calc(100dvh-6rem))]");
+    expect(dialog.className).toContain("max-h-[min(30rem,calc(100dvh-5rem))]");
     expect(dialog.className).toContain("overflow-y-auto");
 
     fireEvent.click(screen.getByRole("button", { name: "Accept All" }));

@@ -872,3 +872,5 @@
 - [x] Add hotel amenities and contact information to emails
 - [x] Create 17 comprehensive tests for email generation
 - [x] All email tests passing (17/17)
+- [x] Make the cookie consent banner smaller while keeping all consent actions accessible
+
