@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ShoppingCart, Star, ArrowLeft, Minus, Plus } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { SEO } from "@/components/SEO";
 
 export default function ProductDetail() {
   const [, params] = useRoute("/product/:id");
@@ -76,6 +77,26 @@ export default function ProductDetail() {
 
   return (
     <div className="min-h-screen bg-white pt-20 pb-12">
+      <SEO
+        title={product.name}
+        description={product.description || `Explore ${product.name}, a curated Travel Shimla experience in Himachal Pradesh.`}
+        canonicalPath={`/product/${product.id}`}
+        ogType="product"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          description: product.description || undefined,
+          image: product.image ? [product.image] : undefined,
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "INR",
+            price: (product.price / 100).toFixed(2),
+            availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            url: `https://shimlaguide.click/product/${product.id}`,
+          },
+        }}
+      />
       <div className="container">
         {/* Back Button */}
         <Button

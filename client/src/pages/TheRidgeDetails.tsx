@@ -201,7 +201,7 @@ export default function TheRidgeDetails() {
         title="The Ridge - Heart of Shimla"
         description="Visit The Ridge, Shimla's iconic open plaza with panoramic Himalayan views, colonial architecture, vibrant culture, and free entry year-round."
         keywords="The Ridge Shimla, Shimla city center, colonial architecture Shimla, panoramic views Shimla, free attractions Shimla"
-        canonicalPath="/attractions/the-ridge"
+        canonicalPath="/attraction/the-ridge"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "TouristAttraction",

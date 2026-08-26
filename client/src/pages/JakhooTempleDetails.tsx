@@ -68,7 +68,7 @@ export default function JakhooTempleDetails() {
         title="Jakhoo Temple - Highest Point in Shimla"
         description="Visit Jakhoo Temple, the highest point in Shimla at 2,455m. Famous for its 108-foot Hanuman statue, panoramic views, and spiritual significance."
         keywords="Jakhoo Temple Shimla, Hanuman statue Shimla, highest point Shimla, Shimla temples, spiritual tourism Shimla"
-        canonicalPath="/attractions/jakhoo-temple"
+        canonicalPath="/attraction/jakhoo-temple"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "HinduTemple",

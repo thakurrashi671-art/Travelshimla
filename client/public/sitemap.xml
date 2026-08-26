@@ -25,4 +25,6 @@
   <url><loc>https://shimlaguide.click/gallery</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shimlaguide.click/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shimlaguide.click/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shimlaguide.click/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://shimlaguide.click/cookie-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

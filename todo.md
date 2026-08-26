@@ -874,3 +874,5 @@
 - [x] All email tests passing (17/17)
 - [x] Make the cookie consent banner smaller while keeping all consent actions accessible
 
+- [x] Audit and improve the highest-impact internal SEO and real-user experience foundations
+

@@ -73,6 +73,8 @@ export function GalleryGrid() {
                   src={image.imageUrl}
                   alt={image.title}
                   className="w-full h-64 object-cover group-hover:opacity-75 transition-opacity"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all flex items-end justify-between p-4 opacity-0 group-hover:opacity-100">
                   <div className="text-white">

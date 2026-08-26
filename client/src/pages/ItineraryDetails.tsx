@@ -136,7 +136,7 @@ export default function ItineraryDetails() {
         title="Shimla Itineraries - Curated Travel Plans"
         description="Browse curated Shimla travel itineraries with hotel options, daily activities, and expert recommendations for the perfect hill station vacation."
         keywords="Shimla itinerary, Shimla travel plan, Shimla vacation package, hill station trip, Shimla tour guide"
-        canonicalPath="/itineraries"
+        canonicalPath="/itinerary/3-day-classic"
       />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white border-b border-border z-50 shadow-sm">

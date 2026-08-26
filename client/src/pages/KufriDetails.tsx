@@ -240,7 +240,7 @@ export default function KufriDetails() {
         title="Kufri - Adventure Hub Near Shimla"
         description="Explore Kufri, Shimla's adventure paradise. Enjoy horse riding, skiing, yak rides, and stunning Himalayan views at this popular hill station destination."
         keywords="Kufri Shimla, Kufri adventure, horse riding Kufri, skiing Shimla, Himalayan views, Kufri tourism"
-        canonicalPath="/attractions/kufri"
+        canonicalPath="/attraction/kufri"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "TouristAttraction",

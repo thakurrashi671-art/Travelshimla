@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ShoppingCart, Star, Filter } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { SEO } from "@/components/SEO";
 
 export default function Products() {
   const { user, isAuthenticated } = useAuth();
@@ -61,6 +62,19 @@ export default function Products() {
 
   return (
     <div className="min-h-screen bg-white pt-20 pb-12">
+      <SEO
+        title="Shimla Travel Packages and Experiences"
+        description="Browse curated Shimla travel packages, accommodations, and experiences for your Himachal Pradesh adventure."
+        keywords="Shimla travel packages, Himachal Pradesh experiences, Shimla hotels, Shimla tours"
+        canonicalPath="/products"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Shimla Travel Packages and Experiences",
+          description: "Curated travel packages, accommodations, and experiences for Shimla visitors.",
+          url: "https://shimlaguide.click/products",
+        }}
+      />
       <div className="container">
         {/* Header */}
         <div className="mb-8 sm:mb-12">
@@ -136,6 +150,8 @@ export default function Products() {
                           src={product.image}
                           alt={product.name}
                           className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          decoding="async"
                         />
                         {product.stock === 0 && (
                           <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
@@ -200,15 +216,13 @@ export default function Products() {
 
                       {/* Actions */}
                       <div className="flex gap-2">
-                        <Link href={`/product/${product.id}`}>
-                          <a className="flex-1">
-                            <Button
-                              variant="outline"
-                              className="w-full border-primary text-primary hover:bg-primary/5"
-                            >
-                              View Details
-                            </Button>
-                          </a>
+                        <Link href={`/product/${product.id}`} className="flex-1">
+                          <Button
+                            variant="outline"
+                            className="w-full border-primary text-primary hover:bg-primary/5"
+                          >
+                            View Details
+                          </Button>
                         </Link>
                         <Button
                           size="sm"

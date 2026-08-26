@@ -2,6 +2,7 @@ import React, { type ReactNode } from "react";
 import { CheckCircle2, ExternalLink, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
 import { openCookiePreferences } from "@/lib/cookieConsent";
+import { SEO } from "@/components/SEO";
 
 type PolicySectionProps = {
   id: string;
@@ -23,6 +24,19 @@ function PolicySection({ id, title, children }: PolicySectionProps) {
 function PolicyLayout({ title, intro, lastUpdated, children }: { title: string; intro: string; lastUpdated: string; children: ReactNode }) {
   return (
     <main className="min-h-screen bg-stone-50 py-10 sm:py-16 dark:bg-slate-950">
+      <SEO
+        title={title}
+        description={intro}
+        canonicalPath={title === "Privacy Policy" ? "/privacy-policy" : "/cookie-policy"}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: title,
+          description: intro,
+          url: `https://shimlaguide.click${title === "Privacy Policy" ? "/privacy-policy" : "/cookie-policy"}`,
+          isPartOf: { "@type": "WebSite", name: "Travel Shimla", url: "https://shimlaguide.click/" },
+        }}
+      />
       <article className="mx-auto max-w-4xl px-4 sm:px-6">
         <Link href="/" className="text-sm font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-200">← Back to Travel Shimla</Link>
         <div className="mt-6 rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm sm:p-9 dark:border-white/10 dark:bg-slate-900">

@@ -6,6 +6,7 @@ import ReviewForm from '@/components/ReviewForm';
 import ReviewsList from '@/components/ReviewsList';
 import { useAuth } from '@/_core/hooks/useAuth';
 import { trpc } from '@/lib/trpc';
+import { SEO } from '@/components/SEO';
 
 interface Review {
   id: number;
@@ -24,85 +25,6 @@ interface Review {
   createdAt: Date;
   updatedAt: Date;
 }
-
-// Mock reviews data (fallback)
-const mockReviews: Review[] = [
-  {
-    id: 1,
-    userId: 1,
-    attractionId: 'shimla-main',
-    attractionName: 'Shimla',
-    rating: 5,
-    title: 'Absolutely stunning views!',
-    review: 'The panoramic views from this attraction are breathtaking. We spent hours here watching the sunset. The local guides were very knowledgeable and friendly. Highly recommended for everyone visiting Shimla.',
-    visitDate: new Date('2026-07-15'),
-    helpful: 45,
-    unhelpful: 2,
-    status: 'approved' as const,
-    createdAt: new Date('2026-07-15'),
-    updatedAt: new Date('2026-07-15'),
-  },
-  {
-    id: 2,
-    userId: 2,
-    attractionId: 'shimla-main',
-    attractionName: 'Shimla',
-    rating: 4,
-    title: 'Great experience, slightly crowded',
-    review: 'Beautiful location with excellent photo opportunities. The only downside was the crowd during peak hours. I would suggest visiting early morning for a better experience. Overall, worth the visit!',
-    visitDate: new Date('2026-07-10'),
-    helpful: 32,
-    unhelpful: 1,
-    status: 'approved' as const,
-    createdAt: new Date('2026-07-10'),
-    updatedAt: new Date('2026-07-10'),
-  },
-  {
-    id: 3,
-    userId: 3,
-    attractionId: 'shimla-main',
-    attractionName: 'Shimla',
-    rating: 5,
-    title: 'Perfect for family outing',
-    review: 'Took my family here and everyone loved it. The kids enjoyed the open spaces and the adults appreciated the scenic beauty. There are good food options nearby as well.',
-    visitDate: new Date('2026-07-05'),
-    helpful: 28,
-    unhelpful: 0,
-    status: 'approved' as const,
-    createdAt: new Date('2026-07-05'),
-    updatedAt: new Date('2026-07-05'),
-  },
-  {
-    id: 4,
-    userId: 4,
-    attractionId: 'shimla-main',
-    attractionName: 'Shimla',
-    rating: 3,
-    title: 'Good but could be better',
-    review: 'The location is nice but facilities could be improved. The parking is limited and there are not enough benches to sit. Would appreciate better maintenance of the pathways.',
-    visitDate: new Date('2026-06-28'),
-    helpful: 15,
-    unhelpful: 5,
-    status: 'approved' as const,
-    createdAt: new Date('2026-06-28'),
-    updatedAt: new Date('2026-06-28'),
-  },
-  {
-    id: 5,
-    userId: 5,
-    attractionId: 'shimla-main',
-    attractionName: 'Shimla',
-    rating: 5,
-    title: 'Must visit when in Shimla',
-    review: 'This is a gem! The views are spectacular and the atmosphere is peaceful. Perfect place to escape the hustle and bustle. Visited during monsoon and it was even more beautiful with the clouds.',
-    visitDate: new Date('2026-06-20'),
-    helpful: 52,
-    unhelpful: 1,
-    status: 'approved' as const,
-    createdAt: new Date('2026-06-20'),
-    updatedAt: new Date('2026-06-20'),
-  },
-];
 
 export default function ReviewsPage() {
   const { isAuthenticated } = useAuth();
@@ -177,6 +99,20 @@ export default function ReviewsPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <SEO
+        title="Shimla Attraction Reviews and Travel Experiences"
+        description="Read and share traveler experiences about Shimla attractions, with helpful ratings and practical visit insights."
+        keywords="Shimla attraction reviews, Shimla travel experiences, Himachal Pradesh visitor reviews"
+        canonicalPath="/reviews"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Shimla Attraction Reviews and Travel Experiences",
+          description: "Traveler experiences and practical insights for visiting Shimla attractions.",
+          url: "https://shimlaguide.click/reviews",
+          publisher: { "@type": "Organization", name: "Travel Shimla" },
+        }}
+      />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">

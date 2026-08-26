@@ -5,12 +5,26 @@ import { CommunitySlideshow } from '@/components/CommunitySlideshow';
 import { CommentSection } from '@/components/CommentSection';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { SEO } from '@/components/SEO';
 
 export function GalleryPage() {
   const { isAuthenticated } = useAuth();
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <SEO
+        title="Shimla Community Travel Photo Gallery"
+        description="Explore approved travel photos from the Shimla community, discover mountain moments, and share your own Himachal Pradesh journey."
+        keywords="Shimla community gallery, Shimla travel photos, Himachal Pradesh photography"
+        canonicalPath="/gallery"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Shimla Community Travel Photo Gallery",
+          description: "Approved travel photos and community stories from Shimla and Himachal Pradesh.",
+          url: "https://shimlaguide.click/gallery",
+        }}
+      />
       {/* Header */}
       <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-12">
         <div className="container mx-auto px-4">
