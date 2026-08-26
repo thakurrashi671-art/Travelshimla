@@ -193,6 +193,40 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByText(/Live Open-Meteo measurements for Shimla, Himachal Pradesh/i)).toBeTruthy();
   });
 
+  it("falls back to network location when high-accuracy GPS times out", () => {
+    const getCurrentPosition = vi.fn()
+      .mockImplementationOnce((_success: PositionCallback, error: PositionErrorCallback) => {
+        error({ code: 3, message: "timeout" } as GeolocationPositionError);
+      })
+      .mockImplementationOnce((success: PositionCallback) => {
+        success({ coords: { latitude: 28.6139, longitude: 77.2090, accuracy: 120 } } as GeolocationPosition);
+      });
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+    fireEvent.click(screen.getByRole("button", { name: /Use My Location/i }));
+
+    expect(getCurrentPosition).toHaveBeenCalledTimes(2);
+    expect(getCurrentPosition.mock.calls[1][2]).toEqual({ enableHighAccuracy: false, timeout: 10_000, maximumAge: 60_000 });
+    expect(screen.getByText(/accurate to about 120 m/i)).toBeTruthy();
+  });
+
+  it("rejects invalid coordinates returned by the browser", () => {
+    const getCurrentPosition = vi.fn((success: PositionCallback) => {
+      success({ coords: { latitude: 999, longitude: 77.1734, accuracy: 18 } } as GeolocationPosition);
+    });
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+    fireEvent.click(screen.getByRole("button", { name: /Use My Location/i }));
+
+    expect(screen.getByRole("alert").textContent).toMatch(/invalid location/i);
+  });
+
   it("makes a searched city the active weather display", () => {
     cityWeatherState.data = { ...liveWeather, city: "Manali, Himachal Pradesh" };
     vi.useFakeTimers();

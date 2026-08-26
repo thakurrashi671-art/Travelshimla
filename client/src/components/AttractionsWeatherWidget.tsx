@@ -389,24 +389,46 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     setLocationUpdatedAt(null);
     setIsRequestingLocation(true);
 
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        setLocationCoordinates({ latitude: coords.latitude, longitude: coords.longitude });
-        setLocationAccuracy(Math.round(coords.accuracy));
-        setLocationUpdatedAt(new Date());
+    const applyPosition = ({ coords }: GeolocationPosition) => {
+      const { latitude, longitude, accuracy } = coords;
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+        setLocationError('Your browser returned an invalid location. Please try again or search for a city.');
         setIsRequestingLocation(false);
-      },
-      (error) => {
-        const messages: Record<number, string> = {
-          1: 'Location permission was denied. You can search for a city instead.',
-          2: 'Your location could not be determined. Please try again or search for a city.',
-          3: 'Location request timed out. Please try again or search for a city.',
-        };
-        setLocationError(messages[error.code] || 'Unable to access your location. Search for a city instead.');
-        setIsRequestingLocation(false);
-      },
-      { enableHighAccuracy: true, timeout: 15_000, maximumAge: 0 }
-    );
+        return;
+      }
+      setLocationCoordinates({ latitude, longitude });
+      setLocationAccuracy(Number.isFinite(accuracy) ? Math.round(accuracy) : null);
+      setLocationUpdatedAt(new Date());
+      setIsRequestingLocation(false);
+    };
+
+    const showLocationError = (error: GeolocationPositionError) => {
+      const messages: Record<number, string> = {
+        1: 'Location permission was denied. You can search for a city instead.',
+        2: 'Your location could not be determined. Please try again or search for a city.',
+        3: 'Location request timed out. Please try again or search for a city.',
+      };
+      setLocationError(messages[error.code] || 'Unable to access your location. Search for a city instead.');
+      setIsRequestingLocation(false);
+    };
+
+    const retryWithoutGps = (error: GeolocationPositionError) => {
+      if (error.code !== 3) {
+        showLocationError(error);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(applyPosition, showLocationError, {
+        enableHighAccuracy: false,
+        timeout: 10_000,
+        maximumAge: 60_000,
+      });
+    };
+
+    navigator.geolocation.getCurrentPosition(applyPosition, retryWithoutGps, {
+      enableHighAccuracy: true,
+      timeout: 15_000,
+      maximumAge: 0,
+    });
   };
 
   const handleSaveWeatherLocation = () => {

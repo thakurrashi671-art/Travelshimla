@@ -910,3 +910,5 @@
 - [x] Remove Lahaul and Spiti from the homepage weather cards only
 
 - [x] Show live day/night weather and up to 10-day forecasts for searched, popular, and device-based locations
+
+- [x] Fix Use My Location so browser coordinates, reverse-geocoded name, and live weather refresh reliably
