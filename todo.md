@@ -900,3 +900,5 @@
 - [x] Add pollen types and AQI measurements to the weather system with responsive health context
 
 - [x] Add a live attraction filter for good AQI and low pollen destinations
+
+- [x] Extend AQI and named pollen panels to worldwide searched locations and device-based weather locations

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Cloud, CloudRain, Leaf, Navigation, ShieldCheck, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { trpc } from '@/lib/trpc';
@@ -32,6 +32,49 @@ type SavedWeatherLocation = { id: string; city: string; query: string };
 
 const TEMPERATURE_UNIT_STORAGE_KEY = 'travel-shimla-temperature-unit';
 const SAVED_WEATHER_LOCATIONS_STORAGE_KEY = 'travel-shimla-saved-weather-locations';
+
+type AirQualitySummaryData = {
+  usAqi: number | null;
+  category: string;
+  pm25: number | null;
+  pm10: number | null;
+  pollen: {
+    alder: number | null;
+    birch: number | null;
+    grass: number | null;
+    mugwort: number | null;
+    ragweed: number | null;
+  };
+};
+
+function AirQualitySummary({ label, data, isFetching, error }: { label: string; data?: AirQualitySummaryData; isFetching: boolean; error: boolean }) {
+  return (
+    <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-4" aria-label={`${label} air quality and pollen`}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-slate-900">Air quality and pollen</p>
+          <p className="mt-1 text-xs text-slate-600">Live Open-Meteo measurements for {label}</p>
+        </div>
+        <Gauge className="h-5 w-5 text-sky-700" aria-hidden="true" />
+      </div>
+      {isFetching && <p className="mt-4 text-sm text-slate-600" role="status">Checking live air quality…</p>}
+      {error && !isFetching && <p className="mt-4 text-sm text-amber-800" role="alert">Air-quality and pollen measurements are temporarily unavailable for this location.</p>}
+      {data && !isFetching && !error && (
+        <>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">US AQI</p><p className="mt-1 text-lg font-bold text-slate-900">{data.usAqi ?? '—'}</p><p className="text-xs text-slate-600">{data.category}</p></div>
+            <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">PM2.5</p><p className="mt-1 text-lg font-bold text-slate-900">{data.pm25 === null ? '—' : data.pm25.toFixed(1)}</p><p className="text-xs text-slate-600">µg/m³</p></div>
+            <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">PM10</p><p className="mt-1 text-lg font-bold text-slate-900">{data.pm10 === null ? '—' : data.pm10.toFixed(1)}</p><p className="text-xs text-slate-600">µg/m³</p></div>
+            <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">Pollen types</p><p className="mt-1 text-lg font-bold text-slate-900">{Object.values(data.pollen).filter((value) => value !== null).length}/5</p><p className="text-xs text-slate-600">reported</p></div>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-700 sm:grid-cols-5">
+            {([['Alder', data.pollen.alder], ['Birch', data.pollen.birch], ['Grass', data.pollen.grass], ['Mugwort', data.pollen.mugwort], ['Ragweed', data.pollen.ragweed]] as const).map(([name, value]) => <p key={name} className="flex justify-between gap-2"><span>{name}</span><span className="font-semibold text-slate-900">{value === null ? '—' : value.toFixed(1)}</span></p>)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function AttractionsWeatherWidget({ attractions }: AttractionsWeatherWidgetProps) {
   const [weatherData, setWeatherData] = useState<WeatherData[]>([]);
@@ -150,6 +193,24 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       refetchOnWindowFocus: false,
     }
   );
+  const localAirQualityInput = useMemo(() => ({
+    latitude: locationCoordinates?.latitude ?? 0,
+    longitude: locationCoordinates?.longitude ?? 0,
+  }), [locationCoordinates]);
+  const localAirQualityQuery = trpc.features.weather.getAirQuality.useQuery(localAirQualityInput, {
+    enabled: Boolean(locationCoordinates),
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const searchedAirQualityInput = useMemo(() => ({
+    latitude: cityWeatherQuery.data?.latitude ?? 0,
+    longitude: cityWeatherQuery.data?.longitude ?? 0,
+  }), [cityWeatherQuery.data?.latitude, cityWeatherQuery.data?.longitude]);
+  const searchedAirQualityQuery = trpc.features.weather.getAirQuality.useQuery(searchedAirQualityInput, {
+    enabled: Boolean(cityWeatherQuery.data),
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
   const fiveDayForecastQuery = trpc.features.weather.getFiveDayForecast.useQuery(
     {
       latitude: selectedCoordinates?.lat ?? 0,
@@ -503,6 +564,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               </div>
             )}
             {localWeatherQuery.data && !localWeatherQuery.isFetching && (
+              <>
               <div className="rounded-lg border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
@@ -551,6 +613,15 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   </div>
                 </div>
               </div>
+              <div className="mt-3">
+                <AirQualitySummary
+                  label={localWeatherQuery.data.city || 'your current location'}
+                  data={localAirQualityQuery.data}
+                  isFetching={localAirQualityQuery.isFetching}
+                  error={Boolean(localAirQualityQuery.error)}
+                />
+              </div>
+              </>
             )}
           </div>
         )}
@@ -569,6 +640,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               </div>
             )}
             {cityWeatherQuery.data && !cityWeatherQuery.isFetching && (
+              <>
               <div className="rounded-lg border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
@@ -616,6 +688,15 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   </div>
                 </div>
               </div>
+              <div className="mt-3">
+                <AirQualitySummary
+                  label={cityWeatherQuery.data.city}
+                  data={searchedAirQualityQuery.data}
+                  isFetching={searchedAirQualityQuery.isFetching}
+                  error={Boolean(searchedAirQualityQuery.error)}
+                />
+              </div>
+              </>
             )}
           </div>
         )}

@@ -189,6 +189,7 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByText(/Live location updated/i)).toBeTruthy();
     expect(screen.getByText(/accurate to about 18 m/i)).toBeTruthy();
     expect(screen.getByText(/Your current location · Shimla, Himachal Pradesh/i)).toBeTruthy();
+    expect(screen.getByText(/Live Open-Meteo measurements for Shimla, Himachal Pradesh/i)).toBeTruthy();
   });
 
   it("makes a searched city the active weather display", () => {
@@ -203,6 +204,8 @@ describe("AttractionsWeatherWidget", () => {
     fireEvent.submit(screen.getByRole("button", { name: "Search" }).closest("form")!);
 
     expect(screen.getByText("Weather for Manali, Himachal Pradesh")).toBeTruthy();
+    expect(screen.getByText(/Live Open-Meteo measurements for Manali, Himachal Pradesh/i)).toBeTruthy();
+    expect(screen.getAllByText("Air quality and pollen").length).toBeGreaterThan(0);
   });
 
   it("saves, selects, and removes a favorite searched weather location", () => {
