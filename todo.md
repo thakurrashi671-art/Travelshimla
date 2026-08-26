@@ -888,3 +888,7 @@
 - [x] Create branded, high-resolution QR code files for the live Travel Shimla website
 
 - [x] Publish the verified Travel Shimla QR code on the responsive website homepage
+
+- [x] Add a Download QR Code button below the homepage QR image
+
+- [x] Add a Download QR Code button below the homepage QR image
