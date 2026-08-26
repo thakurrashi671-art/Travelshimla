@@ -896,3 +896,5 @@
 - [x] Add a Share button beside the homepage QR download button with native sharing and clipboard fallback
 
 - [x] Fix the homepage QR download action for reliable one-click saving
+
+- [x] Add pollen types and AQI measurements to the weather system with responsive health context

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Cloud, CloudRain, Navigation, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
+import { Cloud, CloudRain, Leaf, Navigation, ShieldCheck, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { trpc } from '@/lib/trpc';
 
@@ -129,6 +129,17 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
 
   const selectedCoordinates = attractions.find((attraction) => attraction.id === selectedAttraction)?.coordinates;
   const selectedWeatherQuery = trpc.features.weather.getByCoordinates.useQuery(
+    {
+      latitude: selectedCoordinates?.lat ?? 0,
+      longitude: selectedCoordinates?.lng ?? 0,
+    },
+    {
+      enabled: Boolean(selectedCoordinates),
+      retry: false,
+      refetchOnWindowFocus: false,
+    }
+  );
+  const airQualityQuery = trpc.features.weather.getAirQuality.useQuery(
     {
       latitude: selectedCoordinates?.lat ?? 0,
       longitude: selectedCoordinates?.lng ?? 0,
@@ -790,7 +801,57 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
               </div>
             </div>
 
-            <div className="bg-white rounded-lg p-4 border border-emerald-200">
+            <div className="mt-4 grid gap-4 lg:grid-cols-2">
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-4" aria-label="Air quality measurements">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-700">Air quality</p>
+                    <p className="mt-1 text-xs text-slate-600">US AQI · PM2.5 · PM10</p>
+                  </div>
+                  <ShieldCheck className="h-5 w-5 text-emerald-700" aria-hidden="true" />
+                </div>
+                {airQualityQuery.isFetching && <p className="mt-4 text-sm text-slate-600" role="status">Loading air quality…</p>}
+                {!airQualityQuery.isFetching && airQualityQuery.data && (
+                  <>
+                    <div className="mt-4 flex items-end justify-between gap-4">
+                      <div>
+                        <p className="text-3xl font-bold text-slate-900">{airQualityQuery.data.usAqi ?? '—'}</p>
+                        <p className="text-xs font-semibold text-emerald-800">{airQualityQuery.data.category}</p>
+                      </div>
+                      <div className="text-right text-xs text-slate-600">
+                        <p>PM2.5 {airQualityQuery.data.pm25 === null ? '—' : `${airQualityQuery.data.pm25.toFixed(1)} µg/m³`}</p>
+                        <p className="mt-1">PM10 {airQualityQuery.data.pm10 === null ? '—' : `${airQualityQuery.data.pm10.toFixed(1)} µg/m³`}</p>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-xs leading-5 text-slate-600">AQI is a general guide; people sensitive to pollution should consider local conditions before extended outdoor activity.</p>
+                  </>
+                )}
+              </div>
+              <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-4" aria-label="Pollen types">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-700">Pollen types</p>
+                    <p className="mt-1 text-xs text-slate-600">Hourly grains/m³ where available</p>
+                  </div>
+                  <Leaf className="h-5 w-5 text-amber-700" aria-hidden="true" />
+                </div>
+                {airQualityQuery.data && (
+                  <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-slate-700 sm:grid-cols-5 lg:grid-cols-3">
+                    {([
+                      ['Alder', airQualityQuery.data.pollen.alder],
+                      ['Birch', airQualityQuery.data.pollen.birch],
+                      ['Grass', airQualityQuery.data.pollen.grass],
+                      ['Mugwort', airQualityQuery.data.pollen.mugwort],
+                      ['Ragweed', airQualityQuery.data.pollen.ragweed],
+                    ] as const).map(([label, value]) => (
+                      <p key={label} className="flex items-center justify-between gap-2"><span>{label}</span><span className="font-semibold text-slate-900">{value === null ? '—' : value.toFixed(1)}</span></p>
+                    ))}
+                  </div>
+                )}
+                {airQualityQuery.error && !airQualityQuery.isFetching && <p className="mt-4 text-xs leading-5 text-slate-600">Pollen measurements are temporarily unavailable for this location.</p>}
+              </div>
+            </div>
+            <div className="mt-4 bg-white rounded-lg p-4 border border-emerald-200">
               <p className="text-xs text-slate-600">
                 Last updated: {selectedWeather.lastUpdated}
               </p>

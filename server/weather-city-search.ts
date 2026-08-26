@@ -35,6 +35,23 @@ export async function getReverseGeocodedLocationName(latitude: number, longitude
   }
 }
 
+export type PollenLevels = {
+  alder: number | null;
+  birch: number | null;
+  grass: number | null;
+  mugwort: number | null;
+  ragweed: number | null;
+};
+
+export type AirQualityData = {
+  usAqi: number | null;
+  category: string;
+  pm25: number | null;
+  pm10: number | null;
+  pollen: PollenLevels;
+  lastUpdated: string | null;
+};
+
 type OpenMeteoResponse = {
   current?: {
     temperature_2m?: number;
@@ -55,7 +72,35 @@ type OpenMeteoResponse = {
   };
 };
 
+type OpenMeteoAirQualityResponse = {
+  hourly?: {
+    time?: string[];
+    us_aqi?: Array<number | null>;
+    pm2_5?: Array<number | null>;
+    pm10?: Array<number | null>;
+    alder_pollen?: Array<number | null>;
+    birch_pollen?: Array<number | null>;
+    grass_pollen?: Array<number | null>;
+    mugwort_pollen?: Array<number | null>;
+    ragweed_pollen?: Array<number | null>;
+  };
+};
+
 const inFlightWeatherRequests = new Map<string, Promise<OpenMeteoResponse>>();
+const inFlightAirQualityRequests = new Map<string, Promise<OpenMeteoAirQualityResponse>>();
+
+function createOpenMeteoAirQualityUrl(latitude: number, longitude: number) {
+  const url = new URL("https://air-quality-api.open-meteo.com/v1/air-quality");
+  url.searchParams.set("latitude", latitude.toString());
+  url.searchParams.set("longitude", longitude.toString());
+  url.searchParams.set(
+    "hourly",
+    "us_aqi,pm2_5,pm10,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,ragweed_pollen"
+  );
+  url.searchParams.set("forecast_days", "1");
+  url.searchParams.set("timezone", "auto");
+  return url;
+}
 
 function createOpenMeteoUrl(latitude: number, longitude: number) {
   const url = new URL("https://api.open-meteo.com/v1/forecast");
@@ -89,6 +134,20 @@ async function requestOpenMeteoWeather(url: URL): Promise<OpenMeteoResponse> {
   throw new Error("Weather service is temporarily unavailable. Please try again shortly.", { cause: lastError });
 }
 
+async function getOpenMeteoAirQuality(latitude: number, longitude: number): Promise<OpenMeteoAirQualityResponse> {
+  const key = `${latitude.toFixed(4)},${longitude.toFixed(4)}`;
+  const existingRequest = inFlightAirQualityRequests.get(key);
+  if (existingRequest) return existingRequest;
+
+  const request = requestOpenMeteoWeather(createOpenMeteoAirQualityUrl(latitude, longitude)) as Promise<OpenMeteoAirQualityResponse>;
+  inFlightAirQualityRequests.set(key, request);
+  request.then(
+    () => inFlightAirQualityRequests.delete(key),
+    () => inFlightAirQualityRequests.delete(key)
+  );
+  return request;
+}
+
 async function getOpenMeteoWeather(latitude: number, longitude: number): Promise<OpenMeteoResponse> {
   const key = `${latitude.toFixed(4)},${longitude.toFixed(4)}`;
   const existingRequest = inFlightWeatherRequests.get(key);
@@ -101,6 +160,52 @@ async function getOpenMeteoWeather(latitude: number, longitude: number): Promise
     () => inFlightWeatherRequests.delete(key)
   );
   return request;
+}
+
+function firstAirQualityValue(values: Array<number | null> | undefined): number | null {
+  const value = values?.find((entry) => typeof entry === "number");
+  return typeof value === "number" ? value : null;
+}
+
+export function airQualityCategory(usAqi: number | null) {
+  if (usAqi === null) return "Unavailable";
+  if (usAqi <= 50) return "Good";
+  if (usAqi <= 100) return "Moderate";
+  if (usAqi <= 150) return "Unhealthy for sensitive groups";
+  if (usAqi <= 200) return "Unhealthy";
+  if (usAqi <= 300) return "Very unhealthy";
+  return "Hazardous";
+}
+
+export async function getAirQualityByCoordinates(latitude: number, longitude: number): Promise<AirQualityData> {
+  try {
+    const hourly = (await getOpenMeteoAirQuality(latitude, longitude)).hourly;
+    const times = hourly?.time ?? [];
+    const usAqi = firstAirQualityValue(hourly?.us_aqi);
+    return {
+      usAqi,
+      category: airQualityCategory(usAqi),
+      pm25: firstAirQualityValue(hourly?.pm2_5),
+      pm10: firstAirQualityValue(hourly?.pm10),
+      pollen: {
+        alder: firstAirQualityValue(hourly?.alder_pollen),
+        birch: firstAirQualityValue(hourly?.birch_pollen),
+        grass: firstAirQualityValue(hourly?.grass_pollen),
+        mugwort: firstAirQualityValue(hourly?.mugwort_pollen),
+        ragweed: firstAirQualityValue(hourly?.ragweed_pollen),
+      },
+      lastUpdated: times[0] ?? null,
+    };
+  } catch {
+    return {
+      usAqi: null,
+      category: "Unavailable",
+      pm25: null,
+      pm10: null,
+      pollen: { alder: null, birch: null, grass: null, mugwort: null, ragweed: null },
+      lastUpdated: null,
+    };
+  }
 }
 
 export type ForecastDay = {

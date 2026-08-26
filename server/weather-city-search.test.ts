@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, getReverseGeocodedLocationName, weatherCodeDetails } from "./weather-city-search";
+import { airQualityCategory, getAirQualityByCoordinates, getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, getReverseGeocodedLocationName, weatherCodeDetails } from "./weather-city-search";
 import { makeRequest } from "./_core/map";
 
 vi.mock("./_core/map", () => ({ makeRequest: vi.fn() }));
@@ -62,6 +62,45 @@ describe("city weather search helpers", () => {
       lastUpdated: "2026-08-12T10:00",
     });
     expect(fetchMock.mock.calls[0][0].toString()).toContain("latitude=31.1048");
+  });
+
+  it("normalizes AQI, particulate matter, and pollen types from the air-quality service", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        hourly: {
+          time: ["2026-08-13T10:00"],
+          us_aqi: [42],
+          pm2_5: [7.4],
+          pm10: [12.8],
+          alder_pollen: [1.1],
+          birch_pollen: [2.2],
+          grass_pollen: [3.3],
+          mugwort_pollen: [null],
+          ragweed_pollen: [0],
+        },
+      }),
+    }));
+
+    await expect(getAirQualityByCoordinates(31.1048, 77.1734)).resolves.toEqual({
+      usAqi: 42,
+      category: "Good",
+      pm25: 7.4,
+      pm10: 12.8,
+      pollen: { alder: 1.1, birch: 2.2, grass: 3.3, mugwort: null, ragweed: 0 },
+      lastUpdated: "2026-08-13T10:00",
+    });
+    expect(airQualityCategory(155)).toBe("Unhealthy");
+  });
+
+  it("returns unavailable fields when the air-quality provider cannot respond", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503 }));
+    await expect(getAirQualityByCoordinates(31.1048, 77.1734)).resolves.toMatchObject({
+      usAqi: null,
+      category: "Unavailable",
+      pm25: null,
+      pm10: null,
+    });
   });
 
   it("retries a transient weather-service failure before reporting an unavailable service", async () => {

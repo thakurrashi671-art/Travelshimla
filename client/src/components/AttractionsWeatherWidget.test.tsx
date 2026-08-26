@@ -13,6 +13,18 @@ const cityWeatherState = vi.hoisted(() => ({
   error: null as { message: string } | null,
 }));
 
+const airQualityState = vi.hoisted(() => ({
+  data: {
+    usAqi: 42,
+    category: 'Good',
+    pm25: 7.4,
+    pm10: 12.8,
+    pollen: { alder: 1.1, birch: 2.2, grass: 3.3, mugwort: null, ragweed: 0 },
+  },
+  isFetching: false,
+  error: null as { message: string } | null,
+}));
+
 const liveWeather = {
   city: "Shimla, Himachal Pradesh",
   temperature: 18,
@@ -47,6 +59,7 @@ vi.mock("@/lib/trpc", () => ({
             error: weatherQueryState.error,
           }),
         },
+        getAirQuality: { useQuery: () => airQualityState },
         getFiveDayForecast: { useQuery: () => ({ data: [], isLoading: false, error: null }) },
         getDaylightTimes: {
           useQuery: () => ({
@@ -85,6 +98,21 @@ describe("AttractionsWeatherWidget", () => {
     vi.useFakeTimers();
     render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
     expect(screen.getByLabelText("Loading current weather conditions")).toBeTruthy();
+  });
+
+  it("renders AQI measurements and named pollen types for the selected attraction", () => {
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    expect(screen.getByLabelText("Air quality measurements")).toBeTruthy();
+    expect(screen.getByText("42")).toBeTruthy();
+    expect(screen.getByText("Good")).toBeTruthy();
+    expect(screen.getByLabelText("Pollen types")).toBeTruthy();
+    expect(screen.getByText("Birch")).toBeTruthy();
   });
 
   it("renders the selected attraction's live wind speed and compass direction", async () => {
