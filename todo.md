@@ -914,3 +914,5 @@
 - [x] Fix Use My Location so browser coordinates, reverse-geocoded name, and live weather refresh reliably
 
 - [x] Add a visible Refresh live location action that keeps the current weather result displayed
+
+- [x] Add a browser-specific permission-help panel when live location access is denied

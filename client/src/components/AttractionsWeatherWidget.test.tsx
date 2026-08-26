@@ -250,6 +250,27 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByRole("alert").textContent).toMatch(/invalid location/i);
   });
 
+  it("shows browser-specific help and city-search fallback when location permission is denied", () => {
+    const getCurrentPosition = vi.fn((_success: PositionCallback, error: PositionErrorCallback) => {
+      error({ code: 1, message: "permission denied" } as GeolocationPositionError);
+    });
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+    fireEvent.click(screen.getByRole("button", { name: /Use My Location/i }));
+
+    expect(screen.getByLabelText("Location permission help")).toBeTruthy();
+    expect(screen.getByText(/Chrome or Edge/i)).toBeTruthy();
+    expect(screen.getByText(/^Safari:/i)).toBeTruthy();
+    expect(screen.getByText(/^Firefox:/i)).toBeTruthy();
+
+    const citySearch = screen.getByLabelText("Search weather by city");
+    fireEvent.click(screen.getByRole("button", { name: /Search for a city instead/i }));
+    expect(document.activeElement).toBe(citySearch);
+  });
+
   it("makes a searched city the active weather display", () => {
     cityWeatherState.data = { ...liveWeather, city: "Manali, Himachal Pradesh" };
     vi.useFakeTimers();

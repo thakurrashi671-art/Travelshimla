@@ -707,7 +707,24 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
             )}
             {locationError && !isRequestingLocation && (
               <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-                {locationError}
+                <p>{locationError}</p>
+                {locationError.startsWith('Location permission was denied') && (
+                  <div className="mt-4 rounded-md border border-amber-200 bg-white/70 p-3 text-slate-700" aria-label="Location permission help">
+                    <p className="font-semibold text-slate-900">Allow location access, then try again</p>
+                    <div className="mt-3 grid gap-3 text-xs leading-5 sm:grid-cols-3">
+                      <p><span className="font-semibold text-slate-900">Chrome or Edge:</span> Select the site-controls icon beside the address bar, set <strong>Location</strong> to <strong>Allow</strong>, then reload.</p>
+                      <p><span className="font-semibold text-slate-900">Safari:</span> Open the website settings or device location settings, allow this website to use your location, then return and reload.</p>
+                      <p><span className="font-semibold text-slate-900">Firefox:</span> Select the padlock beside the address bar, clear the blocked location permission, then choose <strong>Allow</strong> when prompted.</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => document.getElementById('weather-city-search')?.focus()}
+                      className="mt-3 min-h-10 rounded-md border border-emerald-700 bg-white px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                    >
+                      Search for a city instead
+                    </button>
+                  </div>
+                )}
               </div>
             )}
             {localWeatherQuery.error && !localWeatherQuery.isFetching && !locationError && (
