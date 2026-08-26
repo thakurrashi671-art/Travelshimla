@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Cloud, CloudRain, Leaf, Navigation, ShieldCheck, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
+import { Cloud, CloudRain, Leaf, Navigation, RefreshCw, ShieldCheck, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { trpc } from '@/lib/trpc';
 
@@ -375,7 +375,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     }
   };
 
-  const handleUseMyLocation = () => {
+  const handleUseMyLocation = (preserveCurrentResult = false) => {
     if (!navigator.geolocation) {
       setLocationError('Location services are not supported by this browser. Search for a city instead.');
       return;
@@ -384,9 +384,11 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     setLocationError(null);
     setActiveWeatherLocationSource('device');
     setCitySearchTerm(null);
-    setLocationCoordinates(null);
-    setLocationAccuracy(null);
-    setLocationUpdatedAt(null);
+    if (!preserveCurrentResult) {
+      setLocationCoordinates(null);
+      setLocationAccuracy(null);
+      setLocationUpdatedAt(null);
+    }
     setIsRequestingLocation(true);
 
     const applyPosition = ({ coords }: GeolocationPosition) => {
@@ -647,10 +649,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
           >
             {cityWeatherQuery.isFetching ? 'Searching…' : 'Search'}
           </button>
-          <button
-            type="button"
-            onClick={handleUseMyLocation}
-            disabled={isRequestingLocation || localWeatherQuery.isFetching}
+            <button
+              type="button"
+              onClick={() => handleUseMyLocation()}
+              disabled={isRequestingLocation || localWeatherQuery.isFetching}
             className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-emerald-700 bg-white px-4 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -747,6 +749,16 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                       <p>Humidity {localWeatherQuery.data.humidity}%</p>
                       <p className="mt-1">Wind {localWeatherQuery.data.windSpeed} km/h</p>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => handleUseMyLocation(true)}
+                      disabled={isRequestingLocation || localWeatherQuery.isFetching}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold text-emerald-800 transition-colors hover:bg-white hover:text-emerald-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:cursor-not-allowed disabled:opacity-60"
+                      aria-label="Refresh live location"
+                    >
+                      <RefreshCw className={`h-3.5 w-3.5 ${isRequestingLocation || localWeatherQuery.isFetching ? 'animate-spin' : ''}`} aria-hidden="true" />
+                      Refresh location
+                    </button>
                     <button
                       type="button"
                       onClick={() => {

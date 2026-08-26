@@ -213,6 +213,29 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByText(/accurate to about 120 m/i)).toBeTruthy();
   });
 
+  it("refreshes live location without clearing the current weather result", () => {
+    const getCurrentPosition = vi.fn()
+      .mockImplementationOnce((success: PositionCallback) => {
+        success({ coords: { latitude: 31.1048, longitude: 77.1734, accuracy: 18 } } as GeolocationPosition);
+      })
+      .mockImplementationOnce((success: PositionCallback) => {
+        success({ coords: { latitude: 31.1050, longitude: 77.1736, accuracy: 9 } } as GeolocationPosition);
+      });
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+    fireEvent.click(screen.getByRole("button", { name: /Use My Location/i }));
+
+    expect(screen.getByText(/Your current location · Shimla, Himachal Pradesh/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Refresh live location/i }));
+
+    expect(getCurrentPosition).toHaveBeenCalledTimes(2);
+    expect(screen.getByText(/Your current location · Shimla, Himachal Pradesh/i)).toBeTruthy();
+    expect(screen.getByText(/accurate to about 9 m/i)).toBeTruthy();
+  });
+
   it("rejects invalid coordinates returned by the browser", () => {
     const getCurrentPosition = vi.fn((success: PositionCallback) => {
       success({ coords: { latitude: 999, longitude: 77.1734, accuracy: 18 } } as GeolocationPosition);
