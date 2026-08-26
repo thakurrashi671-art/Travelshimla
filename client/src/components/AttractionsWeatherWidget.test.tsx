@@ -134,6 +134,22 @@ describe("AttractionsWeatherWidget", () => {
     expect(window.localStorage.getItem("travel-shimla-aqi-standard")).toBe("worldwide");
   });
 
+  it("opens an accessible explanation of the India and worldwide AQI scales", () => {
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+
+    fireEvent.click(screen.getByRole("button", { name: "Learn about AQI scales" }));
+
+    expect(screen.getByText("How AQI scales differ")).toBeTruthy();
+    expect(screen.getByLabelText("India AQI scale")).toBeTruthy();
+    expect(screen.getByLabelText("Worldwide AQI scale")).toBeTruthy();
+    expect(screen.getByText(/same live particulate measurements/i)).toBeTruthy();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByText("How AQI scales differ")).toBeNull();
+  });
+
   it("renders the selected attraction's live wind speed and compass direction", async () => {
     vi.useFakeTimers();
     render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);

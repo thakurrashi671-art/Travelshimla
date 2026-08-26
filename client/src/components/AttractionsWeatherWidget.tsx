@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Cloud, CloudRain, Leaf, Navigation, RefreshCw, ShieldCheck, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
+import { Cloud, CloudRain, Info, Leaf, Navigation, RefreshCw, ShieldCheck, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
 import { trpc } from '@/lib/trpc';
 
@@ -695,6 +696,32 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                 Worldwide AQI
               </button>
             </div>
+            <Popover>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
+                  aria-label="Learn about AQI scales"
+                >
+                  <Info className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-[min(22rem,calc(100vw-2rem))] border-sky-200 bg-white p-4 text-slate-700">
+                <h4 className="text-sm font-bold text-slate-900">How AQI scales differ</h4>
+                <p className="mt-1 text-xs leading-5 text-slate-600">Both options use the same live particulate measurements. Switching changes the AQI scale, category names, and health guidance shown in this widget.</p>
+                <div className="mt-3 space-y-3 text-xs leading-5">
+                  <section aria-label="India AQI scale" className="rounded-md border border-emerald-100 bg-emerald-50/60 p-3">
+                    <p className="font-semibold text-slate-900">India AQI (CPCB)</p>
+                    <p className="mt-1 text-slate-700">Good 0–50 · Satisfactory 51–100 · Moderately Polluted 101–200 · Poor 201–300 · Very Poor 301–400 · Severe 401–500.</p>
+                  </section>
+                  <section aria-label="Worldwide AQI scale" className="rounded-md border border-sky-100 bg-sky-50/60 p-3">
+                    <p className="font-semibold text-slate-900">Worldwide AQI (US scale)</p>
+                    <p className="mt-1 text-slate-700">Good 0–50 · Moderate 51–100 · Unhealthy for Sensitive Groups 101–150 · Unhealthy 151–200 · Very Unhealthy 201–300 · Hazardous 301–500.</p>
+                  </section>
+                </div>
+                <p className="mt-3 text-xs font-medium text-slate-700">Choose the scale you understand best; it does not change the underlying weather or pollution measurements.</p>
+              </PopoverContent>
+            </Popover>
           </div>
         </div>
 

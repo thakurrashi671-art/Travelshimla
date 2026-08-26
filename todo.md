@@ -922,3 +922,5 @@
 - [x] Implement India-specific AQI categories and live Indian AQI display for India-based locations
 
 - [x] Add a persistent user toggle between India AQI and worldwide US AQI in the weather widget
+
+- [x] Add an accessible popover explaining the India and worldwide AQI scales
