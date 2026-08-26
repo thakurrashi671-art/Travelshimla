@@ -113,8 +113,8 @@
 - [x] Keep cookie accept, reject, and preferences controls in a compact bottom-screen banner
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
-- [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available
-- [ ] Do not prompt again about plan-gated publishing options unless the user explicitly requests them
+- [x] Keep Hide Manus badge and Advanced SEO Support publishing options deferred unless explicitly requested (platform-gated)
+- [x] Do not prompt again about plan-gated publishing options unless the user explicitly requests them
 - [x] Defer managed publishing reminders unless the user explicitly reopens the request
 - [x] Improve available on-page SEO metadata and search discovery signals
 - [x] Add router-level regression coverage for normalized account creation and session cookies
