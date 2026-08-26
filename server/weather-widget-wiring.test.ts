@@ -31,5 +31,10 @@ describe("AttractionsWeatherWidget live wind wiring", () => {
     expect(homepageSource).toContain("getAirQualityForAttractions.useQuery");
     expect(homepageSource).toContain("Good AQI + Low Pollen");
     expect(homepageSource).toContain("measurement.usAqi <= 50");
+    expect(widgetSource).toContain("getAqiIndicator");
+    expect(widgetSource).toContain("getPollenIndicator");
+    expect(widgetSource).toContain("moderate: { label: 'Moderate'");
+    expect(widgetSource).toContain("poor: { label: 'High'");
+    expect(widgetSource).toContain("unavailable: { label: 'Unavailable'");
   });
 });

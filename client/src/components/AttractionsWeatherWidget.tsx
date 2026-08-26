@@ -33,6 +33,34 @@ type SavedWeatherLocation = { id: string; city: string; query: string };
 const TEMPERATURE_UNIT_STORAGE_KEY = 'travel-shimla-temperature-unit';
 const SAVED_WEATHER_LOCATIONS_STORAGE_KEY = 'travel-shimla-saved-weather-locations';
 
+type AirQualityIndicator = 'good' | 'moderate' | 'poor' | 'unavailable';
+
+function getAqiIndicator(value: number | null): AirQualityIndicator {
+  if (value === null) return 'unavailable';
+  if (value <= 50) return 'good';
+  if (value <= 100) return 'moderate';
+  return 'poor';
+}
+
+function getPollenIndicator(value: number | null): AirQualityIndicator {
+  if (value === null) return 'unavailable';
+  if (value <= 20) return 'good';
+  if (value <= 50) return 'moderate';
+  return 'poor';
+}
+
+const indicatorStyles: Record<AirQualityIndicator, { label: string; className: string; dotClassName: string }> = {
+  good: { label: 'Good', className: 'border-emerald-200 bg-emerald-50 text-emerald-800', dotClassName: 'bg-emerald-600' },
+  moderate: { label: 'Moderate', className: 'border-amber-200 bg-amber-50 text-amber-800', dotClassName: 'bg-amber-500' },
+  poor: { label: 'High', className: 'border-red-200 bg-red-50 text-red-800', dotClassName: 'bg-red-600' },
+  unavailable: { label: 'Unavailable', className: 'border-slate-200 bg-slate-50 text-slate-600', dotClassName: 'bg-slate-400' },
+};
+
+function AirQualityIndicatorBadge({ indicator }: { indicator: AirQualityIndicator }) {
+  const style = indicatorStyles[indicator];
+  return <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${style.className}`}><span className={`h-2 w-2 rounded-full ${style.dotClassName}`} aria-hidden="true" />{style.label}</span>;
+}
+
 type AirQualitySummaryData = {
   usAqi: number | null;
   category: string;
@@ -54,6 +82,7 @@ function AirQualitySummary({ label, data, isFetching, error }: { label: string; 
         <div>
           <p className="text-sm font-semibold text-slate-900">Air quality and pollen</p>
           <p className="mt-1 text-xs text-slate-600">Live Open-Meteo measurements for {label}</p>
+          <p className="mt-2 text-xs text-slate-600">AQI: green ≤ 50, yellow 51–100, red &gt; 100. Pollen: green ≤ 20, yellow 21–50, red &gt; 50 grains/m³.</p>
         </div>
         <Gauge className="h-5 w-5 text-sky-700" aria-hidden="true" />
       </div>
@@ -62,13 +91,13 @@ function AirQualitySummary({ label, data, isFetching, error }: { label: string; 
       {data && !isFetching && !error && (
         <>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">US AQI</p><p className="mt-1 text-lg font-bold text-slate-900">{data.usAqi ?? '—'}</p><p className="text-xs text-slate-600">{data.category}</p></div>
+            <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">US AQI</p><p className="mt-1 text-lg font-bold text-slate-900">{data.usAqi ?? '—'}</p><div className="mt-1 flex flex-wrap items-center gap-2"><span className="text-xs text-slate-600">{data.category}</span><AirQualityIndicatorBadge indicator={getAqiIndicator(data.usAqi)} /></div></div>
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">PM2.5</p><p className="mt-1 text-lg font-bold text-slate-900">{data.pm25 === null ? '—' : data.pm25.toFixed(1)}</p><p className="text-xs text-slate-600">µg/m³</p></div>
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">PM10</p><p className="mt-1 text-lg font-bold text-slate-900">{data.pm10 === null ? '—' : data.pm10.toFixed(1)}</p><p className="text-xs text-slate-600">µg/m³</p></div>
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">Pollen types</p><p className="mt-1 text-lg font-bold text-slate-900">{Object.values(data.pollen).filter((value) => value !== null).length}/5</p><p className="text-xs text-slate-600">reported</p></div>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-700 sm:grid-cols-5">
-            {([['Alder', data.pollen.alder], ['Birch', data.pollen.birch], ['Grass', data.pollen.grass], ['Mugwort', data.pollen.mugwort], ['Ragweed', data.pollen.ragweed]] as const).map(([name, value]) => <p key={name} className="flex justify-between gap-2"><span>{name}</span><span className="font-semibold text-slate-900">{value === null ? '—' : value.toFixed(1)}</span></p>)}
+            {([['Alder', data.pollen.alder], ['Birch', data.pollen.birch], ['Grass', data.pollen.grass], ['Mugwort', data.pollen.mugwort], ['Ragweed', data.pollen.ragweed]] as const).map(([name, value]) => <p key={name} className="flex items-center justify-between gap-2"><span>{name}</span><span className="inline-flex items-center gap-2"><span className="font-semibold text-slate-900">{value === null ? '—' : value.toFixed(1)}</span><AirQualityIndicatorBadge indicator={getPollenIndicator(value)} /></span></p>)}
           </div>
         </>
       )}
@@ -897,7 +926,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                     <div className="mt-4 flex items-end justify-between gap-4">
                       <div>
                         <p className="text-3xl font-bold text-slate-900">{airQualityQuery.data.usAqi ?? '—'}</p>
-                        <p className="text-xs font-semibold text-emerald-800">{airQualityQuery.data.category}</p>
+                        <div className="mt-1 flex flex-wrap items-center gap-2"><p className="text-xs font-semibold text-emerald-800">{airQualityQuery.data.category}</p><AirQualityIndicatorBadge indicator={getAqiIndicator(airQualityQuery.data.usAqi)} /></div>
                       </div>
                       <div className="text-right text-xs text-slate-600">
                         <p>PM2.5 {airQualityQuery.data.pm25 === null ? '—' : `${airQualityQuery.data.pm25.toFixed(1)} µg/m³`}</p>
@@ -925,7 +954,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                       ['Mugwort', airQualityQuery.data.pollen.mugwort],
                       ['Ragweed', airQualityQuery.data.pollen.ragweed],
                     ] as const).map(([label, value]) => (
-                      <p key={label} className="flex items-center justify-between gap-2"><span>{label}</span><span className="font-semibold text-slate-900">{value === null ? '—' : value.toFixed(1)}</span></p>
+                      <p key={label} className="flex items-center justify-between gap-2"><span>{label}</span><span className="inline-flex items-center gap-2"><span className="font-semibold text-slate-900">{value === null ? '—' : value.toFixed(1)}</span><AirQualityIndicatorBadge indicator={getPollenIndicator(value)} /></span></p>
                     ))}
                   </div>
                 )}

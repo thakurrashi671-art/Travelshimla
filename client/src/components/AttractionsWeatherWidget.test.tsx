@@ -110,7 +110,7 @@ describe("AttractionsWeatherWidget", () => {
 
     expect(screen.getByLabelText("Air quality measurements")).toBeTruthy();
     expect(screen.getByText("42")).toBeTruthy();
-    expect(screen.getByText("Good")).toBeTruthy();
+    expect(screen.getAllByText("Good").length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Pollen types")).toBeTruthy();
     expect(screen.getByText("Birch")).toBeTruthy();
   });

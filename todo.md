@@ -902,3 +902,5 @@
 - [x] Add a live attraction filter for good AQI and low pollen destinations
 
 - [x] Extend AQI and named pollen panels to worldwide searched locations and device-based weather locations
+
+- [x] Add accessible green, yellow, and red visual indicators to AQI and pollen levels
