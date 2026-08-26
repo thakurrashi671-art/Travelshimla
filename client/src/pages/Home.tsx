@@ -5,7 +5,6 @@ import { MapPin, Clock, ChevronDown, ChevronRight, Compass, Mountain, Camera, Se
 import DarkModeToggle from "@/components/DarkModeToggle";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
-import NotificationCenter from "@/components/NotificationCenter";
 import AuthFormEnhanced from "@/components/AuthFormEnhanced";
 import { HeroAuthPanel } from "@/components/HeroAuthPanel";
 import { SEO } from "@/components/SEO";
@@ -487,7 +486,6 @@ export default function Home() {
             {showAuthenticatedState ? (
               <>
                 <span className="hidden text-sm text-muted-foreground lg:inline">Welcome, {displayUserName}</span>
-                <NotificationCenter />
                 <Button variant="outline" onClick={handleLogout} size="sm">Logout</Button>
               </>
             ) : (

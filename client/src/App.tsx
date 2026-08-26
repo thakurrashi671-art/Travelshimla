@@ -41,6 +41,7 @@ import ProductReviewsPage from "./pages/ProductReviewsPage";
 import HotelReviewsPage from "./pages/HotelReviewsPage";
 import SpinLottery from "./pages/SpinLottery";
 import { CookieConsent } from "./components/CookieConsent";
+import NotificationCenter from "./components/NotificationCenter";
 import { CookiePolicyPage, PrivacyPolicyPage } from "./pages/PolicyPages";
 
 function Router() {
@@ -105,6 +106,9 @@ export default function App() {
         <TooltipProvider>
           <Router />
           <WhatsAppChatBot />
+          <div className="fixed right-4 top-20 z-40 sm:right-6">
+            <NotificationCenter />
+          </div>
           <CookieConsent />
         </TooltipProvider>
       </ThemeProvider>

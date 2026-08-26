@@ -4,6 +4,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useState, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { Link } from "wouter";
 
 export default function NotificationCenter() {
   const { user } = useAuth();
@@ -83,6 +84,7 @@ export default function NotificationCenter() {
           size="icon"
           className="relative"
           title="Notifications"
+          aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ""}`}
         >
           <Bell className="w-5 h-5" />
           {unreadCount > 0 && (
@@ -97,7 +99,8 @@ export default function NotificationCenter() {
           <div className="p-4 border-b border-border">
             <h3 className="font-semibold text-foreground">Notifications</h3>
           </div>
-          <div className="max-h-96 overflow-y-auto">
+                      <div className="max-h-96 overflow-y-auto">
+
             {notifications.length === 0 ? (
               <div className="p-8 text-center text-muted-foreground">
                 <Bell className="w-8 h-8 mx-auto mb-2 opacity-50" />
@@ -163,6 +166,11 @@ export default function NotificationCenter() {
                 ))}
               </div>
             )}
+          </div>
+          <div className="border-t border-border p-3 text-center">
+            <Link href="/preferences" className="text-sm font-medium text-primary hover:underline">
+              Manage notification preferences
+            </Link>
           </div>
         </div>
       </PopoverContent>

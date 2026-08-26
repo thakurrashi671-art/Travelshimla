@@ -876,3 +876,7 @@
 
 - [x] Audit and improve the highest-impact internal SEO and real-user experience foundations
 
+- [ ] Add browser push notifications with permission controls, preferences, segmentation, and scheduled delivery support
+
+- [x] Add a custom in-app notification experience using the existing notification foundation
+
