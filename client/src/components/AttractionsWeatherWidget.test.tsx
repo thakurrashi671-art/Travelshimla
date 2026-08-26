@@ -119,6 +119,21 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByText("Birch")).toBeTruthy();
   });
 
+  it("switches between India AQI and worldwide AQI without refetching weather data", () => {
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+
+    expect(screen.getByRole("button", { name: "India AQI" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("65")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Worldwide AQI" }));
+
+    expect(screen.getByRole("button", { name: "Worldwide AQI" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("42")).toBeTruthy();
+    expect(screen.getAllByText(/Worldwide AQI/).length).toBeGreaterThan(0);
+    expect(window.localStorage.getItem("travel-shimla-aqi-standard")).toBe("worldwide");
+  });
+
   it("renders the selected attraction's live wind speed and compass direction", async () => {
     vi.useFakeTimers();
     render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);

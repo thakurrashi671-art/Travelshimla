@@ -28,10 +28,12 @@ interface AttractionsWeatherWidgetProps {
 }
 
 type TemperatureUnit = 'celsius' | 'fahrenheit';
+type AqiStandard = 'india' | 'worldwide';
 type ActiveWeatherLocationSource = 'device' | 'manual' | null;
 type SavedWeatherLocation = { id: string; city: string; query: string };
 
 const TEMPERATURE_UNIT_STORAGE_KEY = 'travel-shimla-temperature-unit';
+const AQI_STANDARD_STORAGE_KEY = 'travel-shimla-aqi-standard';
 const SAVED_WEATHER_LOCATIONS_STORAGE_KEY = 'travel-shimla-saved-weather-locations';
 const HOURLY_LOCATION_REFRESH_MS = 60 * 60 * 1000;
 
@@ -86,21 +88,17 @@ type AirQualitySummaryData = {
   };
 };
 
-function isIndiaCoordinate(latitude?: number, longitude?: number) {
-  return typeof latitude === 'number' && typeof longitude === 'number' && latitude >= 6 && latitude <= 38 && longitude >= 68 && longitude <= 98;
-}
-
-function AirQualitySummary({ label, data, isFetching, error, isIndia }: { label: string; data?: AirQualitySummaryData; isFetching: boolean; error: boolean; isIndia: boolean }) {
-  const primaryAqi = isIndia ? data?.indiaAqi : data?.usAqi;
-  const primaryCategory = isIndia ? data?.indiaCategory : data?.category;
-  const aqiLabel = isIndia ? 'India AQI' : 'US AQI';
+function AirQualitySummary({ label, data, isFetching, error, usesIndiaAqi }: { label: string; data?: AirQualitySummaryData; isFetching: boolean; error: boolean; usesIndiaAqi: boolean }) {
+  const primaryAqi = usesIndiaAqi ? data?.indiaAqi : data?.usAqi;
+  const primaryCategory = usesIndiaAqi ? data?.indiaCategory : data?.category;
+  const aqiLabel = usesIndiaAqi ? 'India AQI' : 'Worldwide AQI (US)';
   return (
     <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-4" aria-label={`${label} air quality and pollen`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-slate-900">Air quality and pollen</p>
           <p className="mt-1 text-xs text-slate-600">Live Open-Meteo measurements for {label}</p>
-          <p className="mt-2 text-xs text-slate-600">{isIndia ? 'India AQI: Good 0–50, Satisfactory 51–100, Moderately Polluted 101–200, Poor 201–300, Very Poor 301–400, Severe 401–500.' : 'US AQI: green ≤ 50, yellow 51–100, red > 100.'} Pollen: green ≤ 20, yellow 21–50, red &gt; 50 grains/m³.</p>
+          <p className="mt-2 text-xs text-slate-600">{usesIndiaAqi ? 'India AQI: Good 0–50, Satisfactory 51–100, Moderately Polluted 101–200, Poor 201–300, Very Poor 301–400, Severe 401–500.' : 'Worldwide AQI uses the US AQI scale: green ≤ 50, yellow 51–100, red > 100.'} Pollen: green ≤ 20, yellow 21–50, red &gt; 50 grains/m³.</p>
         </div>
         <Gauge className="h-5 w-5 text-sky-700" aria-hidden="true" />
       </div>
@@ -109,7 +107,7 @@ function AirQualitySummary({ label, data, isFetching, error, isIndia }: { label:
       {data && !isFetching && !error && (
         <>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">{aqiLabel}</p><p className="mt-1 text-lg font-bold text-slate-900">{primaryAqi ?? '—'}</p><div className="mt-1 flex flex-wrap items-center gap-2"><span className="text-xs text-slate-600">{primaryCategory}</span><AirQualityIndicatorBadge indicator={isIndia ? getIndiaAqiIndicator(primaryAqi ?? null) : getAqiIndicator(primaryAqi ?? null)} label={primaryCategory} /></div></div>
+            <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">{aqiLabel}</p><p className="mt-1 text-lg font-bold text-slate-900">{primaryAqi ?? '—'}</p><div className="mt-1 flex flex-wrap items-center gap-2"><span className="text-xs text-slate-600">{primaryCategory}</span><AirQualityIndicatorBadge indicator={usesIndiaAqi ? getIndiaAqiIndicator(primaryAqi ?? null) : getAqiIndicator(primaryAqi ?? null)} label={primaryCategory} /></div></div>
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">PM2.5</p><p className="mt-1 text-lg font-bold text-slate-900">{data.pm25 === null ? '—' : data.pm25.toFixed(1)}</p><p className="text-xs text-slate-600">µg/m³</p></div>
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">PM10</p><p className="mt-1 text-lg font-bold text-slate-900">{data.pm10 === null ? '—' : data.pm10.toFixed(1)}</p><p className="text-xs text-slate-600">µg/m³</p></div>
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">Pollen types</p><p className="mt-1 text-lg font-bold text-slate-900">{Object.values(data.pollen).filter((value) => value !== null).length}/5</p><p className="text-xs text-slate-600">reported</p></div>
@@ -226,6 +224,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   const [isRequestingLocation, setIsRequestingLocation] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [hourlyLocalWeatherRefreshEnabled, setHourlyLocalWeatherRefreshEnabled] = useState(false);
+  const [aqiStandard, setAqiStandard] = useState<AqiStandard>(() => {
+    if (typeof window === 'undefined') return 'india';
+    return window.localStorage.getItem(AQI_STANDARD_STORAGE_KEY) === 'worldwide' ? 'worldwide' : 'india';
+  });
   const [temperatureUnit, setTemperatureUnit] = useState<TemperatureUnit>(() => {
     if (typeof window === 'undefined') return 'celsius';
     return window.localStorage.getItem(TEMPERATURE_UNIT_STORAGE_KEY) === 'fahrenheit'
@@ -236,6 +238,10 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   useEffect(() => {
     window.localStorage.setItem(TEMPERATURE_UNIT_STORAGE_KEY, temperatureUnit);
   }, [temperatureUnit]);
+
+  useEffect(() => {
+    window.localStorage.setItem(AQI_STANDARD_STORAGE_KEY, aqiStandard);
+  }, [aqiStandard]);
 
   useEffect(() => {
     window.localStorage.setItem(SAVED_WEATHER_LOCATIONS_STORAGE_KEY, JSON.stringify(savedWeatherLocations));
@@ -578,7 +584,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
         lastUpdated: new Date(selectedWeatherQuery.data.lastUpdated).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }),
       }
     : selectedWeatherFallback;
-  const selectedAttractionUsesIndiaAqi = isIndiaCoordinate(selectedCoordinates?.lat, selectedCoordinates?.lng);
+  const selectedAttractionUsesIndiaAqi = aqiStandard === 'india';
 
   if (loading) {
     return (
@@ -628,35 +634,67 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       <div className="rounded-lg bg-white p-4 shadow-lg sm:p-6">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h3 className="text-lg font-semibold text-slate-700 sm:text-xl">Real-time weather conditions at popular destinations</h3>
-          <div
-            className="inline-flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-1"
-            role="group"
-            aria-label="Temperature unit"
-          >
-            <button
-              type="button"
-              onClick={() => setTemperatureUnit('celsius')}
-              aria-pressed={temperatureUnit === 'celsius'}
-              className={`rounded-md px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
-                temperatureUnit === 'celsius'
-                  ? 'bg-emerald-700 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-white hover:text-slate-900'
-              }`}
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="inline-flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-1"
+              role="group"
+              aria-label="Temperature unit"
             >
-              °C
-            </button>
-            <button
-              type="button"
-              onClick={() => setTemperatureUnit('fahrenheit')}
-              aria-pressed={temperatureUnit === 'fahrenheit'}
-              className={`rounded-md px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
-                temperatureUnit === 'fahrenheit'
-                  ? 'bg-emerald-700 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-white hover:text-slate-900'
-              }`}
+              <button
+                type="button"
+                onClick={() => setTemperatureUnit('celsius')}
+                aria-pressed={temperatureUnit === 'celsius'}
+                className={`rounded-md px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
+                  temperatureUnit === 'celsius'
+                    ? 'bg-emerald-700 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                }`}
+              >
+                °C
+              </button>
+              <button
+                type="button"
+                onClick={() => setTemperatureUnit('fahrenheit')}
+                aria-pressed={temperatureUnit === 'fahrenheit'}
+                className={`rounded-md px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
+                  temperatureUnit === 'fahrenheit'
+                    ? 'bg-emerald-700 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                }`}
+              >
+                °F
+              </button>
+            </div>
+            <div
+              className="inline-flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-1"
+              role="group"
+              aria-label="AQI standard"
             >
-              °F
-            </button>
+              <button
+                type="button"
+                onClick={() => setAqiStandard('india')}
+                aria-pressed={aqiStandard === 'india'}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
+                  aqiStandard === 'india'
+                    ? 'bg-emerald-700 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                }`}
+              >
+                India AQI
+              </button>
+              <button
+                type="button"
+                onClick={() => setAqiStandard('worldwide')}
+                aria-pressed={aqiStandard === 'worldwide'}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
+                  aqiStandard === 'worldwide'
+                    ? 'bg-emerald-700 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                }`}
+              >
+                Worldwide AQI
+              </button>
+            </div>
           </div>
         </div>
 
@@ -847,7 +885,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   data={localAirQualityQuery.data}
                   isFetching={localAirQualityQuery.isFetching}
                   error={Boolean(localAirQualityQuery.error)}
-                  isIndia={isIndiaCoordinate(locationCoordinates?.latitude, locationCoordinates?.longitude)}
+                  usesIndiaAqi={aqiStandard === 'india'}
                 />
                 <DayNightForecastSummary
                   label={localWeatherQuery.data.city || 'your current location'}
@@ -933,7 +971,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   data={searchedAirQualityQuery.data}
                   isFetching={searchedAirQualityQuery.isFetching}
                   error={Boolean(searchedAirQualityQuery.error)}
-                  isIndia={isIndiaCoordinate(cityWeatherQuery.data.latitude, cityWeatherQuery.data.longitude)}
+                  usesIndiaAqi={aqiStandard === 'india'}
                 />
                 <DayNightForecastSummary
                   label={cityWeatherQuery.data.city}

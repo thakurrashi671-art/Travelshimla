@@ -920,3 +920,5 @@
 - [x] Add an opt-in hourly auto-refresh toggle for active live local weather
 
 - [x] Implement India-specific AQI categories and live Indian AQI display for India-based locations
+
+- [x] Add a persistent user toggle between India AQI and worldwide US AQI in the weather widget
