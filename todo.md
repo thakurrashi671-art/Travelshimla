@@ -884,3 +884,7 @@
 - [x] Allow visitors to submit community photos without signing in while retaining moderation and upload validation
 
 - [x] Add approved community slideshow sorting by newest, most liked, and most viewed
+
+- [x] Create branded, high-resolution QR code files for the live Travel Shimla website
+
+- [x] Publish the verified Travel Shimla QR code on the responsive website homepage

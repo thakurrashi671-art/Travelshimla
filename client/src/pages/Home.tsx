@@ -19,6 +19,7 @@ import CinematicSlideshow from "@/components/CinematicSlideshow";
 import { CommentSection } from "@/components/CommentSection";
 import { ImageUpload } from "@/components/ImageUpload";
 import { CommunitySlideshow } from "@/components/CommunitySlideshow";
+import { WebsiteQRCode } from "@/components/WebsiteQRCode";
 import { openCookiePreferences } from "@/lib/cookieConsent";
 import {
   DropdownMenu,
@@ -1012,6 +1013,8 @@ export default function Home() {
           <CommentSection />
         </div>
       </section>
+
+      <WebsiteQRCode />
 
       {/* CTA Section */}
       <section className="bg-primary py-12 text-white sm:py-16">
