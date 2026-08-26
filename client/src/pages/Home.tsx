@@ -960,7 +960,7 @@ export default function Home() {
               Check real-time weather conditions at all Must-Visit Attractions to plan your visit perfectly.
             </p>
           </div>
-                    <AttractionsWeatherWidget attractions={attractions.map(attr => ({ id: attr.name.toLowerCase().replace(/\s+/g, "-"), name: attr.name, coordinates: { lat: attr.lat, lng: attr.lng } }))} />
+                    <AttractionsWeatherWidget attractions={attractions.filter(attr => !new Set(['Christ Church', 'Jakhoo Temple', 'The Ridge', 'Kufri', 'Narkanda', 'Thanadhar', 'Kinnaur']).has(attr.name)).map(attr => ({ id: attr.name.toLowerCase().replace(/\s+/g, "-"), name: attr.name, coordinates: { lat: attr.lat, lng: attr.lng } }))} />
         </div>
       </section>
 

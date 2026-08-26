@@ -904,3 +904,5 @@
 - [x] Extend AQI and named pollen panels to worldwide searched locations and device-based weather locations
 
 - [x] Add accessible green, yellow, and red visual indicators to AQI and pollen levels
+
+- [x] Remove Christ Church, Jakhoo Temple, The Ridge, Kufri, Narkanda, Thanadhar, and Kinnaur from weather cards only
