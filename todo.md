@@ -892,3 +892,5 @@
 - [x] Add a Download QR Code button below the homepage QR image
 
 - [x] Add a Download QR Code button below the homepage QR image
+
+- [x] Add a Share button beside the homepage QR download button with native sharing and clipboard fallback
