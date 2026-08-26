@@ -236,6 +236,53 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByText(/accurate to about 9 m/i)).toBeTruthy();
   });
 
+  it("optionally refreshes active local weather every hour while the widget remains open", () => {
+    const getCurrentPosition = vi.fn()
+      .mockImplementationOnce((success: PositionCallback) => {
+        success({ coords: { latitude: 31.1048, longitude: 77.1734, accuracy: 18 } } as GeolocationPosition);
+      })
+      .mockImplementationOnce((success: PositionCallback) => {
+        success({ coords: { latitude: 31.1051, longitude: 77.1738, accuracy: 7 } } as GeolocationPosition);
+      });
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+    fireEvent.click(screen.getByRole("button", { name: /Use My Location/i }));
+
+    const hourlyToggle = screen.getByRole("switch", { name: /Refresh local weather every hour/i });
+    expect(hourlyToggle.getAttribute("data-state")).toBe("unchecked");
+    fireEvent.click(hourlyToggle);
+    expect(hourlyToggle.getAttribute("data-state")).toBe("checked");
+
+    act(() => { vi.advanceTimersByTime(60 * 60 * 1000); });
+
+    expect(getCurrentPosition).toHaveBeenCalledTimes(2);
+    expect(screen.getByText(/accurate to about 7 m/i)).toBeTruthy();
+    expect(screen.getByText("On")).toBeTruthy();
+  });
+
+  it("cancels the pending hourly refresh when the visitor turns the toggle off", () => {
+    const getCurrentPosition = vi.fn((success: PositionCallback) => {
+      success({ coords: { latitude: 31.1048, longitude: 77.1734, accuracy: 18 } } as GeolocationPosition);
+    });
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+    fireEvent.click(screen.getByRole("button", { name: /Use My Location/i }));
+
+    const hourlyToggle = screen.getByRole("switch", { name: /Refresh local weather every hour/i });
+    fireEvent.click(hourlyToggle);
+    fireEvent.click(hourlyToggle);
+    act(() => { vi.advanceTimersByTime(60 * 60 * 1000); });
+
+    expect(getCurrentPosition).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Off")).toBeTruthy();
+  });
+
   it("rejects invalid coordinates returned by the browser", () => {
     const getCurrentPosition = vi.fn((success: PositionCallback) => {
       success({ coords: { latitude: 999, longitude: 77.1734, accuracy: 18 } } as GeolocationPosition);

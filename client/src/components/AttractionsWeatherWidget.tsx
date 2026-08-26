@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Cloud, CloudRain, Leaf, Navigation, RefreshCw, ShieldCheck, Sun, Sunrise, Sunset, Wind, Droplets, Eye, Gauge, MapPin, Search, Thermometer, X } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { Switch } from '@/components/ui/switch';
 import { trpc } from '@/lib/trpc';
 
 export interface WeatherData {
@@ -32,6 +33,7 @@ type SavedWeatherLocation = { id: string; city: string; query: string };
 
 const TEMPERATURE_UNIT_STORAGE_KEY = 'travel-shimla-temperature-unit';
 const SAVED_WEATHER_LOCATIONS_STORAGE_KEY = 'travel-shimla-saved-weather-locations';
+const HOURLY_LOCATION_REFRESH_MS = 60 * 60 * 1000;
 
 type AirQualityIndicator = 'good' | 'moderate' | 'poor' | 'unavailable';
 
@@ -207,6 +209,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
   const [locationUpdatedAt, setLocationUpdatedAt] = useState<Date | null>(null);
   const [isRequestingLocation, setIsRequestingLocation] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [hourlyLocalWeatherRefreshEnabled, setHourlyLocalWeatherRefreshEnabled] = useState(false);
   const [temperatureUnit, setTemperatureUnit] = useState<TemperatureUnit>(() => {
     if (typeof window === 'undefined') return 'celsius';
     return window.localStorage.getItem(TEMPERATURE_UNIT_STORAGE_KEY) === 'fahrenheit'
@@ -371,6 +374,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       setLocationAccuracy(null);
       setLocationUpdatedAt(null);
       setLocationError(null);
+      setHourlyLocalWeatherRefreshEnabled(false);
       setCitySearchTerm(city);
     }
   };
@@ -410,6 +414,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
         2: 'Your location could not be determined. Please try again or search for a city.',
         3: 'Location request timed out. Please try again or search for a city.',
       };
+      if (error.code === 1) setHourlyLocalWeatherRefreshEnabled(false);
       setLocationError(messages[error.code] || 'Unable to access your location. Search for a city instead.');
       setIsRequestingLocation(false);
     };
@@ -433,6 +438,16 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     });
   };
 
+  useEffect(() => {
+    if (!hourlyLocalWeatherRefreshEnabled || !locationCoordinates || isRequestingLocation) return;
+
+    const timeoutId = window.setTimeout(() => {
+      handleUseMyLocation(true);
+    }, HOURLY_LOCATION_REFRESH_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [hourlyLocalWeatherRefreshEnabled, isRequestingLocation, locationCoordinates, locationError]);
+
   const handleSaveWeatherLocation = () => {
     const weather = cityWeatherQuery.data;
     if (!weather || !citySearchTerm) return;
@@ -450,6 +465,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     setLocationAccuracy(null);
     setLocationUpdatedAt(null);
     setLocationError(null);
+    setHourlyLocalWeatherRefreshEnabled(false);
     setCitySearchTerm(location.query);
   };
 
@@ -783,6 +799,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                         setLocationAccuracy(null);
                         setLocationUpdatedAt(null);
                         setLocationError(null);
+                        setHourlyLocalWeatherRefreshEnabled(false);
                       }}
                       className="rounded-md p-2 text-slate-500 transition-colors hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                       aria-label="Clear local weather result"
@@ -790,6 +807,21 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                       <X className="h-4 w-4" />
                     </button>
                   </div>
+                </div>
+              </div>
+              <div className="mt-3 flex flex-col gap-3 rounded-lg border border-emerald-200 bg-white/70 p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">Hourly local weather refresh</p>
+                  <p className="mt-0.5 text-xs text-slate-600">Optional. Rechecks your location and weather every hour while this page stays open.</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <span className="text-xs font-semibold text-emerald-800" aria-live="polite">{hourlyLocalWeatherRefreshEnabled ? 'On' : 'Off'}</span>
+                  <Switch
+                    checked={hourlyLocalWeatherRefreshEnabled}
+                    onCheckedChange={setHourlyLocalWeatherRefreshEnabled}
+                    disabled={isRequestingLocation || localWeatherQuery.isFetching}
+                    aria-label="Refresh local weather every hour"
+                  />
                 </div>
               </div>
               <div className="mt-3">
