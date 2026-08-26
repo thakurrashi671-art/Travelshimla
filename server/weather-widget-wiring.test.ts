@@ -36,6 +36,6 @@ describe("AttractionsWeatherWidget live wind wiring", () => {
     expect(widgetSource).toContain("moderate: { label: 'Moderate'");
     expect(widgetSource).toContain("poor: { label: 'High'");
     expect(widgetSource).toContain("unavailable: { label: 'Unavailable'");
-    expect(homepageSource).toContain("attractions.filter(attr => !new Set(['Christ Church', 'Jakhoo Temple', 'The Ridge', 'Kufri', 'Narkanda', 'Thanadhar', 'Kinnaur']).has(attr.name))");
+    expect(homepageSource).toContain("attractions.filter(attr => !new Set(['Christ Church', 'Jakhoo Temple', 'The Ridge', 'Kufri', 'Narkanda', 'Thanadhar', 'Kinnaur', 'Lahaul and Spiti']).has(attr.name))");
   });
 });
