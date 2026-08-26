@@ -208,6 +208,16 @@ export async function getAirQualityByCoordinates(latitude: number, longitude: nu
   }
 }
 
+export async function getAirQualityForAttractions(attractions: Array<{ id: string; latitude: number; longitude: number }>) {
+  const results = await Promise.all(
+    attractions.map(async (attraction) => ({
+      id: attraction.id,
+      ...(await getAirQualityByCoordinates(attraction.latitude, attraction.longitude)),
+    }))
+  );
+  return results;
+}
+
 export type ForecastDay = {
   date: string;
   high: number;

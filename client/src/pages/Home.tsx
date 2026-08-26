@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { MapPin, Clock, ChevronDown, ChevronRight, Compass, Mountain, Camera, Search, X, Sparkles, Loader, Plane, BedDouble, CalendarDays } from "lucide-react";
 import DarkModeToggle from "@/components/DarkModeToggle";
@@ -30,6 +30,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -68,6 +69,7 @@ export default function Home() {
   const [itineraryItems, setItineraryItems] = useState<string[]>([]);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState<'default' | 'popularity' | 'distance' | 'bestTime'>('default');
+  const [airQualityFilter, setAirQualityFilter] = useState<'all' | 'good-air-low-pollen'>('all');
   const [isLoadingAttractions, setIsLoadingAttractions] = useState(true);
   const categories = ['Nature', 'Historical', 'Adventure'];
 
@@ -114,7 +116,7 @@ export default function Home() {
     setFavorites(savedFavorites);
   }, []);
 
-  const attractionIds = ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda', 'thanadhar', 'kinnaur', 'lahaul-spiti'];
+  const attractionIds = useMemo(() => ['christ-church', 'jakhoo', 'the-ridge', 'kufri', 'narkanda', 'thanadhar', 'kinnaur', 'lahaul-spiti'], []);
 
   // Function to highlight matching search terms
   const highlightText = (text: string, query: string) => {
@@ -211,7 +213,7 @@ export default function Home() {
     setDraggedIndex(null);
   };
 
-  const attractions = [
+  const attractions = useMemo(() => [
     {
       name: "Christ Church",
       description: "A stunning neo-Gothic church built in 1857, featuring beautiful stained glass windows and commanding views of the valley.",
@@ -308,8 +310,25 @@ export default function Home() {
       lat: 32.7597,
       lng: 77.5770
     }
-  ];
+    ], []);
 
+  const airQualityInput = useMemo(() => attractions.map((attraction, index) => ({
+    id: attractionIds[index],
+    latitude: attraction.lat,
+    longitude: attraction.lng,
+  })), [attractions, attractionIds]);
+  const airQualityQuery = trpc.features.weather.getAirQualityForAttractions.useQuery(
+    { attractions: airQualityInput },
+    { enabled: airQualityFilter === 'good-air-low-pollen', retry: false, refetchOnWindowFocus: false }
+  );
+  const airQualityById = useMemo(() => new Map((airQualityQuery.data ?? []).map((entry) => [entry.id, entry])), [airQualityQuery.data]);
+  const matchesAirQualityFilter = (attraction: typeof attractions[number]) => {
+    if (airQualityFilter === 'all') return true;
+    const attractionId = attractionIds[attractions.indexOf(attraction)];
+    const measurement = airQualityById.get(attractionId);
+    const pollenValues = measurement ? Object.values(measurement.pollen).filter((value): value is number => typeof value === 'number') : [];
+    return Boolean(measurement && measurement.usAqi !== null && measurement.usAqi <= 50 && pollenValues.length > 0 && pollenValues.every((value) => value <= 20));
+  };
   const itineraries = [
     {
       title: "3-Day Classic Shimla",
@@ -677,12 +696,13 @@ export default function Home() {
                 </button>
               )}
             </div>
-            {(searchQuery || selectedCategory !== null || showOnlyFavorites) && (
+            {(searchQuery || selectedCategory !== null || showOnlyFavorites || airQualityFilter !== 'all') && (
               <button
                 onClick={() => {
                   setSearchQuery('');
                   setSelectedCategory(null);
                   setShowOnlyFavorites(false);
+                  setAirQualityFilter('all');
                 }}
                 className="px-4 py-2 rounded-lg font-semibold bg-gray-200 text-foreground hover:bg-gray-300 transition-colors whitespace-nowrap"
               >
@@ -693,6 +713,20 @@ export default function Home() {
 
           {/* Category Filters */}
           <div className="mb-8 flex flex-wrap gap-3">
+            <button
+              onClick={() => setAirQualityFilter(airQualityFilter === 'all' ? 'good-air-low-pollen' : 'all')}
+              className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+                airQualityFilter === 'good-air-low-pollen'
+                  ? 'bg-emerald-700 text-white'
+                  : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+              }`}
+              aria-pressed={airQualityFilter === 'good-air-low-pollen'}
+            >
+              {airQualityFilter === 'good-air-low-pollen' ? 'Good AQI + Low Pollen' : 'Find Good Air + Low Pollen'}
+            </button>
+            {airQualityFilter === 'good-air-low-pollen' && airQualityQuery.isFetching && <span className="self-center text-sm text-muted-foreground" role="status">Checking live air quality…</span>}
+            {airQualityFilter === 'good-air-low-pollen' && airQualityQuery.error && <span className="self-center text-sm text-amber-700" role="status">Air-quality data is temporarily unavailable.</span>}
+
             <button
               onClick={() => setSelectedCategory(null)}
               className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
@@ -787,7 +821,8 @@ export default function Home() {
                   const isFavorited = !showOnlyFavorites || favorites.includes(attractionIds[attractions.indexOf(attraction)]);
                   const matchesCategory = !selectedCategory || attraction.category === selectedCategory;
                   const matchesSearch = !searchQuery || attraction.name.toLowerCase().includes(searchQuery.toLowerCase()) || attraction.description.toLowerCase().includes(searchQuery.toLowerCase());
-                  return isFavorited && matchesCategory && matchesSearch;
+                  const matchesAirQuality = matchesAirQualityFilter(attraction);
+                  return isFavorited && matchesCategory && matchesSearch && matchesAirQuality;
                 }).length;
                 return `Showing ${filteredCount} of ${attractions.length} attractions`;
               })()}

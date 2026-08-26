@@ -14,4 +14,22 @@ describe("AttractionsWeatherWidget live wind wiring", () => {
     expect(source).toContain("windDirection: selectedWeatherQuery.data.windDirection");
     expect(source).toContain("getWindDirectionLabel(selectedWeather.windDirection)");
   });
+
+  it("exposes live AQI and pollen data for the selected attraction", () => {
+    const widgetSource = readFileSync(
+      resolve(process.cwd(), "client/src/components/AttractionsWeatherWidget.tsx"),
+      "utf8"
+    );
+    const homepageSource = readFileSync(
+      resolve(process.cwd(), "client/src/pages/Home.tsx"),
+      "utf8"
+    );
+
+    expect(widgetSource).toContain("trpc.features.weather.getAirQuality.useQuery");
+    expect(widgetSource).toContain("Air quality measurements");
+    expect(widgetSource).toContain("Pollen types");
+    expect(homepageSource).toContain("getAirQualityForAttractions.useQuery");
+    expect(homepageSource).toContain("Good AQI + Low Pollen");
+    expect(homepageSource).toContain("measurement.usAqi <= 50");
+  });
 });

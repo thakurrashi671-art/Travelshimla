@@ -898,3 +898,5 @@
 - [x] Fix the homepage QR download action for reliable one-click saving
 
 - [x] Add pollen types and AQI measurements to the weather system with responsive health context
+
+- [x] Add a live attraction filter for good AQI and low pollen destinations
