@@ -19,6 +19,7 @@ import InstallAppButton from "@/components/InstallAppButton";
 import CinematicSlideshow from "@/components/CinematicSlideshow";
 import { CommentSection } from "@/components/CommentSection";
 import { ImageUpload } from "@/components/ImageUpload";
+import { CommunitySlideshow } from "@/components/CommunitySlideshow";
 import { openCookiePreferences } from "@/lib/cookieConsent";
 import {
   DropdownMenu,
@@ -980,6 +981,20 @@ export default function Home() {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="community-slideshow" className="bg-emerald-50/70 py-12 sm:py-16 lg:py-20">
+        <div className="container max-w-5xl">
+          <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">Community moments</p>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-foreground sm:text-4xl">Shimla through our travelers’ lenses</h2>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">Browse approved community photos, like the moments you love, and see how often each photo has been viewed.</p>
+            </div>
+            <button type="button" onClick={() => setLocation('/gallery')} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-emerald-800 px-5 py-3 text-sm font-semibold text-emerald-900 transition-colors duration-150 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2">View full gallery</button>
+          </div>
+          <CommunitySlideshow />
         </div>
       </section>
 

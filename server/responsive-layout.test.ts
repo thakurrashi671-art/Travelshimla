@@ -236,6 +236,13 @@ describe("critical flow responsive layout contract", () => {
     expect(homePage).toContain('import { ImageUpload } from "@/components/ImageUpload"');
   });
 
+  it("keeps the approved community slideshow visible on the homepage with engagement controls", () => {
+    expect(homePage).toContain('id="community-slideshow"');
+    expect(homePage).toContain('<CommunitySlideshow />');
+    expect(homePage).toContain("like the moments you love");
+    expect(homePage).toContain('import { CommunitySlideshow } from "@/components/CommunitySlideshow"');
+  });
+
   it("keeps community comments cards, composer, and nested replies mobile-friendly", () => {
     expect(commentSection).toContain("rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6");
     expect(commentSection).toContain("grid gap-3 sm:grid-cols-[minmax(0,180px)_1fr]");
