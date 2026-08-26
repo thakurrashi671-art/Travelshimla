@@ -6,6 +6,31 @@ const QR_IMAGE_URL = '/manus-storage/travel-shimla-website-qr_9b642106.png';
 
 export function WebsiteQRCode() {
   const [shareStatus, setShareStatus] = useState<'idle' | 'shared' | 'copied' | 'failed'>('idle');
+  const [downloadStatus, setDownloadStatus] = useState<'idle' | 'downloading' | 'downloaded' | 'failed'>('idle');
+
+  const handleDownload = async () => {
+    setDownloadStatus('downloading');
+    try {
+      const response = await fetch(QR_IMAGE_URL, { credentials: 'same-origin' });
+      if (!response.ok) throw new Error('QR image download failed');
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = 'travel-shimla-qr-code.png';
+      anchor.click();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      setDownloadStatus('downloaded');
+    } catch {
+      // A direct same-origin fallback still gives browsers a one-click path if
+      // the fetch is blocked by a transient network or storage response.
+      const fallbackAnchor = document.createElement('a');
+      fallbackAnchor.href = QR_IMAGE_URL;
+      fallbackAnchor.download = 'travel-shimla-qr-code.png';
+      fallbackAnchor.click();
+      setDownloadStatus('failed');
+    }
+  };
 
   const handleShare = async () => {
     const shareData = {
@@ -74,15 +99,16 @@ export function WebsiteQRCode() {
               className="aspect-square h-auto w-full"
             />
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <a
-                href={QR_IMAGE_URL}
-                download="travel-shimla-qr-code.png"
+              <button
+                type="button"
+                onClick={handleDownload}
+                disabled={downloadStatus === 'downloading'}
                 aria-label="Download QR Code"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-emerald-800 px-3 py-3 text-center text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-emerald-800 px-3 py-3 text-center text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70"
               >
                 <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Download</span>
-              </a>
+                <span>{downloadStatus === 'downloading' ? 'Saving…' : 'Download'}</span>
+              </button>
               <button
                 type="button"
                 onClick={handleShare}
@@ -93,6 +119,8 @@ export function WebsiteQRCode() {
               </button>
             </div>
             <p aria-live="polite" className="min-h-5 pt-2 text-center text-xs text-emerald-800">
+              {downloadStatus === 'downloaded' && 'QR code download started.'}
+              {downloadStatus === 'failed' && 'Direct download opened. Save the image if your browser asks.'}
               {shareStatus === 'shared' && 'Share sheet opened.'}
               {shareStatus === 'copied' && 'Link copied. Paste it into any social app.'}
               {shareStatus === 'failed' && 'Sharing was unavailable. Please copy the website link above.'}

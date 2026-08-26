@@ -12,10 +12,28 @@ describe('WebsiteQRCode', () => {
     expect(screen.getByRole('heading', { name: /scan to open travel shimla/i })).toBeTruthy();
     expect(screen.getByRole('img', { name: /travel shimla qr code/i }).getAttribute('src')).toBe('/manus-storage/travel-shimla-website-qr_9b642106.png');
     expect(screen.getByRole('link', { name: /open travel shimla/i }).getAttribute('href')).toBe('https://shimlaguide.click/');
-    const downloadLink = screen.getByRole('link', { name: /download qr code/i });
-    expect(downloadLink.getAttribute('href')).toBe('/manus-storage/travel-shimla-website-qr_9b642106.png');
-    expect(downloadLink.getAttribute('download')).toBe('travel-shimla-qr-code.png');
+    expect(screen.getByRole('button', { name: /download qr code/i })).toBeTruthy();
     expect(screen.getByText('Scan with your phone camera')).toBeTruthy();
+  });
+
+  it('downloads the QR image with one click and starts a named PNG download', async () => {
+    const blob = new Blob(['qr-code'], { type: 'image/png' });
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, blob: async () => blob });
+    const createObjectURL = vi.fn().mockReturnValue('blob:travel-shimla-qr');
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
+
+    render(<WebsiteQRCode />);
+    fireEvent.click(screen.getByRole('button', { name: /download qr code/i }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith('/manus-storage/travel-shimla-website-qr_9b642106.png', { credentials: 'same-origin' });
+      expect(createObjectURL).toHaveBeenCalledWith(blob);
+      expect(screen.getByText('QR code download started.')).toBeTruthy();
+    });
+
+    vi.unstubAllGlobals();
   });
 
   it('opens the native share sheet with the Travel Shimla destination when available', async () => {
