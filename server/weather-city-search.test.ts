@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { airQualityCategory, getAirQualityByCoordinates, getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, getReverseGeocodedLocationName, getTenDayForecastByCoordinates, weatherCodeDetails } from "./weather-city-search";
+import { airQualityCategory, calculateIndiaAqi, getAirQualityByCoordinates, getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, getReverseGeocodedLocationName, getTenDayForecastByCoordinates, indiaAqiCategory, weatherCodeDetails } from "./weather-city-search";
 import { makeRequest } from "./_core/map";
 
 vi.mock("./_core/map", () => ({ makeRequest: vi.fn() }));
@@ -85,6 +85,8 @@ describe("city weather search helpers", () => {
     await expect(getAirQualityByCoordinates(31.1048, 77.1734)).resolves.toEqual({
       usAqi: 42,
       category: "Good",
+      indiaAqi: 13,
+      indiaCategory: "Good",
       pm25: 7.4,
       pm10: 12.8,
       pollen: { alder: 1.1, birch: 2.2, grass: 3.3, mugwort: null, ragweed: 0 },
@@ -93,11 +95,42 @@ describe("city weather search helpers", () => {
     expect(airQualityCategory(155)).toBe("Unhealthy");
   });
 
+  it("calculates model-based India AQI from CPCB PM2.5 and PM10 breakpoints", () => {
+    expect(calculateIndiaAqi(45, 20)).toBe(75);
+    expect(indiaAqiCategory(calculateIndiaAqi(45, 20))).toBe("Satisfactory");
+    expect(calculateIndiaAqi(150, 80)).toBe(323);
+    expect(indiaAqiCategory(calculateIndiaAqi(150, 80))).toBe("Very Poor");
+    expect(calculateIndiaAqi(null, null)).toBeNull();
+  });
+
+  it("prefers current Open-Meteo values over the midnight hourly series for live India AQI", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        current: { time: "2026-08-13T15:15", us_aqi: 160, pm2_5: 45, pm10: 20 },
+        hourly: { time: ["2026-08-13T00:00"], us_aqi: [12], pm2_5: [3], pm10: [5] },
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(getAirQualityByCoordinates(28.6139, 77.2090)).resolves.toMatchObject({
+      usAqi: 160,
+      indiaAqi: 75,
+      indiaCategory: "Satisfactory",
+      pm25: 45,
+      pm10: 20,
+      lastUpdated: "2026-08-13T15:15",
+    });
+    expect(fetchMock.mock.calls[0][0].toString()).toContain("current=us_aqi%2Cpm2_5%2Cpm10");
+  });
+
   it("returns unavailable fields when the air-quality provider cannot respond", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503 }));
     await expect(getAirQualityByCoordinates(31.1048, 77.1734)).resolves.toMatchObject({
       usAqi: null,
       category: "Unavailable",
+      indiaAqi: null,
+      indiaCategory: "Unavailable",
       pm25: null,
       pm10: null,
     });

@@ -46,6 +46,8 @@ export type PollenLevels = {
 export type AirQualityData = {
   usAqi: number | null;
   category: string;
+  indiaAqi: number | null;
+  indiaCategory: string;
   pm25: number | null;
   pm10: number | null;
   pollen: PollenLevels;
@@ -73,6 +75,17 @@ type OpenMeteoResponse = {
 };
 
 type OpenMeteoAirQualityResponse = {
+  current?: {
+    time?: string;
+    us_aqi?: number | null;
+    pm2_5?: number | null;
+    pm10?: number | null;
+    alder_pollen?: number | null;
+    birch_pollen?: number | null;
+    grass_pollen?: number | null;
+    mugwort_pollen?: number | null;
+    ragweed_pollen?: number | null;
+  };
   hourly?: {
     time?: string[];
     us_aqi?: Array<number | null>;
@@ -95,6 +108,10 @@ function createOpenMeteoAirQualityUrl(latitude: number, longitude: number) {
   url.searchParams.set("longitude", longitude.toString());
   url.searchParams.set(
     "hourly",
+    "us_aqi,pm2_5,pm10,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,ragweed_pollen"
+  );
+  url.searchParams.set(
+    "current",
     "us_aqi,pm2_5,pm10,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,ragweed_pollen"
   );
   url.searchParams.set("forecast_days", "1");
@@ -177,29 +194,85 @@ export function airQualityCategory(usAqi: number | null) {
   return "Hazardous";
 }
 
+type IndiaAqiBreakpoint = { concentrationLow: number; concentrationHigh: number; indexLow: number; indexHigh: number };
+
+const INDIA_PM25_BREAKPOINTS: IndiaAqiBreakpoint[] = [
+  { concentrationLow: 0, concentrationHigh: 30, indexLow: 0, indexHigh: 50 },
+  { concentrationLow: 31, concentrationHigh: 60, indexLow: 51, indexHigh: 100 },
+  { concentrationLow: 61, concentrationHigh: 90, indexLow: 101, indexHigh: 200 },
+  { concentrationLow: 91, concentrationHigh: 120, indexLow: 201, indexHigh: 300 },
+  { concentrationLow: 121, concentrationHigh: 250, indexLow: 301, indexHigh: 400 },
+];
+
+const INDIA_PM10_BREAKPOINTS: IndiaAqiBreakpoint[] = [
+  { concentrationLow: 0, concentrationHigh: 50, indexLow: 0, indexHigh: 50 },
+  { concentrationLow: 51, concentrationHigh: 100, indexLow: 51, indexHigh: 100 },
+  { concentrationLow: 101, concentrationHigh: 250, indexLow: 101, indexHigh: 200 },
+  { concentrationLow: 251, concentrationHigh: 350, indexLow: 201, indexHigh: 300 },
+  { concentrationLow: 351, concentrationHigh: 430, indexLow: 301, indexHigh: 400 },
+];
+
+function calculateIndiaPollutantSubIndex(value: number | null, breakpoints: IndiaAqiBreakpoint[], severeThreshold: number): number | null {
+  if (value === null || !Number.isFinite(value) || value < 0) return null;
+  if (value > severeThreshold) return 500;
+  const breakpoint = breakpoints.find(({ concentrationHigh }) => value <= concentrationHigh);
+  if (!breakpoint) return 500;
+  const index = breakpoint.indexLow + ((value - breakpoint.concentrationLow) * (breakpoint.indexHigh - breakpoint.indexLow)) /
+    (breakpoint.concentrationHigh - breakpoint.concentrationLow);
+  return Math.max(0, Math.min(500, Math.round(index)));
+}
+
+/** Model-based IND-AQI estimate from CPCB PM2.5 and PM10 health breakpoints. */
+export function calculateIndiaAqi(pm25: number | null, pm10: number | null): number | null {
+  const indices = [
+    calculateIndiaPollutantSubIndex(pm25, INDIA_PM25_BREAKPOINTS, 250),
+    calculateIndiaPollutantSubIndex(pm10, INDIA_PM10_BREAKPOINTS, 430),
+  ].filter((value): value is number => value !== null);
+  return indices.length > 0 ? Math.max(...indices) : null;
+}
+
+export function indiaAqiCategory(indiaAqi: number | null) {
+  if (indiaAqi === null) return "Unavailable";
+  if (indiaAqi <= 50) return "Good";
+  if (indiaAqi <= 100) return "Satisfactory";
+  if (indiaAqi <= 200) return "Moderately Polluted";
+  if (indiaAqi <= 300) return "Poor";
+  if (indiaAqi <= 400) return "Very Poor";
+  return "Severe";
+}
+
 export async function getAirQualityByCoordinates(latitude: number, longitude: number): Promise<AirQualityData> {
   try {
-    const hourly = (await getOpenMeteoAirQuality(latitude, longitude)).hourly;
+    const response = await getOpenMeteoAirQuality(latitude, longitude);
+    const hourly = response.hourly;
+    const current = response.current;
     const times = hourly?.time ?? [];
-    const usAqi = firstAirQualityValue(hourly?.us_aqi);
+    const pm25 = current?.pm2_5 ?? firstAirQualityValue(hourly?.pm2_5);
+    const pm10 = current?.pm10 ?? firstAirQualityValue(hourly?.pm10);
+    const usAqi = current?.us_aqi ?? firstAirQualityValue(hourly?.us_aqi);
+    const indiaAqi = calculateIndiaAqi(pm25, pm10);
     return {
       usAqi,
       category: airQualityCategory(usAqi),
-      pm25: firstAirQualityValue(hourly?.pm2_5),
-      pm10: firstAirQualityValue(hourly?.pm10),
+      indiaAqi,
+      indiaCategory: indiaAqiCategory(indiaAqi),
+      pm25,
+      pm10,
       pollen: {
-        alder: firstAirQualityValue(hourly?.alder_pollen),
-        birch: firstAirQualityValue(hourly?.birch_pollen),
-        grass: firstAirQualityValue(hourly?.grass_pollen),
-        mugwort: firstAirQualityValue(hourly?.mugwort_pollen),
-        ragweed: firstAirQualityValue(hourly?.ragweed_pollen),
+        alder: current?.alder_pollen ?? firstAirQualityValue(hourly?.alder_pollen),
+        birch: current?.birch_pollen ?? firstAirQualityValue(hourly?.birch_pollen),
+        grass: current?.grass_pollen ?? firstAirQualityValue(hourly?.grass_pollen),
+        mugwort: current?.mugwort_pollen ?? firstAirQualityValue(hourly?.mugwort_pollen),
+        ragweed: current?.ragweed_pollen ?? firstAirQualityValue(hourly?.ragweed_pollen),
       },
-      lastUpdated: times[0] ?? null,
+      lastUpdated: current?.time ?? times[0] ?? null,
     };
   } catch {
     return {
       usAqi: null,
       category: "Unavailable",
+      indiaAqi: null,
+      indiaCategory: "Unavailable",
       pm25: null,
       pm10: null,
       pollen: { alder: null, birch: null, grass: null, mugwort: null, ragweed: null },

@@ -17,6 +17,8 @@ const airQualityState = vi.hoisted(() => ({
   data: {
     usAqi: 42,
     category: 'Good',
+    indiaAqi: 65,
+    indiaCategory: 'Satisfactory',
     pm25: 7.4,
     pm10: 12.8,
     pollen: { alder: 1.1, birch: 2.2, grass: 3.3, mugwort: null, ragweed: 0 },
@@ -110,8 +112,9 @@ describe("AttractionsWeatherWidget", () => {
     });
 
     expect(screen.getByLabelText("Air quality measurements")).toBeTruthy();
-    expect(screen.getByText("42")).toBeTruthy();
-    expect(screen.getAllByText("Good").length).toBeGreaterThan(0);
+    expect(screen.getByText("65")).toBeTruthy();
+    expect(screen.getAllByText("Satisfactory").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/India AQI/).length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Pollen types")).toBeTruthy();
     expect(screen.getByText("Birch")).toBeTruthy();
   });

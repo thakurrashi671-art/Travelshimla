@@ -918,3 +918,5 @@
 - [x] Add a browser-specific permission-help panel when live location access is denied
 
 - [x] Add an opt-in hourly auto-refresh toggle for active live local weather
+
+- [x] Implement India-specific AQI categories and live Indian AQI display for India-based locations
