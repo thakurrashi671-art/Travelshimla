@@ -69,6 +69,25 @@ describe('CommunitySlideshow', () => {
     expect(screen.getByRole('button', { name: 'Resume' })).toBeTruthy();
   });
 
+  it('lets visitors order approved community photos by newest, likes, or views', async () => {
+    useQuery.mockReturnValue({
+      isLoading: false,
+      data: [
+        { id: 1, imageUrl: '/manus-storage/one.jpg', title: 'Morning ridge', likes: 3, views: 12 },
+        { id: 2, imageUrl: '/manus-storage/two.jpg', title: 'Winter Kufri', likes: 8, views: 5 },
+      ],
+    });
+    render(<CommunitySlideshow />);
+
+    expect(useQuery).toHaveBeenLastCalledWith({ limit: 8, offset: 0, sortBy: 'newest' });
+    const sortTrigger = screen.getByRole('button', { name: 'Sort community photos: Newest' });
+    fireEvent.keyDown(sortTrigger, { key: 'ArrowDown' });
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Most liked' }));
+
+    await waitFor(() => expect(useQuery).toHaveBeenLastCalledWith({ limit: 8, offset: 0, sortBy: 'most-liked' }));
+    expect(screen.getByRole('button', { name: 'Sort community photos: Most liked' })).toBeTruthy();
+  });
+
   it('records one view per displayed photo and shows its current count', async () => {
     viewMutate.mockImplementation(({ imageId }, options) => options?.onSuccess?.({ id: imageId, likes: 3, views: imageId === 1 ? 18 : 7 }));
     useQuery.mockReturnValue({

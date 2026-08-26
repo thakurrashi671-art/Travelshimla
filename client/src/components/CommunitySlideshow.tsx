@@ -1,10 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Eye, Heart, Images, Pause, Play } from 'lucide-react';
+import { useMemo } from 'react';
+import { ArrowDownWideNarrow, Check, ChevronDown, ChevronLeft, ChevronRight, Eye, Heart, Images, Pause, Play } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+
+type CommunityPhotoSort = 'newest' | 'most-liked' | 'most-viewed';
+
+const COMMUNITY_PHOTO_SORT_OPTIONS: Array<{ value: CommunityPhotoSort; label: string; shortLabel: string }> = [
+  { value: 'newest', label: 'Newest', shortLabel: 'Newest' },
+  { value: 'most-liked', label: 'Most liked', shortLabel: 'Likes' },
+  { value: 'most-viewed', label: 'Most viewed', shortLabel: 'Views' },
+];
 
 export function CommunitySlideshow() {
-  const { data: images = [], isLoading, isError } = trpc.gallery.getApproved.useQuery({ limit: 8, offset: 0 });
+  const [sortBy, setSortBy] = useState<CommunityPhotoSort>('newest');
+  const approvedPhotoQuery = useMemo(() => ({ limit: 8, offset: 0, sortBy }), [sortBy]);
+  const { data: images = [], isLoading, isError } = trpc.gallery.getApproved.useQuery(approvedPhotoQuery);
   const utils = trpc.useUtils();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -16,6 +33,13 @@ export function CommunitySlideshow() {
 
   const imageCount = images.length;
   const activeImage = imageCount > 0 ? images[activeIndex % imageCount] : undefined;
+  const activeSortOption = COMMUNITY_PHOTO_SORT_OPTIONS.find(option => option.value === sortBy) ?? COMMUNITY_PHOTO_SORT_OPTIONS[0];
+
+  const changeSort = (nextSort: CommunityPhotoSort) => {
+    if (nextSort === sortBy) return;
+    setActiveIndex(0);
+    setSortBy(nextSort);
+  };
 
   useEffect(() => {
     if (!activeImage || viewedImageIds.current.has(activeImage.id)) return;
@@ -67,7 +91,39 @@ export function CommunitySlideshow() {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-200">From the community</p>
           <h2 id="community-slideshow-heading" className="mt-1 font-serif text-2xl font-bold sm:text-3xl">Shimla through your lens</h2>
         </div>
-        <p className="text-sm text-white/70">Approved community photos appear here.</p>
+        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+          <p className="text-sm text-white/70">Approved community photos appear here.</p>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                aria-label={`Sort community photos: ${activeSortOption.label}`}
+                className="border-white/45 bg-white/5 text-white hover:bg-white/15 hover:text-white"
+              >
+                <ArrowDownWideNarrow className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Sort:</span>
+                <span className="sm:hidden">Sort</span>
+                <span className="ml-1">{activeSortOption.shortLabel}</span>
+                <ChevronDown className="ml-1 h-4 w-4" aria-hidden="true" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-44">
+              <p className="px-2 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Sort community photos</p>
+              {COMMUNITY_PHOTO_SORT_OPTIONS.map(option => (
+                <DropdownMenuItem
+                  key={option.value}
+                  onClick={() => changeSort(option.value)}
+                  className={sortBy === option.value ? 'bg-accent' : ''}
+                >
+                  <Check className={`mr-2 h-4 w-4 ${sortBy === option.value ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true" />
+                  {option.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
 
       {isLoading ? (

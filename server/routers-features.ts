@@ -23,6 +23,7 @@ import {
 // Gallery router
 const COMMUNITY_IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 const COMMUNITY_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+const COMMUNITY_GALLERY_SORTS = ['newest', 'most-liked', 'most-viewed'] as const;
 
 function isExpectedImageSignature(bytes: Buffer, mimeType: (typeof COMMUNITY_IMAGE_MIME_TYPES)[number]) {
   if (mimeType === 'image/jpeg') return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
@@ -137,10 +138,11 @@ export const galleryRouter = router({
       z.object({
         limit: z.number().default(20),
         offset: z.number().default(0),
+        sortBy: z.enum(COMMUNITY_GALLERY_SORTS).default('newest'),
       })
     )
     .query(async ({ input }) => {
-      return await getApprovedGalleryImages(input.limit, input.offset);
+      return await getApprovedGalleryImages(input.limit, input.offset, input.sortBy);
     }),
 
   getUserImages: protectedProcedure.query(async ({ ctx }) => {

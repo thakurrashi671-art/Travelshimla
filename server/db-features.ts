@@ -12,6 +12,8 @@ async function ensureDb() {
 }
 
 // Gallery image functions
+export type GalleryImageSort = 'newest' | 'most-liked' | 'most-viewed';
+
 export async function addGalleryImage(
   userId: number | null,
   title: string,
@@ -35,13 +37,22 @@ export async function addGalleryImage(
   return result;
 }
 
-export async function getApprovedGalleryImages(limit = 20, offset = 0) {
+export async function getApprovedGalleryImages(
+  limit = 20,
+  offset = 0,
+  sortBy: GalleryImageSort = 'newest'
+) {
   const database = await ensureDb();
+  const sortOrder = sortBy === 'most-liked'
+    ? [desc(galleryImages.likes), desc(galleryImages.createdAt), desc(galleryImages.id)]
+    : sortBy === 'most-viewed'
+      ? [desc(galleryImages.views), desc(galleryImages.createdAt), desc(galleryImages.id)]
+      : [desc(galleryImages.createdAt), desc(galleryImages.id)];
   const images = await database
     .select()
     .from(galleryImages)
     .where(eq(galleryImages.approved, true))
-    .orderBy(desc(galleryImages.createdAt))
+    .orderBy(...sortOrder)
     .limit(limit)
     .offset(offset);
   return images;
