@@ -52,7 +52,7 @@ export function CookieConsent() {
 
   return (
     <aside
-      className="cookie-consent-enter fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-2xl border border-emerald-950/15 bg-white p-4 text-slate-900 shadow-2xl sm:bottom-5 sm:p-5 dark:bg-slate-950 dark:text-white"
+      className="cookie-consent-enter fixed inset-x-3 bottom-3 z-[100] mx-auto max-h-[min(34rem,calc(100dvh-6rem))] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-emerald-950/15 bg-white p-4 text-slate-900 shadow-2xl sm:bottom-5 sm:max-h-[32rem] sm:p-5 dark:bg-slate-950 dark:text-white"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-description"
       role="dialog"

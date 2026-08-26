@@ -110,6 +110,7 @@
 - [x] Display the threaded community comments section prominently on the homepage
 - [x] Add a visible homepage entry point for authenticated community photo uploads
 - [x] Display the engagement-enabled approved community slideshow on the homepage
+- [x] Keep cookie accept, reject, and preferences controls in a compact bottom-screen banner
 - [x] Align the Kufri Google Maps destination coordinates with canonical attraction data
 - [x] Fix the unexpected error shown when creating a new account
 - [ ] Enable Hide Manus badge and Advanced SEO Support publishing options if available

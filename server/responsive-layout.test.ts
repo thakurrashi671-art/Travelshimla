@@ -253,6 +253,8 @@ describe("critical flow responsive layout contract", () => {
 
   it("keeps cookie consent actions mobile-friendly and keyboard-accessible", () => {
     expect(cookieConsent).toContain("fixed inset-x-3 bottom-3");
+    expect(cookieConsent).toContain("max-h-[min(34rem,calc(100dvh-6rem))]");
+    expect(cookieConsent).toContain("overflow-y-auto overscroll-contain");
     expect(cookieConsent).toContain("sm:grid-cols-3");
     expect(cookieConsent).toContain("flex flex-col-reverse gap-2 sm:flex-row");
     expect(cookieConsent).toContain('role="dialog"');
