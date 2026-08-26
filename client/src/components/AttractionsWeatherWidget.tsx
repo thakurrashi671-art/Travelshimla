@@ -105,6 +105,85 @@ function AirQualitySummary({ label, data, isFetching, error }: { label: string; 
   );
 }
 
+type ForecastDayView = { date: string; high: number; low: number; condition: string; icon: string };
+type DaylightView = { sunrise: string; sunset: string };
+
+function formatForecastTime(value: string) {
+  const [hours, minutes] = value.slice(11, 16).split(':').map(Number);
+  return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(2000, 0, 1, hours, minutes));
+}
+
+function isCurrentlyDaylight(daylight: DaylightView) {
+  const toMinutes = (value: string) => {
+    const [hours, minutes] = value.slice(11, 16).split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+  const now = new Date();
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  return currentMinutes >= toMinutes(daylight.sunrise) && currentMinutes <= toMinutes(daylight.sunset);
+}
+
+function DayNightForecastSummary({
+  label,
+  forecast,
+  forecastFetching,
+  forecastError,
+  daylight,
+  daylightFetching,
+  daylightError,
+  temperatureUnit,
+}: {
+  label: string;
+  forecast?: ForecastDayView[];
+  forecastFetching: boolean;
+  forecastError: boolean;
+  daylight?: DaylightView;
+  daylightFetching: boolean;
+  daylightError: boolean;
+  temperatureUnit: TemperatureUnit;
+}) {
+  const formatTemperature = (celsius: number) => temperatureUnit === 'fahrenheit'
+    ? `${Math.round((celsius * 9) / 5 + 32)}°F`
+    : `${Math.round(celsius)}°C`;
+  const daylightLabel = daylight ? (isCurrentlyDaylight(daylight) ? 'Daylight now' : 'Night-time now') : 'Day / night unavailable';
+
+  return (
+    <div className="mt-3 rounded-lg border border-indigo-200 bg-indigo-50/60 p-4" aria-label={`${label} day and night forecast`}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-slate-900">Day & night weather</p>
+          <p className="mt-1 text-xs text-slate-600">Live sunrise, sunset, and up to 10 days for {label}</p>
+        </div>
+        <div className="flex items-center gap-2 text-xs font-semibold text-indigo-800">
+          {daylightLabel === 'Daylight now' ? <Sun className="h-4 w-4 text-amber-500" aria-hidden="true" /> : <Sunset className="h-4 w-4 text-indigo-600" aria-hidden="true" />}
+          {daylightLabel}
+        </div>
+      </div>
+      {(daylightFetching || forecastFetching) && <p className="mt-3 text-sm text-slate-600" role="status">Loading day/night forecast…</p>}
+      {(daylightError || forecastError) && !daylightFetching && !forecastFetching && <p className="mt-3 text-sm text-amber-800" role="alert">Day/night forecast is temporarily unavailable for this location.</p>}
+      {daylight && !daylightFetching && !daylightError && (
+        <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-700">
+          <span><Sunrise className="mr-1 inline h-3.5 w-3.5 text-amber-600" aria-hidden="true" />Sunrise {formatForecastTime(daylight.sunrise)}</span>
+          <span><Sunset className="mr-1 inline h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />Sunset {formatForecastTime(daylight.sunset)}</span>
+        </div>
+      )}
+      {forecast && !forecastFetching && !forecastError && (
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5" aria-label="Ten-day forecast">
+          {forecast.map((day) => (
+            <div key={day.date} className={`rounded-lg border p-3 text-center ${day.condition === 'Clear' ? 'border-amber-200 bg-amber-50' : 'border-indigo-200 bg-white/80'}`}>
+              <p className="text-xs font-semibold text-slate-700">{new Date(`${day.date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short' })}</p>
+              <div className="my-2 flex justify-center text-xl" aria-hidden="true">{day.icon}</div>
+              <p className="text-xs text-slate-600">{day.condition}</p>
+              <p className="mt-2 text-sm font-bold text-slate-900">Day {formatTemperature(day.high)}</p>
+              <p className="text-xs text-slate-600">Night {formatTemperature(day.low)}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function AttractionsWeatherWidget({ attractions }: AttractionsWeatherWidgetProps) {
   const [weatherData, setWeatherData] = useState<WeatherData[]>([]);
   const [loading, setLoading] = useState(true);
@@ -240,7 +319,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     retry: false,
     refetchOnWindowFocus: false,
   });
-  const fiveDayForecastQuery = trpc.features.weather.getFiveDayForecast.useQuery(
+  const tenDayForecastQuery = trpc.features.weather.getTenDayForecast.useQuery(
     {
       latitude: selectedCoordinates?.lat ?? 0,
       longitude: selectedCoordinates?.lng ?? 0,
@@ -262,6 +341,26 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       refetchOnWindowFocus: false,
     }
   );
+  const localTenDayForecastQuery = trpc.features.weather.getTenDayForecast.useQuery(localAirQualityInput, {
+    enabled: Boolean(locationCoordinates),
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const searchedTenDayForecastQuery = trpc.features.weather.getTenDayForecast.useQuery(searchedAirQualityInput, {
+    enabled: Boolean(cityWeatherQuery.data),
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const localDaylightQuery = trpc.features.weather.getDaylightTimes.useQuery(localAirQualityInput, {
+    enabled: Boolean(locationCoordinates),
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const searchedDaylightQuery = trpc.features.weather.getDaylightTimes.useQuery(searchedAirQualityInput, {
+    enabled: Boolean(cityWeatherQuery.data),
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
 
   const handleCitySearch = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -649,6 +748,16 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   isFetching={localAirQualityQuery.isFetching}
                   error={Boolean(localAirQualityQuery.error)}
                 />
+                <DayNightForecastSummary
+                  label={localWeatherQuery.data.city || 'your current location'}
+                  forecast={localTenDayForecastQuery.data}
+                  forecastFetching={localTenDayForecastQuery.isFetching}
+                  forecastError={Boolean(localTenDayForecastQuery.error)}
+                  daylight={localDaylightQuery.data}
+                  daylightFetching={localDaylightQuery.isFetching}
+                  daylightError={Boolean(localDaylightQuery.error)}
+                  temperatureUnit={temperatureUnit}
+                />
               </div>
               </>
             )}
@@ -723,6 +832,16 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   data={searchedAirQualityQuery.data}
                   isFetching={searchedAirQualityQuery.isFetching}
                   error={Boolean(searchedAirQualityQuery.error)}
+                />
+                <DayNightForecastSummary
+                  label={cityWeatherQuery.data.city}
+                  forecast={searchedTenDayForecastQuery.data}
+                  forecastFetching={searchedTenDayForecastQuery.isFetching}
+                  forecastError={Boolean(searchedTenDayForecastQuery.error)}
+                  daylight={searchedDaylightQuery.data}
+                  daylightFetching={searchedDaylightQuery.isFetching}
+                  daylightError={Boolean(searchedDaylightQuery.error)}
+                  temperatureUnit={temperatureUnit}
                 />
               </div>
               </>
@@ -977,21 +1096,21 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
         <Card className="border-slate-200 bg-white p-6">
           <div className="mb-5 flex items-baseline justify-between gap-4">
             <div>
-              <h3 className="text-xl font-bold text-slate-900">Five-day outlook</h3>
+              <h3 className="text-xl font-bold text-slate-900">Ten-day outlook</h3>
               <p className="mt-1 text-sm text-slate-600">Upcoming weather trend for {selectedWeather.attractionName}</p>
             </div>
           </div>
-          {fiveDayForecastQuery.isFetching && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5" aria-label="Loading five-day forecast" aria-busy="true">
+          {tenDayForecastQuery.isFetching && (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5" aria-label="Loading ten-day forecast" aria-busy="true">
               {Array.from({ length: 5 }, (_, index) => <div key={index} className="h-32 animate-pulse rounded-lg bg-slate-100" />)}
             </div>
           )}
-          {fiveDayForecastQuery.error && !fiveDayForecastQuery.isFetching && (
-            <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">The five-day forecast is temporarily unavailable.</p>
+          {tenDayForecastQuery.error && !tenDayForecastQuery.isFetching && (
+            <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">The ten-day forecast is temporarily unavailable.</p>
           )}
-          {fiveDayForecastQuery.data && !fiveDayForecastQuery.isFetching && (
+          {tenDayForecastQuery.data && !tenDayForecastQuery.isFetching && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-              {fiveDayForecastQuery.data.map((day) => (
+              {tenDayForecastQuery.data.map((day) => (
                 <div key={day.date} className={`rounded-lg border p-3 text-center ${getWeatherColor(day.condition)}`}>
                   <p className="text-xs font-semibold text-slate-700">{new Date(`${day.date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short' })}</p>
                   <div className="my-3 flex justify-center">{getWeatherIcon(day.condition, true)}</div>

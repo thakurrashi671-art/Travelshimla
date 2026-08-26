@@ -60,7 +60,8 @@ vi.mock("@/lib/trpc", () => ({
           }),
         },
         getAirQuality: { useQuery: () => airQualityState },
-        getFiveDayForecast: { useQuery: () => ({ data: [], isLoading: false, error: null }) },
+        getFiveDayForecast: { useQuery: () => ({ data: [], isLoading: false, isFetching: false, error: null }) },
+        getTenDayForecast: { useQuery: () => ({ data: [], isLoading: false, isFetching: false, error: null }) },
         getDaylightTimes: {
           useQuery: () => ({
             data: { sunrise: "2026-08-14T05:45", sunset: "2026-08-14T19:05" },
@@ -135,7 +136,7 @@ describe("AttractionsWeatherWidget", () => {
       vi.advanceTimersByTime(500);
     });
 
-    expect(screen.getByText("Five-day outlook")).toBeTruthy();
+    expect(screen.getByText("Ten-day outlook")).toBeTruthy();
   });
 
   it("announces when selected-attraction live weather falls back to the latest card conditions", () => {

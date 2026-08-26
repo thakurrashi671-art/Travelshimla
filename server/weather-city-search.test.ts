@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { airQualityCategory, getAirQualityByCoordinates, getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, getReverseGeocodedLocationName, weatherCodeDetails } from "./weather-city-search";
+import { airQualityCategory, getAirQualityByCoordinates, getCurrentWeatherByCoordinates, getDaylightTimesByCoordinates, getFiveDayForecastByCoordinates, getReverseGeocodedLocationName, getTenDayForecastByCoordinates, weatherCodeDetails } from "./weather-city-search";
 import { makeRequest } from "./_core/map";
 
 vi.mock("./_core/map", () => ({ makeRequest: vi.fn() }));
@@ -153,6 +153,22 @@ describe("city weather search helpers", () => {
       { date: "2026-08-16", high: 20, low: 10, condition: "Rain", icon: "🌧️" },
       { date: "2026-08-17", high: 18, low: 9, condition: "Snow", icon: "🌨️" },
     ]);
+  });
+
+  it("normalizes up to a ten-day forecast from Open-Meteo", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ daily: {
+        time: Array.from({ length: 10 }, (_, index) => `2026-08-${String(13 + index).padStart(2, '0')}`),
+        weather_code: Array.from({ length: 10 }, () => 0),
+        temperature_2m_max: Array.from({ length: 10 }, (_, index) => 24 + index),
+        temperature_2m_min: Array.from({ length: 10 }, (_, index) => 13 + index),
+      } }),
+    }));
+
+    const forecast = await getTenDayForecastByCoordinates(31.1048, 77.1734);
+    expect(forecast).toHaveLength(10);
+    expect(forecast[9]).toMatchObject({ date: "2026-08-22", high: 33, low: 22, condition: "Clear" });
   });
 
   it("returns local sunrise and sunset timestamps for a coordinate", async () => {

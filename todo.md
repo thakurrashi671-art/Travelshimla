@@ -908,3 +908,5 @@
 - [x] Remove Christ Church, Jakhoo Temple, The Ridge, Kufri, Narkanda, Thanadhar, and Kinnaur from weather cards only
 
 - [x] Remove Lahaul and Spiti from the homepage weather cards only
+
+- [x] Show live day/night weather and up to 10-day forecasts for searched, popular, and device-based locations

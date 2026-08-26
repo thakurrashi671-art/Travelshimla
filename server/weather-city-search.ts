@@ -111,7 +111,7 @@ function createOpenMeteoUrl(latitude: number, longitude: number) {
     "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m"
   );
   url.searchParams.set("daily", "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset");
-  url.searchParams.set("forecast_days", "5");
+  url.searchParams.set("forecast_days", "10");
   url.searchParams.set("timezone", "auto");
   return url;
 }
@@ -263,23 +263,31 @@ export async function getCurrentWeatherByCoordinates(latitude: number, longitude
   };
 }
 
-export async function getFiveDayForecastByCoordinates(latitude: number, longitude: number): Promise<ForecastDay[]> {
+async function getForecastByCoordinates(latitude: number, longitude: number, days: number, label: string): Promise<ForecastDay[]> {
   const daily = (await getOpenMeteoWeather(latitude, longitude)).daily;
   const dates = daily?.time ?? [];
   const codes = daily?.weather_code ?? [];
   const highs = daily?.temperature_2m_max ?? [];
   const lows = daily?.temperature_2m_min ?? [];
 
-  if (dates.length < 5 || codes.length < 5 || highs.length < 5 || lows.length < 5) {
-    throw new Error("Five-day forecast data was unavailable for this location");
+  if (dates.length < days || codes.length < days || highs.length < days || lows.length < days) {
+    throw new Error(`${label} forecast data was unavailable for this location`);
   }
 
-  return dates.slice(0, 5).map((date, index) => ({
+  return dates.slice(0, days).map((date, index) => ({
     date,
     high: Math.round(highs[index]),
     low: Math.round(lows[index]),
     ...weatherCodeDetails(codes[index]),
   }));
+}
+
+export async function getTenDayForecastByCoordinates(latitude: number, longitude: number): Promise<ForecastDay[]> {
+  return getForecastByCoordinates(latitude, longitude, 10, "Ten-day");
+}
+
+export async function getFiveDayForecastByCoordinates(latitude: number, longitude: number): Promise<ForecastDay[]> {
+  return getForecastByCoordinates(latitude, longitude, 5, "Five-day");
 }
 
 export async function getDaylightTimesByCoordinates(latitude: number, longitude: number) {

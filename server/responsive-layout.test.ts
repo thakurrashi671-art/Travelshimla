@@ -103,7 +103,7 @@ describe("critical flow responsive layout contract", () => {
     expect(weatherWidget).toContain("sm:w-auto");
     expect(weatherWidget).toContain("grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4");
     expect(weatherWidget).toContain("grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4");
-    expect(weatherWidget).toContain("Five-day outlook");
+    expect(weatherWidget).toContain("Ten-day outlook");
   });
 
   it("stacks itinerary booking actions before moving to desktop columns", () => {
