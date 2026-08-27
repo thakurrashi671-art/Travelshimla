@@ -924,3 +924,5 @@
 - [x] Add a persistent user toggle between India AQI and worldwide US AQI in the weather widget
 
 - [x] Add an accessible popover explaining the India and worldwide AQI scales
+
+- [x] Add personalized outdoor activity guidance based on the selected AQI scale and current category

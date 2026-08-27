@@ -76,7 +76,7 @@ vi.mock("@/lib/trpc", () => ({
   },
 }));
 
-import AttractionsWeatherWidget from "./AttractionsWeatherWidget";
+import AttractionsWeatherWidget, { getOutdoorActivityGuidance } from "./AttractionsWeatherWidget";
 
 const originalGeolocation = Object.getOwnPropertyDescriptor(navigator, "geolocation");
 
@@ -97,6 +97,17 @@ afterEach(() => {
 });
 
 describe("AttractionsWeatherWidget", () => {
+  it("provides activity guidance that respects India and worldwide AQI breakpoints", () => {
+    expect(getOutdoorActivityGuidance(null, true).title).toBe("Check again before outdoor plans");
+    expect(getOutdoorActivityGuidance(45, true).title).toBe("Great for outdoor plans");
+    expect(getOutdoorActivityGuidance(150, true).title).toBe("Sensitive visitors should take care");
+    expect(getOutdoorActivityGuidance(201, true).title).toBe("Reduce prolonged outdoor effort");
+    expect(getOutdoorActivityGuidance(401, true).title).toBe("Stay indoors where possible");
+    expect(getOutdoorActivityGuidance(150, false).title).toBe("Sensitive visitors should take care");
+    expect(getOutdoorActivityGuidance(151, false).title).toBe("Reduce prolonged outdoor effort");
+    expect(getOutdoorActivityGuidance(301, false).title).toBe("Stay indoors where possible");
+  });
+
   it("shows an accessible skeleton before attraction weather is available", () => {
     vi.useFakeTimers();
     render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
@@ -126,10 +137,12 @@ describe("AttractionsWeatherWidget", () => {
 
     expect(screen.getByRole("button", { name: "India AQI" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByText("65")).toBeTruthy();
+    expect(screen.getByText("Good for most outdoor plans")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Worldwide AQI" }));
 
     expect(screen.getByRole("button", { name: "Worldwide AQI" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByText("42")).toBeTruthy();
+    expect(screen.getByText("Great for outdoor plans")).toBeTruthy();
     expect(screen.getAllByText(/Worldwide AQI/).length).toBeGreaterThan(0);
     expect(window.localStorage.getItem("travel-shimla-aqi-standard")).toBe("worldwide");
   });

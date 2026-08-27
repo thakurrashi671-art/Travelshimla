@@ -73,6 +73,62 @@ function AirQualityIndicatorBadge({ indicator, label }: { indicator: AirQualityI
   return <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${style.className}`}><span className={`h-2 w-2 rounded-full ${style.dotClassName}`} aria-hidden="true" />{label ?? style.label}</span>;
 }
 
+type OutdoorActivityGuidance = { title: string; message: string; indicator: AirQualityIndicator };
+
+export function getOutdoorActivityGuidance(aqi: number | null, usesIndiaAqi: boolean): OutdoorActivityGuidance {
+  if (aqi === null) return {
+    title: 'Check again before outdoor plans',
+    message: 'A live AQI reading is not available yet. Consider current visibility and local advisories before long outdoor activities.',
+    indicator: 'unavailable',
+  };
+  if (aqi <= 50) return {
+    title: 'Great for outdoor plans',
+    message: 'Air quality is in the lowest range on the selected scale. Sightseeing, walking, and routine outdoor activity are generally suitable.',
+    indicator: 'good',
+  };
+  if ((usesIndiaAqi && aqi <= 100) || (!usesIndiaAqi && aqi <= 100)) return {
+    title: 'Good for most outdoor plans',
+    message: 'Most visitors can continue normal sightseeing and outdoor activity. People who notice irritation may prefer shorter or less intense activities.',
+    indicator: 'good',
+  };
+  if ((usesIndiaAqi && aqi <= 200) || (!usesIndiaAqi && aqi <= 150)) return {
+    title: 'Sensitive visitors should take care',
+    message: 'Consider shorter, lower-intensity outdoor plans for children, older adults, and people sensitive to air pollution. Others can monitor comfort levels.',
+    indicator: 'moderate',
+  };
+  if ((usesIndiaAqi && aqi <= 300) || (!usesIndiaAqi && aqi <= 200)) return {
+    title: 'Reduce prolonged outdoor effort',
+    message: 'Choose gentler activities, shorten time outside, and consider indoor alternatives for long walks, hikes, or strenuous exercise.',
+    indicator: 'moderate',
+  };
+  if ((usesIndiaAqi && aqi <= 400) || (!usesIndiaAqi && aqi <= 300)) return {
+    title: 'Avoid strenuous outdoor activity',
+    message: 'Move exercise and long outdoor plans indoors where possible. Keep necessary time outside brief, especially for people sensitive to air pollution.',
+    indicator: 'poor',
+  };
+  return {
+    title: 'Stay indoors where possible',
+    message: 'Postpone non-essential outdoor plans and strenuous activity. If you must go outside, keep exposure brief and follow local public-health advisories.',
+    indicator: 'poor',
+  };
+}
+
+function OutdoorActivityGuidancePanel({ aqi, usesIndiaAqi }: { aqi: number | null; usesIndiaAqi: boolean }) {
+  const guidance = getOutdoorActivityGuidance(aqi, usesIndiaAqi);
+  return (
+    <section className="mt-3 rounded-md border border-slate-200 bg-white/80 p-3" aria-label="Outdoor activity guidance">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Outdoor activity guidance</p>
+          <p className="mt-1 text-sm font-semibold text-slate-900">{guidance.title}</p>
+        </div>
+        <AirQualityIndicatorBadge indicator={guidance.indicator} label={usesIndiaAqi ? 'India AQI' : 'Worldwide AQI'} />
+      </div>
+      <p className="mt-2 text-xs leading-5 text-slate-700">{guidance.message}</p>
+    </section>
+  );
+}
+
 type AirQualitySummaryData = {
   usAqi: number | null;
   category: string;
@@ -113,6 +169,7 @@ function AirQualitySummary({ label, data, isFetching, error, usesIndiaAqi }: { l
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">PM10</p><p className="mt-1 text-lg font-bold text-slate-900">{data.pm10 === null ? '—' : data.pm10.toFixed(1)}</p><p className="text-xs text-slate-600">µg/m³</p></div>
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">Pollen types</p><p className="mt-1 text-lg font-bold text-slate-900">{Object.values(data.pollen).filter((value) => value !== null).length}/5</p><p className="text-xs text-slate-600">reported</p></div>
           </div>
+          <OutdoorActivityGuidancePanel aqi={primaryAqi ?? null} usesIndiaAqi={usesIndiaAqi} />
           <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-700 sm:grid-cols-5">
             {([['Alder', data.pollen.alder], ['Birch', data.pollen.birch], ['Grass', data.pollen.grass], ['Mugwort', data.pollen.mugwort], ['Ragweed', data.pollen.ragweed]] as const).map(([name, value]) => <p key={name} className="flex items-center justify-between gap-2"><span>{name}</span><span className="inline-flex items-center gap-2"><span className="font-semibold text-slate-900">{value === null ? '—' : value.toFixed(1)}</span><AirQualityIndicatorBadge indicator={getPollenIndicator(value)} /></span></p>)}
           </div>
@@ -1219,7 +1276,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                         <p className="mt-1">PM10 {airQualityQuery.data.pm10 === null ? '—' : `${airQualityQuery.data.pm10.toFixed(1)} µg/m³`}</p>
                       </div>
                     </div>
-                    <p className="mt-3 text-xs leading-5 text-slate-600">AQI is a general guide; people sensitive to pollution should consider local conditions before extended outdoor activity.</p>
+                    <OutdoorActivityGuidancePanel aqi={selectedAttractionUsesIndiaAqi ? airQualityQuery.data.indiaAqi : airQualityQuery.data.usAqi} usesIndiaAqi={selectedAttractionUsesIndiaAqi} />
                   </>
                 )}
               </div>
