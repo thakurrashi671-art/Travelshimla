@@ -926,3 +926,5 @@
 - [x] Add an accessible popover explaining the India and worldwide AQI scales
 
 - [x] Add personalized outdoor activity guidance based on the selected AQI scale and current category
+
+- [x] Add visible save-location controls and management for weather search results

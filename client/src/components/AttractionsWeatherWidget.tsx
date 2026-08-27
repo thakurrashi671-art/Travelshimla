@@ -528,14 +528,24 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
     return () => window.clearTimeout(timeoutId);
   }, [hourlyLocalWeatherRefreshEnabled, isRequestingLocation, locationCoordinates, locationError]);
 
+  const saveWeatherLocation = (city: string, query: string) => {
+    const id = city.toLocaleLowerCase();
+    setSavedWeatherLocations((locations) => {
+      if (locations.some((location) => location.id === id)) return locations;
+      return [...locations, { id, city, query }].slice(-6);
+    });
+  };
+
   const handleSaveWeatherLocation = () => {
     const weather = cityWeatherQuery.data;
     if (!weather || !citySearchTerm) return;
-    const id = weather.city.toLocaleLowerCase();
-    setSavedWeatherLocations((locations) => {
-      if (locations.some((location) => location.id === id)) return locations;
-      return [...locations, { id, city: weather.city, query: citySearchTerm }].slice(-6);
-    });
+    saveWeatherLocation(weather.city, citySearchTerm);
+  };
+
+  const handleSaveCurrentWeatherLocation = () => {
+    const city = localWeatherQuery.data?.city;
+    if (!city || city === 'Your current location') return;
+    saveWeatherLocation(city, city);
   };
 
   const handleSelectSavedWeatherLocation = (location: SavedWeatherLocation) => {
@@ -930,6 +940,14 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                     >
                       <RefreshCw className={`h-3.5 w-3.5 ${isRequestingLocation || localWeatherQuery.isFetching ? 'animate-spin' : ''}`} aria-hidden="true" />
                       Refresh location
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSaveCurrentWeatherLocation}
+                      disabled={!localWeatherQuery.data.city || localWeatherQuery.data.city === 'Your current location' || savedWeatherLocations.some((location) => location.id === localWeatherQuery.data.city.toLocaleLowerCase())}
+                      className="inline-flex min-h-10 items-center rounded-md border border-emerald-700 bg-white px-2.5 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:cursor-default disabled:border-emerald-200 disabled:text-emerald-600"
+                    >
+                      {savedWeatherLocations.some((location) => location.id === localWeatherQuery.data.city.toLocaleLowerCase()) ? 'Saved' : 'Save location'}
                     </button>
                     <button
                       type="button"

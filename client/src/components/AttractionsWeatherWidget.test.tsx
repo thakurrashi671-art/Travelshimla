@@ -400,6 +400,23 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.queryByLabelText("Saved weather locations")).toBeNull();
   });
 
+  it("saves the reverse-geocoded live device location for later weather checks", () => {
+    const getCurrentPosition = vi.fn((success: PositionCallback) => {
+      success({ coords: { latitude: 31.1048, longitude: 77.1734, accuracy: 22 } } as GeolocationPosition);
+    });
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+
+    fireEvent.click(screen.getByRole("button", { name: "Use My Location" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save location" }));
+
+    expect(screen.getByLabelText("Saved weather locations")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Shimla, Himachal Pradesh" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Saved" })).toBeTruthy();
+  });
+
   it("clears all saved weather locations at once", () => {
     window.localStorage.setItem("travel-shimla-saved-weather-locations", JSON.stringify([
       { id: "manali", city: "Manali, Himachal Pradesh", query: "Manali" },
