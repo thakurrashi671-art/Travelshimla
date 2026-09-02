@@ -38,6 +38,7 @@ describe("city weather search helpers", () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
+        elevation: 2205.7,
         current: {
           temperature_2m: 18.6,
           apparent_temperature: 17.2,
@@ -52,6 +53,7 @@ describe("city weather search helpers", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(getCurrentWeatherByCoordinates(31.1048, 77.1734)).resolves.toEqual({
+      elevation: 2205.7,
       temperature: 19,
       feelsLike: 17,
       humidity: 58,

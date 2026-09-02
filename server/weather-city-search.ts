@@ -4,6 +4,7 @@ export type CityWeather = {
   city: string;
   latitude: number;
   longitude: number;
+  elevation: number | null;
   temperature: number;
   feelsLike: number;
   humidity: number;
@@ -55,6 +56,7 @@ export type AirQualityData = {
 };
 
 type OpenMeteoResponse = {
+  elevation?: number;
   current?: {
     temperature_2m?: number;
     apparent_temperature?: number;
@@ -326,6 +328,7 @@ export async function getCurrentWeatherByCoordinates(latitude: number, longitude
   }
 
   return {
+    elevation: typeof payload.elevation === "number" && Number.isFinite(payload.elevation) ? payload.elevation : null,
     temperature: Math.round(current.temperature_2m),
     feelsLike: Math.round(current.apparent_temperature),
     humidity: Math.round(current.relative_humidity_2m),

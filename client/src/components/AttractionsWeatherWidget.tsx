@@ -917,6 +917,12 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                           {locationAccuracy !== null ? ` · accurate to about ${locationAccuracy} m` : ''}
                         </p>
                       )}
+                      {locationCoordinates && (
+                        <div className="mt-2 space-y-0.5 text-xs text-slate-600" aria-label="Current location coordinates and elevation">
+                          <p>Coordinates: {locationCoordinates.latitude.toFixed(5)}, {locationCoordinates.longitude.toFixed(5)}</p>
+                          <p>Elevation: {typeof localWeatherQuery.data.elevation === 'number' ? `${Math.round(localWeatherQuery.data.elevation)} m · ${Math.round(localWeatherQuery.data.elevation * 3.28084)} ft` : 'Unavailable'}</p>
+                        </div>
+                      )}
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
