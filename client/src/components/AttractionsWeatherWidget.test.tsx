@@ -29,6 +29,9 @@ const airQualityState = vi.hoisted(() => ({
 
 const liveWeather = {
   city: "Shimla, Himachal Pradesh",
+  latitude: 31.1048,
+  longitude: 77.1734,
+  elevation: 2205.7,
   temperature: 18,
   feelsLike: 16,
   humidity: 62,
@@ -238,6 +241,25 @@ describe("AttractionsWeatherWidget", () => {
     expect(screen.getByText(/accurate to about 18 m/i)).toBeTruthy();
     expect(screen.getByText(/Your current location · Shimla, Himachal Pradesh/i)).toBeTruthy();
     expect(screen.getByText(/Live Open-Meteo measurements for Shimla, Himachal Pradesh/i)).toBeTruthy();
+  });
+
+  it("switches and persists the live elevation unit between metric and imperial", () => {
+    const getCurrentPosition = vi.fn((success: PositionCallback) => {
+      success({ coords: { latitude: 31.1048, longitude: 77.1734, accuracy: 18 } } as GeolocationPosition);
+    });
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+    fireEvent.click(screen.getByRole("button", { name: /Use My Location/i }));
+
+    expect(screen.getByText(/Elevation: 2,206 m/i)).toBeTruthy();
+    const toggle = screen.getByRole("switch", { name: "Use imperial feet for elevation" });
+    fireEvent.click(toggle);
+
+    expect(screen.getByText(/Elevation: 7,237 ft/i)).toBeTruthy();
+    expect(window.localStorage.getItem("travel-shimla-elevation-unit")).toBe("imperial");
   });
 
   it("falls back to network location when high-accuracy GPS times out", () => {

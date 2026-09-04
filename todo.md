@@ -930,3 +930,5 @@
 - [x] Add visible save-location controls and management for weather search results
 
 - [x] Show current-location elevation from device coordinates in metres and feet
+
+- [x] Add a persisted metric/imperial toggle for the elevation display

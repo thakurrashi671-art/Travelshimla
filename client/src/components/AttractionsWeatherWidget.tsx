@@ -29,11 +29,13 @@ interface AttractionsWeatherWidgetProps {
 }
 
 type TemperatureUnit = 'celsius' | 'fahrenheit';
+type ElevationUnit = 'metric' | 'imperial';
 type AqiStandard = 'india' | 'worldwide';
 type ActiveWeatherLocationSource = 'device' | 'manual' | null;
 type SavedWeatherLocation = { id: string; city: string; query: string };
 
 const TEMPERATURE_UNIT_STORAGE_KEY = 'travel-shimla-temperature-unit';
+const ELEVATION_UNIT_STORAGE_KEY = 'travel-shimla-elevation-unit';
 const AQI_STANDARD_STORAGE_KEY = 'travel-shimla-aqi-standard';
 const SAVED_WEATHER_LOCATIONS_STORAGE_KEY = 'travel-shimla-saved-weather-locations';
 const HOURLY_LOCATION_REFRESH_MS = 60 * 60 * 1000;
@@ -292,10 +294,18 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       ? 'fahrenheit'
       : 'celsius';
   });
+  const [elevationUnit, setElevationUnit] = useState<ElevationUnit>(() => {
+    if (typeof window === 'undefined') return 'metric';
+    return window.localStorage.getItem(ELEVATION_UNIT_STORAGE_KEY) === 'imperial' ? 'imperial' : 'metric';
+  });
 
   useEffect(() => {
     window.localStorage.setItem(TEMPERATURE_UNIT_STORAGE_KEY, temperatureUnit);
   }, [temperatureUnit]);
+
+  useEffect(() => {
+    window.localStorage.setItem(ELEVATION_UNIT_STORAGE_KEY, elevationUnit);
+  }, [elevationUnit]);
 
   useEffect(() => {
     window.localStorage.setItem(AQI_STANDARD_STORAGE_KEY, aqiStandard);
@@ -310,6 +320,13 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
       ? Math.round((celsius * 9) / 5 + 32)
       : celsius;
     return `${value}°${temperatureUnit === 'fahrenheit' ? 'F' : 'C'}`;
+  };
+
+  const formatElevation = (meters: number | null) => {
+    if (meters === null || !Number.isFinite(meters)) return 'Unavailable';
+    return elevationUnit === 'imperial'
+      ? `${Math.round(meters * 3.28084).toLocaleString()} ft`
+      : `${Math.round(meters).toLocaleString()} m`;
   };
 
   const formatDaylightTime = (value: string) => {
@@ -920,7 +937,16 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                       {locationCoordinates && (
                         <div className="mt-2 space-y-0.5 text-xs text-slate-600" aria-label="Current location coordinates and elevation">
                           <p>Coordinates: {locationCoordinates.latitude.toFixed(5)}, {locationCoordinates.longitude.toFixed(5)}</p>
-                          <p>Elevation: {typeof localWeatherQuery.data.elevation === 'number' ? `${Math.round(localWeatherQuery.data.elevation)} m · ${Math.round(localWeatherQuery.data.elevation * 3.28084)} ft` : 'Unavailable'}</p>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p>Elevation: {formatElevation(typeof localWeatherQuery.data.elevation === 'number' ? localWeatherQuery.data.elevation : null)}</p>
+                            <span className="text-slate-400" aria-hidden="true">·</span>
+                            <span className="text-[11px] font-medium text-slate-500">{elevationUnit === 'metric' ? 'Metric' : 'Imperial'}</span>
+                            <Switch
+                              checked={elevationUnit === 'imperial'}
+                              onCheckedChange={(checked) => setElevationUnit(checked ? 'imperial' : 'metric')}
+                              aria-label="Use imperial feet for elevation"
+                            />
+                          </div>
                         </div>
                       )}
                     </div>
