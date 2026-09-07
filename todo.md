@@ -936,3 +936,7 @@
 - [x] Apply metric/imperial elevation formatting to searched-city and saved-location weather results
 
 - [x] Add altitude-aware hiking and outdoor guidance for high-elevation destinations
+
+- [x] Add verified trail-specific elevation gain and difficulty information to attraction detail pages
+- [x] Add regression tests for trail statistics rendering and unavailable elevation gain
+- [x] Validate responsive trail statistics layout and save a checkpoint

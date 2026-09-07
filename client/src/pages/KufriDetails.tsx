@@ -6,6 +6,7 @@ import { MapPin, Clock, Users, Star, ChevronRight, AlertCircle, Camera, Mountain
 import { SEO } from "@/components/SEO";
 import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 import { AttractionLocationMap } from "@/components/AttractionLocationMap";
+import { TrailStats } from "@/components/TrailStats";
 
 export default function KufriDetails() {
   const [, navigate] = useLocation();
@@ -364,6 +365,18 @@ export default function KufriDetails() {
           </div>
         </div>
       </section>
+
+      <TrailStats
+        trailName="Charabra–Kufri loop"
+        distance="11.1 km / 6.9 mi"
+        elevationGain="604 m / 1,981 ft"
+        estimatedTime="Not published"
+        routeType="Loop"
+        difficulty="Hard"
+        notes="Unmarked / scramble sections"
+        sourceLabel="AllTrails"
+        sourceUrl="https://www.alltrails.com/trail/india/himachal-pradesh/charabra-kulfri"
+      />
 
       {/* Image Gallery */}
       <section className="py-16">

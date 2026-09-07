@@ -5,6 +5,7 @@ import { MapPin, Clock, Users, Star, Check, X, ArrowLeft, Snowflake, Zap, Chevro
 import { useLocation } from "wouter";
 import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 import { AttractionLocationMap } from "@/components/AttractionLocationMap";
+import { TrailStats } from "@/components/TrailStats";
 
 export default function NarkandaDetails() {
   const [, setLocation] = useLocation();
@@ -161,6 +162,18 @@ export default function NarkandaDetails() {
             </p>
           </div>
         </section>
+
+        <TrailStats
+          trailName="Hatu Peak Top out-and-back"
+          distance="7.2 km"
+          elevationGain="390 m"
+          estimatedTime="2.5–3 hr"
+          routeType="Out and back"
+          difficulty="Moderate"
+          notes="Steep sections"
+          sourceLabel="AllTrails"
+          sourceUrl="https://www.alltrails.com/trail/india/himachal-pradesh/hatu-peak-top"
+        />
 
         {/* Image Gallery */}
         <section className="mb-16">

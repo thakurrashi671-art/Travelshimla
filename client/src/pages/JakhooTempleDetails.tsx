@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, MapPin, Clock, Users, Mountain, Camera, Aler
 import { SEO } from "@/components/SEO";
 import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 import { AttractionLocationMap } from "@/components/AttractionLocationMap";
+import { TrailStats } from "@/components/TrailStats";
 
 export default function JakhooTempleDetails() {
   const [, setLocation] = useLocation();
@@ -192,6 +193,18 @@ export default function JakhooTempleDetails() {
           </div>
         </div>
       </section>
+
+      <TrailStats
+        trailName="Ridge to Jakhoo Temple uphill walk"
+        distance="2 km"
+        elevationGain="Not published"
+        estimatedTime="30–45 min"
+        routeType="Uphill walk"
+        difficulty="Moderate uphill walk"
+        notes="2,438 m hill"
+        sourceLabel="District Administration Shimla"
+        sourceUrl="https://hpshimla.nic.in/tourist-place/jakhoo-temple/"
+      />
 
       {/* Image Gallery */}
       <section className="py-20">
