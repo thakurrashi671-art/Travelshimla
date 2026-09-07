@@ -932,3 +932,5 @@
 - [x] Show current-location elevation from device coordinates in metres and feet
 
 - [x] Add a persisted metric/imperial toggle for the elevation display
+
+- [x] Apply metric/imperial elevation formatting to searched-city and saved-location weather results

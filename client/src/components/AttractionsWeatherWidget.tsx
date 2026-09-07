@@ -1062,6 +1062,17 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                         Weather for {cityWeatherQuery.data.city}
                       </p>
                       <p className="mt-1 text-sm text-slate-600">{cityWeatherQuery.data.condition}</p>
+                      <div className="mt-2 space-y-0.5 text-xs text-slate-600" aria-label="Searched location coordinates and elevation">
+                        <p>Coordinates: {typeof cityWeatherQuery.data.latitude === 'number' ? cityWeatherQuery.data.latitude.toFixed(5) : 'Unavailable'}, {typeof cityWeatherQuery.data.longitude === 'number' ? cityWeatherQuery.data.longitude.toFixed(5) : 'Unavailable'}</p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p>Elevation: {formatElevation(typeof cityWeatherQuery.data.elevation === 'number' ? cityWeatherQuery.data.elevation : null)} ({elevationUnit === 'metric' ? 'Metric' : 'Imperial'})</p>
+                          <Switch
+                            checked={elevationUnit === 'imperial'}
+                            onCheckedChange={(checked) => setElevationUnit(checked ? 'imperial' : 'metric')}
+                            aria-label="Use imperial feet for elevation"
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">

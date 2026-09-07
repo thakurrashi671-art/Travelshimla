@@ -387,6 +387,24 @@ describe("AttractionsWeatherWidget", () => {
     expect(document.activeElement).toBe(citySearch);
   });
 
+  it("applies the selected elevation unit to searched and saved weather locations", () => {
+    cityWeatherState.data = { ...liveWeather, city: "Manali, Himachal Pradesh" };
+    vi.useFakeTimers();
+    render(<AttractionsWeatherWidget attractions={[{ id: "ridge", name: "The Ridge", coordinates: { lat: 31.1048, lng: 77.1734 } }]} />);
+    act(() => { vi.advanceTimersByTime(500); });
+
+    fireEvent.change(screen.getByLabelText("Search weather by city"), { target: { value: "Manali" } });
+    fireEvent.submit(screen.getByRole("button", { name: "Search" }).closest("form")!);
+    expect(screen.getByLabelText("Searched location coordinates and elevation")).toBeTruthy();
+    expect(screen.getByText(/Elevation: 2,206 m \(Metric\)/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("switch", { name: "Use imperial feet for elevation" }));
+    expect(screen.getByText(/Elevation: 7,237 ft \(Imperial\)/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Save location" }));
+    fireEvent.click(screen.getByRole("button", { name: "Manali, Himachal Pradesh" }));
+    expect(screen.getByText(/Elevation: 7,237 ft \(Imperial\)/i)).toBeTruthy();
+  });
+
   it("makes a searched city the active weather display", () => {
     cityWeatherState.data = { ...liveWeather, city: "Manali, Himachal Pradesh" };
     vi.useFakeTimers();
