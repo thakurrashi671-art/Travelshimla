@@ -79,7 +79,7 @@ vi.mock("@/lib/trpc", () => ({
   },
 }));
 
-import AttractionsWeatherWidget, { getOutdoorActivityGuidance } from "./AttractionsWeatherWidget";
+import AttractionsWeatherWidget, { getAltitudeGuidance, getOutdoorActivityGuidance } from "./AttractionsWeatherWidget";
 
 const originalGeolocation = Object.getOwnPropertyDescriptor(navigator, "geolocation");
 
@@ -100,6 +100,15 @@ afterEach(() => {
 });
 
 describe("AttractionsWeatherWidget", () => {
+  it("provides altitude-aware guidance across destination elevation bands", () => {
+    expect(getAltitudeGuidance(null).level).toBe("unavailable");
+    expect(getAltitudeGuidance(1200).title).toBe("Standard hiking preparation");
+    expect(getAltitudeGuidance(2000).title).toBe("Elevated destination");
+    expect(getAltitudeGuidance(2700).title).toBe("High-altitude planning recommended");
+    expect(getAltitudeGuidance(3200).title).toBe("Very high-altitude caution");
+    expect(getAltitudeGuidance(3200).message).toMatch(/gradual acclimatization/i);
+  });
+
   it("provides activity guidance that respects India and worldwide AQI breakpoints", () => {
     expect(getOutdoorActivityGuidance(null, true).title).toBe("Check again before outdoor plans");
     expect(getOutdoorActivityGuidance(45, true).title).toBe("Great for outdoor plans");
@@ -126,6 +135,7 @@ describe("AttractionsWeatherWidget", () => {
     });
 
     expect(screen.getByLabelText("Air quality measurements")).toBeTruthy();
+    expect(screen.getByLabelText("Altitude-aware hiking guidance")).toBeTruthy();
     expect(screen.getByText("65")).toBeTruthy();
     expect(screen.getAllByText("Satisfactory").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/India AQI/).length).toBeGreaterThan(0);

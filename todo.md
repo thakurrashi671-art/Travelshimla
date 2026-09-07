@@ -934,3 +934,5 @@
 - [x] Add a persisted metric/imperial toggle for the elevation display
 
 - [x] Apply metric/imperial elevation formatting to searched-city and saved-location weather results
+
+- [x] Add altitude-aware hiking and outdoor guidance for high-elevation destinations

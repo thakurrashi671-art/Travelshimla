@@ -76,6 +76,15 @@ function AirQualityIndicatorBadge({ indicator, label }: { indicator: AirQualityI
 }
 
 type OutdoorActivityGuidance = { title: string; message: string; indicator: AirQualityIndicator };
+type AltitudeGuidance = { title: string; message: string; level: 'lower' | 'elevated' | 'high' | 'very-high' | 'unavailable' };
+
+export function getAltitudeGuidance(elevation: number | null): AltitudeGuidance {
+  if (elevation === null || !Number.isFinite(elevation)) return { title: 'Elevation unavailable', message: 'Elevation data is not available for this location. Check local trail conditions and current travel-health guidance before a strenuous hike.', level: 'unavailable' };
+  if (elevation < 1500) return { title: 'Standard hiking preparation', message: 'This destination is below the higher-altitude travel bands. Use normal hiking preparation, check the weather, and pace the activity to your comfort.', level: 'lower' };
+  if (elevation < 2450) return { title: 'Elevated destination', message: 'Take a steady pace, stay hydrated, and allow breaks on longer climbs. Check weather, trail conditions, and your comfort before extending the hike.', level: 'elevated' };
+  if (elevation < 3000) return { title: 'High-altitude planning recommended', message: 'Above about 2,450 m, some unacclimatized travelers may be affected by altitude. Avoid going too high too fast, keep the first activities mild, and do not continue ascending if you feel unwell.', level: 'high' };
+  return { title: 'Very high-altitude caution', message: 'Above about 3,000 m, plan gradual acclimatization and avoid rapid increases in sleeping altitude. Keep strenuous hiking conservative, use rest days, and seek travel-health advice before a major ascent.', level: 'very-high' };
+}
 
 export function getOutdoorActivityGuidance(aqi: number | null, usesIndiaAqi: boolean): OutdoorActivityGuidance {
   if (aqi === null) return {
@@ -131,6 +140,26 @@ function OutdoorActivityGuidancePanel({ aqi, usesIndiaAqi }: { aqi: number | nul
   );
 }
 
+function AltitudeAwareGuidancePanel({ elevation, aqi, usesIndiaAqi }: { elevation: number | null; aqi: number | null; usesIndiaAqi: boolean }) {
+  const guidance = getAltitudeGuidance(elevation);
+  const altitudeValue = elevation === null || !Number.isFinite(elevation) ? '—' : `${Math.round(elevation).toLocaleString()} m · ${Math.round(elevation * 3.28084).toLocaleString()} ft`;
+  const aqiGuidance = getOutdoorActivityGuidance(aqi, usesIndiaAqi);
+  return (
+    <section className="mt-3 rounded-md border border-violet-200 bg-violet-50/70 p-3" aria-label="Altitude-aware hiking guidance">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-violet-900">Altitude-aware hiking guidance</p>
+          <p className="mt-1 text-sm font-semibold text-slate-900">{guidance.title}</p>
+        </div>
+        <span className="rounded-full border border-violet-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-violet-800">Elevation {altitudeValue}</span>
+      </div>
+      <p className="mt-2 text-xs leading-5 text-slate-700">{guidance.message}</p>
+      {aqi !== null && aqiGuidance.indicator === 'poor' && <p className="mt-2 rounded-md border border-red-200 bg-red-50 px-2.5 py-2 text-xs leading-5 text-red-800">Air quality is also limiting outdoor exertion on the selected AQI scale. Prefer shorter, gentler plans or an indoor alternative.</p>}
+      <p className="mt-2 text-[11px] leading-5 text-slate-600">General travel information only. If you develop a severe headache, confusion, coordination problems, breathlessness at rest, or feel seriously unwell at altitude, stop ascending and seek urgent medical help.</p>
+    </section>
+  );
+}
+
 type AirQualitySummaryData = {
   usAqi: number | null;
   category: string;
@@ -147,7 +176,7 @@ type AirQualitySummaryData = {
   };
 };
 
-function AirQualitySummary({ label, data, isFetching, error, usesIndiaAqi }: { label: string; data?: AirQualitySummaryData; isFetching: boolean; error: boolean; usesIndiaAqi: boolean }) {
+function AirQualitySummary({ label, data, isFetching, error, usesIndiaAqi, elevation }: { label: string; data?: AirQualitySummaryData; isFetching: boolean; error: boolean; usesIndiaAqi: boolean; elevation?: number | null }) {
   const primaryAqi = usesIndiaAqi ? data?.indiaAqi : data?.usAqi;
   const primaryCategory = usesIndiaAqi ? data?.indiaCategory : data?.category;
   const aqiLabel = usesIndiaAqi ? 'India AQI' : 'Worldwide AQI (US)';
@@ -172,6 +201,7 @@ function AirQualitySummary({ label, data, isFetching, error, usesIndiaAqi }: { l
             <div className="rounded-md bg-white/80 p-3"><p className="text-xs text-slate-600">Pollen types</p><p className="mt-1 text-lg font-bold text-slate-900">{Object.values(data.pollen).filter((value) => value !== null).length}/5</p><p className="text-xs text-slate-600">reported</p></div>
           </div>
           <OutdoorActivityGuidancePanel aqi={primaryAqi ?? null} usesIndiaAqi={usesIndiaAqi} />
+          <AltitudeAwareGuidancePanel elevation={elevation ?? null} aqi={primaryAqi ?? null} usesIndiaAqi={usesIndiaAqi} />
           <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-700 sm:grid-cols-5">
             {([['Alder', data.pollen.alder], ['Birch', data.pollen.birch], ['Grass', data.pollen.grass], ['Mugwort', data.pollen.mugwort], ['Ragweed', data.pollen.ragweed]] as const).map(([name, value]) => <p key={name} className="flex items-center justify-between gap-2"><span>{name}</span><span className="inline-flex items-center gap-2"><span className="font-semibold text-slate-900">{value === null ? '—' : value.toFixed(1)}</span><AirQualityIndicatorBadge indicator={getPollenIndicator(value)} /></span></p>)}
           </div>
@@ -1020,6 +1050,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   isFetching={localAirQualityQuery.isFetching}
                   error={Boolean(localAirQualityQuery.error)}
                   usesIndiaAqi={aqiStandard === 'india'}
+                  elevation={typeof localWeatherQuery.data.elevation === 'number' ? localWeatherQuery.data.elevation : null}
                 />
                 <DayNightForecastSummary
                   label={localWeatherQuery.data.city || 'your current location'}
@@ -1117,6 +1148,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                   isFetching={searchedAirQualityQuery.isFetching}
                   error={Boolean(searchedAirQualityQuery.error)}
                   usesIndiaAqi={aqiStandard === 'india'}
+                  elevation={typeof cityWeatherQuery.data.elevation === 'number' ? cityWeatherQuery.data.elevation : null}
                 />
                 <DayNightForecastSummary
                   label={cityWeatherQuery.data.city}
@@ -1338,6 +1370,7 @@ export default function AttractionsWeatherWidget({ attractions }: AttractionsWea
                       </div>
                     </div>
                     <OutdoorActivityGuidancePanel aqi={selectedAttractionUsesIndiaAqi ? airQualityQuery.data.indiaAqi : airQualityQuery.data.usAqi} usesIndiaAqi={selectedAttractionUsesIndiaAqi} />
+                    <AltitudeAwareGuidancePanel elevation={typeof selectedWeatherQuery.data?.elevation === 'number' ? selectedWeatherQuery.data.elevation : null} aqi={selectedAttractionUsesIndiaAqi ? airQualityQuery.data.indiaAqi : airQualityQuery.data.usAqi} usesIndiaAqi={selectedAttractionUsesIndiaAqi} />
                   </>
                 )}
               </div>
