@@ -943,3 +943,7 @@
 - [x] Add authoritative trail-condition and route-closure notices for all trail detail pages
 - [x] Add regression tests for current notice, no-match, and source-unavailable states
 - [x] Validate notice presentation responsively and publish a checkpoint
+
+- [x] Investigate and fix the currently reported website errors and bugs
+- [x] Add regression coverage for each reproduced bug or failure state
+- [x] Run full tests, TypeScript, production build, and responsive verification for the bug fixes

@@ -76,7 +76,7 @@
 
 /// <reference types="@types/google.maps" />
 
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { usePersistFn } from "@/hooks/usePersistFn";
 import { cn } from "@/lib/utils";
 
@@ -116,7 +116,7 @@ function loadMapScript() {
       resolve();
     };
     script.onerror = () => {
-      console.error("Failed to load Google Maps script");
+      console.warn("Google Maps is unavailable; showing the map fallback.");
       mapScriptPromise = null; // Reset on error
       reject(new Error("Google Maps script failed to load"));
     };
@@ -141,6 +141,7 @@ export function MapView({
 }: MapViewProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
   const init = usePersistFn(async () => {
     await loadMapScript();
@@ -163,8 +164,29 @@ export function MapView({
   });
 
   useEffect(() => {
-    init();
+    let active = true;
+    init().catch(() => {
+      if (active) setLoadError(true);
+    });
+    return () => {
+      active = false;
+    };
   }, [init]);
+
+  if (loadError) {
+    return (
+      <div
+        className={cn("flex min-h-[220px] w-full items-center justify-center rounded-lg border border-amber-200 bg-amber-50 p-6 text-center", className)}
+        role="status"
+        aria-label="Map unavailable"
+      >
+        <div>
+          <p className="font-semibold text-amber-950">Map temporarily unavailable</p>
+          <p className="mt-1 text-sm leading-5 text-amber-900">The interactive map could not be loaded. Please use the destination link or try again later.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={mapContainer} className={cn("w-full h-[500px]", className)} />
