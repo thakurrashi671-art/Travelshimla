@@ -1,6 +1,25 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+const conditionQueryState = vi.hoisted(() => ({
+  data: {
+    status: "no_current_notice",
+    checkedAt: "2026-09-08T06:00:00.000Z",
+    notices: [],
+    sources: [{ label: "Shimla District Administration", url: "https://hpshimla.nic.in/", reachable: true }],
+  },
+  isLoading: false,
+  isError: false,
+}));
+
+vi.mock("@/lib/trpc", () => ({
+  trpc: {
+    trailConditions: {
+      get: { useQuery: () => conditionQueryState },
+    },
+  },
+}));
 import { TrailStats } from "./TrailStats";
 
 describe("TrailStats", () => {
@@ -16,6 +35,7 @@ describe("TrailStats", () => {
         notes="Steep sections"
         sourceLabel="AllTrails"
         sourceUrl="https://www.alltrails.com/trail/india/himachal-pradesh/hatu-peak-top"
+        trailId="hatu-peak"
       />,
     );
 
@@ -24,7 +44,7 @@ describe("TrailStats", () => {
     expect(screen.getByText("390 m")).toBeTruthy();
     expect(screen.getByText("2.5–3 hr")).toBeTruthy();
     expect(screen.getByText("Moderate")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Source: AllTrails" }).getAttribute("href")).toBe("https://www.alltrails.com/trail/india/himachal-pradesh/hatu-peak-top");
+    expect(screen.getByRole("link", { name: "Route source: AllTrails" }).getAttribute("href")).toBe("https://www.alltrails.com/trail/india/himachal-pradesh/hatu-peak-top");
   });
 
   it("makes unpublished elevation gain explicit instead of inventing a value", () => {
@@ -39,6 +59,7 @@ describe("TrailStats", () => {
         notes="2,438 m hill"
         sourceLabel="District Administration Shimla"
         sourceUrl="https://hpshimla.nic.in/tourist-place/jakhoo-temple/"
+        trailId="jakhoo"
       />,
     );
 

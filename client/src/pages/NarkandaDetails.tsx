@@ -173,6 +173,7 @@ export default function NarkandaDetails() {
           notes="Steep sections"
           sourceLabel="AllTrails"
           sourceUrl="https://www.alltrails.com/trail/india/himachal-pradesh/hatu-peak-top"
+          trailId="hatu-peak"
         />
 
         {/* Image Gallery */}

@@ -376,6 +376,7 @@ export default function KufriDetails() {
         notes="Unmarked / scramble sections"
         sourceLabel="AllTrails"
         sourceUrl="https://www.alltrails.com/trail/india/himachal-pradesh/charabra-kulfri"
+        trailId="charabra-kufri"
       />
 
       {/* Image Gallery */}

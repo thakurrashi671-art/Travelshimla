@@ -204,6 +204,7 @@ export default function JakhooTempleDetails() {
         notes="2,438 m hill"
         sourceLabel="District Administration Shimla"
         sourceUrl="https://hpshimla.nic.in/tourist-place/jakhoo-temple/"
+        trailId="jakhoo"
       />
 
       {/* Image Gallery */}

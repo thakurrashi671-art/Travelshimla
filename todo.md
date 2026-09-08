@@ -940,3 +940,6 @@
 - [x] Add verified trail-specific elevation gain and difficulty information to attraction detail pages
 - [x] Add regression tests for trail statistics rendering and unavailable elevation gain
 - [x] Validate responsive trail statistics layout and save a checkpoint
+- [x] Add authoritative trail-condition and route-closure notices for all trail detail pages
+- [x] Add regression tests for current notice, no-match, and source-unavailable states
+- [x] Validate notice presentation responsively and publish a checkpoint

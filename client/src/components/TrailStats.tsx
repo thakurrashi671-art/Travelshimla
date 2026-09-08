@@ -1,6 +1,7 @@
 import React from "react";
 import { Clock3, Footprints, Mountain, Route } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { TrailConditionNotice } from "@/components/TrailConditionNotice";
 
 type TrailStatsProps = {
   trailName: string;
@@ -12,6 +13,7 @@ type TrailStatsProps = {
   notes: string;
   sourceLabel: string;
   sourceUrl: string;
+  trailId: "jakhoo" | "hatu-peak" | "charabra-kufri";
 };
 
 const difficultyStyles: Record<TrailStatsProps["difficulty"], string> = {
@@ -31,6 +33,7 @@ export function TrailStats({
   notes,
   sourceLabel,
   sourceUrl,
+  trailId,
 }: TrailStatsProps) {
   return (
     <section className="py-12" aria-labelledby={`${trailName.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-trail-heading`}>
@@ -55,8 +58,9 @@ export function TrailStats({
 
           <div className="mt-5 flex flex-col gap-2 text-xs leading-5 text-slate-600 sm:flex-row sm:items-start sm:justify-between">
             <p>Verify current conditions before departure, especially after rain, snowfall, or route closures.</p>
-            <a className="font-semibold text-emerald-800 underline underline-offset-2" href={sourceUrl} target="_blank" rel="noreferrer">Source: {sourceLabel}</a>
+            <a className="font-semibold text-emerald-800 underline underline-offset-2" href={sourceUrl} target="_blank" rel="noreferrer">Route source: {sourceLabel}</a>
           </div>
+          <TrailConditionNotice trailId={trailId} />
         </Card>
       </div>
     </section>
