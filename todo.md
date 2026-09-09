@@ -947,3 +947,7 @@
 - [x] Investigate and fix the currently reported website errors and bugs
 - [x] Add regression coverage for each reproduced bug or failure state
 - [x] Run full tests, TypeScript, production build, and responsive verification for the bug fixes
+
+- [x] Add a retry button to the Google Maps unavailable fallback without a full-page refresh
+- [x] Add regression coverage for retry success and repeated retry failure states
+- [x] Validate the retry interaction responsively and publish a checkpoint

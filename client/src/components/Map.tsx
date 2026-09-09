@@ -142,6 +142,7 @@ export function MapView({
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
 
   const init = usePersistFn(async () => {
     await loadMapScript();
@@ -171,7 +172,7 @@ export function MapView({
     return () => {
       active = false;
     };
-  }, [init]);
+  }, [init, retryNonce]);
 
   if (loadError) {
     return (
@@ -183,6 +184,16 @@ export function MapView({
         <div>
           <p className="font-semibold text-amber-950">Map temporarily unavailable</p>
           <p className="mt-1 text-sm leading-5 text-amber-900">The interactive map could not be loaded. Please use the destination link or try again later.</p>
+          <button
+            type="button"
+            className="mt-4 rounded-md bg-amber-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-900 focus-visible:ring-offset-2"
+            onClick={() => {
+              setLoadError(false);
+              setRetryNonce(current => current + 1);
+            }}
+          >
+            Retry map
+          </button>
         </div>
       </div>
     );
