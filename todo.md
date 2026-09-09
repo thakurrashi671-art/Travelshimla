@@ -951,3 +951,7 @@
 - [x] Add a retry button to the Google Maps unavailable fallback without a full-page refresh
 - [x] Add regression coverage for retry success and repeated retry failure states
 - [x] Validate the retry interaction responsively and publish a checkpoint
+
+- [x] Fix the Retry map button not appearing in the live Google Maps fallback state
+- [x] Add regression coverage for the visible fallback trigger and retry button
+- [x] Validate the retry control on real attraction pages and publish a checkpoint
