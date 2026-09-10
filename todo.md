@@ -955,3 +955,7 @@
 - [x] Fix the Retry map button not appearing in the live Google Maps fallback state
 - [x] Add regression coverage for the visible fallback trigger and retry button
 - [x] Validate the retry control on real attraction pages and publish a checkpoint
+
+- [x] Add accessible like buttons to all Must-Visit Attraction cards
+- [x] Persist attraction likes locally and prevent duplicate likes per visitor
+- [x] Add regression coverage and validate the responsive homepage interaction
