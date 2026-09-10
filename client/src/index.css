@@ -21,6 +21,45 @@
   transform-origin: center;
 }
 
+@keyframes attraction-like-confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) rotate(0deg) scale(0.7);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--attraction-confetti-drift), 58px, 0) rotate(260deg) scale(0.8);
+  }
+}
+
+.attraction-like-confetti {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: -1.25rem;
+  z-index: 10;
+  width: 5rem;
+  height: 4.25rem;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.attraction-like-confetti-piece {
+  position: absolute;
+  left: var(--attraction-confetti-left);
+  top: 0;
+  width: 0.35rem;
+  height: 0.65rem;
+  border-radius: 1px;
+  opacity: 0;
+  animation: attraction-like-confetti-burst 850ms cubic-bezier(0.23, 1, 0.32, 1) var(--attraction-confetti-delay) both;
+  will-change: transform, opacity;
+}
+
+
 @keyframes cookie-consent-slide-up {
   from {
     opacity: 0;
@@ -38,7 +77,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cookie-consent-enter,
-  .attraction-heart-pop {
+  .attraction-heart-pop,
+  .attraction-like-confetti-piece {
     animation: none;
   }
 }

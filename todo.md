@@ -963,3 +963,7 @@
 - [x] Add confirmation toast feedback for attraction likes and unlikes
 - [x] Add a motion-safe heart animation with reduced-motion support
 - [x] Add regression coverage and validate the feedback interaction responsively
+
+- [x] Add a subtle confetti celebration when a visitor likes an attraction for the first time
+- [x] Suppress repeat-like confetti and respect reduced-motion preferences
+- [x] Add regression coverage and validate the confetti interaction responsively
