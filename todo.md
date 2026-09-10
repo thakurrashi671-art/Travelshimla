@@ -959,3 +959,7 @@
 - [x] Add accessible like buttons to all Must-Visit Attraction cards
 - [x] Persist attraction likes locally and prevent duplicate likes per visitor
 - [x] Add regression coverage and validate the responsive homepage interaction
+
+- [x] Add confirmation toast feedback for attraction likes and unlikes
+- [x] Add a motion-safe heart animation with reduced-motion support
+- [x] Add regression coverage and validate the feedback interaction responsively

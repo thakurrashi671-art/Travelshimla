@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
+import { toast } from "sonner";
 
 const LIKED_ATTRACTIONS_KEY = "travel-shimla-liked-attractions";
 const ATTRACTION_LIKE_COUNTS_KEY = "travel-shimla-attraction-like-counts";
@@ -27,6 +28,7 @@ function writeStorage(key: string, value: unknown) {
 export function AttractionLikeButton({ attractionId }: { attractionId: string }) {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
     const likedAttractions = readStorage<LikeMap>(LIKED_ATTRACTIONS_KEY, {});
@@ -52,6 +54,9 @@ export function AttractionLikeButton({ attractionId }: { attractionId: string })
     writeStorage(ATTRACTION_LIKE_COUNTS_KEY, likeCounts);
     setLiked(nextLiked);
     setLikeCount(nextCount);
+    setIsAnimating(true);
+    window.setTimeout(() => setIsAnimating(false), 450);
+    toast.success(nextLiked ? "Added to liked attractions" : "Removed from liked attractions");
   };
 
   return (
@@ -69,7 +74,7 @@ export function AttractionLikeButton({ attractionId }: { attractionId: string })
           : "border-emerald-900/20 bg-white text-emerald-900 hover:bg-emerald-50"
       }`}
     >
-      <Heart className={`h-4 w-4 ${liked ? "fill-current" : ""}`} aria-hidden="true" />
+      <Heart className={`h-4 w-4 ${liked ? "fill-current" : ""} ${isAnimating ? "attraction-heart-pop" : ""}`} aria-hidden="true" />
       <span>{liked ? "Liked" : "Like"}</span>
       <span aria-label={`${likeCount} likes`}>({likeCount})</span>
     </button>

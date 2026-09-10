@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@keyframes attraction-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35) rotate(-8deg);
+  }
+  75% {
+    transform: scale(0.92) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+.attraction-heart-pop {
+  animation: attraction-heart-pop 450ms cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: center;
+}
+
 @keyframes cookie-consent-slide-up {
   from {
     opacity: 0;
@@ -17,7 +37,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cookie-consent-enter {
+  .cookie-consent-enter,
+  .attraction-heart-pop {
     animation: none;
   }
 }

@@ -1,7 +1,10 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { toast } from "sonner";
 import { AttractionLikeButton } from "./AttractionLikeButton";
+
+vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
 
 afterEach(() => {
   localStorage.clear();
@@ -14,10 +17,13 @@ describe("AttractionLikeButton", () => {
 
     fireEvent.click(button);
     expect(screen.getByRole("button", { name: "Unlike attraction" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "Unlike attraction" }).querySelector("svg")?.className.baseVal).toContain("attraction-heart-pop");
+    expect(toast.success).toHaveBeenCalledWith("Added to liked attractions");
     expect(screen.getByText("(1)")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Unlike attraction" }));
     expect(screen.getByRole("button", { name: "Like attraction" }).getAttribute("aria-pressed")).toBe("false");
+    expect(toast.success).toHaveBeenCalledWith("Removed from liked attractions");
     expect(screen.getByText("(0)")).toBeTruthy();
   });
 
