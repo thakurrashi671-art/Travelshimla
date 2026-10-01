@@ -971,3 +971,7 @@
 - [x] Review and strengthen attraction-like session restoration from localStorage
 - [x] Add regression coverage for localStorage edge cases and browser-session restoration
 - [x] Run TypeScript, tests, production build, and save a verification checkpoint
+
+- [x] Add a Clear all likes control with an accessible confirmation dialog
+- [x] Add regression coverage for confirming, cancelling, and resetting saved likes
+- [x] Run TypeScript, tests, production build, and save a verification checkpoint

@@ -21,6 +21,7 @@ import { ImageUpload } from "@/components/ImageUpload";
 import { CommunitySlideshow } from "@/components/CommunitySlideshow";
 import { WebsiteQRCode } from "@/components/WebsiteQRCode";
 import { AttractionLikeButton } from "@/components/AttractionLikeButton";
+import { ClearAllLikesButton } from "@/components/ClearAllLikesButton";
 import { openCookiePreferences } from "@/lib/cookieConsent";
 import {
   DropdownMenu,
@@ -641,6 +642,7 @@ export default function Home() {
                     </button>
                   )}
                 </div>
+                <ClearAllLikesButton />
                 {favorites.length > 0 && (
                   <>
                     <div className="flex gap-2 items-center">

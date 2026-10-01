@@ -6,6 +6,7 @@ import { AttractionLikeConfetti } from "./AttractionLikeConfetti";
 const LIKED_ATTRACTIONS_KEY = "travel-shimla-liked-attractions";
 const ATTRACTION_LIKE_COUNTS_KEY = "travel-shimla-attraction-like-counts";
 const CELEBRATED_ATTRACTIONS_KEY = "travel-shimla-celebrated-attractions";
+export const ATTRACTION_LIKES_CLEARED_EVENT = "travel-shimla-likes-cleared";
 
 type LikeMap = Record<string, boolean>;
 type CountMap = Record<string, number>;
@@ -42,6 +43,21 @@ function readStorage<T>(key: string, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+export function clearStoredAttractionLikes() {
+  const storage = getStorage();
+  if (storage) {
+    try {
+      storage.removeItem(LIKED_ATTRACTIONS_KEY);
+      storage.removeItem(ATTRACTION_LIKE_COUNTS_KEY);
+      storage.removeItem(CELEBRATED_ATTRACTIONS_KEY);
+    } catch {
+      // Keep the in-memory controls usable if browser storage is unavailable.
+    }
+  }
+
+  window.dispatchEvent(new Event(ATTRACTION_LIKES_CLEARED_EVENT));
 }
 
 function writeStorage(key: string, value: unknown) {
@@ -122,8 +138,16 @@ export function AttractionLikeButton({
       }
     };
 
+    const handleLikesCleared = () => restore();
     window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
+    window.addEventListener(ATTRACTION_LIKES_CLEARED_EVENT, handleLikesCleared);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(
+        ATTRACTION_LIKES_CLEARED_EVENT,
+        handleLikesCleared
+      );
+    };
   }, [attractionId]);
 
   useEffect(
