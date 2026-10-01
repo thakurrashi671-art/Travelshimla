@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -18,6 +19,7 @@ afterEach(() => {
   cleanup();
   localStorage.clear();
   vi.clearAllMocks();
+  vi.useRealTimers();
 });
 
 describe("ClearAllLikesButton", () => {
@@ -104,5 +106,81 @@ describe("ClearAllLikesButton", () => {
       localStorage.getItem("travel-shimla-celebrated-attractions")
     ).toBeNull();
     expect(toast.success).toHaveBeenCalledWith("Cleared all liked attractions");
+  });
+  it("restores the cleared preferences when Undo is selected", async () => {
+    localStorage.setItem(
+      "travel-shimla-liked-attractions",
+      JSON.stringify({ kufri: true })
+    );
+    localStorage.setItem(
+      "travel-shimla-attraction-like-counts",
+      JSON.stringify({ kufri: 3 })
+    );
+    localStorage.setItem(
+      "travel-shimla-celebrated-attractions",
+      JSON.stringify({ kufri: true })
+    );
+
+    render(
+      <>
+        <AttractionLikeButton attractionId="kufri" />
+        <ClearAllLikesButton />
+      </>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Clear all likes" }));
+    fireEvent.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", {
+        name: "Clear all likes",
+      })
+    );
+
+    expect(screen.getByRole("status")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Unlike attraction" })
+      ).toBeTruthy();
+      expect(screen.getByText("(3)")).toBeTruthy();
+      expect(screen.queryByRole("status")).toBeNull();
+    });
+    expect(localStorage.getItem("travel-shimla-liked-attractions")).toBe(
+      JSON.stringify({ kufri: true })
+    );
+    expect(toast.success).toHaveBeenCalledWith("Restored liked attractions");
+  });
+
+  it("automatically removes the undo banner after the recovery window expires", () => {
+    vi.useFakeTimers();
+    render(<ClearAllLikesButton />);
+    fireEvent.click(screen.getByRole("button", { name: "Clear all likes" }));
+    fireEvent.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", {
+        name: "Clear all likes",
+      })
+    );
+    expect(screen.getByRole("status")).toBeTruthy();
+
+    act(() => {
+      vi.advanceTimersByTime(8000);
+    });
+
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("allows visitors to dismiss the undo banner without restoring likes", () => {
+    render(<ClearAllLikesButton />);
+    fireEvent.click(screen.getByRole("button", { name: "Clear all likes" }));
+    fireEvent.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", {
+        name: "Clear all likes",
+      })
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Dismiss undo notification" })
+    );
+
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(localStorage.getItem("travel-shimla-liked-attractions")).toBeNull();
   });
 });

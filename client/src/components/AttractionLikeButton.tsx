@@ -7,10 +7,16 @@ const LIKED_ATTRACTIONS_KEY = "travel-shimla-liked-attractions";
 const ATTRACTION_LIKE_COUNTS_KEY = "travel-shimla-attraction-like-counts";
 const CELEBRATED_ATTRACTIONS_KEY = "travel-shimla-celebrated-attractions";
 export const ATTRACTION_LIKES_CLEARED_EVENT = "travel-shimla-likes-cleared";
+export const ATTRACTION_LIKES_RESTORED_EVENT = "travel-shimla-likes-restored";
 
 type LikeMap = Record<string, boolean>;
 type CountMap = Record<string, number>;
 
+export type AttractionLikesSnapshot = {
+  likedAttractions: LikeMap;
+  likeCounts: CountMap;
+  celebratedAttractions: LikeMap;
+};
 type LikeSnapshot = {
   liked: boolean;
   likeCount: number;
@@ -45,7 +51,12 @@ function readStorage<T>(key: string, fallback: T): T {
   }
 }
 
-export function clearStoredAttractionLikes() {
+export function clearStoredAttractionLikes(): AttractionLikesSnapshot {
+  const snapshot = {
+    likedAttractions: readLikeMap(),
+    likeCounts: readCountMap(),
+    celebratedAttractions: readStorage<LikeMap>(CELEBRATED_ATTRACTIONS_KEY, {}),
+  };
   const storage = getStorage();
   if (storage) {
     try {
@@ -56,10 +67,17 @@ export function clearStoredAttractionLikes() {
       // Keep the in-memory controls usable if browser storage is unavailable.
     }
   }
-
   window.dispatchEvent(new Event(ATTRACTION_LIKES_CLEARED_EVENT));
+  return snapshot;
 }
-
+export function restoreStoredAttractionLikes(
+  snapshot: AttractionLikesSnapshot
+) {
+  writeStorage(LIKED_ATTRACTIONS_KEY, snapshot.likedAttractions);
+  writeStorage(ATTRACTION_LIKE_COUNTS_KEY, snapshot.likeCounts);
+  writeStorage(CELEBRATED_ATTRACTIONS_KEY, snapshot.celebratedAttractions);
+  window.dispatchEvent(new Event(ATTRACTION_LIKES_RESTORED_EVENT));
+}
 function writeStorage(key: string, value: unknown) {
   const storage = getStorage();
   if (!storage) return;
@@ -139,13 +157,22 @@ export function AttractionLikeButton({
     };
 
     const handleLikesCleared = () => restore();
+    const handleLikesRestored = () => restore();
     window.addEventListener("storage", handleStorage);
     window.addEventListener(ATTRACTION_LIKES_CLEARED_EVENT, handleLikesCleared);
+    window.addEventListener(
+      ATTRACTION_LIKES_RESTORED_EVENT,
+      handleLikesRestored
+    );
     return () => {
       window.removeEventListener("storage", handleStorage);
       window.removeEventListener(
         ATTRACTION_LIKES_CLEARED_EVENT,
         handleLikesCleared
+      );
+      window.removeEventListener(
+        ATTRACTION_LIKES_RESTORED_EVENT,
+        handleLikesRestored
       );
     };
   }, [attractionId]);

@@ -975,3 +975,7 @@
 - [x] Add a Clear all likes control with an accessible confirmation dialog
 - [x] Add regression coverage for confirming, cancelling, and resetting saved likes
 - [x] Run TypeScript, tests, production build, and save a verification checkpoint
+
+- [x] Add a temporary undo notification banner after clearing all likes
+- [x] Add regression coverage for restoring, expiry, and dismissal of the undo banner
+- [x] Run TypeScript, tests, production build, and save a verification checkpoint
