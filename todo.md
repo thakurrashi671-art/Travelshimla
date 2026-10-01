@@ -967,3 +967,7 @@
 - [x] Add a subtle confetti celebration when a visitor likes an attraction for the first time
 - [x] Suppress repeat-like confetti and respect reduced-motion preferences
 - [x] Add regression coverage and validate the confetti interaction responsively
+
+- [x] Review and strengthen attraction-like session restoration from localStorage
+- [x] Add regression coverage for localStorage edge cases and browser-session restoration
+- [x] Run TypeScript, tests, production build, and save a verification checkpoint

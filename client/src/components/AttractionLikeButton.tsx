@@ -10,13 +10,34 @@ const CELEBRATED_ATTRACTIONS_KEY = "travel-shimla-celebrated-attractions";
 type LikeMap = Record<string, boolean>;
 type CountMap = Record<string, number>;
 
+type LikeSnapshot = {
+  liked: boolean;
+  likeCount: number;
+};
+
 function prefersReducedMotion() {
-  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function getStorage(): Storage | null {
+  if (typeof window === "undefined") return null;
+
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
 }
 
 function readStorage<T>(key: string, fallback: T): T {
+  const storage = getStorage();
+  if (!storage) return fallback;
+
   try {
-    const value = localStorage.getItem(key);
+    const value = storage.getItem(key);
     return value ? (JSON.parse(value) as T) : fallback;
   } catch {
     return fallback;
@@ -24,14 +45,56 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 function writeStorage(key: string, value: unknown) {
+  const storage = getStorage();
+  if (!storage) return;
+
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    storage.setItem(key, JSON.stringify(value));
   } catch {
     // Local storage can be unavailable in private browsing; the control remains usable for this session.
   }
 }
 
-export function AttractionLikeButton({ attractionId }: { attractionId: string }) {
+function readLikeMap(): LikeMap {
+  const value = readStorage<unknown>(LIKED_ATTRACTIONS_KEY, {});
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      ([key, liked]) => key.length > 0 && liked === true
+    )
+  );
+}
+
+function readCountMap(): CountMap {
+  const value = readStorage<unknown>(ATTRACTION_LIKE_COUNTS_KEY, {});
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(
+        ([key, count]) =>
+          key.length > 0 && typeof count === "number" && Number.isFinite(count)
+      )
+      .map(([key, count]) => [key, Math.max(0, Math.floor(count as number))])
+  );
+}
+
+function readLikeSnapshot(attractionId: string): LikeSnapshot {
+  const likedAttractions = readLikeMap();
+  const likeCounts = readCountMap();
+
+  return {
+    liked: likedAttractions[attractionId] === true,
+    likeCount: likeCounts[attractionId] ?? 0,
+  };
+}
+
+export function AttractionLikeButton({
+  attractionId,
+}: {
+  attractionId: string;
+}) {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -39,49 +102,85 @@ export function AttractionLikeButton({ attractionId }: { attractionId: string })
   const animationTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const likedAttractions = readStorage<LikeMap>(LIKED_ATTRACTIONS_KEY, {});
-    const likeCounts = readStorage<CountMap>(ATTRACTION_LIKE_COUNTS_KEY, {});
-    setLiked(Boolean(likedAttractions[attractionId]));
-    setLikeCount(Math.max(0, Number(likeCounts[attractionId]) || 0));
+    const restore = () => {
+      const snapshot = readLikeSnapshot(attractionId);
+      setLiked(snapshot.liked);
+      setLikeCount(snapshot.likeCount);
+    };
+
+    restore();
+
+    // Keep open tabs in sync when a visitor changes likes in another tab or window.
+    const handleStorage = (event: StorageEvent) => {
+      if (event.storageArea && event.storageArea !== getStorage()) return;
+      if (
+        event.key === null ||
+        event.key === LIKED_ATTRACTIONS_KEY ||
+        event.key === ATTRACTION_LIKE_COUNTS_KEY
+      ) {
+        restore();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
   }, [attractionId]);
 
-  useEffect(() => () => {
-    if (animationTimerRef.current !== null) window.clearTimeout(animationTimerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (animationTimerRef.current !== null)
+        window.clearTimeout(animationTimerRef.current);
+    },
+    []
+  );
 
   const handleToggle = () => {
-    const likedAttractions = readStorage<LikeMap>(LIKED_ATTRACTIONS_KEY, {});
-    const likeCounts = readStorage<CountMap>(ATTRACTION_LIKE_COUNTS_KEY, {});
+    const likedAttractions = readLikeMap();
+    const likeCounts = readCountMap();
     const nextLiked = !Boolean(likedAttractions[attractionId]);
-    const nextCount = Math.max(0, Number(likeCounts[attractionId]) || 0) + (nextLiked ? 1 : -1);
+    const currentCount = likeCounts[attractionId] ?? 0;
+    const nextCount = Math.max(0, currentCount + (nextLiked ? 1 : -1));
 
     if (nextLiked) {
       likedAttractions[attractionId] = true;
     } else {
       delete likedAttractions[attractionId];
     }
-    likeCounts[attractionId] = nextCount;
 
+    likeCounts[attractionId] = nextCount;
     writeStorage(LIKED_ATTRACTIONS_KEY, likedAttractions);
     writeStorage(ATTRACTION_LIKE_COUNTS_KEY, likeCounts);
     setLiked(nextLiked);
     setLikeCount(nextCount);
     setIsAnimating(true);
     setShowConfetti(false);
-    if (animationTimerRef.current !== null) window.clearTimeout(animationTimerRef.current);
+
+    if (animationTimerRef.current !== null)
+      window.clearTimeout(animationTimerRef.current);
     animationTimerRef.current = window.setTimeout(() => {
       setIsAnimating(false);
       setShowConfetti(false);
     }, 900);
 
-    const celebratedAttractions = readStorage<LikeMap>(CELEBRATED_ATTRACTIONS_KEY, {});
-    const shouldCelebrate = nextLiked && !celebratedAttractions[attractionId] && !prefersReducedMotion();
+    const celebratedAttractions = readStorage<LikeMap>(
+      CELEBRATED_ATTRACTIONS_KEY,
+      {}
+    );
+    const shouldCelebrate =
+      nextLiked &&
+      !celebratedAttractions[attractionId] &&
+      !prefersReducedMotion();
     if (shouldCelebrate) {
       celebratedAttractions[attractionId] = true;
       writeStorage(CELEBRATED_ATTRACTIONS_KEY, celebratedAttractions);
       setShowConfetti(true);
     }
-    toast.success(nextLiked ? "Added to liked attractions" : "Removed from liked attractions");
+
+    toast.success(
+      nextLiked
+        ? "Added to liked attractions"
+        : "Removed from liked attractions"
+    );
   };
 
   return (
@@ -89,7 +188,7 @@ export function AttractionLikeButton({ attractionId }: { attractionId: string })
       type="button"
       aria-pressed={liked}
       aria-label={liked ? "Unlike attraction" : "Like attraction"}
-      onClick={(event) => {
+      onClick={event => {
         event.stopPropagation();
         handleToggle();
       }}
@@ -100,7 +199,10 @@ export function AttractionLikeButton({ attractionId }: { attractionId: string })
       }`}
     >
       {showConfetti && <AttractionLikeConfetti />}
-      <Heart className={`h-4 w-4 ${liked ? "fill-current" : ""} ${isAnimating ? "attraction-heart-pop" : ""}`} aria-hidden="true" />
+      <Heart
+        className={`h-4 w-4 ${liked ? "fill-current" : ""} ${isAnimating ? "attraction-heart-pop" : ""}`}
+        aria-hidden="true"
+      />
       <span>{liked ? "Liked" : "Like"}</span>
       <span aria-label={`${likeCount} likes`}>({likeCount})</span>
     </button>
