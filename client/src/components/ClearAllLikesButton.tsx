@@ -14,16 +14,24 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
+  ATTRACTION_LIKE_CATEGORIES,
   clearStoredAttractionLikes,
   restoreStoredAttractionLikes,
+  type AttractionLikeCategory,
   type AttractionLikesSnapshot,
 } from "./AttractionLikeButton";
 
 const UNDO_DURATION_MS = 8000;
+const ALL_CATEGORIES = [...ATTRACTION_LIKE_CATEGORIES];
 
 export function ClearAllLikesButton() {
+  const [selectedCategories, setSelectedCategories] =
+    useState<AttractionLikeCategory[]>(ALL_CATEGORIES);
   const [undoSnapshot, setUndoSnapshot] =
     useState<AttractionLikesSnapshot | null>(null);
+  const [undoCategories, setUndoCategories] = useState<
+    AttractionLikeCategory[]
+  >([]);
   const undoTimerRef = useRef<number | null>(null);
 
   useEffect(
@@ -39,15 +47,30 @@ export function ClearAllLikesButton() {
       window.clearTimeout(undoTimerRef.current);
     undoTimerRef.current = null;
     setUndoSnapshot(null);
+    setUndoCategories([]);
+  };
+
+  const handleDialogChange = (open: boolean) => {
+    if (open) setSelectedCategories([...ALL_CATEGORIES]);
+  };
+
+  const toggleCategory = (category: AttractionLikeCategory) => {
+    setSelectedCategories(current =>
+      current.includes(category)
+        ? current.filter(value => value !== category)
+        : [...current, category]
+    );
   };
 
   const handleClear = () => {
-    const snapshot = clearStoredAttractionLikes();
+    const categoriesToClear = [...selectedCategories];
+    const snapshot = clearStoredAttractionLikes(categoriesToClear);
     if (undoTimerRef.current !== null)
       window.clearTimeout(undoTimerRef.current);
     setUndoSnapshot(snapshot);
+    setUndoCategories(categoriesToClear);
     undoTimerRef.current = window.setTimeout(dismissUndo, UNDO_DURATION_MS);
-    toast.success("Cleared all liked attractions");
+    toast.success(`Cleared likes in ${categoriesToClear.join(", ")}`);
   };
 
   const handleUndo = () => {
@@ -57,9 +80,14 @@ export function ClearAllLikesButton() {
     toast.success("Restored liked attractions");
   };
 
+  const categorySummary =
+    undoCategories.length === ALL_CATEGORIES.length
+      ? "all categories"
+      : undoCategories.join(", ");
+
   return (
     <>
-      <AlertDialog>
+      <AlertDialog onOpenChange={handleDialogChange}>
         <AlertDialogTrigger asChild>
           <Button
             type="button"
@@ -72,20 +100,42 @@ export function ClearAllLikesButton() {
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Clear all liked attractions?</AlertDialogTitle>
+            <AlertDialogTitle>
+              Clear liked attractions by category
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              This removes every saved attraction like and resets the first-like
-              celebration history from this browser. You will have a few seconds
-              to undo this action.
+              Choose the categories to remove from this browser. Your selected
+              likes can be restored for a few seconds after clearing.
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <fieldset className="grid gap-2 rounded-lg border border-border p-3">
+            <legend className="px-1 text-sm font-semibold text-foreground">
+              Categories to clear
+            </legend>
+            {ATTRACTION_LIKE_CATEGORIES.map(category => (
+              <label
+                key={category}
+                className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm hover:bg-muted/60"
+              >
+                <input
+                  type="checkbox"
+                  checked={selectedCategories.includes(category)}
+                  onChange={() => toggleCategory(category)}
+                  className="h-4 w-4 accent-rose-700"
+                  aria-label={category}
+                />
+                <span>{category}</span>
+              </label>
+            ))}
+          </fieldset>
           <AlertDialogFooter>
             <AlertDialogCancel>Keep my likes</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleClear}
+              disabled={selectedCategories.length === 0}
               className="bg-rose-700 text-white hover:bg-rose-800"
             >
-              Clear all likes
+              Clear selected categories
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -97,7 +147,7 @@ export function ClearAllLikesButton() {
           aria-live="polite"
           className="mt-3 flex w-full items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-950 shadow-sm sm:w-auto sm:min-w-[20rem]"
         >
-          <span>Liked attractions cleared.</span>
+          <span>Likes in {categorySummary} cleared.</span>
           <div className="flex shrink-0 items-center gap-1">
             <Button
               type="button"

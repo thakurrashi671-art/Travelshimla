@@ -88,7 +88,7 @@ describe("ClearAllLikesButton", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear all likes" }));
     fireEvent.click(
       within(screen.getByRole("alertdialog")).getByRole("button", {
-        name: "Clear all likes",
+        name: "Clear selected categories",
       })
     );
 
@@ -105,7 +105,9 @@ describe("ClearAllLikesButton", () => {
     expect(
       localStorage.getItem("travel-shimla-celebrated-attractions")
     ).toBeNull();
-    expect(toast.success).toHaveBeenCalledWith("Cleared all liked attractions");
+    expect(toast.success).toHaveBeenCalledWith(
+      "Cleared likes in Historical, Nature, Adventure, Other"
+    );
   });
   it("restores the cleared preferences when Undo is selected", async () => {
     localStorage.setItem(
@@ -130,7 +132,7 @@ describe("ClearAllLikesButton", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear all likes" }));
     fireEvent.click(
       within(screen.getByRole("alertdialog")).getByRole("button", {
-        name: "Clear all likes",
+        name: "Clear selected categories",
       })
     );
 
@@ -156,7 +158,7 @@ describe("ClearAllLikesButton", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear all likes" }));
     fireEvent.click(
       within(screen.getByRole("alertdialog")).getByRole("button", {
-        name: "Clear all likes",
+        name: "Clear selected categories",
       })
     );
     expect(screen.getByRole("status")).toBeTruthy();
@@ -173,7 +175,7 @@ describe("ClearAllLikesButton", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear all likes" }));
     fireEvent.click(
       within(screen.getByRole("alertdialog")).getByRole("button", {
-        name: "Clear all likes",
+        name: "Clear selected categories",
       })
     );
     fireEvent.click(
@@ -182,5 +184,43 @@ describe("ClearAllLikesButton", () => {
 
     expect(screen.queryByRole("status")).toBeNull();
     expect(localStorage.getItem("travel-shimla-liked-attractions")).toBeNull();
+  });
+  it("clears only the selected category and keeps other category likes", async () => {
+    localStorage.setItem(
+      "travel-shimla-liked-attractions",
+      JSON.stringify({ kufri: true, jakhoo: true })
+    );
+    localStorage.setItem(
+      "travel-shimla-attraction-like-counts",
+      JSON.stringify({ kufri: 2, jakhoo: 5 })
+    );
+    render(
+      <>
+        <AttractionLikeButton attractionId="kufri" />
+        <AttractionLikeButton attractionId="jakhoo" />
+        <ClearAllLikesButton />
+      </>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Clear all likes" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Historical" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Adventure" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Other" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Clear selected categories" })
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getAllByRole("button", { name: "Like attraction" })
+      ).toHaveLength(1);
+    });
+    const savedLikes = JSON.parse(
+      localStorage.getItem("travel-shimla-liked-attractions") || "{}"
+    );
+    const savedCounts = JSON.parse(
+      localStorage.getItem("travel-shimla-attraction-like-counts") || "{}"
+    );
+    expect(savedLikes).toEqual({ kufri: true });
+    expect(savedCounts).toEqual({ kufri: 2 });
   });
 });

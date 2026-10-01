@@ -979,3 +979,8 @@
 - [x] Add a temporary undo notification banner after clearing all likes
 - [x] Add regression coverage for restoring, expiry, and dismissal of the undo banner
 - [x] Run TypeScript, tests, production build, and save a verification checkpoint
+
+- [x] Add category-aware selective clearing for attraction likes
+- [x] Update the clear dialog with category selection and partial undo support
+- [x] Add regression coverage for selective clear, cancellation, and undo
+- [x] Run TypeScript, tests, production build, and save a verification checkpoint

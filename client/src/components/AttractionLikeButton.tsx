@@ -11,6 +11,24 @@ export const ATTRACTION_LIKES_RESTORED_EVENT = "travel-shimla-likes-restored";
 
 type LikeMap = Record<string, boolean>;
 type CountMap = Record<string, number>;
+export const ATTRACTION_LIKE_CATEGORY_MAP = {
+  "christ-church": "Historical",
+  jakhoo: "Nature",
+  "the-ridge": "Historical",
+  kufri: "Adventure",
+  narkanda: "Adventure",
+  thanadhar: "Nature",
+  kinnaur: "Nature",
+  "lahaul-spiti": "Nature",
+} as const;
+export const ATTRACTION_LIKE_CATEGORIES = [
+  "Historical",
+  "Nature",
+  "Adventure",
+  "Other",
+] as const;
+export type AttractionLikeCategory =
+  (typeof ATTRACTION_LIKE_CATEGORIES)[number];
 
 export type AttractionLikesSnapshot = {
   likedAttractions: LikeMap;
@@ -51,18 +69,47 @@ function readStorage<T>(key: string, fallback: T): T {
   }
 }
 
-export function clearStoredAttractionLikes(): AttractionLikesSnapshot {
+export function clearStoredAttractionLikes(
+  categories?: readonly AttractionLikeCategory[]
+): AttractionLikesSnapshot {
   const snapshot = {
     likedAttractions: readLikeMap(),
     likeCounts: readCountMap(),
     celebratedAttractions: readStorage<LikeMap>(CELEBRATED_ATTRACTIONS_KEY, {}),
   };
+  const selectedCategories = categories ? new Set(categories) : null;
+  const shouldClear = (attractionId: string) => {
+    if (!selectedCategories) return true;
+    const category =
+      ATTRACTION_LIKE_CATEGORY_MAP[
+        attractionId as keyof typeof ATTRACTION_LIKE_CATEGORY_MAP
+      ] ?? "Other";
+    return selectedCategories.has(category);
+  };
   const storage = getStorage();
   if (storage) {
     try {
-      storage.removeItem(LIKED_ATTRACTIONS_KEY);
-      storage.removeItem(ATTRACTION_LIKE_COUNTS_KEY);
-      storage.removeItem(CELEBRATED_ATTRACTIONS_KEY);
+      const likedAttractions = { ...snapshot.likedAttractions };
+      const likeCounts = { ...snapshot.likeCounts };
+      const celebratedAttractions = { ...snapshot.celebratedAttractions };
+      Object.keys({
+        ...likedAttractions,
+        ...likeCounts,
+        ...celebratedAttractions,
+      })
+        .filter(shouldClear)
+        .forEach(attractionId => {
+          delete likedAttractions[attractionId];
+          delete likeCounts[attractionId];
+          delete celebratedAttractions[attractionId];
+        });
+      const persistMap = (key: string, value: Record<string, unknown>) => {
+        if (Object.keys(value).length === 0) storage.removeItem(key);
+        else storage.setItem(key, JSON.stringify(value));
+      };
+      persistMap(LIKED_ATTRACTIONS_KEY, likedAttractions);
+      persistMap(ATTRACTION_LIKE_COUNTS_KEY, likeCounts);
+      persistMap(CELEBRATED_ATTRACTIONS_KEY, celebratedAttractions);
     } catch {
       // Keep the in-memory controls usable if browser storage is unavailable.
     }
