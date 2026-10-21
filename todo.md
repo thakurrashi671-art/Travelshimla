@@ -984,3 +984,7 @@
 - [x] Update the clear dialog with category selection and partial undo support
 - [x] Add regression coverage for selective clear, cancellation, and undo
 - [x] Run TypeScript, tests, production build, and save a verification checkpoint
+
+
+- [x] Replace the checkout UPI QR code with the supplied SBI QR image
+- [x] Synchronize the checkout UPI ID and payment copy with the supplied QR

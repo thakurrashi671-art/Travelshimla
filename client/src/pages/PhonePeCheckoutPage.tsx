@@ -85,7 +85,7 @@ export default function PhonePeCheckoutPage() {
   };
 
   const handleCopyUPI = () => {
-    navigator.clipboard.writeText('rashi.thakur@phonepe');
+    navigator.clipboard.writeText('rashithakur3010@sbi');
     toast.success('UPI ID copied to clipboard!');
   };
 
@@ -175,19 +175,19 @@ export default function PhonePeCheckoutPage() {
             </Card>
           </div>
 
-          {/* Right: PhonePe QR Code */}
+          {/* Right: UPI QR Code */}
           <div className="space-y-6">
             {paymentStatus === 'pending' && (
               <>
                 <Card className="p-8 bg-white shadow-lg text-center">
                   <h2 className="text-2xl font-bold text-foreground mb-2">Scan to Pay</h2>
-                  <p className="text-muted-foreground mb-6">Using PhonePe</p>
+                  <p className="text-muted-foreground mb-6">Using PhonePe or any UPI app</p>
 
-                  {/* PhonePe QR Code */}
+                  {/* Supplied SBI UPI QR Code */}
                   <div className="bg-gray-100 p-4 rounded-lg mb-6 flex items-center justify-center">
                     <img
-                      src="/manus-storage/AccountQRCodeStateBankofIndia-6213_LIGHT_THEME(1)_827486f1.png"
-                      alt="PhonePe QR Code - Rashi Thakur"
+                      src="/manus-storage/qr_image_1792596238316_775c59df.png"
+                      alt="SBI UPI QR Code - Rashi Thakur"
                       className="w-64 h-64 object-contain"
                     />
                   </div>
@@ -198,7 +198,7 @@ export default function PhonePeCheckoutPage() {
                     </p>
                     <div className="flex items-center gap-2 justify-center">
                       <code className="bg-white px-3 py-2 rounded border border-purple-200 font-mono text-sm">
-                        rashi.thakur@phonepe
+                        rashithakur3010@sbi
                       </code>
                       <Button
                         size="sm"
