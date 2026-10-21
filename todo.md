@@ -988,3 +988,7 @@
 
 - [x] Replace the checkout UPI QR code with the supplied SBI QR image
 - [x] Synchronize the checkout UPI ID and payment copy with the supplied QR
+
+
+- [x] Show the supplied SBI QR in the active streamlined checkout payment flow
+- [x] Align the streamlined UPI deep link with the supplied QR identity
