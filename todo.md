@@ -992,3 +992,7 @@
 
 - [x] Show the supplied SBI QR in the active streamlined checkout payment flow
 - [x] Align the streamlined UPI deep link with the supplied QR identity
+
+
+- [x] Replace the Jakhoo Temple homepage card and detail-page hero with the spring seasonal image
+- [x] Preserve the interactive Jakhoo seasonal gallery and navigation controls

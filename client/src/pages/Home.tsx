@@ -231,7 +231,7 @@ export default function Home() {
     {
       name: "Jakhoo Temple",
       description: "The highest point in Shimla at 2,438 meters, offering panoramic views of the Himalayas and dedicated to Lord Hanuman.",
-      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp",
+      image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-spring-GSNe2uVKrQ7TjGbyHUyxQK.webp",
       altitude: "2438m",
       visitTime: "2-3 hours",
       route: "/attraction/jakhoo-temple",
