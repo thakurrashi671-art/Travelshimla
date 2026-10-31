@@ -11,17 +11,15 @@ const detailSource = readFileSync(
   "utf8"
 );
 
-const springImage =
-  "jakhoo-spring-GSNe2uVKrQ7TjGbyHUyxQK.webp";
-const winterImage =
-  "jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp";
-const autumnImage =
-  "jakhoo-autumn-VdMheN4TZYaMRwLEEmmanA.webp";
+const heroImage = "jakhoo-temple-ai-hero_b63f642a.jpg";
+const springImage = "jakhoo-spring-GSNe2uVKrQ7TjGbyHUyxQK.webp";
+const winterImage = "jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp";
+const autumnImage = "jakhoo-autumn-VdMheN4TZYaMRwLEEmmanA.webp";
 
 describe("Jakhoo Temple image wiring", () => {
   it("uses the spring seasonal image for the homepage attraction card and detail hero", () => {
-    expect(homeSource).toContain(springImage);
-    expect(detailSource).toContain(`src=\"https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/${springImage}\"`);
+    expect(homeSource).toContain(heroImage);
+    expect(detailSource).toContain(`src=\"/manus-storage/${heroImage}\"`);
   });
 
   it("preserves distinct winter, spring, and autumn gallery seasons", () => {

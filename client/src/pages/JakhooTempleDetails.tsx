@@ -2,7 +2,22 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
-import { ChevronLeft, ChevronRight, MapPin, Clock, Users, Mountain, Camera, AlertCircle, Utensils, Share2, Facebook, Twitter, Mail, Heart } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Clock,
+  Users,
+  Mountain,
+  Camera,
+  AlertCircle,
+  Utensils,
+  Share2,
+  Facebook,
+  Twitter,
+  Mail,
+  Heart,
+} from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { OpenInGoogleMapsButton } from "@/components/OpenInGoogleMapsButton";
 import { AttractionLocationMap } from "@/components/AttractionLocationMap";
@@ -15,23 +30,23 @@ export default function JakhooTempleDetails() {
 
   const handleFavorite = () => {
     setIsFavorite(!isFavorite);
-    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
     if (!isFavorite) {
-      if (!favorites.includes('jakhoo')) {
-        favorites.push('jakhoo');
+      if (!favorites.includes("jakhoo")) {
+        favorites.push("jakhoo");
       }
     } else {
-      const index = favorites.indexOf('jakhoo');
+      const index = favorites.indexOf("jakhoo");
       if (index > -1) {
         favorites.splice(index, 1);
       }
     }
-    localStorage.setItem('favorites', JSON.stringify(favorites));
+    localStorage.setItem("favorites", JSON.stringify(favorites));
   };
 
   useEffect(() => {
-    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-    setIsFavorite(favorites.includes('jakhoo'));
+    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+    setIsFavorite(favorites.includes("jakhoo"));
   }, []);
 
   const galleryImages = [
@@ -39,28 +54,35 @@ export default function JakhooTempleDetails() {
       src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-temple-shimla-WACzNV3oXqdxSJzirPxrUb.webp",
       alt: "Winter - Snow-covered temple",
       season: "Winter",
-      description: "December to February - Snow-covered temple with pristine white landscape"
+      description:
+        "December to February - Snow-covered temple with pristine white landscape",
     },
     {
       src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-spring-GSNe2uVKrQ7TjGbyHUyxQK.webp",
       alt: "Spring - Blooming flowers",
       season: "Spring",
-      description: "April to May - Temple surrounded by blooming rhododendron flowers"
+      description:
+        "April to May - Temple surrounded by blooming rhododendron flowers",
     },
     {
       src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-autumn-VdMheN4TZYaMRwLEEmmanA.webp",
       alt: "Autumn - Golden foliage",
       season: "Autumn",
-      description: "September to October - Golden colors with clear Shimla city views"
-    }
+      description:
+        "September to October - Golden colors with clear Shimla city views",
+    },
   ];
 
   const handlePrevious = () => {
-    setSelectedImageIndex((prev) => (prev === 0 ? galleryImages.length - 1 : prev - 1));
+    setSelectedImageIndex(prev =>
+      prev === 0 ? galleryImages.length - 1 : prev - 1
+    );
   };
 
   const handleNext = () => {
-    setSelectedImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
+    setSelectedImageIndex(prev =>
+      prev === galleryImages.length - 1 ? 0 : prev + 1
+    );
   };
 
   return (
@@ -73,10 +95,20 @@ export default function JakhooTempleDetails() {
         structuredData={{
           "@context": "https://schema.org",
           "@type": "HinduTemple",
-          "name": "Jakhoo Temple",
-          "description": "Ancient temple dedicated to Lord Hanuman at the highest point in Shimla",
-          "address": { "@type": "PostalAddress", "addressLocality": "Shimla", "addressRegion": "Himachal Pradesh", "addressCountry": "IN" },
-          "geo": { "@type": "GeoCoordinates", "latitude": 31.8061, "longitude": 77.1675 }
+          name: "Jakhoo Temple",
+          description:
+            "Ancient temple dedicated to Lord Hanuman at the highest point in Shimla",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Shimla",
+            addressRegion: "Himachal Pradesh",
+            addressCountry: "IN",
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 31.8061,
+            longitude: 77.1675,
+          },
         }}
       />
       {/* Navigation */}
@@ -102,7 +134,10 @@ export default function JakhooTempleDetails() {
           </div>
           {/* Title */}
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-primary" style={{ fontFamily: "Georgia, serif" }}>
+            <h1
+              className="text-2xl font-bold text-primary"
+              style={{ fontFamily: "Georgia, serif" }}
+            >
               Jakhoo Temple
             </h1>
             <button
@@ -120,7 +155,7 @@ export default function JakhooTempleDetails() {
       <section className="pt-20 pb-12 relative overflow-hidden">
         <div className="absolute inset-0 z-0 animate-fade-in">
           <img
-            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663683393078/T8ZC89wFHCNpump5r5SEe7/jakhoo-spring-GSNe2uVKrQ7TjGbyHUyxQK.webp"
+            src="/manus-storage/jakhoo-temple-ai-hero_b63f642a.jpg"
             alt="Jakhoo Temple Shimla - ancient Hindu temple with 108-foot Hanuman statue at the highest point in Shimla"
             className="w-full h-full object-cover"
           />
@@ -129,14 +164,20 @@ export default function JakhooTempleDetails() {
 
         <div className="container relative z-10 flex flex-col items-start justify-center min-h-[400px]">
           <div className="max-w-2xl animate-fade-in-up">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            <h1
+              className="text-5xl md:text-6xl font-bold text-white mb-4"
+              style={{ fontFamily: "Georgia, serif" }}
+            >
               Jakhoo Temple
             </h1>
-            <p className="text-xl text-white/90 mb-2">The Highest Point in Shimla</p>
-            <p className="text-lg text-white/80 mb-8 max-w-xl">
-              Experience spiritual tranquility at the highest temple in Shimla, dedicated to Lord Hanuman, with breathtaking panoramic views of the Himalayas.
+            <p className="text-xl text-white/90 mb-2">
+              The Highest Point in Shimla
             </p>
-
+            <p className="text-lg text-white/80 mb-8 max-w-xl">
+              Experience spiritual tranquility at the highest temple in Shimla,
+              dedicated to Lord Hanuman, with breathtaking panoramic views of
+              the Himalayas.
+            </p>
           </div>
         </div>
       </section>
@@ -150,11 +191,15 @@ export default function JakhooTempleDetails() {
               <p className="text-sm text-muted-foreground">Altitude</p>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">2-3 hrs</div>
+              <div className="text-3xl font-bold text-primary mb-2">
+                2-3 hrs
+              </div>
               <p className="text-sm text-muted-foreground">Visit Duration</p>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">Year-round</div>
+              <div className="text-3xl font-bold text-primary mb-2">
+                Year-round
+              </div>
               <p className="text-sm text-muted-foreground">Best Time</p>
             </div>
             <div className="text-center">
@@ -170,17 +215,28 @@ export default function JakhooTempleDetails() {
         <div className="container">
           <div className="grid md:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-4xl font-bold text-foreground mb-6 animate-fade-in-left" style={{ fontFamily: "Georgia, serif" }}>
+              <h2
+                className="text-4xl font-bold text-foreground mb-6 animate-fade-in-left"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 About Jakhoo Temple
               </h2>
               <p className="text-lg text-muted-foreground mb-4">
-                Jakhoo Temple is the highest point in Shimla, standing at an elevation of 2,438 meters above sea level. This ancient temple is dedicated to Lord Hanuman and is one of the most visited religious sites in the region.
+                Jakhoo Temple is the highest point in Shimla, standing at an
+                elevation of 2,438 meters above sea level. This ancient temple
+                is dedicated to Lord Hanuman and is one of the most visited
+                religious sites in the region.
               </p>
               <p className="text-lg text-muted-foreground mb-4">
-                The temple offers stunning panoramic views of the snow-capped Himalayan peaks, especially during the winter months. On clear days, you can see the distant mountains stretching across the horizon, creating a truly magical experience.
+                The temple offers stunning panoramic views of the snow-capped
+                Himalayan peaks, especially during the winter months. On clear
+                days, you can see the distant mountains stretching across the
+                horizon, creating a truly magical experience.
               </p>
               <p className="text-lg text-muted-foreground">
-                The journey to the temple is as rewarding as the destination itself, with scenic trails offering opportunities for trekking and nature photography.
+                The journey to the temple is as rewarding as the destination
+                itself, with scenic trails offering opportunities for trekking
+                and nature photography.
               </p>
             </div>
             <div>
@@ -210,7 +266,12 @@ export default function JakhooTempleDetails() {
       {/* Image Gallery */}
       <section className="py-20">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>Jakhoo Through the Seasons</h2>
+          <h2
+            className="text-4xl font-bold text-foreground mb-8"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Jakhoo Through the Seasons
+          </h2>
           <div className="space-y-6">
             {/* Main Image Display */}
             <div className="relative bg-gray-100 rounded-lg overflow-hidden h-96 md:h-[500px]">
@@ -219,7 +280,7 @@ export default function JakhooTempleDetails() {
                 alt={galleryImages[selectedImageIndex].alt}
                 className="w-full h-full object-cover"
               />
-              
+
               {/* Navigation Buttons */}
               <button
                 onClick={handlePrevious}
@@ -238,8 +299,12 @@ export default function JakhooTempleDetails() {
 
               {/* Image Info */}
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
-                <h3 className="text-2xl font-semibold text-white mb-1">{galleryImages[selectedImageIndex].season}</h3>
-                <p className="text-white/90">{galleryImages[selectedImageIndex].description}</p>
+                <h3 className="text-2xl font-semibold text-white mb-1">
+                  {galleryImages[selectedImageIndex].season}
+                </h3>
+                <p className="text-white/90">
+                  {galleryImages[selectedImageIndex].description}
+                </p>
               </div>
             </div>
 
@@ -251,8 +316,8 @@ export default function JakhooTempleDetails() {
                   onClick={() => setSelectedImageIndex(index)}
                   className={`relative w-20 h-20 rounded-lg overflow-hidden transition-all ${
                     index === selectedImageIndex
-                      ? 'ring-2 ring-primary scale-110'
-                      : 'opacity-70 hover:opacity-100'
+                      ? "ring-2 ring-primary scale-110"
+                      : "opacity-70 hover:opacity-100"
                   }`}
                 >
                   <img
@@ -261,7 +326,9 @@ export default function JakhooTempleDetails() {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                    <span className="text-white text-xs font-semibold">{image.season}</span>
+                    <span className="text-white text-xs font-semibold">
+                      {image.season}
+                    </span>
                   </div>
                 </button>
               ))}
@@ -273,72 +340,115 @@ export default function JakhooTempleDetails() {
       {/* Best Time to Visit */}
       <section className="py-20">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>Best Time to Visit</h2>
+          <h2
+            className="text-4xl font-bold text-foreground mb-12"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Best Time to Visit
+          </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <Card className="p-6 border-border">
               <div className="mb-4">
-                <h3 className="text-xl font-bold text-foreground mb-2">Spring</h3>
+                <h3 className="text-xl font-bold text-foreground mb-2">
+                  Spring
+                </h3>
                 <p className="text-sm text-muted-foreground">March - May</p>
               </div>
               <div className="space-y-3">
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Temperature</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Temperature
+                  </p>
                   <p className="text-sm text-muted-foreground">10-18°C</p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Highlights</p>
-                  <p className="text-sm text-muted-foreground">Blooming flowers, clear views, pleasant weather</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Highlights
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Blooming flowers, clear views, pleasant weather
+                  </p>
                 </div>
               </div>
             </Card>
 
             <Card className="p-6 border-border">
               <div className="mb-4">
-                <h3 className="text-xl font-bold text-foreground mb-2">Summer</h3>
+                <h3 className="text-xl font-bold text-foreground mb-2">
+                  Summer
+                </h3>
                 <p className="text-sm text-muted-foreground">June - August</p>
               </div>
               <div className="space-y-3">
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Temperature</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Temperature
+                  </p>
                   <p className="text-sm text-muted-foreground">12-20°C</p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Highlights</p>
-                  <p className="text-sm text-muted-foreground">Lush greenery, trekking season, occasional rain</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Highlights
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Lush greenery, trekking season, occasional rain
+                  </p>
                 </div>
               </div>
             </Card>
 
             <Card className="p-6 border-border">
               <div className="mb-4">
-                <h3 className="text-xl font-bold text-foreground mb-2">Autumn</h3>
-                <p className="text-sm text-muted-foreground">September - October</p>
+                <h3 className="text-xl font-bold text-foreground mb-2">
+                  Autumn
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  September - October
+                </p>
               </div>
               <div className="space-y-3">
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Temperature</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Temperature
+                  </p>
                   <p className="text-sm text-muted-foreground">8-16°C</p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Highlights</p>
-                  <p className="text-sm text-muted-foreground">Crystal clear views, golden foliage, best photography</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Highlights
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Crystal clear views, golden foliage, best photography
+                  </p>
                 </div>
               </div>
             </Card>
 
             <Card className="p-6 border-border">
               <div className="mb-4">
-                <h3 className="text-xl font-bold text-foreground mb-2">Winter</h3>
-                <p className="text-sm text-muted-foreground">November - February</p>
+                <h3 className="text-xl font-bold text-foreground mb-2">
+                  Winter
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  November - February
+                </p>
               </div>
               <div className="space-y-3">
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Temperature</p>
-                  <p className="text-sm text-muted-foreground">0-8°C, occasional snow</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Temperature
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    0-8°C, occasional snow
+                  </p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Highlights</p>
-                  <p className="text-sm text-muted-foreground">Snow-covered peaks, spiritual atmosphere, fewer visitors</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Highlights
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Snow-covered peaks, spiritual atmosphere, fewer visitors
+                  </p>
                 </div>
               </div>
             </Card>
@@ -349,7 +459,10 @@ export default function JakhooTempleDetails() {
       {/* Highlights Section */}
       <section className="py-20 bg-muted/30">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+          <h2
+            className="text-4xl font-bold text-foreground mb-12"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
             Key Highlights
           </h2>
 
@@ -362,11 +475,15 @@ export default function JakhooTempleDetails() {
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                  <h3
+                    className="text-lg font-bold text-foreground mb-2"
+                    style={{ fontFamily: "Georgia, serif" }}
+                  >
                     Panoramic Views
                   </h3>
                   <p className="text-muted-foreground">
-                    Breathtaking 360-degree views of the Himalayan mountain range and the surrounding valleys.
+                    Breathtaking 360-degree views of the Himalayan mountain
+                    range and the surrounding valleys.
                   </p>
                 </div>
               </div>
@@ -380,11 +497,15 @@ export default function JakhooTempleDetails() {
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                  <h3
+                    className="text-lg font-bold text-foreground mb-2"
+                    style={{ fontFamily: "Georgia, serif" }}
+                  >
                     Photography Paradise
                   </h3>
                   <p className="text-muted-foreground">
-                    Perfect spot for capturing stunning landscape and sunset photographs.
+                    Perfect spot for capturing stunning landscape and sunset
+                    photographs.
                   </p>
                 </div>
               </div>
@@ -398,11 +519,15 @@ export default function JakhooTempleDetails() {
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                  <h3
+                    className="text-lg font-bold text-foreground mb-2"
+                    style={{ fontFamily: "Georgia, serif" }}
+                  >
                     Spiritual Experience
                   </h3>
                   <p className="text-muted-foreground">
-                    Ancient temple dedicated to Lord Hanuman with peaceful spiritual atmosphere.
+                    Ancient temple dedicated to Lord Hanuman with peaceful
+                    spiritual atmosphere.
                   </p>
                 </div>
               </div>
@@ -416,11 +541,15 @@ export default function JakhooTempleDetails() {
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+                  <h3
+                    className="text-lg font-bold text-foreground mb-2"
+                    style={{ fontFamily: "Georgia, serif" }}
+                  >
                     Trekking Routes
                   </h3>
                   <p className="text-muted-foreground">
-                    Multiple scenic trekking paths through pine forests and meadows.
+                    Multiple scenic trekking paths through pine forests and
+                    meadows.
                   </p>
                 </div>
               </div>
@@ -432,17 +561,25 @@ export default function JakhooTempleDetails() {
       {/* How to Reach */}
       <section className="py-20">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+          <h2
+            className="text-4xl font-bold text-foreground mb-12"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
             How to Reach
           </h2>
 
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="p-6 border-border">
-              <h3 className="text-xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              <h3
+                className="text-xl font-bold text-foreground mb-4"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 By Trek
               </h3>
               <p className="text-muted-foreground mb-4">
-                The most popular way to reach Jakhoo Temple is by trekking. The trek from the main bazaar takes about 2-3 hours through scenic pine forests.
+                The most popular way to reach Jakhoo Temple is by trekking. The
+                trek from the main bazaar takes about 2-3 hours through scenic
+                pine forests.
               </p>
               <ul className="space-y-2 text-sm text-foreground">
                 <li>• Distance: 3-4 km from Mall Road</li>
@@ -452,11 +589,15 @@ export default function JakhooTempleDetails() {
             </Card>
 
             <Card className="p-6 border-border">
-              <h3 className="text-xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              <h3
+                className="text-xl font-bold text-foreground mb-4"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 By Vehicle
               </h3>
               <p className="text-muted-foreground mb-4">
-                You can drive up to the temple parking area, though the final stretch requires a short walk.
+                You can drive up to the temple parking area, though the final
+                stretch requires a short walk.
               </p>
               <ul className="space-y-2 text-sm text-foreground">
                 <li>• Taxi available from Mall Road</li>
@@ -466,11 +607,15 @@ export default function JakhooTempleDetails() {
             </Card>
 
             <Card className="p-6 border-border">
-              <h3 className="text-xl font-bold text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              <h3
+                className="text-xl font-bold text-foreground mb-4"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 Best Time
               </h3>
               <p className="text-muted-foreground mb-4">
-                Visit during clear weather for the best views. Early morning or sunset offers magical lighting.
+                Visit during clear weather for the best views. Early morning or
+                sunset offers magical lighting.
               </p>
               <ul className="space-y-2 text-sm text-foreground">
                 <li>• January-December: Best season</li>
@@ -482,46 +627,67 @@ export default function JakhooTempleDetails() {
         </div>
       </section>
 
-
       {/* Visitor Information */}
       <section className="py-20 bg-muted/30">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+          <h2
+            className="text-4xl font-bold text-foreground mb-12"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
             Visitor Information
           </h2>
 
           <div className="grid md:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-2xl font-bold text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+              <h3
+                className="text-2xl font-bold text-foreground mb-6"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 What to Know
               </h3>
               <div className="space-y-4">
                 <div className="flex gap-3">
                   <AlertCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-foreground">Weather Conditions</p>
-                    <p className="text-muted-foreground">Weather can change rapidly. Carry warm clothes and rain gear.</p>
+                    <p className="font-semibold text-foreground">
+                      Weather Conditions
+                    </p>
+                    <p className="text-muted-foreground">
+                      Weather can change rapidly. Carry warm clothes and rain
+                      gear.
+                    </p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <AlertCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
                   <div>
                     <p className="font-semibold text-foreground">Monkeys</p>
-                    <p className="text-muted-foreground">Monkeys are common in the area. Keep your belongings secure.</p>
+                    <p className="text-muted-foreground">
+                      Monkeys are common in the area. Keep your belongings
+                      secure.
+                    </p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <AlertCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-foreground">Physical Fitness</p>
-                    <p className="text-muted-foreground">The trek is moderately challenging. Good fitness level recommended.</p>
+                    <p className="font-semibold text-foreground">
+                      Physical Fitness
+                    </p>
+                    <p className="text-muted-foreground">
+                      The trek is moderately challenging. Good fitness level
+                      recommended.
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+              <h3
+                className="text-2xl font-bold text-foreground mb-6"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 What to Bring
               </h3>
               <div className="space-y-2 text-foreground">
@@ -542,33 +708,47 @@ export default function JakhooTempleDetails() {
       {/* Nearby Attractions */}
       <section className="py-20">
         <div className="container">
-          <h2 className="text-4xl font-bold text-foreground mb-12" style={{ fontFamily: "Georgia, serif" }}>
+          <h2
+            className="text-4xl font-bold text-foreground mb-12"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
             Nearby Attractions
           </h2>
 
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="p-6 border-border hover:shadow-md transition-shadow">
-              <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+              <h3
+                className="text-lg font-bold text-foreground mb-2"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 The Ridge
               </h3>
               <p className="text-muted-foreground mb-3">
-                The heart of Shimla with stunning views and colonial architecture.
+                The heart of Shimla with stunning views and colonial
+                architecture.
               </p>
               <p className="text-sm text-secondary">Distance: 2 km away</p>
             </Card>
 
             <Card className="p-6 border-border hover:shadow-md transition-shadow">
-              <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+              <h3
+                className="text-lg font-bold text-foreground mb-2"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 Christ Church
               </h3>
               <p className="text-muted-foreground mb-3">
-                Beautiful neo-Gothic church with stunning architecture and views.
+                Beautiful neo-Gothic church with stunning architecture and
+                views.
               </p>
               <p className="text-sm text-secondary">Distance: 2.5 km away</p>
             </Card>
 
             <Card className="p-6 border-border hover:shadow-md transition-shadow">
-              <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+              <h3
+                className="text-lg font-bold text-foreground mb-2"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
                 Kufri
               </h3>
               <p className="text-muted-foreground mb-3">
@@ -585,26 +765,40 @@ export default function JakhooTempleDetails() {
         <div className="container">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <h3 className="text-xl font-bold text-foreground mb-2">Share This Attraction</h3>
-              <p className="text-sm text-muted-foreground">Help others discover Jakhoo Temple</p>
+              <h3 className="text-xl font-bold text-foreground mb-2">
+                Share This Attraction
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                Help others discover Jakhoo Temple
+              </p>
             </div>
             <div className="flex gap-3">
               <button
                 onClick={handleFavorite}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
                   isFavorite
-                    ? 'bg-red-500 text-white hover:bg-red-600'
-                    : 'bg-gray-400 text-white hover:bg-gray-500'
+                    ? "bg-red-500 text-white hover:bg-red-600"
+                    : "bg-gray-400 text-white hover:bg-gray-500"
                 }`}
-                title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                title={
+                  isFavorite ? "Remove from favorites" : "Add to favorites"
+                }
               >
-                <Heart className={`w-5 h-5 ${isFavorite ? 'fill-current' : ''}`} />
-                <span className="hidden sm:inline">{isFavorite ? 'Saved' : 'Save'}</span>
+                <Heart
+                  className={`w-5 h-5 ${isFavorite ? "fill-current" : ""}`}
+                />
+                <span className="hidden sm:inline">
+                  {isFavorite ? "Saved" : "Save"}
+                </span>
               </button>
               <button
                 onClick={() => {
                   const url = window.location.href;
-                  window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'width=600,height=400');
+                  window.open(
+                    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+                    "_blank",
+                    "width=600,height=400"
+                  );
                 }}
                 className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                 title="Share on Facebook"
@@ -615,8 +809,13 @@ export default function JakhooTempleDetails() {
               <button
                 onClick={() => {
                   const url = window.location.href;
-                  const text = "Check out Jakhoo Temple - Highest Point in Shimla! #Shimla #Travel";
-                  window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                  const text =
+                    "Check out Jakhoo Temple - Highest Point in Shimla! #Shimla #Travel";
+                  window.open(
+                    `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
+                    "_blank",
+                    "width=600,height=400"
+                  );
                 }}
                 className="flex items-center gap-2 px-4 py-2 bg-sky-500 text-white rounded-lg hover:bg-sky-600 transition-colors"
                 title="Share on Twitter"
@@ -627,9 +826,12 @@ export default function JakhooTempleDetails() {
               <button
                 onClick={() => {
                   const url = window.location.href;
-                  const subject = "Check out Jakhoo Temple - Highest Point in Shimla";
+                  const subject =
+                    "Check out Jakhoo Temple - Highest Point in Shimla";
                   const body = `I found this amazing attraction: ${url}`;
-                  window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+                  window.open(
+                    `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+                  );
                 }}
                 className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
                 title="Share via Email"
@@ -642,13 +844,13 @@ export default function JakhooTempleDetails() {
                   const url = window.location.href;
                   if (navigator.share) {
                     navigator.share({
-                      title: 'Jakhoo Temple - Highest Point in Shimla',
-                      text: 'Check out this amazing attraction!',
-                      url: url
+                      title: "Jakhoo Temple - Highest Point in Shimla",
+                      text: "Check out this amazing attraction!",
+                      url: url,
                     });
                   } else {
                     navigator.clipboard.writeText(url);
-                    alert('Link copied to clipboard!');
+                    alert("Link copied to clipboard!");
                   }
                 }}
                 className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
@@ -663,20 +865,33 @@ export default function JakhooTempleDetails() {
       </section>
 
       <div className="container">
-        <AttractionLocationMap destination="Jakhoo Temple" latitude={31.8061} longitude={77.1675} zoom={15} />
+        <AttractionLocationMap
+          destination="Jakhoo Temple"
+          latitude={31.8061}
+          longitude={77.1675}
+          zoom={15}
+        />
       </div>
 
       {/* CTA Section */}
       <section className="py-16 bg-primary text-white">
         <div className="container text-center">
-          <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "Georgia, serif" }}>
+          <h2
+            className="text-4xl font-bold mb-4"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
             Ready to Visit Jakhoo Temple?
           </h2>
           <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-            Plan your visit to experience the spiritual and natural beauty of Shimla's highest point.
+            Plan your visit to experience the spiritual and natural beauty of
+            Shimla's highest point.
           </p>
           <div className="flex justify-center">
-            <OpenInGoogleMapsButton destination="Jakhoo Temple" latitude={31.8061} longitude={77.1675} />
+            <OpenInGoogleMapsButton
+              destination="Jakhoo Temple"
+              latitude={31.8061}
+              longitude={77.1675}
+            />
           </div>
         </div>
       </section>
@@ -694,15 +909,28 @@ export default function JakhooTempleDetails() {
             <div>
               <h4 className="font-bold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-sm text-white/70">
-                <li><a href="/" className="hover:text-white">Home</a></li>
-                <li><a href="/#attractions" className="hover:text-white">Attractions</a></li>
-                <li><a href="/#itineraries" className="hover:text-white">Itineraries</a></li>
+                <li>
+                  <a href="/" className="hover:text-white">
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a href="/#attractions" className="hover:text-white">
+                    Attractions
+                  </a>
+                </li>
+                <li>
+                  <a href="/#itineraries" className="hover:text-white">
+                    Itineraries
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">Contact</h4>
               <p className="text-sm text-white/70">
-                Email: thakurrashi671@gmail.com<br />
+                Email: thakurrashi671@gmail.com
+                <br />
                 Phone: 7018636578
               </p>
             </div>

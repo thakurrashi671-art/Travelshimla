@@ -996,3 +996,7 @@
 
 - [x] Replace the Jakhoo Temple homepage card and detail-page hero with the spring seasonal image
 - [x] Preserve the interactive Jakhoo seasonal gallery and navigation controls
+
+
+- [x] Generate and apply a new AI-created Jakhoo Temple hero image to the homepage card and detail-page hero
+- [x] Preserve the existing winter, spring, and autumn seasonal gallery images
