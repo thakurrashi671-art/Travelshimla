@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import { prefetchRoute } from "@/lib/routePrefetch";
 
 /**
  * Alpine Elegance Design Theme with Sign-Up Integration
@@ -468,15 +469,17 @@ export default function Home() {
             <span className="max-w-32 truncate text-base font-bold text-primary max-[430px]:hidden sm:max-w-none sm:text-xl" style={{ fontFamily: "Georgia, serif" }}>Travel Shimla</span>
           </div>
           <div className="hidden lg:flex items-center gap-8">
-            <a href="#attractions" className="text-foreground hover:text-primary transition-colors">Attractions</a>
-            <a href="#itineraries" className="text-foreground hover:text-primary transition-colors">Itineraries</a>
-            <a href="#tips" className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
+            <a href="#attractions" onMouseEnter={() => prefetchRoute("attractions")} onFocus={() => prefetchRoute("attractions")} className="text-foreground hover:text-primary transition-colors">Attractions</a>
+            <a href="#itineraries" onMouseEnter={() => prefetchRoute("itineraries")} onFocus={() => prefetchRoute("itineraries")} className="text-foreground hover:text-primary transition-colors">Itineraries</a>
+            <a href="#tips" onMouseEnter={() => prefetchRoute("tips")} onFocus={() => prefetchRoute("tips")} className="text-foreground hover:text-primary transition-colors">Travel Tips</a>
           </div>
           <div className="flex shrink-0 items-center gap-1 max-[360px]:gap-1 sm:gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   size="sm"
+                  onMouseEnter={() => prefetchRoute("booking")}
+                  onFocus={() => prefetchRoute("booking")}
                   className="h-9 gap-1.5 px-2.5 text-xs max-[360px]:w-9 max-[360px]:justify-center max-[360px]:px-0 sm:px-3 sm:text-sm"
                   aria-label="Open quick booking menu"
                 >

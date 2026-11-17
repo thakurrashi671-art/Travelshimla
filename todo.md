@@ -1004,3 +1004,7 @@
 - [x] Add route-level lazy loading for secondary pages with a shared Suspense fallback
 - [x] Split React, Radix UI, icons, data, charts, and Babylon.js into dedicated vendor chunks
 - [x] Add bundle-optimization regression coverage and validate the optimized production build
+
+- [x] Prefetch major destination, itinerary, travel-tip, and booking chunks on hover and keyboard focus
+- [x] Deduplicate route prefetch requests and ignore failed speculative loads safely
+- [x] Validate navigation prefetching with focused and full regression tests
