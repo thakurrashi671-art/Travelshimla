@@ -1000,3 +1000,7 @@
 
 - [x] Generate and apply a new AI-created Jakhoo Temple hero image to the homepage card and detail-page hero
 - [x] Preserve the existing winter, spring, and autumn seasonal gallery images
+
+- [x] Add route-level lazy loading for secondary pages with a shared Suspense fallback
+- [x] Split React, Radix UI, icons, data, charts, and Babylon.js into dedicated vendor chunks
+- [x] Add bundle-optimization regression coverage and validate the optimized production build

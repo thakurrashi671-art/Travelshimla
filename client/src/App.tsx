@@ -1,48 +1,74 @@
+import { lazy, type ComponentType } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import Auth from "./pages/Auth";
 import WhatsAppChatBot from "./components/WhatsAppChatBot";
-
-import ItineraryDetails from "./pages/ItineraryDetails";
-import JakhooTempleDetails from "./pages/JakhooTempleDetails";
-import AdventureExplorerDetails from "./pages/AdventureExplorerDetails";
-import ChristChurchDetails from "./pages/ChristChurchDetails";
-import TheRidgeDetails from "./pages/TheRidgeDetails";
-import KufriDetails from "./pages/KufriDetails";
-import NarkandaDetails from "./pages/NarkandaDetails";
-import ThanadharDetails from "./pages/ThanadharDetails";
-import HeritageNatureDetails from "./pages/HeritageNatureDetails";
-import { ChajohliBhuttiDetails } from "./pages/ChajohliBhuttiDetails";
-import LahaulSpitiDetails from "./pages/LahaulSpitiDetails";
-import KinnaurDetails from "./pages/KinnaurDetails";
-import { ResetPassword } from "./pages/ResetPassword";
-import Products from "./pages/Products";
-import ProductDetail from "./pages/ProductDetail";
-import Cart from "./pages/Cart";
-import Checkout from "./pages/Checkout";
-import CheckoutSuccess from "./pages/CheckoutSuccess";
-import Orders from "./pages/Orders";
-import OrderDetail from "./pages/OrderDetail";
-import Favorites from "./pages/Favorites";
-import BookingConfirmation from "./pages/BookingConfirmation";
-import PhonePeCheckoutPage from "./pages/PhonePeCheckoutPage";
-import StreamlinedCheckout from "./pages/StreamlinedCheckout";
-import PaymentSuccessPage from "./pages/PaymentSuccessPage";
-import { GalleryPage } from "./pages/GalleryPage";
-import { ContactPage } from "./pages/ContactPage";
-import UserPreferences from "./pages/UserPreferences";
-import BookingDashboard from "./pages/BookingDashboard";
-import ReviewsPage from "./pages/ReviewsPage";
-import ProductReviewsPage from "./pages/ProductReviewsPage";
-import HotelReviewsPage from "./pages/HotelReviewsPage";
-import SpinLottery from "./pages/SpinLottery";
+import { lazyComponent, withSuspense } from "./utils/lazyLoad";
 import { CookieConsent } from "./components/CookieConsent";
 import NotificationCenter from "./components/NotificationCenter";
-import { CookiePolicyPage, PrivacyPolicyPage } from "./pages/PolicyPages";
+
+const lazyPage = (
+  importFunc: () => Promise<{ default: ComponentType<any> }>,
+  displayName: string
+) => withSuspense(lazyComponent(importFunc, displayName));
+
+const Auth = lazyPage(() => import("./pages/Auth"), "Auth");
+const SpinLottery = lazyPage(() => import("./pages/SpinLottery"), "SpinLottery");
+const ItineraryDetails = lazyPage(() => import("./pages/ItineraryDetails"), "ItineraryDetails");
+const JakhooTempleDetails = lazyPage(() => import("./pages/JakhooTempleDetails"), "JakhooTempleDetails");
+const AdventureExplorerDetails = lazyPage(() => import("./pages/AdventureExplorerDetails"), "AdventureExplorerDetails");
+const ChristChurchDetails = lazyPage(() => import("./pages/ChristChurchDetails"), "ChristChurchDetails");
+const TheRidgeDetails = lazyPage(() => import("./pages/TheRidgeDetails"), "TheRidgeDetails");
+const KufriDetails = lazyPage(() => import("./pages/KufriDetails"), "KufriDetails");
+const NarkandaDetails = lazyPage(() => import("./pages/NarkandaDetails"), "NarkandaDetails");
+const ThanadharDetails = lazyPage(() => import("./pages/ThanadharDetails"), "ThanadharDetails");
+const ChajohliBhuttiDetails = lazyPage(
+  () => import("./pages/ChajohliBhuttiDetails").then((module) => ({ default: module.ChajohliBhuttiDetails })),
+  "ChajohliBhuttiDetails"
+);
+const LahaulSpitiDetails = lazyPage(() => import("./pages/LahaulSpitiDetails"), "LahaulSpitiDetails");
+const KinnaurDetails = lazyPage(() => import("./pages/KinnaurDetails"), "KinnaurDetails");
+const HeritageNatureDetails = lazyPage(() => import("./pages/HeritageNatureDetails"), "HeritageNatureDetails");
+const Products = lazyPage(() => import("./pages/Products"), "Products");
+const ProductDetail = lazyPage(() => import("./pages/ProductDetail"), "ProductDetail");
+const Cart = lazyPage(() => import("./pages/Cart"), "Cart");
+const Checkout = lazyPage(() => import("./pages/Checkout"), "Checkout");
+const CheckoutSuccess = lazyPage(() => import("./pages/CheckoutSuccess"), "CheckoutSuccess");
+const Orders = lazyPage(() => import("./pages/Orders"), "Orders");
+const OrderDetail = lazyPage(() => import("./pages/OrderDetail"), "OrderDetail");
+const Favorites = lazyPage(() => import("./pages/Favorites"), "Favorites");
+const ResetPassword = lazyPage(
+  () => import("./pages/ResetPassword").then((module) => ({ default: module.ResetPassword })),
+  "ResetPassword"
+);
+const BookingConfirmation = lazyPage(() => import("./pages/BookingConfirmation"), "BookingConfirmation");
+const PhonePeCheckoutPage = lazyPage(() => import("./pages/PhonePeCheckoutPage"), "PhonePeCheckoutPage");
+const StreamlinedCheckout = lazyPage(() => import("./pages/StreamlinedCheckout"), "StreamlinedCheckout");
+const PaymentSuccessPage = lazyPage(() => import("./pages/PaymentSuccessPage"), "PaymentSuccessPage");
+const GalleryPage = lazyPage(
+  () => import("./pages/GalleryPage").then((module) => ({ default: module.GalleryPage })),
+  "GalleryPage"
+);
+const PrivacyPolicyPage = lazyPage(
+  () => import("./pages/PolicyPages").then((module) => ({ default: module.PrivacyPolicyPage })),
+  "PrivacyPolicyPage"
+);
+const CookiePolicyPage = lazyPage(
+  () => import("./pages/PolicyPages").then((module) => ({ default: module.CookiePolicyPage })),
+  "CookiePolicyPage"
+);
+const ContactPage = lazyPage(
+  () => import("./pages/ContactPage").then((module) => ({ default: module.ContactPage })),
+  "ContactPage"
+);
+const UserPreferences = lazyPage(() => import("./pages/UserPreferences"), "UserPreferences");
+const BookingDashboard = lazyPage(() => import("./pages/BookingDashboard"), "BookingDashboard");
+const ReviewsPage = lazyPage(() => import("./pages/ReviewsPage"), "ReviewsPage");
+const ProductReviewsPage = lazyPage(() => import("./pages/ProductReviewsPage"), "ProductReviewsPage");
+const HotelReviewsPage = lazyPage(() => import("./pages/HotelReviewsPage"), "HotelReviewsPage");
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -96,7 +122,7 @@ function Router() {
 // NOTE: About Theme
 // - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
 //   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+// - If you want to make theme switchable, pass switchable ThemeProvider and use useTheme hook
 // - Theme context is used to persist theme preference in localStorage
 
 export default function App() {

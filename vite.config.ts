@@ -169,10 +169,15 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor': ['react', 'react-dom'],
-          'query': ['@tanstack/react-query'],
-          'ui': ['lucide-react'],
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("@babylonjs")) return "vendor-3d";
+          if (id.includes("recharts") || id.includes("d3-")) return "vendor-charts";
+          if (id.includes("@radix-ui")) return "vendor-radix";
+          if (id.includes("lucide-react")) return "vendor-icons";
+          if (id.includes("@tanstack") || id.includes("@trpc")) return "vendor-data";
+          if (id.includes("react") || id.includes("react-dom")) return "vendor-react";
+          return "vendor";
         },
       },
     },
