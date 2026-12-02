@@ -1,7 +1,7 @@
-import { lazy, type ComponentType } from "react";
+import { lazy, useEffect, type ComponentType } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -9,6 +9,7 @@ import WhatsAppChatBot from "./components/WhatsAppChatBot";
 import { lazyComponent, withSuspense } from "./utils/lazyLoad";
 import { CookieConsent } from "./components/CookieConsent";
 import NotificationCenter from "./components/NotificationCenter";
+import { markPrefetchRouteConsumed, type PrefetchRoute } from "./lib/routePrefetch";
 
 const lazyPage = (
   importFunc: () => Promise<{ default: ComponentType<any> }>,
@@ -72,6 +73,23 @@ const HotelReviewsPage = lazyPage(() => import("./pages/HotelReviewsPage"), "Hot
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
+  const [location] = useLocation();
+
+  useEffect(() => {
+    const route: PrefetchRoute | null =
+      location === "/gallery"
+        ? "tips"
+        : location.startsWith("/itinerary/")
+          ? "itineraries"
+          : location === "/streamlined-checkout"
+            ? "booking"
+            : location.startsWith("/attraction/")
+              ? "attractions"
+              : null;
+
+    if (route) markPrefetchRouteConsumed(route);
+  }, [location]);
+
   return (
     <Switch>
       <Route path={"/"} component={Home} />

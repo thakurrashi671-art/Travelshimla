@@ -1008,3 +1008,9 @@
 - [x] Prefetch major destination, itinerary, travel-tip, and booking chunks on hover and keyboard focus
 - [x] Deduplicate route prefetch requests and ignore failed speculative loads safely
 - [x] Validate navigation prefetching with focused and full regression tests
+
+- [x] Add lightweight session-scoped prefetch effectiveness analytics
+- [x] Track prefetch attempts, successes, failures, duplicate requests, and route consumption without collecting personal data
+- [x] Expose a defensive read-only prefetch metrics snapshot with per-route and aggregate hit rates
+- [x] Add regression coverage for successful, duplicate, failed, unwarmed, and aggregate hit-rate scenarios
+- [x] Validate prefetch analytics with TypeScript, the full test suite, and the production build
